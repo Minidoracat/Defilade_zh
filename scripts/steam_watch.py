@@ -79,17 +79,36 @@ def match_issue(issues: list[dict], mark: str) -> dict | None:
 
 
 def list_issues() -> list[dict]:
-    out = gh("issue", "list", "--label", "game-update", "--state", "all", "--limit", "1000", "--json", "number,state,body")
-    return json.loads(out)
+    """用 REST 列表而不是 gh issue list --label（那會走搜尋索引，剛開的 issue 可能查不到）。state 是小寫 open／closed。"""
+    out = gh("api", "--paginate", "repos/{owner}/{repo}/issues?labels=game-update&state=all&per_page=100",
+             "--jq", ".[] | {number, state, body}")
+    return [json.loads(line) for line in out.splitlines() if line.strip()]
+
+
+def comment_once(number: int, text: str, dry: bool) -> bool:
+    """已經有內容完全相同的留言就不再留：同一份報告重送零動作。回傳這次有沒有留言。"""
+    if dry:
+        print(f"[dry-run] 在 #{number} 留言：\n{text}\n")
+        return False
+    comments = json.loads(gh("issue", "view", str(number), "--json", "comments"))["comments"]
+    if any(c["body"].strip() == text.strip() for c in comments):
+        return False
+    gh("issue", "comment", str(number), "--body-file", "-", stdin=text)
+    print(f"[✓] 在 #{number} 留言")
+    return True
 
 
 def ensure_issue(issues: list[dict], kind: str, builds: dict, appid: str, buildid: str, body: str, dry: bool) -> int:
     """找 marker 相同的 issue（含已關閉），沒有才開新的。回傳 issue 編號（dry-run 回 0）。"""
     mark = marker(kind, appid, buildid)
+    full = f"{mark}\n{body}"
     found = match_issue(issues, mark)
     if found:
+        # 同一個 build 重新分析（例如修好後 --force 重跑）內容不同：留言補上新結果，關掉的重開
+        if kind != "hub" and (found.get("body") or "").strip() != full.strip():
+            if comment_once(found["number"], f"重新分析的結果（以這則為準）：\n\n{body}", dry) and found["state"] == "closed":
+                gh("issue", "reopen", str(found["number"]))
         return found["number"]
-    full = f"{mark}\n{body}"
     name = title(kind, builds, appid, buildid)
     if dry:
         print(f"[dry-run] 開 issue：{name}\n{full}\n")
@@ -97,7 +116,7 @@ def ensure_issue(issues: list[dict], kind: str, builds: dict, appid: str, buildi
     labels = ["game-update"] + ([f"game-update:{kind}"] if kind != "hub" else [])
     url = gh("issue", "create", "--title", name, "--body-file", "-", *[a for la in labels for a in ("--label", la)], stdin=full)
     num = int(url.strip().rstrip("/").rsplit("/", 1)[1])
-    issues.append({"number": num, "state": "OPEN", "body": full})
+    issues.append({"number": num, "state": "open", "body": full})
     print(f"[✓] 開了 #{num}：{name}")
     return num
 
@@ -144,9 +163,12 @@ def detect(source: str, steamcmd: str, dry: bool) -> int:
     builds = load_builds()
     found = fetch_steamcmd(steamcmd, list(builds)) if source == "steamcmd" else {a: fetch_api(a) for a in builds}
     issues: list[dict] | None = None
+    lost: list[str] = []
     for appid, info in found.items():
         if info is None:
             print(f"{appid}：Steam 沒有公開分支")
+            if builds[appid]["buildid"]:
+                lost.append(appid)
             continue
         buildid, updated = info
         print(f"{appid}：公開 build {buildid}（已支援 {builds[appid]['buildid']}）")
@@ -158,6 +180,9 @@ def detect(source: str, steamcmd: str, dry: bool) -> int:
                 ensure_labels()
         src = "GitHub Actions（api.steamcmd.net）" if source == "api" else "GitHub Actions（steamcmd）"
         ensure_issue(issues, "hub", builds, appid, buildid, hub_body(builds, appid, buildid, updated, src), dry)
+    if lost:
+        # 已經支援過的版本不會憑空消失：多半是來源出錯，讓 job 失敗（改用另一個來源、寄信）
+        raise RuntimeError(f"查不到 {', '.join(lost)} 的公開分支，但 data/game_builds.json 有記錄")
     return 0
 
 
@@ -187,21 +212,24 @@ def post_report(report: dict, dry: bool) -> int:
     for kind in ("text", "code"):
         if report.get(kind):
             links[kind] = ensure_issue(issues, kind, builds, appid, buildid, f"來源：#{hub}\n\n{report[kind]}", dry)
-    mark = marker("report", appid, buildid)
+            continue
+        # 先前的報告（例如分析失敗）開過這類 issue，重新分析後不需要了：留言後關閉
+        stale = match_issue(issues, marker(kind, appid, buildid))
+        if stale and stale["state"] == "open" and comment_once(stale["number"], "重新分析後這一類不需要處理，關閉。", dry):
+            gh("issue", "close", str(stale["number"]), "--reason", "completed")
     text_line = f"需要補譯 → #{links['text']}" if "text" in links else "不需要"
     code_line = f"需要修改 → #{links['code']}" if "code" in links else "不需要"
-    comment = f"{mark}\n{report['summary']}\n\n- 文本：{text_line}\n- 程式：{code_line}"
-    if dry:
-        print(f"[dry-run] 在 #{hub} 留言：\n{comment}")
+    summary = f"{marker('report', appid, buildid)}\n{report['summary']}\n\n- 文本：{text_line}\n- 程式：{code_line}"
+    # 只有這次真的留了新摘要才開關偵測 issue：同一份報告重送不會改回維護者手動開關過的狀態
+    if not comment_once(hub, summary, dry):
         return 0
-    comments = json.loads(gh("issue", "view", str(hub), "--json", "comments"))["comments"]
-    if not any(mark in c["body"] for c in comments):
-        gh("issue", "comment", str(hub), "--body-file", "-", stdin=comment)
-        print(f"[✓] 在 #{hub} 留了分析摘要")
-    hub_open = next(i["state"] for i in issues if i["number"] == hub) == "OPEN"
+    hub_open = next(i["state"] for i in issues if i["number"] == hub) == "open"
     if not links and hub_open:
         gh("issue", "close", str(hub), "--reason", "completed")
         print(f"[✓] 不需要補譯或改程式，關閉 #{hub}")
+    elif links and not hub_open:
+        gh("issue", "reopen", str(hub))
+        print(f"[✓] 重新分析後需要處理，重開 #{hub}")
     return 0
 
 

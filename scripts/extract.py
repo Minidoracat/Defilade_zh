@@ -30,6 +30,7 @@ import polib
 from gdc_const import scan_sink_files
 
 ROOT = Path(__file__).resolve().parent.parent
+BYTECODE = "4.7.0"  # gdre_tools 反編譯用的 GDScript 位元組碼版本；遊戲換引擎版本時要跟著改
 
 # ── 檔案層級分類規則 ──────────────────────────────────────────────────────────
 
@@ -924,7 +925,7 @@ def main() -> int:
         type=Path,
         default=Path(os.environ.get("GDRE_TOOLS", str(ROOT / "tools" / "gdre" / "gdre_tools.exe"))),
     )
-    ap.add_argument("--bytecode", default="4.7.0")
+    ap.add_argument("--bytecode", default=BYTECODE)
     ap.add_argument("--skip-decompile", action="store_true", help="直接使用已存在的 --decompiled-dir")
     ap.add_argument("--pot", type=Path, default=ROOT / "data" / "defilade.pot")
     ap.add_argument("--no-merge", action="store_true", help="只產出 .pot，不合併進 zh_TW.po / zh_CN.po")

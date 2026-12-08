@@ -21,9 +21,11 @@ permissions:
   contents: read
   issues: write
 
+# 一次只跑一個（避免兩個 run 同時開同一個 issue）；其他照順序排隊，不取消等待中的報告
 concurrency:
   group: game-watch
   cancel-in-progress: false
+  queue: max
 
 jobs:
   watch:
@@ -32,7 +34,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: 張貼本機分析報告
         if: ${{ inputs.report }}
