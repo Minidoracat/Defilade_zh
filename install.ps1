@@ -60,10 +60,11 @@ $Texts = @{
     foreign_hid      = @{ tw = "{0} 是其他模組的 hid.dll，為了不覆蓋它，已停止安裝。"; cn = "{0} 是其他模组的 hid.dll，为了不覆盖它，已停止安装。"; en = "{0} belongs to another mod; installation stopped so it is not overwritten." }
     installed_to     = @{ tw = "已安裝到 {0}（遊戲語言：{1}；沒有修改任何遊戲原檔）"; cn = "已安装到 {0}（游戏语言：{1}；没有修改任何游戏原文件）"; en = "Installed to {0} (game language: {1}; no game files were modified)" }
     done_install     = @{ tw = "完成！直接從 Steam 啟動遊戲即可。之後要更新，再執行同一個指令。"; cn = "完成！直接从 Steam 启动游戏即可。之后要更新，再运行同一个命令。"; en = "Done! Start the game from Steam. Run the same command again to update." }
-    need_install     = @{ tw = "還沒有安裝中文化。"; cn = "还没有安装汉化。"; en = "The localization is not installed." }
+    need_install     = @{ tw = "還沒有安裝中文化，請先選 [1] 安裝。"; cn = "还没有安装汉化，请先选 [1] 安装。"; en = "The localization is not installed yet. Choose [1] to install it first." }
     lang_set         = @{ tw = "已把遊戲語言改成 {0}，下次啟動遊戲生效。"; cn = "已把游戏语言改成 {0}，下次启动游戏生效。"; en = "Game language set to {0}. It takes effect the next time you start the game." }
     confirm_remove   = @{ tw = "確定要移除中文化嗎？輸入 y 確定"; cn = "确定要移除汉化吗？输入 y 确定"; en = "Remove the localization? Type y to confirm" }
     removed          = @{ tw = "已從 {0} 移除中文化，遊戲恢復原版。"; cn = "已从 {0} 移除汉化，游戏恢复原版。"; en = "Removed from {0}; the game is back to the original." }
+    nothing_removed  = @{ tw = "{0} 沒有中文化的檔案，不需要移除。"; cn = "{0} 没有汉化的文件，不需要移除。"; en = "No localization files in {0}; nothing to remove." }
     skip_foreign     = @{ tw = "略過 {0}（不是本模組的檔案）"; cn = "跳过 {0}（不是本模组的文件）"; en = "Skipped {0} (not ours)" }
     error            = @{ tw = "發生錯誤：{0}"; cn = "发生错误：{0}"; en = "Error: {0}" }
 }
@@ -271,13 +272,16 @@ function Uninstall-Localization($games) {
     foreach ($g in $games) {
         $dll = Join-Path $g.Path "hid.dll"
         $mod = Join-Path $g.Path "defilade_zh"
+        $found = $false
         if ((Test-Path $dll) -and -not (Test-OurHidDll $dll)) {
             Write-Warning (T "skip_foreign" $dll)
         } elseif (Test-Path $dll) {
             Remove-Item -Path $dll -Force
+            $found = $true
         }
-        if (Test-Path $mod) { Remove-Item -Path $mod -Recurse -Force }
-        Write-Host ("[✓] " + (T "removed" $g.Path)) -ForegroundColor Green
+        if (Test-Path $mod) { Remove-Item -Path $mod -Recurse -Force; $found = $true }
+        if ($found) { Write-Host ("[✓] " + (T "removed" $g.Path)) -ForegroundColor Green }
+        else { Write-Host (T "nothing_removed" $g.Path) }
     }
     # 中文化在遊戲使用者資料夾留下的修補快取（遊戲本身的設定與存檔不動）
     $cache = Join-Path $env:APPDATA "Godot\app_userdata\Defilade\defilade_zh"
@@ -346,10 +350,9 @@ function Show-Menu($games) {
 
         $installLabel = if (-not $anyInstalled) { T "m_install" } elseif ($allLatest) { T "m_reinstall" } elseif ($release) { T "m_update" $release.tag_name } else { T "m_install" }
         Write-Host ("  [1] " + $installLabel)
-        if ($anyInstalled) {
-            Write-Host ("  [2] " + (T "m_lang"))
-            Write-Host ("  [3] " + (T "m_uninstall"))
-        }
+        # 沒偵測到完整安裝時也列出：裝到一半或手動刪過檔的人，要能用 [3] 清掉殘留
+        Write-Host ("  [2] " + (T "m_lang"))
+        Write-Host ("  [3] " + (T "m_uninstall"))
         Write-Host ("  [L] " + (T "m_ui"))
         Write-Host ("  [Q] " + (T "m_quit"))
         Write-Host ""
@@ -370,12 +373,13 @@ function Show-Menu($games) {
                     Install-Localization $games $release $newLang
                 }
                 "2" {
-                    if (-not $anyInstalled) { throw (T "invalid") }
-                    $code = Select-GameLang $true
-                    if ($code -ne "") { Set-GameLang $games $code }
+                    if (-not $anyInstalled) { Write-Host (T "need_install") -ForegroundColor Yellow }
+                    else {
+                        $code = Select-GameLang $true
+                        if ($code -ne "") { Set-GameLang $games $code }
+                    }
                 }
                 "3" {
-                    if (-not $anyInstalled) { throw (T "invalid") }
                     if ((Read-Choice (T "confirm_remove")) -match '^[yY]') { Uninstall-Localization $games }
                 }
                 default { Write-Host (T "invalid") -ForegroundColor Yellow }

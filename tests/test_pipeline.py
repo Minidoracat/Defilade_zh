@@ -692,3 +692,29 @@ Set-Content -Path '{game / "hid.dll"}' -Value defilade_zh_loader_version
     lines = [ln for ln in out.stdout.splitlines() if ln[:2] in ("1=", "2=", "3=", "4=")]
     assert lines == ['1=lang = "zh_CN"', '2=lang = "zh_CN"', "3=refused", "4=Defilade.exe"], out.stdout + out.stderr
     assert not cache.exists()
+
+
+@pytest.mark.skipif(shutil.which("powershell") is None, reason="需要 Windows PowerShell")
+def test_install_ps1_menu_removes_leftovers(tmp_path: Path) -> None:
+    # 只剩 defilade_zh/（hid.dll 被刪掉）時偵測不到已安裝，選單仍要能用 [3] 清掉殘留
+    game = tmp_path / "game"
+    (game / "defilade_zh").mkdir(parents=True)
+    (game / "defilade_zh" / "bootstrap.gd").write_text("", encoding="utf-8")
+    (game / "Defilade.exe").write_bytes(b"")
+    cache = tmp_path / "appdata" / "Godot" / "app_userdata" / "Defilade" / "defilade_zh"
+    cache.mkdir(parents=True)
+    driver = tmp_path / "menu.ps1"
+    driver.write_text(
+        f"""$env:APPDATA = '{tmp_path / "appdata"}'
+$code = [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes('{ROOT / "install.ps1"}'))
+& ([scriptblock]::Create($code)) -GameDir '{game}' -ZipPath '{tmp_path / "unused.zip"}'
+""",
+        encoding="utf-8-sig",
+    )
+    out = subprocess.run(
+        ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(driver)],
+        input="3\ny\n\nQ\n", capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120,
+    )
+    assert "[3]" in out.stdout, out.stdout + out.stderr
+    assert sorted(p.name for p in game.iterdir()) == ["Defilade.exe"], out.stdout + out.stderr
+    assert not cache.exists()
