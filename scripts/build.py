@@ -38,6 +38,12 @@ DOWNLOADS: dict[str, tuple[str, str | None]] = {
     ),
 }
 
+# 各平台的載入器（dist/ 裡的檔名）與編譯指令
+LOADERS = {
+    "win64": ("hid.dll", "loader\\win\\build_win.bat"),
+    "macos": ("libgodotsteam.macos.template_release.universal.dylib", "sh loader/mac/build_mac.sh"),
+}
+
 
 def inspect_pe_imports_and_marker(dll_path: Path) -> tuple[list[str], bool]:
     data = dll_path.read_bytes()
@@ -168,6 +174,7 @@ def sha256_file(path: Path) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="建置並打包 Defilade_zh（Nexus Mods / Release 共用 ZIP）")
+    ap.add_argument("--platform", choices=sorted(LOADERS), default="win64")
     ap.add_argument("--version", default="v0.1.0-dev")
     ap.add_argument("--download", action="store_true", help="快取缺少字型、ICU 斷行資料或授權檔時先下載")
     ap.add_argument("--allow-missing", action="store_true", help="離線測試允許略過缺少的下載檔")
@@ -183,19 +190,21 @@ def main() -> int:
             return 1
         print(f"[✓] 品質閘門通過（{len(warns)} 項警告）")
 
-    dll_path = ROOT / "dist" / "hid.dll"
-    if not dll_path.exists():
-        print("[ERROR] 找不到 dist/hid.dll，請先執行 loader\\win\\build_win.bat", file=sys.stderr)
+    loader_name, build_cmd = LOADERS[args.platform]
+    loader_path = ROOT / "dist" / loader_name
+    if not loader_path.exists():
+        print(f"[ERROR] 找不到 dist/{loader_name}，請先執行 {build_cmd}", file=sys.stderr)
         return 1
-
-    deps, has_marker = inspect_pe_imports_and_marker(dll_path)
-    if not has_marker:
-        print("[ERROR] dist/hid.dll 缺少 defilade_zh_loader_version 標記。", file=sys.stderr)
+    if b"defilade_zh_loader_version" not in loader_path.read_bytes():
+        print(f"[ERROR] dist/{loader_name} 缺少 defilade_zh_loader_version 標記。", file=sys.stderr)
         return 1
-    if [d.upper() for d in deps] != ["KERNEL32.DLL"]:
-        print(f"[ERROR] dist/hid.dll 依賴不符預期（僅允許 KERNEL32.dll）：{deps}", file=sys.stderr)
-        return 1
-    print("[✓] dist/hid.dll 驗證通過（僅相依 KERNEL32.dll，具版本標記）")
+    if args.platform == "win64":
+        deps, _ = inspect_pe_imports_and_marker(loader_path)
+        if [d.upper() for d in deps] != ["KERNEL32.DLL"]:
+            print(f"[ERROR] dist/hid.dll 依賴不符預期（僅允許 KERNEL32.dll）：{deps}", file=sys.stderr)
+            return 1
+        print("[✓] dist/hid.dll 驗證通過（僅相依 KERNEL32.dll，具版本標記）")
+    # macOS 載入器的架構、相依、匯出與簽章由 build_mac.sh 編譯完當場檢查
 
     downloads = ensure_downloads(ROOT, download=args.download)
     missing = sorted(set(DOWNLOADS) - set(downloads))
@@ -206,12 +215,14 @@ def main() -> int:
         )
         return 1
 
-    stage = ROOT / "dist" / "win64_stage"
+    stage = ROOT / "dist" / f"{args.platform}_stage"
     if stage.exists():
         shutil.rmtree(stage)
     mod_dst = stage / "defilade_zh"
     shutil.copytree(ROOT / "mod" / "defilade_zh", mod_dst)
-    shutil.copy2(dll_path, stage / "hid.dll")
+    shutil.copy2(loader_path, stage / loader_name)
+    if args.platform == "macos":
+        shutil.copy2(ROOT / "loader" / "mac" / "INSTALL.txt", stage / "INSTALL.txt")
 
     for lang in ("zh_TW", "zh_CN"):
         bundle, pats = compile_lang_bundle(ROOT, lang)
@@ -233,7 +244,7 @@ def main() -> int:
         shutil.copy2(src, mod_dst / rel)
     (mod_dst / "VERSION").write_text(args.version + "\n", encoding="utf-8", newline="\n")  # 安裝工具讀它判斷要不要更新
 
-    zip_name = f"Defilade_zh-win64-{args.version}.zip"
+    zip_name = f"Defilade_zh-{args.platform}-{args.version}.zip"
     zip_path = ROOT / "dist" / zip_name
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
         for p in sorted(stage.rglob("*")):

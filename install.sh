@@ -1,8 +1,556 @@
-#!/usr/bin/env sh
-# Defilade_zh macOS installer skeleton.
-# Gated: macOS release assets will only be enabled after real Apple Silicon verification.
-set -eu
+#!/bin/bash
+# Defilade 繁簡中文化（Defilade_zh）macOS 安裝工具：安裝、更新、切換遊戲語言、移除，全部用同一個指令。
+#
+#   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"
+#
+# 不顯示選單，直接安裝或更新（省略 --lang 時保留原本的語言設定；改成 --uninstall 則是移除）：
+#
+#   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)" _ --no-menu --lang zh_TW
+#
+# 其他參數：--target all|demo|full、--game-dir <遊戲資料夾或 .app>、--zip <本機安裝檔>、--repo <owner/name>
+# 只用 macOS 內建的指令：python3、strings、otool 在沒裝 Xcode 指令列工具的 Mac 上會跳出安裝提示。
+# 寫成 macOS 內建的 bash 3.2 能跑的語法（不用關聯陣列、${x,,}、mapfile）。
+set -u
 
-echo "[Defilade_zh] macOS 支援目前仍在實機驗證階段，尚未正式發布 macOS 安裝包。" >&2
-echo "詳情請見 README.md 與 docs/architecture.md。" >&2
-exit 1
+DYLIB="libgodotsteam.macos.template_release.universal.dylib"
+MARKER="defilade_zh_loader_version"
+STEAM="$HOME/Library/Application Support/Steam"
+CACHE="$HOME/Library/Application Support/Godot/app_userdata/Defilade/defilade_zh"
+
+REPO="Minidoracat/Defilade_zh"
+LANG_ARG=""
+NO_MENU=0
+UNINSTALL=0
+TARGET="all"
+GAME_DIR=""
+ZIP_PATH=""
+
+if [ -t 1 ]; then C_OK=$'\033[32m'; C_WARN=$'\033[33m'; C_ERR=$'\033[31m'; C_HEAD=$'\033[36m'; C_DIM=$'\033[90m'; C_END=$'\033[0m'
+else C_OK=""; C_WARN=""; C_ERR=""; C_HEAD=""; C_DIM=""; C_END=""; fi
+
+# 文字：t <鍵> [參數...]，%s 依序填入參數
+t() {
+    local key=$1 s=""
+    shift
+    case "$UI.$key" in
+        tw.title) s="Defilade 中文化（Defilade_zh）安裝工具" ;;
+        cn.title) s="Defilade 汉化（Defilade_zh）安装工具" ;;
+        en.title) s="Defilade Chinese localization (Defilade_zh) installer" ;;
+        tw.not_installed) s="尚未安裝中文化" ;;
+        cn.not_installed) s="尚未安装汉化" ;;
+        en.not_installed) s="Not installed" ;;
+        tw.installed) s="已安裝 %s，遊戲語言：%s" ;;
+        cn.installed) s="已安装 %s，游戏语言：%s" ;;
+        en.installed) s="Installed %s, game language: %s" ;;
+        tw.unknown_ver | cn.unknown_ver) s="（版本不明）" ;;
+        en.unknown_ver) s="(unknown version)" ;;
+        tw.latest | cn.latest) s="最新版本：%s" ;;
+        en.latest) s="Latest version: %s" ;;
+        tw.latest_fail) s="最新版本：查詢失敗（無法連線到 GitHub）" ;;
+        cn.latest_fail) s="最新版本：查询失败（无法连接 GitHub）" ;;
+        en.latest_fail) s="Latest version: lookup failed (cannot reach GitHub)" ;;
+        tw.local_zip) s="安裝來源：%s" ;;
+        cn.local_zip) s="安装来源：%s" ;;
+        en.local_zip) s="Install source: %s" ;;
+        tw.m_install) s="安裝中文化" ;;
+        cn.m_install) s="安装汉化" ;;
+        en.m_install) s="Install" ;;
+        tw.m_update | cn.m_update) s="更新到 %s" ;;
+        en.m_update) s="Update to %s" ;;
+        tw.m_reinstall) s="重新安裝（已是最新版）" ;;
+        cn.m_reinstall) s="重新安装（已是最新版）" ;;
+        en.m_reinstall) s="Reinstall (already up to date)" ;;
+        tw.m_lang) s="切換遊戲語言" ;;
+        cn.m_lang) s="切换游戏语言" ;;
+        en.m_lang) s="Change game language" ;;
+        tw.m_uninstall) s="移除中文化" ;;
+        cn.m_uninstall) s="移除汉化" ;;
+        en.m_uninstall) s="Uninstall" ;;
+        tw.m_ui) s="選單語言 / Menu language" ;;
+        cn.m_ui) s="菜单语言 / Menu language" ;;
+        en.m_ui) s="Menu language / 選單語言" ;;
+        tw.m_quit) s="離開" ;;
+        cn.m_quit) s="退出" ;;
+        en.m_quit) s="Quit" ;;
+        tw.prompt) s="請輸入選項" ;;
+        cn.prompt) s="请输入选项" ;;
+        en.prompt) s="Choose an option" ;;
+        tw.invalid) s="沒有這個選項。" ;;
+        cn.invalid) s="没有这个选项。" ;;
+        en.invalid) s="No such option." ;;
+        tw.press_enter) s="按 Enter 回到選單" ;;
+        cn.press_enter) s="按 Enter 返回菜单" ;;
+        en.press_enter) s="Press Enter to return to the menu" ;;
+        tw.running) s="Defilade 正在執行，請先關閉遊戲。" ;;
+        cn.running) s="Defilade 正在运行，请先关闭游戏。" ;;
+        en.running) s="Defilade is running. Close the game first." ;;
+        tw.not_found) s="在 Steam 遊戲庫找不到 Defilade（試玩版或正式版）。請用 --game-dir 指定遊戲資料夾。" ;;
+        cn.not_found) s="在 Steam 游戏库找不到 Defilade（试玩版或正式版）。请用 --game-dir 指定游戏文件夹。" ;;
+        en.not_found) s="Defilade (demo or full game) was not found in your Steam libraries. Use --game-dir to point to the game folder." ;;
+        tw.bad_dir) s="指定的資料夾裡找不到 Defilade 的 .app：%s" ;;
+        cn.bad_dir) s="指定的文件夹里找不到 Defilade 的 .app：%s" ;;
+        en.bad_dir) s="No Defilade .app found in %s" ;;
+        tw.pick_lang) s="遊戲要顯示哪種語言？" ;;
+        cn.pick_lang) s="游戏要显示哪种语言？" ;;
+        en.pick_lang) s="Which language should the game use?" ;;
+        tw.lang_auto) s="跟著 macOS 系統語言自動選擇（目前是 %s）" ;;
+        cn.lang_auto) s="跟随 macOS 系统语言自动选择（目前是 %s）" ;;
+        en.lang_auto) s="Follow the macOS language (currently %s)" ;;
+        tw.lang_en) s="英文（暫時關閉中文化）" ;;
+        cn.lang_en) s="英文（暂时关闭汉化）" ;;
+        en.lang_en) s="English (turn the localization off for now)" ;;
+        tw.enter_default) s="（直接按 Enter 選 [%s]）" ;;
+        cn.enter_default) s="（直接按 Enter 选 [%s]）" ;;
+        en.enter_default) s=" (press Enter for [%s])" ;;
+        tw.cancel | cn.cancel) s="取消" ;;
+        en.cancel) s="Cancel" ;;
+        tw.downloading) s="下載 %s..." ;;
+        cn.downloading) s="下载 %s..." ;;
+        en.downloading) s="Downloading %s..." ;;
+        tw.sha_ok) s="下載完成，SHA-256 驗證通過（%s）" ;;
+        cn.sha_ok) s="下载完成，SHA-256 校验通过（%s）" ;;
+        en.sha_ok) s="Downloaded and SHA-256 verified (%s)" ;;
+        tw.no_release) s="無法取得最新版本，請稍後再試。" ;;
+        cn.no_release) s="无法获取最新版本，请稍后再试。" ;;
+        en.no_release) s="Could not get the latest release, try again later." ;;
+        tw.no_mac_pkg) s="最新版本（%s）還沒有 macOS 安裝檔。" ;;
+        cn.no_mac_pkg) s="最新版本（%s）还没有 macOS 安装文件。" ;;
+        en.no_mac_pkg) s="Release %s has no macOS package yet." ;;
+        tw.sha_missing) s="SHA256SUMS.txt 裡找不到 %s 的雜湊值。" ;;
+        cn.sha_missing) s="SHA256SUMS.txt 里找不到 %s 的哈希值。" ;;
+        en.sha_missing) s="SHA256SUMS.txt has no hash for %s." ;;
+        tw.sha_bad) s="SHA-256 驗證失敗！預期 %s，實際 %s。" ;;
+        cn.sha_bad) s="SHA-256 校验失败！预期 %s，实际 %s。" ;;
+        en.sha_bad) s="SHA-256 mismatch! Expected %s, got %s." ;;
+        tw.bad_zip) s="安裝檔內容不完整（缺少載入器或 defilade_zh/bootstrap.gd）。" ;;
+        cn.bad_zip) s="安装文件内容不完整（缺少加载器或 defilade_zh/bootstrap.gd）。" ;;
+        en.bad_zip) s="The package is incomplete (missing the loader or defilade_zh/bootstrap.gd)." ;;
+        tw.foreign) s="%s 是其他模組的檔案，為了不覆蓋它，已停止安裝。" ;;
+        cn.foreign) s="%s 是其他模组的文件，为了不覆盖它，已停止安装。" ;;
+        en.foreign) s="%s belongs to another mod; installation stopped so it is not overwritten." ;;
+        tw.hardened) s="%s 啟用了程式庫驗證，這個中文化的載入方式無法使用，已停止安裝（遊戲沒有被修改）。" ;;
+        cn.hardened) s="%s 启用了库验证，这个汉化的加载方式无法使用，已停止安装（游戏没有被修改）。" ;;
+        en.hardened) s="%s enforces library validation, so the localization cannot load; installation stopped (the game was not changed)." ;;
+        tw.no_perm) s="macOS 不允許寫入 %s。請到「系統設定 → 隱私權與安全性 → App 管理」允許目前使用的終端機 App，重新開啟終端機後再執行一次。" ;;
+        cn.no_perm) s="macOS 不允许写入 %s。请到“系统设置 → 隐私与安全性 → App 管理”允许当前使用的终端 App，重新打开终端后再运行一次。" ;;
+        en.no_perm) s="macOS does not allow writing to %s. Allow your terminal app in System Settings › Privacy & Security › App Management, reopen the terminal and run this again." ;;
+        tw.installed_to) s="已安裝到 %s（遊戲語言：%s；沒有修改任何遊戲原檔）" ;;
+        cn.installed_to) s="已安装到 %s（游戏语言：%s；没有修改任何游戏原文件）" ;;
+        en.installed_to) s="Installed to %s (game language: %s; no game files were modified)" ;;
+        tw.done_install) s="完成！直接從 Steam 啟動遊戲即可。之後要更新，再執行同一個指令。" ;;
+        cn.done_install) s="完成！直接从 Steam 启动游戏即可。之后要更新，再运行同一个命令。" ;;
+        en.done_install) s="Done! Start the game from Steam. Run the same command again to update." ;;
+        tw.need_install) s="還沒有安裝中文化，請先選 [1] 安裝。" ;;
+        cn.need_install) s="还没有安装汉化，请先选 [1] 安装。" ;;
+        en.need_install) s="The localization is not installed yet. Choose [1] to install it first." ;;
+        tw.lang_set) s="已把遊戲語言改成 %s，下次啟動遊戲生效。" ;;
+        cn.lang_set) s="已把游戏语言改成 %s，下次启动游戏生效。" ;;
+        en.lang_set) s="Game language set to %s. It takes effect the next time you start the game." ;;
+        tw.confirm_remove) s="確定要移除中文化嗎？輸入 y 確定" ;;
+        cn.confirm_remove) s="确定要移除汉化吗？输入 y 确定" ;;
+        en.confirm_remove) s="Remove the localization? Type y to confirm" ;;
+        tw.removed) s="已從 %s 移除中文化，遊戲恢復原版。" ;;
+        cn.removed) s="已从 %s 移除汉化，游戏恢复原版。" ;;
+        en.removed) s="Removed from %s; the game is back to the original." ;;
+        tw.nothing_removed) s="%s 沒有中文化的檔案，不需要移除。" ;;
+        cn.nothing_removed) s="%s 没有汉化的文件，不需要移除。" ;;
+        en.nothing_removed) s="No localization files in %s; nothing to remove." ;;
+        tw.skip_foreign) s="略過 %s（不是本模組的檔案）" ;;
+        cn.skip_foreign) s="跳过 %s（不是本模组的文件）" ;;
+        en.skip_foreign) s="Skipped %s (not ours)" ;;
+        tw.error) s="發生錯誤：%s" ;;
+        cn.error) s="发生错误：%s" ;;
+        en.error) s="Error: %s" ;;
+        tw.no_tty) s='選單需要從鍵盤輸入，請改用：/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"' ;;
+        cn.no_tty) s='菜单需要从键盘输入，请改用：/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"' ;;
+        en.no_tty) s='The menu needs keyboard input. Run: /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"' ;;
+        tw.bad_arg) s="無法識別的參數：%s" ;;
+        cn.bad_arg) s="无法识别的参数：%s" ;;
+        en.bad_arg) s="Unknown argument: %s" ;;
+        *.name_zh_TW) case "$UI" in tw) s="繁體中文" ;; cn) s="繁体中文" ;; *) s="Traditional Chinese" ;; esac ;;
+        *.name_zh_CN) case "$UI" in tw) s="簡體中文" ;; cn) s="简体中文" ;; *) s="Simplified Chinese" ;; esac ;;
+        *.name_en) case "$UI" in tw) s="英文（中文化關閉）" ;; cn) s="英文（汉化关闭）" ;; *) s="English (localization off)" ;; esac ;;
+    esac
+    # shellcheck disable=SC2059 # 文字本身就是格式字串
+    printf "$s" "$@"
+}
+
+say() { printf '%s\n' "$*"; }
+ok() { printf '%s[✓] %s%s\n' "$C_OK" "$*" "$C_END"; }
+warn() { printf '%s[!] %s%s\n' "$C_WARN" "$*" "$C_END"; }
+die() { printf '%s[!] %s%s\n' "$C_ERR" "$(t error "$*")" "$C_END" >&2; exit 1; }
+
+# 語言種類：cn、tw 或 en（和 mod/defilade_zh/bootstrap.gd 的 _normalize_lang 一致）
+kind() {
+    case "$1" in
+        zh-Hans* | zh_Hans* | zh-CN* | zh_CN* | zh-SG* | zh_SG*) echo cn ;;
+        zh*) echo tw ;;
+        *) echo en ;;
+    esac
+}
+
+# 遊戲設成 auto 時看 macOS 偏好語言的第一個（Godot 的 OS.get_locale 讀 NSLocale preferredLanguages）
+LANGS=$(defaults read -g AppleLanguages 2>/dev/null | tr -d '()", ' | awk NF)
+FIRST_LANG=$(printf '%s\n' "$LANGS" | head -n 1)
+UI_KIND=$(kind "${FIRST_LANG:-${LANG:-en}}")
+AUTO_GAME=zh_TW
+[ "$UI_KIND" = cn ] && AUTO_GAME=zh_CN
+# 選單語言：系統是英文、偏好語言清單裡有中文的人也給中文選單
+SYS_KIND=$UI_KIND
+if [ "$UI_KIND" = en ]; then
+    ZH_LANG=$(printf '%s\n' "$LANGS" | grep '^zh' | head -n 1)
+    [ -n "$ZH_LANG" ] && SYS_KIND=$(kind "$ZH_LANG")
+fi
+# 這種人若用簡中，auto 會選到繁中，所以預設改選簡中
+DEFAULT_PICK=1
+[ "$SYS_KIND" = cn ] && [ "$AUTO_GAME" != zh_CN ] && DEFAULT_PICK=3
+UI=$SYS_KIND
+
+lang_name() {
+    case "$1" in
+        auto) t lang_auto "$(t "name_$AUTO_GAME")" ;;
+        zh_TW | zh_CN | en) t "name_$1" ;;
+        *) printf '%s' "$1" ;;
+    esac
+}
+
+# 有原版 libgodotsteam 的 .app 才是遊戲本體；結果放 APP
+app_of() {
+    local a
+    for a in "$1"/*.app; do
+        if [ -f "$a/Contents/Frameworks/$DYLIB" ]; then APP=$a; return 0; fi
+    done
+    return 1
+}
+
+# 找遊戲；結果放 GAMES，每行「名稱<TAB>遊戲資料夾<TAB>.app 路徑」
+find_games() {
+    GAMES=""
+    if [ -n "$GAME_DIR" ]; then
+        local d=${GAME_DIR%/}
+        case "$d" in *.app) d=$(dirname "$d") ;; esac
+        d=$(cd "$d" 2>/dev/null && pwd) || die "$(t bad_dir "$GAME_DIR")"
+        app_of "$d" || die "$(t bad_dir "$GAME_DIR")"
+        GAMES="Defilade	$d	$APP"
+        return
+    fi
+    local ids lib id acf inst dir name seen="|"
+    case "$TARGET" in
+        demo) ids="5592220" ;;
+        full) ids="5246700" ;;
+        *) ids="5246700 5592220" ;;
+    esac
+    while IFS= read -r lib; do
+        [ -n "$lib" ] || continue
+        case "$seen" in *"|$lib|"*) continue ;; esac
+        seen="$seen$lib|"
+        for id in $ids; do
+            acf="$lib/steamapps/appmanifest_$id.acf"
+            [ -f "$acf" ] || continue
+            inst=$(sed -n 's/^[[:space:]]*"installdir"[[:space:]]*"\(.*\)"[[:space:]]*$/\1/p' "$acf" | head -n 1)
+            dir="$lib/steamapps/common/$inst"
+            [ -n "$inst" ] && app_of "$dir" || continue
+            name="Defilade"
+            [ "$id" = 5592220 ] && name="Defilade Demo"
+            GAMES="$GAMES$name	$dir	$APP
+"
+        done
+    done <<EOF
+$STEAM
+$(sed -n 's/^[[:space:]]*"path"[[:space:]]*"\(.*\)"[[:space:]]*$/\1/p' "$STEAM/steamapps/libraryfolders.vdf" 2>/dev/null)
+EOF
+    [ -n "$GAMES" ] || die "$(t not_found)"
+}
+
+ours() { [ -f "$1" ] && LC_ALL=C grep -q "$MARKER" "$1"; }
+
+# config.cfg 的值（去掉引號）
+cfg_get() {
+    awk -v k="$2" '{ sub(/\r$/, "") } match($0, "^[ \t]*" k "[ \t]*=") { v = substr($0, RLENGTH + 1); gsub(/^[ \t"]+|[ \t"]+$/, "", v); print v; exit }' "$1" 2>/dev/null
+}
+
+# 把 $1（舊 config，可以不存在）裡的值寫回 $2 的同名鍵；$3 不是空字串時 lang 改成它
+cfg_merge() {
+    local old=$1
+    [ -f "$old" ] || old=/dev/null
+    awk -v newlang="$3" '
+        function key(s) { if (match(s, /^[ \t]*[A-Za-z_]+[ \t]*=/)) { s = substr(s, 1, RLENGTH - 1); gsub(/[ \t]/, "", s); return s } return "" }
+        { sub(/\r$/, "") }
+        FILENAME == ARGV[1] { k = key($0); if (k != "") { v = $0; sub(/^[^=]*=[ \t]*/, "", v); sub(/[ \t]+$/, "", v); val[k] = v } next }
+        { k = key($0); if (k == "lang" && newlang != "") print "lang = \"" newlang "\""; else if (k in val) print k " = " val[k]; else print }
+    ' "$old" "$2" > "$2.tmp" && mv -f "$2.tmp" "$2"
+}
+
+# 一個遊戲的安裝狀態：ST_INSTALLED、ST_VERSION、ST_LANG
+state() {
+    ST_INSTALLED=0; ST_VERSION=""; ST_LANG=auto
+    ours "$2/Contents/MacOS/$DYLIB" && [ -f "$1/defilade_zh/bootstrap.gd" ] || return 0
+    ST_INSTALLED=1
+    [ -f "$1/defilade_zh/VERSION" ] && ST_VERSION=$(tr -d ' \r\n' < "$1/defilade_zh/VERSION")
+    local v
+    v=$(cfg_get "$1/defilade_zh/config.cfg" lang)
+    [ -n "$v" ] && ST_LANG=$v
+    return 0
+}
+
+assert_game_closed() { ! pgrep -x Defilade >/dev/null 2>&1 || die "$(t running)"; }
+
+# 遊戲啟用 Hardened Runtime 的程式庫驗證時，ad-hoc 簽章的載入器載不進去，連 Steam 元件都會跟著壞
+check_loadable() {
+    local info
+    info=$(codesign -dv --entitlements - "$1" 2>&1) || return 0
+    case "$info" in *disable-library-validation*) return 0 ;; esac
+    # 例：flags=0x10002(adhoc,runtime)
+    case ",$(printf '%s\n' "$info" | sed -n 's/.*flags=0x[0-9a-fA-F]*(\([^)]*\)).*/\1/p' | head -n 1)," in
+        *,runtime,* | *,library-validation,*) die "$(t hardened "$1")" ;;
+    esac
+    return 0
+}
+
+# 最新版本的 tag：跟著 /releases/latest 的轉址走，不必解析 API 的 JSON；結果放 TAG
+# DEFILADE_ZH_RELEASES_URL 只給測試指到本機的假伺服器
+RELEASES_URL() { printf '%s' "${DEFILADE_ZH_RELEASES_URL:-https://github.com/$REPO/releases}"; }
+latest_tag() {
+    local url
+    TAG=""
+    url=$(curl -fsSLI -o /dev/null -w '%{url_effective}' "$(RELEASES_URL)/latest" 2>/dev/null) || return 1
+    case "$url" in */tag/*) TAG=${url##*/tag/} ;; *) return 1 ;; esac
+}
+
+# 下載並驗證安裝檔；結果放 PKG
+get_package() {
+    if [ -n "$ZIP_PATH" ]; then PKG=$ZIP_PATH; return; fi
+    local zip="Defilade_zh-macos-$TAG.zip" expected actual
+    printf '%s[…] %s%s\n' "$C_HEAD" "$(t downloading "$zip")" "$C_END"
+    curl -fsSL -o "$WORK/$zip" "$(RELEASES_URL)/download/$TAG/$zip" 2>/dev/null || die "$(t no_mac_pkg "$TAG")"
+    curl -fsSL -o "$WORK/SHA256SUMS.txt" "$(RELEASES_URL)/download/$TAG/SHA256SUMS.txt" 2>/dev/null || die "$(t sha_missing "$zip")"
+    expected=$(tr -d '\r' < "$WORK/SHA256SUMS.txt" | awk -v f="$zip" '{ n = $2; sub(/^\*/, "", n) } n == f && $1 ~ /^[0-9a-fA-F]+$/ && length($1) == 64 { print tolower($1); exit }')
+    [ -n "$expected" ] || die "$(t sha_missing "$zip")"
+    actual=$(shasum -a 256 "$WORK/$zip" | awk '{ print $1 }')
+    [ "$actual" = "$expected" ] || die "$(t sha_bad "$expected" "$actual")"
+    ok "$(t sha_ok "$TAG")"
+    PKG="$WORK/$zip"
+}
+
+# 安裝或更新：保留原本 config.cfg 的設定；$1 不是空字串時語言改成它
+do_install() {
+    local new_lang=$1 name dir app lib mod tmp stage="$WORK/stage"
+    assert_game_closed
+    while IFS=$'\t' read -r name dir app <&3; do
+        [ -n "$dir" ] || continue
+        lib="$app/Contents/MacOS/$DYLIB"
+        [ -e "$lib" ] && ! ours "$lib" && die "$(t foreign "$lib")"
+        check_loadable "$app"
+    done 3<<EOF
+$GAMES
+EOF
+    get_package
+    rm -rf "$stage"
+    mkdir -p "$stage" && unzip -q -o "$PKG" -d "$stage" || die "$(t bad_zip)"
+    [ -f "$stage/$DYLIB" ] && [ -f "$stage/defilade_zh/bootstrap.gd" ] || die "$(t bad_zip)"
+    while IFS=$'\t' read -r name dir app <&3; do
+        [ -n "$dir" ] || continue
+        lib="$app/Contents/MacOS/$DYLIB"
+        mod="$dir/defilade_zh"
+        # 先放資料再放載入器：載入器寫不進去時，遊戲照常是原版
+        rm -f "$WORK/config.old"
+        [ -f "$mod/config.cfg" ] && cp "$mod/config.cfg" "$WORK/config.old"
+        rm -rf "$mod" && cp -R "$stage/defilade_zh" "$mod" || die "$(t no_perm "$dir")"
+        cfg_merge "$WORK/config.old" "$mod/config.cfg" "$new_lang"
+        # 換新檔而不是原地覆寫：Apple Silicon 會記住載入過的檔案簽章，原地改內容下次啟動會被系統結束
+        tmp="$app/Contents/MacOS/.$DYLIB.new"
+        if ! { cp "$stage/$DYLIB" "$tmp" 2>/dev/null && mv -f "$tmp" "$lib"; }; then
+            rm -f "$tmp" 2>/dev/null
+            die "$(t no_perm "$app")"
+        fi
+        xattr -dr com.apple.quarantine "$lib" "$mod" 2>/dev/null
+        state "$dir" "$app"
+        ok "$(t installed_to "$dir" "$(lang_name "$ST_LANG")")"
+    done 3<<EOF
+$GAMES
+EOF
+    say ""
+    printf '%s%s%s\n' "$C_WARN" "$(t done_install)" "$C_END"
+}
+
+set_game_lang() {
+    local name dir app
+    assert_game_closed
+    while IFS=$'\t' read -r name dir app <&3; do
+        [ -n "$dir" ] || continue
+        state "$dir" "$app"
+        [ "$ST_INSTALLED" = 1 ] && cfg_merge /dev/null "$dir/defilade_zh/config.cfg" "$1"
+    done 3<<EOF
+$GAMES
+EOF
+    ok "$(t lang_set "$(lang_name "$1")")"
+}
+
+do_uninstall() {
+    local name dir app lib mod found
+    assert_game_closed
+    while IFS=$'\t' read -r name dir app <&3; do
+        [ -n "$dir" ] || continue
+        lib="$app/Contents/MacOS/$DYLIB"
+        mod="$dir/defilade_zh"
+        found=0
+        if [ -e "$lib" ] && ! ours "$lib"; then
+            warn "$(t skip_foreign "$lib")"
+        elif [ -e "$lib" ]; then
+            rm -f "$lib" || die "$(t no_perm "$app")"
+            found=1
+        fi
+        rm -f "$app/Contents/MacOS/.$DYLIB.new" 2>/dev/null
+        if [ -e "$mod" ]; then rm -rf "$mod" || die "$(t no_perm "$dir")"; found=1; fi
+        if [ "$found" = 1 ]; then ok "$(t removed "$dir")"; else say "$(t nothing_removed "$dir")"; fi
+    done 3<<EOF
+$GAMES
+EOF
+    # 中文化在遊戲使用者資料夾留下的修補快取（遊戲本身的設定與存檔不動）
+    rm -rf "$CACHE"
+}
+
+# 讀一行輸入；沒有輸入可讀（例如用 curl | bash 執行）就說明正確用法後結束
+ask() {
+    printf '%s: ' "$1"
+    if ! IFS= read -r ANSWER; then
+        say ""
+        die "$(t no_tty)"
+    fi
+    ANSWER=$(printf '%s' "$ANSWER" | tr -d '[:space:]')
+}
+
+# 選遊戲語言；結果放 PICKED（zh_TW／zh_CN／auto／en），取消時是空字串
+select_game_lang() {
+    say ""
+    printf '%s%s%s\n' "$C_HEAD" "$(t pick_lang)" "$C_END"
+    say "  [1] $(lang_name auto)"
+    say "  [2] $(t name_zh_TW)"
+    say "  [3] $(t name_zh_CN)"
+    say "  [4] $(t lang_en)"
+    [ "$1" = 1 ] && say "  [0] $(t cancel)"
+    while :; do
+        ask "$(t prompt)$(t enter_default "$DEFAULT_PICK")"
+        [ -n "$ANSWER" ] || ANSWER=$DEFAULT_PICK
+        case "$ANSWER" in
+            1) PICKED=auto; return ;;
+            2) PICKED=zh_TW; return ;;
+            3) PICKED=zh_CN; return ;;
+            4) PICKED=en; return ;;
+            0) if [ "$1" = 1 ]; then PICKED=""; return; fi ;;
+        esac
+        warn "$(t invalid)"
+    done
+}
+
+show_menu() {
+    local name dir app any all_latest label choice
+    while :; do
+        TAG=""
+        [ -n "$ZIP_PATH" ] || latest_tag
+        [ -t 1 ] && printf '\033[H\033[2J'
+        printf '%s============================================================%s\n' "$C_HEAD" "$C_END"
+        printf '%s  %s%s\n' "$C_HEAD" "$(t title)" "$C_END"
+        printf '%s============================================================%s\n' "$C_HEAD" "$C_END"
+        any=0; all_latest=1
+        while IFS=$'\t' read -r name dir app <&3; do
+            [ -n "$dir" ] || continue
+            state "$dir" "$app"
+            say "  $name  $dir"
+            if [ "$ST_INSTALLED" = 1 ]; then
+                any=1
+                printf '    %s%s%s\n' "$C_OK" "$(t installed "${ST_VERSION:-$(t unknown_ver)}" "$(lang_name "$ST_LANG")")" "$C_END"
+            else
+                printf '    %s%s%s\n' "$C_DIM" "$(t not_installed)" "$C_END"
+            fi
+            [ "$ST_VERSION" = "$TAG" ] || all_latest=0
+        done 3<<EOF
+$GAMES
+EOF
+        if [ -n "$ZIP_PATH" ]; then say "  $(t local_zip "$ZIP_PATH")"
+        elif [ -n "$TAG" ]; then say "  $(t latest "$TAG")"
+        else warn "$(t latest_fail)"; fi
+        say ""
+        if [ "$any" = 0 ]; then label=$(t m_install)
+        elif [ -n "$TAG" ] && [ "$all_latest" = 1 ]; then label=$(t m_reinstall)
+        elif [ -n "$TAG" ]; then label=$(t m_update "$TAG")
+        else label=$(t m_install); fi
+        say "  [1] $label"
+        # 沒偵測到完整安裝時也列出：裝到一半或手動刪過檔的人，要能用 [3] 清掉殘留
+        say "  [2] $(t m_lang)"
+        say "  [3] $(t m_uninstall)"
+        say "  [L] $(t m_ui)"
+        say "  [Q] $(t m_quit)"
+        say ""
+        ask "$(t prompt)"
+        choice=$(printf '%s' "$ANSWER" | tr '[:lower:]' '[:upper:]')
+        case "$choice" in
+            Q) return ;;
+            L)
+                say "  [1] 繁體中文   [2] 简体中文   [3] English"
+                ask ">"
+                case "$ANSWER" in 1) UI=tw ;; 2) UI=cn ;; 3) UI=en ;; esac
+                continue
+                ;;
+            1)
+                if [ -z "$ZIP_PATH" ] && [ -z "$TAG" ]; then warn "$(t no_release)"
+                else
+                    PICKED=""
+                    [ "$any" = 0 ] && select_game_lang 0
+                    # 子行程裡執行：出錯時只結束這個動作，回到選單
+                    ( do_install "$PICKED" )
+                fi
+                ;;
+            2)
+                if [ "$any" = 0 ]; then warn "$(t need_install)"
+                else
+                    select_game_lang 1
+                    [ -n "$PICKED" ] && ( set_game_lang "$PICKED" )
+                fi
+                ;;
+            3)
+                ask "$(t confirm_remove)"
+                case "$ANSWER" in y* | Y*) ( do_uninstall ) ;; esac
+                ;;
+            *) warn "$(t invalid)" ;;
+        esac
+        say ""
+        ask "$(t press_enter)"
+    done
+}
+
+main() {
+    while [ $# -gt 0 ]; do
+        case "$1" in
+            --lang) LANG_ARG=${2:-}; shift ;;
+            --no-menu) NO_MENU=1 ;;
+            --uninstall) UNINSTALL=1 ;;
+            --target) TARGET=${2:-}; shift ;;
+            --game-dir) GAME_DIR=${2:-}; shift ;;
+            --zip) ZIP_PATH=${2:-}; shift ;;
+            --repo) REPO=${2:-}; shift ;;
+            *) die "$(t bad_arg "$1")" ;;
+        esac
+        shift
+    done
+    case "$LANG_ARG" in "" | auto | zh_TW | zh_CN | en) ;; *) die "$(t bad_arg "--lang $LANG_ARG")" ;; esac
+    case "$TARGET" in all | demo | full) ;; *) die "$(t bad_arg "--target $TARGET")" ;; esac
+    if [ -n "$ZIP_PATH" ]; then
+        [ -f "$ZIP_PATH" ] || die "$(t bad_zip)"
+        ZIP_PATH=$(cd "$(dirname "$ZIP_PATH")" && pwd)/$(basename "$ZIP_PATH")
+    fi
+
+    WORK=$(mktemp -d "${TMPDIR:-/tmp}/defilade_zh.XXXXXX") || exit 1
+    trap 'rm -rf "$WORK"' EXIT
+    find_games
+    if [ "$UNINSTALL" = 1 ]; then
+        do_uninstall
+    elif [ "$NO_MENU" = 1 ] || [ -n "$LANG_ARG" ]; then
+        if [ -z "$ZIP_PATH" ]; then latest_tag || die "$(t no_release)"; fi
+        do_install "$LANG_ARG"
+    else
+        show_menu
+    fi
+}
+
+main "$@"

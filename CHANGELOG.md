@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### 新增
+- 支援 macOS（Apple Silicon）：在「終端機」貼一行指令就能安裝、更新、切換遊戲語言或移除，選單和 Windows 版相同；只在 `Defilade.app` 裡新增一個檔案，不修改任何遊戲原檔，Steam 驗證檔案完整性不會刪掉它。
+
 ### 修正
 - 征服模式的據點名（農場、戰壕、村莊）和據點相關戰報原本整串顯示英文。
 - 在 PowerShell 7 開出的 Windows PowerShell 視窗裡執行安裝指令時，下載後的雜湊驗證會失敗。

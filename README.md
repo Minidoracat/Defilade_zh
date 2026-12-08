@@ -3,7 +3,7 @@
 為 Steam 戰術即時戰略遊戲 **Defilade**（支援 Demo `5592220` 與正式版 `5246700`）打造的**獨立繁體中文（台灣用語）與簡體中文（中國用語）**雙語在地化模組。
 
 - **免前置依賴**：只需要安裝這一個 MOD，不需要先安裝其他腳本擴充器或前置載入器，並與既有社群模組保持和平共存。
-- **零改遊戲原檔（Windows）**：不動 `Defilade.exe`、`Defilade.pck` 或任何 Steam 原檔；Steam 更新與「驗證遊戲檔案完整性」不會覆蓋載入器。
+- **零改遊戲原檔**：Windows 不動 `Defilade.exe`、`Defilade.pck` 或任何 Steam 原檔；macOS 只在 `Defilade.app` 裡新增一個檔案，不修改、不改名任何原檔。Steam 更新與「驗證遊戲檔案完整性」不會覆蓋載入器。
 - **繁簡獨立翻譯與專屬字型**：繁體採用台灣軍事與介面用語配 **Noto Sans TC**，簡體採用中國軍事與介面用語配 **Noto Sans SC**，絕不做機械簡繁互轉。
 - **雙語合一、自動偵測**：依作業系統語系自動切換台灣繁中或中國簡中，也可以用安裝指令的選單手動指定語言或暫時切回英文。
 
@@ -62,27 +62,49 @@ disable_sentry = true   ; 啟用中文化時停用錯誤回報，避免將模組
 
 ---
 
-## macOS 支援狀態
+## 安裝方式（macOS）
 
-跨平台程式碼架構與 `loader/mac/` 骨架已預留，待 Apple Silicon / macOS 實機測試驗證簽章與 Steam 啟動後再正式發布 macOS 安裝包。
+適用 Steam 上的 Defilade macOS 版（Apple Silicon，macOS 11 以上）。先關閉遊戲，開啟「終端機」貼上並執行：
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"
+```
+
+選單和 Windows 版相同：安裝／更新（驗證 SHA-256）、切換遊戲語言、移除中文化、切換選單語言。不顯示選單、直接安裝或更新：
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)" _ --no-menu --lang zh_TW
+# --lang 可填 auto、zh_TW、zh_CN、en；省略時保留原本的設定；改成 --uninstall 則是移除
+# 離線安裝：加上 --zip ~/Downloads/Defilade_zh-macos-vX.Y.Z.zip
+```
+
+安裝內容（遊戲資料夾就是 Steam「瀏覽本機檔案」打開的那一層）：
+
+- `Defilade.app/Contents/MacOS/libgodotsteam.macos.template_release.universal.dylib`：載入器（遊戲原本的同名檔在 `Contents/Frameworks/`，不會被動到）
+- `defilade_zh/`：放在 `Defilade.app` 旁邊
+
+移除：執行同一個指令選「移除中文化」，或刪除上面這兩樣。若 macOS 跳出「終端機想要修改其他 App」或安裝時說不允許寫入，請到「系統設定 → 隱私權與安全性 → App 管理」允許你用的終端機 App。
 
 ---
 
 ## 開發與驗證
 
-本專案使用 Python（`uv`）與 MSVC（僅編譯 Windows `hid.dll`）：
+本專案使用 Python（`uv`）、MSVC（編譯 Windows `hid.dll`）與 Xcode 指令列工具（編譯 macOS 載入器）：
 
 ```powershell
 # 品質閘門（佔位符、BBCode、鍵值保護、術語表、兩岸用語隔離、正則樣板測資）
 uv run scripts/verify.py
 
-# 執行單元測試
+# 執行單元測試（tests/test_macos.py 只在 macOS 執行）
 uv run pytest
 
 # 編譯 Windows hid.dll（需 MSVC Build Tools）
 loader\win\build_win.bat
 
-# 打包發布壓縮檔與 SHA256SUMS.txt（--download：快取缺少字型、ICU 斷行資料或授權檔時先下載到 fonts_cache/）
+# 編譯 macOS 載入器（在 Mac 上執行，Universal 2）
+sh loader/mac/build_mac.sh
+
+# 打包發布壓縮檔與 SHA256SUMS.txt（--platform win64|macos；--download：快取缺少字型、ICU 斷行資料或授權檔時先下載到 fonts_cache/）
 uv run scripts/build.py --download
 ```
 

@@ -1,12 +1,15 @@
 /*
- * Defilade_zh macOS loader (libgodotsteam dylib proxy skeleton).
+ * Defilade_zh macOS loader (libgodotsteam dylib proxy).
  *
- * Status: CROSS-PLATFORM SKELETON — gated behind real Mac verification.
- * Not published in official releases until verified on an Apple Silicon Mac.
+ * Godot looks for a GDExtension library in Contents/MacOS/ before Contents/Frameworks/
+ * (platform/macos/os_macos.mm, OS_MacOS::open_dynamic_library). Installed as
+ * Defilade.app/Contents/MacOS/libgodotsteam.macos.template_release.universal.dylib, this
+ * library forwards godotsteam_init to the untouched original in ../Frameworks/ and, when
+ * defilade_zh/ sits next to Defilade.app, clears the Sentry DSN at CORE level and
+ * registers autoload/DefiladeZh at SCENE level. No game file is modified or renamed.
  *
- * Build on macOS (Universal 2):
- *   clang -dynamiclib -O2 -Wall -Wextra -arch arm64 -arch x86_64 \
- *     -I../include proxy_mac.c -o ../../dist/libgodotsteam.macos.dylib
+ * The GDExtension glue mirrors loader/win/hid_proxy.c; keep the two in step.
+ * Build: loader/mac/build_mac.sh (Universal 2, macOS 11+).
  */
 #include <dlfcn.h>
 #include <limits.h>
@@ -18,15 +21,96 @@
 #include "gdextension_interface.h"
 
 #define DEFILADE_ZH_LOADER_VERSION 100
+#define EXPORT __attribute__((visibility("default")))
 
-__attribute__((visibility("default")))
-uint32_t defilade_zh_loader_version(void) {
+/* Exported marker so the installer can reliably identify our dylib. */
+EXPORT uint32_t defilade_zh_loader_version(void) {
     return DEFILADE_ZH_LOADER_VERSION;
 }
 
-static GDExtensionInitialization g_real = { 0 };
+static const char *g_log_path = NULL;
+
+static void log_line(const char *msg) {
+    if (!g_log_path) return;
+    FILE *f = fopen(g_log_path, "a");
+    if (f) {
+        fprintf(f, "%s\n", msg);
+        fclose(f);
+    }
+}
+
+/* Loader configuration parsed from defilade_zh/config.cfg */
+static char g_boot_autoload[PATH_MAX + 2] = { 0 };
+static int g_disable_sentry = 1;
+
+static void parse_config(const char *cfg_path, int *out_lang_en, int *out_disable_sentry) {
+    *out_lang_en = 0;
+    *out_disable_sentry = 1;
+    FILE *f = fopen(cfg_path, "rb");
+    if (!f) return;
+    char buf[4096];
+    size_t got = fread(buf, 1, sizeof(buf) - 1, f);
+    fclose(f);
+    buf[got] = '\0';
+
+    for (char *line = buf; line && *line; ) {
+        char *next = strchr(line, '\n');
+        while (*line == ' ' || *line == '\t' || *line == '\r') line++;
+        if (strncmp(line, "lang", 4) == 0 && (line[4] == ' ' || line[4] == '\t' || line[4] == '=')) {
+            char *eq = strchr(line, '=');
+            if (eq) {
+                eq++;
+                while (*eq == ' ' || *eq == '\t' || *eq == '"') eq++;
+                if (strncmp(eq, "en", 2) == 0 &&
+                    (eq[2] == '"' || eq[2] == ' ' || eq[2] == '\t' || eq[2] == '\r' || eq[2] == '\n' || eq[2] == ';' || eq[2] == '\0')) {
+                    *out_lang_en = 1;
+                }
+            }
+        } else if (strncmp(line, "disable_sentry", 14) == 0) {
+            char *eq = strchr(line, '=');
+            if (eq) {
+                eq++;
+                while (*eq == ' ' || *eq == '\t') eq++;
+                if (strncmp(eq, "false", 5) == 0) {
+                    *out_disable_sentry = 0;
+                }
+            }
+        }
+        line = next ? next + 1 : NULL;
+    }
+}
+
+/* Active only when <game folder>/defilade_zh/bootstrap.gd exists and config.cfg does not say lang=en. */
+static int init_paths(const char *macos_dir) {
+    char path[PATH_MAX], mod[PATH_MAX];
+    snprintf(path, sizeof(path), "%s/../../../defilade_zh", macos_dir);
+    if (!realpath(path, mod)) {
+        log_line("defilade_zh/ missing: loader inactive");
+        return 0;
+    }
+    snprintf(path, sizeof(path), "%s/bootstrap.gd", mod);
+    if (access(path, R_OK) != 0) {
+        log_line("bootstrap.gd missing: loader inactive");
+        return 0;
+    }
+    snprintf(g_boot_autoload, sizeof(g_boot_autoload), "*%s", path);
+
+    int lang_en = 0;
+    snprintf(path, sizeof(path), "%s/config.cfg", mod);
+    parse_config(path, &lang_en, &g_disable_sentry);
+
+    /* Always activate when DEFILADE_ZH_MODE is explicitly set (e.g. dump mode). */
+    const char *mode = getenv("DEFILADE_ZH_MODE");
+    if (lang_en && !(mode && *mode)) {
+        log_line("config lang=en: loader inactive");
+        return 0;
+    }
+    log_line("loader active");
+    return 1;
+}
+
+/* GDExtension ProjectSettings injection helpers */
 static GDExtensionInterfaceGetProcAddress g_gp = NULL;
-static char g_boot_autoload[PATH_MAX + 64] = { 0 };
 static int g_core_done = 0;
 static int g_scene_done = 0;
 
@@ -68,20 +152,25 @@ static void call_project_set_setting(const char *key, const char *str_val, doubl
     if (ps) {
         make_string_name(&method, "set_setting");
         vctor(GDEXTENSION_VARIANT_TYPE_OBJECT)(&self, &ps);
+
         s_new(&k, key);
         vctor(GDEXTENSION_VARIANT_TYPE_STRING)(&vk, &k);
+
         if (is_float) {
             vctor(GDEXTENSION_VARIANT_TYPE_FLOAT)(&vv, &float_val);
         } else {
             s_new(&v, str_val ? str_val : "");
             vctor(GDEXTENSION_VARIANT_TYPE_STRING)(&vv, &v);
         }
+
         GDExtensionConstVariantPtr args[2] = { &vk, &vv };
         vcall(&self, &method, args, 2, &ret, &err);
+
         vdest(&ret);
         vdest(&vk);
         vdest(&vv);
         vdest(&self);
+
         if (ptr_dest) {
             GDExtensionPtrDestructor str_dtor = ptr_dest(GDEXTENSION_VARIANT_TYPE_STRING);
             GDExtensionPtrDestructor sn_dtor = ptr_dest(GDEXTENSION_VARIANT_TYPE_STRING_NAME);
@@ -94,71 +183,77 @@ static void call_project_set_setting(const char *key, const char *str_val, doubl
                 sn_dtor(&cls);
             }
         }
+    } else if (ptr_dest) {
+        GDExtensionPtrDestructor sn_dtor = ptr_dest(GDEXTENSION_VARIANT_TYPE_STRING_NAME);
+        if (sn_dtor) sn_dtor(&cls);
     }
 }
+
+static void (*g_real_init)(void *, GDExtensionInitializationLevel) = NULL;
+static void (*g_real_deinit)(void *, GDExtensionInitializationLevel) = NULL;
+static void *g_real_ud = NULL;
 
 static void wrap_init(void *ud, GDExtensionInitializationLevel level) {
     (void)ud;
     if (!g_core_done && level == GDEXTENSION_INITIALIZATION_CORE) {
         g_core_done = 1;
-        call_project_set_setting("sentry/options/dsn", "", 0.0, 0);
-        call_project_set_setting("sentry/options/sample_rate", NULL, 0.0, 1);
+        if (g_disable_sentry) {
+            call_project_set_setting("sentry/options/dsn", "", 0.0, 0);
+            call_project_set_setting("sentry/options/sample_rate", NULL, 0.0, 1);
+            log_line("core: cleared sentry dsn and sample_rate");
+        }
     }
-    if (!g_scene_done && level == GDEXTENSION_INITIALIZATION_SCENE && g_boot_autoload[0]) {
+    if (!g_scene_done && level == GDEXTENSION_INITIALIZATION_SCENE) {
         g_scene_done = 1;
         call_project_set_setting("autoload/DefiladeZh", g_boot_autoload, 0.0, 0);
+        log_line("scene: registered autoload/DefiladeZh");
     }
-    if (g_real.initialize) g_real.initialize(g_real.userdata, level);
+    if (g_real_init) g_real_init(g_real_ud, level);
 }
 
 static void wrap_deinit(void *ud, GDExtensionInitializationLevel level) {
     (void)ud;
-    if (g_real.deinitialize) g_real.deinitialize(g_real.userdata, level);
+    if (g_real_deinit) g_real_deinit(g_real_ud, level);
 }
 
-__attribute__((visibility("default")))
-GDExtensionBool godotsteam_init(
-    GDExtensionInterfaceGetProcAddress p_gp,
-    GDExtensionClassLibraryPtr p_lib,
-    GDExtensionInitialization *r_init
+EXPORT GDExtensionBool godotsteam_init(
+    GDExtensionInterfaceGetProcAddress gp,
+    GDExtensionClassLibraryPtr lib,
+    GDExtensionInitialization *r
 ) {
-    g_gp = p_gp;
+    const char *lp = getenv("DEFILADE_ZH_LOADER_LOG");
+    g_log_path = (lp && *lp) ? lp : NULL;
 
     Dl_info info;
-    if (!dladdr((void *)godotsteam_init, &info) || !info.dli_fname) return 0;
+    const char *name;
+    if (!dladdr((void *)godotsteam_init, &info) || !info.dli_fname || !(name = strrchr(info.dli_fname, '/'))) return 0;
+    char macos_dir[PATH_MAX], real_path[PATH_MAX];
+    snprintf(macos_dir, sizeof(macos_dir), "%.*s", (int)(name - info.dli_fname), info.dli_fname);
+    snprintf(real_path, sizeof(real_path), "%s/../Frameworks%s", macos_dir, name);
 
-    char orig_path[PATH_MAX];
-    snprintf(orig_path, sizeof(orig_path), "%s.orig", info.dli_fname);
+    /* Godot does not fall back to Frameworks/ once this file exists, so the original must always be reached. */
+    void *h = dlopen(real_path, RTLD_NOW | RTLD_LOCAL);
+    GDExtensionInitializationFunction real_entry =
+        h ? (GDExtensionInitializationFunction)dlsym(h, "godotsteam_init") : NULL;
+    if (!real_entry || real_entry == godotsteam_init) {
+        log_line("original libgodotsteam in ../Frameworks not loadable");
+        return 0;
+    }
+    log_line("intercepted godotsteam_init");
+    if (!init_paths(macos_dir)) return real_entry(gp, lib, r);
 
-    /* Locate ../MacOS/defilade_zh/bootstrap.gd relative to Contents/Frameworks/<dylib> */
-    char dir[PATH_MAX];
-    strncpy(dir, info.dli_fname, sizeof(dir) - 1);
-    dir[sizeof(dir) - 1] = '\0';
-    char *slash = strrchr(dir, '/');
-    if (slash) {
-        *slash = '\0';
-        char cand[PATH_MAX];
-        snprintf(cand, sizeof(cand), "%s/../MacOS/defilade_zh/bootstrap.gd", dir);
-        if (access(cand, R_OK) == 0) {
-            snprintf(g_boot_autoload, sizeof(g_boot_autoload), "*%s", cand);
+    g_gp = gp;
+    GDExtensionBool ok = real_entry(gp, lib, r);
+    if (ok && r) {
+        g_real_init = r->initialize;
+        g_real_deinit = r->deinitialize;
+        g_real_ud = r->userdata;
+        if (r->minimum_initialization_level > GDEXTENSION_INITIALIZATION_CORE) {
+            r->minimum_initialization_level = GDEXTENSION_INITIALIZATION_CORE;
         }
+        r->initialize = wrap_init;
+        r->deinitialize = wrap_deinit;
+        r->userdata = NULL;
     }
-
-    void *h = dlopen(orig_path, RTLD_NOW | RTLD_LOCAL);
-    if (!h) return 0;
-    GDExtensionInitializationFunction real_fn =
-        (GDExtensionInitializationFunction)dlsym(h, "godotsteam_init");
-    if (!real_fn) return 0;
-
-    GDExtensionBool ok = real_fn(p_gp, p_lib, &g_real);
-    if (!ok) return 0;
-
-    *r_init = g_real;
-    if (r_init->minimum_initialization_level > GDEXTENSION_INITIALIZATION_CORE) {
-        r_init->minimum_initialization_level = GDEXTENSION_INITIALIZATION_CORE;
-    }
-    r_init->userdata = NULL;
-    r_init->initialize = wrap_init;
-    r_init->deinitialize = wrap_deinit;
     return ok;
 }

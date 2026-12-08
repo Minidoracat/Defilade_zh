@@ -11,11 +11,14 @@
 - 以 MSVC `/LD /O2 /MT /W4 /WX` 編譯，CI 與 `scripts/build.py` 強制斷言 DLL 僅相依 `KERNEL32.dll` 並匯出 `defilade_zh_loader_version` 識別標記。
 - **優點**：完全不動任何遊戲原檔（不改名、不修改 `Defilade.exe` 或 `Defilade.pck`），Nexus Mods／Vortex 可直接解壓部署，Steam 更新與驗證完整性不會覆蓋載入器，並與其他載入點（如 `libsentry`、`avrt.dll`、`dwmapi.dll`）和平共存。
 
-### macOS（跨平台骨架，待實機驗證後發布）
-- 實機傾印 `res://addons/godotsteam/godotsteam.gdextension` 已確認 macOS 正式版相依路徑為 `res://addons/godotsteam/osx/libgodotsteam.macos.template_release.universal.dylib`。
-- `loader/mac/proxy_mac.c` 以純 C 編譯為 Universal 2（`arm64 + x86_64`）轉接 `libgodotsteam` dylib，轉發 `godotsteam_init` 並註冊 `autoload/DefiladeZh`。
-- 因 macOS 具 Hardened Runtime 與 Library Validation，安裝腳本須備份原 dylib、清除 quarantine（`xattr -cr`）並進行本機 ad-hoc 簽章（`codesign --force --sign -`）。
-- 依專案發布門檻，macOS 產物在 Apple Silicon Mac 實機驗證完畢前不隨正式 Release 發布。
+### macOS（`libgodotsteam` 同名 dylib，只新增檔案）
+- 遊戲是 Godot `4.7.1` 自編版，`Defilade.app` 與內附的 `Contents/Frameworks/libgodotsteam.macos.template_release.universal.dylib` 都是 ad-hoc 簽章，沒有 Hardened Runtime，也沒有 entitlements（Demo buildid 27136715 實機檢查）。
+- Godot 的 `OS_MacOS::open_dynamic_library` 找 GDExtension 函式庫的順序是：相對路徑 → `Contents/MacOS/<檔名>` → `Contents/Frameworks/<檔名>`，找到檔案就用它，載入失敗也不會再往下找。因此載入器以同一個檔名放在 `Contents/MacOS/`，先被找到；原版留在 `Contents/Frameworks/` 不動。
+- `loader/mac/proxy_mac.c` 的 `godotsteam_init` 用 `dladdr` 取得自己的位置，`dlopen` 同一個資料夾上一層 `Frameworks/` 裡的原版並轉呼叫它；之後包裝初始化回呼的做法和 Windows 相同（CORE 清空 Sentry DSN、SCENE 註冊 `autoload/DefiladeZh`）。原版一定要載得到：載不到就回報失敗並寫入日誌，避免遊戲靜默少了 Steam 功能。
+- 模組資料放在 `Defilade.app` 旁邊的 `defilade_zh/`（載入器用 `<dylib 資料夾>/../../../defilade_zh` 找）。缺少 `bootstrap.gd` 或 `config.cfg` 設成 `lang = "en"` 時，載入器只轉呼叫原版，不做任何注入。
+- 以 `clang -arch arm64 -arch x86_64 -mmacosx-version-min=11.0 -fvisibility=hidden` 編譯、ad-hoc 簽章；`build_mac.sh` 檢查架構、只相依 `libSystem`、只匯出 `godotsteam_init` 與 `defilade_zh_loader_version`、簽章有效。
+- 實機驗證過：新增的 dylib 從 Steam 啟動會被載入、Steam 驗證檔案完整性不會刪除它、帶 `com.apple.quarantine` 也照樣載入；在 App 套件裡加檔案不需要重新簽章遊戲。`install.sh` 換新檔時寫到暫存檔再 `mv`（新的 inode），因為 Apple Silicon 會記住載入過的檔案簽章，原地覆寫內容會讓下次啟動被系統結束。
+- 遊戲若改用 Hardened Runtime 的程式庫驗證（沒有 `disable-library-validation`），ad-hoc 簽章的載入器載不進去，連 Steam 元件都會跟著失敗；`install.sh` 安裝前先用 `codesign` 檢查，遇到就停止安裝。
 
 ---
 
