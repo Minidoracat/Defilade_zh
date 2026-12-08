@@ -6,12 +6,14 @@
 3. BBCode 標籤完整成對且標籤名未被翻譯
 4. script 條目均具來源腳本路徑；msgctxt 只允許 ui、script、script:<來源檔>（一詞多義逐檔譯文）；data/sinks.json 結構正確
 5. 雙欄軍事術語表（glossary/terms.tsv）approved 術語各自一致
-6. 兩岸用語隔離（glossary/locale.tsv）：zh_TW 禁中國用語／簡體字，zh_CN 禁台灣用語／繁體字
+6. 兩岸用語隔離（glossary/locale.tsv）：zh_TW 禁中國用語／簡體字，zh_CN 禁台灣用語／繁體字；banned 以 re: 開頭的是正規表示式
 7. data/patterns.json 正則可編譯、具 ^...$ 嚴格錨點、且繁簡正反測資全部通過（$tN 以 po 譯文代入）
 8. 由 po 模板自動產生的樣板：合成樣本必須命中，且第一個命中的就是自己
 9. data/sinks.json 結構（繪製呼叫表、掛鉤表、修補清單）
 10. 未審 fuzzy 檢查（預設 FAIL，開發期可用 --allow-fuzzy 改為 WARN）
 11. 短字串寬度警戒（WARN，寫入 temp/wide.tsv）
+12. 簡繁轉換工具：程式、安裝腳本、CI 與依賴裡不能出現簡繁轉換套件或系統 API（繁簡要各自從英文翻譯）
+13. 前後空白字元與換行數和原文相同（拼接片段與多行說明靠它們排版）
 """
 from __future__ import annotations
 
@@ -75,6 +77,71 @@ def load_tsv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(fh, delimiter="\t"))
 
 
+# 繁簡要由三個模型各自從英文翻譯（docs/translation-guide.md 第 2、4 節），程式與依賴裡不能有簡繁轉換工具
+CONVERTER_RE = re.compile(
+    rb"opencc|zhconv|hanziconv|chinese[-_]?conv|langconv|zhtools|lcmap_(?:simplified|traditional)_chinese|vbstrconv|han[st]-han[st]"
+    rb"|(?:simplified|traditional)chinese|simplified-traditional|traditional-simplified",
+    re.IGNORECASE,
+)
+CONVERTER_SCAN = ("pyproject.toml", "uv.lock", "install.ps1", "install.sh", "scripts", "loader", "mod", ".github")
+
+
+def edge_ws(s: str) -> tuple[str, str]:
+    return s[: len(s) - len(s.lstrip())], s[len(s.rstrip()) :]
+
+
+def scan_converters(root: Path) -> list[str]:
+    fails: list[str] = []
+    for name in CONVERTER_SCAN:
+        p = root / name
+        files = [p] if p.is_file() else sorted(f for f in p.rglob("*") if f.is_file()) if p.is_dir() else []
+        for f in files:
+            rel = f.relative_to(root).as_posix()
+            # 這份清單本身，以及含有它的位元組碼
+            if rel == "scripts/verify.py" or "__pycache__" in f.parts:
+                continue
+            for n, line in enumerate(f.read_bytes().splitlines(), 1):
+                if m := CONVERTER_RE.search(line):
+                    fails.append(
+                        f"[簡繁轉換工具] {rel}:{n} 出現 {m.group().decode()!r}：繁簡要由三個模型各自從英文逐行翻譯，"
+                        "不能用工具互轉（docs/translation-guide.md 第 2、4 節）"
+                    )
+    return fails
+
+
+LocaleRule = tuple[str, str, re.Pattern[str] | None, str, tuple[str, ...]]  # lang, banned, 正規表示式, suggest, allow_if_contains
+
+
+def compile_locale(rows: list[dict[str, str]]) -> tuple[list[LocaleRule], list[str]]:
+    """glossary/locale.tsv 的列 → 規則；banned 以 re: 開頭的是正規表示式，其餘比子字串。回傳（規則, 編不過的錯誤）。"""
+    rules: list[LocaleRule] = []
+    errs: list[str] = []
+    for r in rows:
+        lang = (r.get("lang") or "").strip()
+        banned = (r.get("banned") or "").strip()
+        if not lang or not banned:
+            continue
+        rx = None
+        if banned.startswith("re:"):
+            try:
+                rx = re.compile(banned[3:])
+            except re.error as ex:
+                errs.append(f"[locale] glossary/locale.tsv 的規則 {banned!r} 編不過：{ex}")
+                continue
+        allow = tuple(t for t in (r.get("allow_if_contains") or "").strip().split("|") if t)
+        rules.append((lang, banned, rx, (r.get("suggest") or "").strip(), allow))
+    return rules, errs
+
+
+def locale_hits(rules: list[LocaleRule], lang: str, text: str) -> list[tuple[str, str]]:
+    """text 命中的禁用詞 [(banned, suggest)]；allow_if_contains 任一片段出現時那一列不算。"""
+    return [
+        (banned, suggest)
+        for rule_lang, banned, rx, suggest, allow in rules
+        if rule_lang == lang and (rx.search(text) if rx else banned in text) and not any(t in text for t in allow)
+    ]
+
+
 def run_verify(root: Path = ROOT, allow_fuzzy: bool = False) -> tuple[list[str], list[str]]:
     fails: list[str] = []
     warns: list[str] = []
@@ -127,23 +194,16 @@ def run_verify(root: Path = ROOT, allow_fuzzy: bool = False) -> tuple[list[str],
 
     # 載入術語表與兩岸用語隔離規則
     terms_rows = load_tsv(terms_path)
-    locale_rows = load_tsv(locale_path)
+    locale_rules, locale_errs = compile_locale(load_tsv(locale_path))
+    fails.extend(locale_errs)
     wide_rows: list[tuple[str, str, float, str, str]] = []
 
     def check_locale_rules(lang: str, msgid: str, msgstr: str, ctx: str) -> None:
-        for r in locale_rows:
-            target_lang = (r.get("lang") or "").strip()
-            banned = (r.get("banned") or "").strip()
-            suggest = (r.get("suggest") or "").strip()
-            allow_if = (r.get("allow_if_contains") or "").strip()
-            if target_lang != lang or not banned:
-                continue
-            if banned in msgstr:
-                if allow_if and any(tok in msgstr for tok in allow_if.split("|") if tok):
-                    continue
-                fails.append(
-                    f"[兩岸用語/{lang}] ctx={ctx!r} msgid={msgid!r} 含禁用詞 {banned!r}（建議改用 {suggest!r}）：{msgstr!r}"
-                )
+        for banned, suggest in locale_hits(locale_rules, lang, msgstr):
+            fails.append(
+                f"[兩岸用語/{lang}] ctx={ctx!r} msgid={msgid!r} 含禁用詞 {banned!r}（建議改用 {suggest!r}；"
+                f"若是正當用法，在 glossary/locale.tsv 這一列的 allow_if_contains 加上該詞）：{msgstr!r}"
+            )
 
     # 長詞先比對並遮掉，短詞不再重複命中（例：Skirmish line 不要求含「遭遇戰」）
     terms_by_len = sorted(terms_rows, key=lambda r: -len((r.get("en") or "").strip()))
@@ -214,9 +274,14 @@ def run_verify(root: Path = ROOT, allow_fuzzy: bool = False) -> tuple[list[str],
                     f"[BBCode/{lang}] {msgid!r} 原文標籤 {src_bb} != 譯文標籤 {dst_bb}（{msgstr!r}）"
                 )
 
-            # 5 & 6. 術語與兩岸用語
+            # 13. 前後空白與換行數
+            if edge_ws(msgid) != edge_ws(msgstr) or msgid.count("\n") != msgstr.count("\n"):
+                fails.append(f"[空白換行/{lang}] {msgid!r} 前後空白或換行數和原文不同（{msgstr!r}）")
+
+            # 5 & 6. 術語與兩岸用語（照抄原文的條目不是譯文，不套用語規則）
             check_terms(lang, msgid, msgstr, ctx)
-            check_locale_rules(lang, msgid, msgstr, ctx)
+            if msgstr != msgid:
+                check_locale_rules(lang, msgid, msgstr, ctx)
 
             # 9. 寬度警戒（針對短介面詞 <= 24 字元）
             if len(msgid) <= 24:
@@ -344,6 +409,7 @@ def run_verify(root: Path = ROOT, allow_fuzzy: bool = False) -> tuple[list[str],
                 if PRINTF_RE.search(msgid) or BRACE_RE.search(msgid):
                     fails.append(f"[sinks/{lang}] 逐檔條目 {ctx!r} 含佔位符，執行期不會變成樣板：{msgid!r}")
 
+    fails.extend(scan_converters(root))
     return fails, warns
 
 

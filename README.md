@@ -4,7 +4,7 @@
 
 - **免前置依賴**：只需要安裝這一個 MOD，不需要先安裝其他腳本擴充器或前置載入器，並與既有社群模組保持和平共存。
 - **零改遊戲原檔**：Windows 不動 `Defilade.exe`、`Defilade.pck` 或任何 Steam 原檔；macOS 只在 `Defilade.app` 裡新增一個檔案，不修改、不改名任何原檔。Steam 更新與「驗證遊戲檔案完整性」不會覆蓋載入器。
-- **繁簡獨立翻譯與專屬字型**：繁體採用台灣軍事與介面用語配 **Noto Sans TC**，簡體採用中國軍事與介面用語配 **Noto Sans SC**，絕不做機械簡繁互轉。
+- **繁簡獨立翻譯與專屬字型**：繁體採用台灣軍事與介面用語配 **Noto Sans TC**，簡體採用中國軍事與介面用語配 **Noto Sans SC**。兩種語言都由三個 AI 模型從英文逐行翻譯，絕不做機械簡繁互轉（見[翻譯方式](#翻譯方式)）。
 - **雙語合一、自動偵測**：依作業系統語系自動切換台灣繁中或中國簡中，也可以用安裝指令的選單手動指定語言或暫時切回英文。
 
 ---
@@ -35,7 +35,7 @@ irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1 |
 
 ### 方式二：手動解壓
 
-1. 從 [GitHub Releases](https://github.com/Minidoracat/Defilade_zh/releases/latest) 下載 `Defilade_zh-win64-vX.Y.Z.zip`（Nexus Mods 頁面之後上架）。
+1. 從 [GitHub Releases](https://github.com/Minidoracat/Defilade_zh/releases/latest) 或 [Nexus Mods](https://www.nexusmods.com/defilade/mods/36) 下載 Windows 版 zip（`Defilade_zh-win64-vX.Y.Z.zip`）。
 2. 解壓到遊戲根目錄（與 `Defilade.exe` 同一層），確保目錄內出現：
    - `hid.dll`
    - `defilade_zh/` 資料夾
@@ -87,12 +87,26 @@ disable_sentry = true   ; 啟用中文化時停用錯誤回報，避免將模組
 
 ---
 
+## 翻譯方式
+
+每一條要翻譯的遊戲字串都由三個 AI 模型逐行翻譯。繁體和簡體各自從英文原文翻譯，不使用 OpenCC 或任何簡繁轉換工具，所以台灣和中國的用語各用各的（例：戰車／坦克、預設／默认、公尺／米）。
+
+1. **三個模型各自翻譯**：Claude Opus 5.5、Gemini Neon、GPT-6.2 Astra 拿到同一批英文原文、字串在遊戲腳本裡的出處和術語表，各自翻出繁中與簡中，互不參考。
+2. **比對與裁定**：三份相同就直接採用；不同時，由 Claude Opus 5.5 看不標模型名稱、順序打亂的候選，選一份或改寫。
+3. **自動檢查**：`scripts/verify.py` 檢查佔位符、BBCode、前後空白與換行、術語表和兩岸用語，再用實機截圖核對排版。
+4. **防止簡繁轉換**：`scripts/translate_batch.py merge` 不收少了任何一個模型譯文的新字串；`scripts/verify.py` 不讓轉換工具進到專案的程式與依賴，並檢查轉換常留下的痕跡（例如簡中出現「」引號或「公尺」，繁中出現“”引號或「爲」字）。
+5. **遊戲改版**：新字串照同一流程補譯（[翻譯指南](docs/translation-guide.md)第 4 節）。已經翻好的條目若要修正（例如統一譯名），直接改那一條，繁簡分開改。
+
+看到不通順或錯誤的翻譯，歡迎到 [Issues](https://github.com/Minidoracat/Defilade_zh/issues) 回報。
+
+---
+
 ## 開發與驗證
 
 本專案使用 Python（`uv`）、MSVC（編譯 Windows `hid.dll`）與 Xcode 指令列工具（編譯 macOS 載入器）：
 
 ```powershell
-# 品質閘門（佔位符、BBCode、鍵值保護、術語表、兩岸用語隔離、正則樣板測資）
+# 品質閘門（佔位符、BBCode、鍵值保護、術語表、兩岸用語隔離、簡繁轉換工具、正則樣板測資）
 uv run scripts/verify.py
 
 # 執行單元測試（tests/test_macos.py 只在 macOS 執行）

@@ -129,12 +129,12 @@ msgstr "移動中"
 #: scripts/ui/hover_plate.gd:524
 msgctxt "script"
 msgid "LEFT TRACK OFF"
-msgstr "左側履帶斷裂"
+msgstr "左履帶脫落"
 
 #: scripts/ui/hover_plate.gd:526
 msgctxt "script"
 msgid "RIGHT TRACK OFF"
-msgstr "右側履帶斷裂"
+msgstr "右履帶脫落"
 
 #: scripts/ui/hover_plate.gd:529 scripts/ui/hull_readout.gd:678
 msgctxt "script"
@@ -542,7 +542,7 @@ msgstr "建立房間"
 #: scripts/ui/tester_menu.gd:1020 scripts/ui/tester_menu.gd:3108
 msgctxt "ui"
 msgid "JOIN"
-msgstr "加入房間"
+msgstr "加入"
 
 #: scripts/ui/tester_menu.gd:1084
 msgctxt "ui"
@@ -608,7 +608,7 @@ msgstr "允許玩家加入"
 #: scripts/ui/tester_menu.gd:1457
 msgctxt "ui"
 msgid "PLAY"
-msgstr "開始遊戲"
+msgstr "開始"
 
 #: scripts/ui/tester_menu.gd:1458
 msgctxt "ui"
@@ -22316,7 +22316,7 @@ msgstr "另外五方"
 #: scripts/ui/tester_menu.gd:851
 msgctxt "ui"
 msgid "ISOMETRIC RTS, DEMO"
-msgstr "等角視角即時戰略・試玩版"
+msgstr "等角視角 RTS，試玩版"
 
 #: scripts/ui/tutorial.gd:355
 msgctxt "ui"
@@ -28813,7 +28813,7 @@ msgstr "%d 補給"
 #: scripts/ui/command.gd:2958 scripts/ui/command.gd:2977
 msgctxt "script"
 msgid "READY"
-msgstr "已就緒"
+msgstr "就緒"
 
 #: scripts/ui/build_ring.gd:917
 msgctxt "script"
@@ -31840,7 +31840,7 @@ msgstr "好"
 #: Assets/Audio/radio/lines/lines.json
 msgctxt "script"
 msgid "ON IT"
-msgstr "操作中"
+msgstr "馬上辦"
 
 #: Assets/Audio/radio/lines/lines.json
 msgctxt "script"
@@ -32125,7 +32125,7 @@ msgstr "（慘叫）"
 #: Assets/Audio/radio/lines/lines.json
 msgctxt "script"
 msgid "SEARCH AND DESTROY"
-msgstr "搜索與殲滅"
+msgstr "搜索並殲滅"
 
 #: Assets/Audio/radio/lines/lines.json
 msgctxt "script"
@@ -32270,7 +32270,7 @@ msgstr "保重"
 #: Assets/Audio/radio/lines/lines.json
 msgctxt "script"
 msgid "TAKE COVER"
-msgstr "找掩護"
+msgstr "快找掩護"
 
 #: Assets/Audio/radio/lines/lines.json
 msgctxt "script"
@@ -33116,7 +33116,7 @@ msgstr "動畫"
 #: scripts/ui/credits_roll.gd
 msgctxt "ui"
 msgid "ENGINE AND CODE"
-msgstr "引擎與程式碼"
+msgstr "引擎與程式"
 
 #: scripts/ui/credits_roll.gd
 msgctxt "ui"
@@ -33126,7 +33126,7 @@ msgstr "模型"
 #: scripts/ui/credits_roll.gd
 msgctxt "ui"
 msgid "TEXTURES AND SCANS"
-msgstr "材質與掃描素材"
+msgstr "材質與掃描"
 
 #: scripts/ui/credits_roll.gd
 msgctxt "ui"
@@ -33136,7 +33136,7 @@ msgstr "字型"
 #: scripts/ui/hud.gd:336
 msgctxt "ui"
 msgid "[color=#666]press where it goes · drag to aim it[/color]\n"
-msgstr "[color=#666]在要放置的位置按住 · 拖曳瞄準方向[/color]\n"
+msgstr "[color=#666]在放置處按下 · 拖曳設定射向[/color]\n"
 
 #: scripts/ui/hud.gd:444
 msgctxt "ui"
@@ -33146,7 +33146,7 @@ msgstr " · , . 切換單排或雙排"
 #: scripts/ui/hud.gd:491
 msgctxt "ui"
 msgid "P[/color] air strike: press, drag up the screen\n"
-msgstr "P[/color] 空襲：按住，再往螢幕上方拖曳\n"
+msgstr "P[/color] 空襲：按住並往螢幕上方拖曳\n"
 
 #: scripts/ui/hud.gd:498
 msgctxt "ui"
@@ -33238,7 +33238,7 @@ msgstr "西方陣營最高指揮部"
 #: scripts/ui/credits_roll.gd
 msgctxt "ui"
 msgid "the West's soldiers in battle"
-msgstr "西方陣營戰場士兵"
+msgstr "戰鬥中的西方士兵"
 
 #: scripts/modes/rts_conquest.gd:293
 msgctxt "script"
@@ -33569,7 +33569,7 @@ msgstr ""
 #: scripts/ui/credits_roll.gd
 msgctxt "ui"
 msgid "FRONTLINES' war table, its candlestick, compass and AK"
-msgstr "「前線戰役」的作戰桌，以及桌上的燭台、指南針與 AK 步槍"
+msgstr "「前線戰役」的作戰桌，以及桌上的燭台、指北針與 AK"
 
 #: scripts/core/game.gd:22966
 msgctxt "script"
@@ -33579,7 +33579,7 @@ msgstr "%s 已失去最後一座基地"
 #: scripts/core/game.gd:22967
 msgctxt "script"
 msgid "%s has no infantry left and no base"
-msgstr "%s 已無步兵，也無基地"
+msgstr "%s 已無步兵，也沒有基地"
 
 #: scripts/weapons/ied_looks.gd:25
 msgctxt "script"

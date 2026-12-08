@@ -573,11 +573,21 @@ def test_verify_passes_clean_bilingual_entries(tmp_path: Path) -> None:
         polib.POEntry(msgctxt="ui", msgid="SINGLE PLAYER", msgstr="單人遊戲", occurrences=[("scripts/ui/tester_menu.gd", "872")]),
         polib.POEntry(msgctxt="script", msgid="NEEDS A MEDIC", msgstr="需要醫護兵", occurrences=[("scripts/ui/hover_plate.gd", "487")]),
         polib.POEntry(msgctxt="script", msgid="ATGM READY (%d)", msgstr="反戰車飛彈就緒（%d）", occurrences=[("scripts/ui/hover_plate.gd", "490")]),
+        # 規則的例外不能誤報：步兵战车／作战车辆、人名裡的「米」、數字＋公尺
+        polib.POEntry(msgctxt="script", msgid="the Bradley IFV", msgstr="布萊德雷步兵戰車", occurrences=[("scripts/ui/hover_plate.gd", "491")]),
+        polib.POEntry(msgctxt="script", msgid="fighting vehicles", msgstr="輛戰鬥車輛", occurrences=[("scripts/ui/hover_plate.gd", "492")]),
+        polib.POEntry(msgctxt="script", msgid="Mikhail is %d m out", msgstr="米哈伊爾在 %d 公尺外", occurrences=[("scripts/ui/hover_plate.gd", "493")]),
+        # 照抄原文的條目不是譯文，不套用兩岸用語規則
+        polib.POEntry(msgctxt="script", msgid="“DEFILADE”", msgstr="“DEFILADE”", occurrences=[("scripts/ui/hover_plate.gd", "494")]),
     ]
     cn = [
         polib.POEntry(msgctxt="ui", msgid="SINGLE PLAYER", msgstr="单人游戏", occurrences=[("scripts/ui/tester_menu.gd", "872")]),
         polib.POEntry(msgctxt="script", msgid="NEEDS A MEDIC", msgstr="需要医疗兵", occurrences=[("scripts/ui/hover_plate.gd", "487")]),
         polib.POEntry(msgctxt="script", msgid="ATGM READY (%d)", msgstr="反坦克导弹就绪（%d）", occurrences=[("scripts/ui/hover_plate.gd", "490")]),
+        polib.POEntry(msgctxt="script", msgid="the Bradley IFV", msgstr="布雷德利步兵战车", occurrences=[("scripts/ui/hover_plate.gd", "491")]),
+        polib.POEntry(msgctxt="script", msgid="fighting vehicles", msgstr="辆作战车辆", occurrences=[("scripts/ui/hover_plate.gd", "492")]),
+        polib.POEntry(msgctxt="script", msgid="Mikhail is %d m out", msgstr="米哈伊尔在 %d 米外", occurrences=[("scripts/ui/hover_plate.gd", "493")]),
+        polib.POEntry(msgctxt="script", msgid="“DEFILADE”", msgstr="“DEFILADE”", occurrences=[("scripts/ui/hover_plate.gd", "494")]),
     ]
     repo = _make_mini_repo(tmp_path, tw, cn)
     fails, _ = verify_mod.run_verify(repo)
@@ -635,6 +645,168 @@ def test_translate_batch_diff_detects_consensus_and_divergence(tmp_path: Path) -
     lines = out.read_text(encoding="utf-8").splitlines()
     assert lines[1].startswith("AGREE\tui\tOPTIONS")
     assert lines[2].startswith("DIFF\tscript\tUNDER FIRE")
+
+
+# 簡繁轉換工具實際的輸出（OpenCC t2s／s2t），verify 要擋下
+@pytest.mark.parametrize(
+    ("lang", "text", "banned"),
+    [
+        ("zh_CN", "按住鼠标中键并拖曳", "拖曳"),
+        ("zh_CN", "还有 %d 公尺", "公尺"),
+        ("zh_CN", "「伏击」会让他们埋伏", "「"),
+        ("zh_CN", "可调用战车与武装皮卡", "战车"),
+        ("zh_TW", "還有 %d 米", "re:"),
+        ("zh_TW", "間隔五米！", "re:"),
+        ("zh_TW", "“伏擊”", "“"),
+        ("zh_TW", "讓你計程車兵進駐房屋", "計程車兵"),
+    ],
+)
+def test_verify_catches_converter_leftovers(tmp_path: Path, lang: str, text: str, banned: str) -> None:
+    msgid, clean = ("STAY %d", "留下 %d") if "%d" in text else ("STAY", "留下")
+    strs = {"zh_TW": clean, "zh_CN": clean} | {lang: text}
+    occ = [("scripts/ui/hover_plate.gd", "10")]
+    repo = _make_mini_repo(
+        tmp_path,
+        [polib.POEntry(msgctxt="script", msgid=msgid, msgstr=strs["zh_TW"], occurrences=occ)],
+        [polib.POEntry(msgctxt="script", msgid=msgid, msgstr=strs["zh_CN"], occurrences=occ)],
+    )
+    fails, _ = verify_mod.run_verify(repo)
+    assert fails and all(f.startswith(f"[兩岸用語/{lang}]") for f in fails), fails
+    assert any(banned in f for f in fails), fails
+
+
+def test_verify_reports_broken_locale_regex(tmp_path: Path) -> None:
+    repo = _make_mini_repo(tmp_path, [], [])
+    with (repo / "glossary" / "locale.tsv").open("a", encoding="utf-8", newline="\n") as fh:
+        fh.write("zh_TW\tre:(\t\t\t\n")
+    fails, _ = verify_mod.run_verify(repo)
+    assert fails and all(f.startswith("[locale]") for f in fails), fails
+
+
+@pytest.mark.parametrize(
+    ("rel", "line"),
+    [
+        ("scripts/x.py", "import opencc"),
+        ("pyproject.toml", 'dependencies = ["zhconv>=1.4"]'),
+        (".github/workflows/x.yml", "run: uv run --with hanziconv python t.py"),
+        ("install.ps1", "[Microsoft.VisualBasic.Strings]::StrConv($s, [Microsoft.VisualBasic.VbStrConv]::SimplifiedChinese)"),
+        ("install.ps1", "$t = [Microsoft.VisualBasic.Strings]::StrConv($s, 'TraditionalChinese')"),
+        ("scripts/icu.py", 'Transliterator.createInstance("Simplified-Traditional")'),
+    ],
+)
+def test_verify_rejects_chinese_converters(tmp_path: Path, rel: str, line: str) -> None:
+    repo = _make_mini_repo(tmp_path, [], [])
+    (repo / rel).parent.mkdir(parents=True, exist_ok=True)
+    (repo / rel).write_text(line + "\n", encoding="utf-8")
+    fails, _ = verify_mod.run_verify(repo)
+    assert fails and all(f.startswith("[簡繁轉換工具]") for f in fails), fails
+
+
+def test_verify_converter_scan_skips_itself_and_bytecode(tmp_path: Path) -> None:
+    repo = _make_mini_repo(tmp_path, [], [])
+    (repo / "scripts" / "__pycache__").mkdir(parents=True)
+    (repo / "scripts" / "__pycache__" / "x.cpython-312.pyc").write_bytes(b"\x00opencc\x00")
+    (repo / "scripts" / "verify.py").write_text('CONVERTER_RE = "opencc"\n', encoding="utf-8")
+    fails, _ = verify_mod.run_verify(repo)
+    assert fails == []
+
+
+@pytest.mark.parametrize(("msgid", "bad"), [("  +%d", "+%d 人"), ("ROUND\nOVER", "回合結束")])
+def test_verify_requires_same_edge_spaces_and_newlines(tmp_path: Path, msgid: str, bad: str) -> None:
+    occ = [("scripts/ui/hover_plate.gd", "10")]
+    good = "  +%d 人" if msgid.startswith(" ") else "回合\n結束"
+    repo = _make_mini_repo(
+        tmp_path,
+        [polib.POEntry(msgctxt="script", msgid=msgid, msgstr=bad, occurrences=occ)],
+        [polib.POEntry(msgctxt="script", msgid=msgid, msgstr=good, occurrences=occ)],
+    )
+    fails, _ = verify_mod.run_verify(repo)
+    assert fails and all(f.startswith("[空白換行/zh_TW]") for f in fails), fails
+
+
+def test_translate_batch_export_lists_only_blank_and_fuzzy(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # export 匯出的格子，就是 merge 要求三模型候選的格子
+    occ = [("scripts/core/game.gd", "1")]
+    entries = lambda: [
+        polib.POEntry(msgctxt="script", msgid="FIRE", msgstr="", occurrences=occ),
+        polib.POEntry(msgctxt="script", msgid="MOVE", msgstr="前進", occurrences=occ),
+        polib.POEntry(msgctxt="script", msgid="HOLD", msgstr="守住", flags=["fuzzy"], occurrences=occ),
+    ]
+    repo = _make_mini_repo(tmp_path / "repo", entries(), entries())
+    monkeypatch.setattr(translate_batch, "ROOT", repo)
+    out = tmp_path / "out"
+    assert translate_batch.cmd_export(type("A", (), {"batch_size": 120, "out": out, "all": False})()) == 0
+    rows = (out / "batch_001.tsv").read_text(encoding="utf-8").splitlines()[1:]
+    assert [r.split("\t")[3] for r in rows] == ["FIRE", "HOLD"]
+
+
+MODEL_TSV_HEAD = "id\tctx\tlocations\ten\tzh_TW\tzh_CN\tglossary_hits\tnote\n"
+DIFF_HEAD = "status\tctx\ten\topus_TW\tneon_TW\tastra_TW\topus_CN\tneon_CN\tastra_CN\tzh_TW\tzh_CN\n"
+FINAL_HEAD = "id\tctx\ten\tzh_TW\tzh_CN\n"
+
+
+def test_translate_batch_diff_flags_missing_model_and_merge_keeps_spaces(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # 拼接片段 "  +%d" 的前導空白是原文的一部分；Neon 漏翻一格時那一格不能只靠兩個模型定案
+    rows = {
+        "opus": "1\tscript\ta:1\t  +%d\t  +%d 人\t  +%d 人\t\t\n2\tscript\ta:2\tBASE LOST\t基地失守\t基地失守\t\t\n",
+        "neon": "1\tscript\ta:1\t  +%d\t  +%d 人\t  +%d 人\t\t\n2\tscript\ta:2\tBASE LOST\t基地失守\n",  # 模型輸出被截斷的短列
+        "astra": "1\tscript\ta:1\t  +%d\t  +%d 人\t  +%d 人\t\t\n2\tscript\ta:2\tBASE LOST\t基地失守\t基地失守\t\t\n",
+    }
+    for m, body in rows.items():
+        (tmp_path / f"{m}.tsv").write_text(MODEL_TSV_HEAD + body, encoding="utf-8")
+    out = tmp_path / "diff.tsv"
+    args = type("A", (), {m: tmp_path / f"{m}.tsv" for m in rows} | {"out": out})()
+    assert translate_batch.cmd_diff(args) == 1
+    lines = out.read_text(encoding="utf-8").splitlines()
+    assert lines[1].startswith("AGREE\tscript\t  +%d\t") and lines[1].endswith("\t  +%d 人\t  +%d 人")
+    assert lines[2].startswith("MISSING\tscript\tBASE LOST\t") and lines[2].endswith("\t基地失守\t")
+
+    occ = [("scripts/core/game.gd", "1")]
+    entries = lambda: [polib.POEntry(msgctxt="script", msgid=en, msgstr="", occurrences=occ) for en in ("  +%d", "BASE LOST")]
+    repo = _make_mini_repo(tmp_path / "repo", entries(), entries())
+    monkeypatch.setattr(translate_batch, "ROOT", repo)
+    assert translate_batch.cmd_merge(type("A", (), {"files": [out]})()) == 0
+    tw = {e.msgid: e.msgstr for e in polib.pofile(str(repo / "data" / "zh_TW.po"))}
+    cn = {e.msgid: e.msgstr for e in polib.pofile(str(repo / "data" / "zh_CN.po"))}
+    assert tw == {"  +%d": "  +%d 人", "BASE LOST": "基地失守"}
+    assert cn == {"  +%d": "  +%d 人", "BASE LOST": ""}
+
+
+@pytest.mark.parametrize(
+    ("body", "rc"),
+    [
+        (FINAL_HEAD + "1\tscript\tFIRE\t開火\t开火\n", 1),  # 新字串只附定案
+        (
+            DIFF_HEAD
+            + "AGREE\tscript\tFIRE\t開火\t開火\t開火\t开火\t开火\t开火\t開火\t开火\n"
+            + "DIFF\tscript\tHOLD\t固守\t固守\t固守\t坚守\t\t坚守\t固守\t坚守\n",
+            1,
+        ),  # fuzzy 那條少了 Neon 的簡中：整批不寫，合法的 FIRE 也不寫
+        (FINAL_HEAD + "1\tscript\tMOVE\t移動\t移动\n", 0),  # 修正已翻譯的條目
+        (FINAL_HEAD + "1\tscript\tHOLD\t固守\t坚守\n", 1),  # fuzzy 等同新字串
+    ],
+)
+def test_translate_batch_merge_requires_three_models_for_new_text(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, body: str, rc: int) -> None:
+    occ = [("scripts/core/game.gd", "1")]
+
+    def entries(moved: str, held: str) -> list[polib.POEntry]:
+        return [
+            polib.POEntry(msgctxt="script", msgid="FIRE", msgstr="", occurrences=occ),
+            polib.POEntry(msgctxt="script", msgid="MOVE", msgstr=moved, occurrences=occ),
+            polib.POEntry(msgctxt="script", msgid="HOLD", msgstr=held, flags=["fuzzy"], occurrences=occ),
+        ]
+
+    repo = _make_mini_repo(tmp_path / "repo", entries("前進", "守住"), entries("前进", "守住"))
+    monkeypatch.setattr(translate_batch, "ROOT", repo)
+    before = {lang: (repo / "data" / f"{lang}.po").read_bytes() for lang in ("zh_TW", "zh_CN")}
+    (tmp_path / "in.tsv").write_text(body, encoding="utf-8")
+    assert translate_batch.cmd_merge(type("A", (), {"files": [tmp_path / "in.tsv"]})()) == rc
+    after = {lang: (repo / "data" / f"{lang}.po").read_bytes() for lang in ("zh_TW", "zh_CN")}
+    if rc:
+        assert after == before
+    else:
+        moved = {lang: next(e.msgstr for e in polib.pofile(str(repo / "data" / f"{lang}.po")) if e.msgid == "MOVE") for lang in before}
+        assert moved == {"zh_TW": "移動", "zh_CN": "移动"}
 
 
 @pytest.mark.parametrize(("rel", "ok"), [("scripts/weapons/scope_view.gd", True), ("scripts/ui/scope_view.gd", False)])

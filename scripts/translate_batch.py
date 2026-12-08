@@ -4,11 +4,12 @@
   # 1. 匯出未翻譯或 fuzzy 條目成批次 TSV（自動附上命中的雙欄術語）
   uv run scripts/translate_batch.py export --batch-size 120 --out temp/batches
 
-  # 2. 比對三個模型各自的逐行翻譯 TSV，產出一致項目與歧異清單
+  # 2. 比對三個模型各自的逐行翻譯 TSV，產出一致項目與歧異清單（任一模型缺譯時標 MISSING、結束碼 1）
   uv run scripts/translate_batch.py diff --opus b1_opus.tsv --neon b1_neon.tsv --astra b1_astra.tsv --out temp/batches/b1_diff.tsv
 
-  # 3. 將人工或共識定案後的 TSV 回寫到 data/zh_TW.po 與 data/zh_CN.po
-  uv run scripts/translate_batch.py merge temp/batches/b1_final.tsv
+  # 3. 在 diff 檔的 zh_TW／zh_CN 空格填入裁定，連同修正 TSV 回寫到 data/zh_TW.po 與 data/zh_CN.po
+  #    空白或 fuzzy 的條目只收帶三模型候選欄的列（diff 檔），修正 TSV 只能改已翻譯的條目
+  uv run scripts/translate_batch.py merge temp/batches/b1_diff.tsv temp/batches/fixes.tsv
 """
 from __future__ import annotations
 
@@ -21,6 +22,13 @@ from pathlib import Path
 import polib
 
 ROOT = Path(__file__).resolve().parent.parent
+MODELS = ("opus", "neon", "astra")
+LANGS = (("zh_TW", "TW"), ("zh_CN", "CN"))
+
+
+def _pending(e: polib.POEntry | None) -> bool:
+    """export 會匯出的格子：條目不存在、空白或 fuzzy。merge 只用三模型的 diff 檔填這些格子。"""
+    return e is None or not e.msgstr.strip() or "fuzzy" in e.flags
 
 
 def load_glossary_terms(path: Path) -> list[tuple[str, str, str]]:
@@ -83,8 +91,8 @@ def cmd_export(args: argparse.Namespace) -> int:
             continue
         key = (e_tw.msgctxt or "", e_tw.msgid)
         e_cn = cn_map.get(key)
-        tw_need = (not e_tw.msgstr.strip()) or ("fuzzy" in e_tw.flags)
-        cn_need = (e_cn is None) or (not e_cn.msgstr.strip()) or ("fuzzy" in e_cn.flags)
+        tw_need = _pending(e_tw)
+        cn_need = _pending(e_cn)
         if not args.all and not (tw_need or cn_need):
             continue
         locs = ", ".join(f"{f}:{l}" for f, l in e_tw.occurrences[:3])
@@ -132,90 +140,91 @@ def _read_tsv_map(path: Path) -> dict[tuple[str, str], dict[str, str]]:
 
 
 def cmd_diff(args: argparse.Namespace) -> int:
-    m_opus = _read_tsv_map(args.opus)
-    m_neon = _read_tsv_map(args.neon)
-    m_astra = _read_tsv_map(args.astra)
-    all_keys = list(dict.fromkeys([*m_opus.keys(), *m_neon.keys(), *m_astra.keys()]))
+    maps = {m: _read_tsv_map(getattr(args, m)) for m in MODELS}
+    all_keys = list(dict.fromkeys(k for m in MODELS for k in maps[m]))
 
     rows: list[dict[str, str]] = []
-    agree = 0
-    differ = 0
+    counts = dict.fromkeys(("AGREE", "DIFF", "MISSING"), 0)
     for key in all_keys:
         ctx, en = key
-        o = m_opus.get(key, {})
-        n = m_neon.get(key, {})
-        a = m_astra.get(key, {})
-        tws = {o.get("zh_TW", "").strip(), n.get("zh_TW", "").strip(), a.get("zh_TW", "").strip()} - {""}
-        cns = {o.get("zh_CN", "").strip(), n.get("zh_CN", "").strip(), a.get("zh_CN", "").strip()} - {""}
-        is_same = len(tws) == 1 and len(cns) == 1
-        if is_same:
-            agree += 1
-        else:
-            differ += 1
-        rows.append(
-            {
-                "status": "AGREE" if is_same else "DIFF",
-                "ctx": ctx,
-                "en": en,
-                "opus_TW": o.get("zh_TW", ""),
-                "neon_TW": n.get("zh_TW", ""),
-                "astra_TW": a.get("zh_TW", ""),
-                "opus_CN": o.get("zh_CN", ""),
-                "neon_CN": n.get("zh_CN", ""),
-                "astra_CN": a.get("zh_CN", ""),
-                "zh_TW": next(iter(tws)) if len(tws) == 1 else "",
-                "zh_CN": next(iter(cns)) if len(cns) == 1 else "",
-            }
-        )
+        row = {"status": "", "ctx": ctx, "en": en}
+        final: dict[str, str] = {}
+        missing = differ = False
+        for lang, short in LANGS:
+            # 比較與輸出都用原值：拼接片段的前後空白是原文的一部分，只有判斷空白時才 strip
+            vals = [maps[m].get(key, {}).get(lang) or "" for m in MODELS]
+            row.update({f"{m}_{short}": v for m, v in zip(MODELS, vals)})
+            if any(not v.strip() for v in vals):
+                missing = True
+            elif len(set(vals)) > 1:
+                differ = True
+            final[lang] = vals[0] if all(v.strip() for v in vals) and len(set(vals)) == 1 else ""
+        row["status"] = "MISSING" if missing else "DIFF" if differ else "AGREE"
+        counts[row["status"]] += 1
+        rows.append(row | final)
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    cols = ["status", "ctx", "en", "opus_TW", "neon_TW", "astra_TW", "opus_CN", "neon_CN", "astra_CN", "zh_TW", "zh_CN"]
+    cols = ["status", "ctx", "en", *(f"{m}_{s}" for _, s in LANGS for m in MODELS), "zh_TW", "zh_CN"]
     with args.out.open("w", encoding="utf-8", newline="\n") as fh:
         w = csv.DictWriter(fh, fieldnames=cols, delimiter="\t", lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
 
-    print(f"[✓] 三模型比對完成：完全一致 {agree} 條、存在歧異 {differ} 條 → {args.out}")
+    print(f"[✓] 三模型比對完成：完全一致 {counts['AGREE']} 條、存在歧異 {counts['DIFF']} 條 → {args.out}")
+    if counts["MISSING"]:
+        print(f"[✗] 缺模型譯文 {counts['MISSING']} 條（status=MISSING）：缺的模型補翻後重跑 diff，不要交裁定。")
+        return 1
     return 0
 
 
 def cmd_merge(args: argparse.Namespace) -> int:
-    tw_path = ROOT / "data" / "zh_TW.po"
-    cn_path = ROOT / "data" / "zh_CN.po"
-    tw_po = polib.pofile(str(tw_path))
-    cn_po = polib.pofile(str(cn_path))
-    tw_map = {(e.msgctxt or "", e.msgid): e for e in tw_po if not e.obsolete}
-    cn_map = {(e.msgctxt or "", e.msgid): e for e in cn_po if not e.obsolete}
+    paths = {lang: ROOT / "data" / f"{lang}.po" for lang, _ in LANGS}
+    pos = {lang: polib.pofile(str(p)) for lang, p in paths.items()}
+    maps = {lang: {(e.msgctxt or "", e.msgid): e for e in po if not e.obsolete} for lang, po in pos.items()}
 
-    updated_tw = 0
-    updated_cn = 0
+    updated = dict.fromkeys(pos, 0)
+    unvetted: list[str] = []
+    unknown: list[str] = []
     for tsv in args.files:
         with tsv.open("r", encoding="utf-8", newline="") as fh:
-            for row in csv.DictReader(fh, delimiter="\t"):
-                ctx = (row.get("ctx") or "").strip()
-                en = unescape_tsv(row.get("en") or "")
-                # 不 strip：拼接片段的前後空白是原文的一部分
-                tw = unescape_tsv(row.get("zh_TW") or "")
-                cn = unescape_tsv(row.get("zh_CN") or "")
-                key = (ctx, en)
-                if tw.strip() and key in tw_map:
-                    e = tw_map[key]
-                    if e.msgstr != tw or "fuzzy" in e.flags:
-                        e.msgstr = tw
+            reader = csv.DictReader(fh, delimiter="\t")
+            no_cands = "（這個檔沒有三模型候選欄，不是 diff 的輸出檔）" if "opus_TW" not in (reader.fieldnames or []) else ""
+            for row in reader:
+                key = ((row.get("ctx") or "").strip(), unescape_tsv(row.get("en") or ""))
+                for lang, short in LANGS:
+                    # 不 strip：拼接片段的前後空白是原文的一部分
+                    text = unescape_tsv(row.get(lang) or "")
+                    e = maps[lang].get(key)
+                    if not text.strip():
+                        continue
+                    if e is None:
+                        unknown.append(f"{tsv.name}:{reader.line_num} {lang} {key!r}")
+                        continue
+                    if _pending(e):
+                        lacking = [f"{m}_{short}" for m in MODELS if not (row.get(f"{m}_{short}") or "").strip()]
+                        if lacking:
+                            unvetted.append(f"{tsv.name}:{reader.line_num} {lang} {key[1]!r} 缺 {'、'.join(lacking)}{no_cands}")
+                            continue
+                    if e.msgstr != text or "fuzzy" in e.flags:
+                        e.msgstr = text
                         if "fuzzy" in e.flags:
                             e.flags.remove("fuzzy")
-                        updated_tw += 1
-                if cn.strip() and key in cn_map:
-                    e = cn_map[key]
-                    if e.msgstr != cn or "fuzzy" in e.flags:
-                        e.msgstr = cn
-                        if "fuzzy" in e.flags:
-                            e.flags.remove("fuzzy")
-                        updated_cn += 1
+                        updated[lang] += 1
 
-    for po, path in ((tw_po, tw_path), (cn_po, cn_path)):
-        path.write_text(str(po).replace("\r\n", "\n").replace("\r", "\n"), encoding="utf-8", newline="\n")
-    print(f"[✓] 已回寫譯文：zh_TW 更新 {updated_tw} 條，zh_CN 更新 {updated_cn} 條")
+    if unvetted:
+        print(f"[✗] merge 中止，沒有寫入任何檔案：{len(unvetted)} 格是新譯文（條目目前空白或 fuzzy），缺三個模型各自的譯文")
+        for u in unvetted[:20]:
+            print(f"    {u}")
+        if len(unvetted) > 20:
+            print(f"    …共 {len(unvetted)} 格")
+        print("    新譯文只能從 diff 的輸出檔 merge：把裁定填進 zh_TW／zh_CN 的空格；缺的模型補翻後重跑 diff。見 docs/translation-guide.md 第 4 節")
+        return 1
+    for lang, po in pos.items():
+        paths[lang].write_text(str(po).replace("\r\n", "\n").replace("\r", "\n"), encoding="utf-8", newline="\n")
+    print(f"[✓] 已回寫譯文：zh_TW 更新 {updated['zh_TW']} 條，zh_CN 更新 {updated['zh_CN']} 條")
+    if unknown:
+        # 舊修正檔有過期列是正常的，只提示、不擋
+        print(f"[!] {len(unknown)} 格在 .po 找不到條目（ctx 或原文不同），沒有寫入：" + "；".join(unknown[:5]))
     return 0
 
 
@@ -236,7 +245,7 @@ def main() -> int:
     p_diff.add_argument("--out", type=Path, required=True)
     p_diff.set_defaults(func=cmd_diff)
 
-    p_mrg = sub.add_parser("merge", help="將定案 TSV 回寫 data/zh_TW.po 與 data/zh_CN.po")
+    p_mrg = sub.add_parser("merge", help="將 diff 檔的裁定與修正 TSV 回寫 data/zh_TW.po 與 data/zh_CN.po（新譯文須有三模型候選欄）")
     p_mrg.add_argument("files", nargs="+", type=Path)
     p_mrg.set_defaults(func=cmd_merge)
 

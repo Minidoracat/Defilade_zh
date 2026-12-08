@@ -27,7 +27,19 @@
 
 - **繁體中文（`zh_TW`）**：採用台灣軍事慣用語、台灣軟體介面習慣與繁體標準字形。
 - **簡體中文（`zh_CN`）**：採用中國軍事慣用語、中國軟體介面習慣與簡體標準字形。
-- **嚴禁使用 OpenCC 或其他自動簡繁轉換工具**從一版直轉另一版。兩版皆須直接對照英文原文與 `glossary/terms.tsv` 各自獨立翻譯。
+- **嚴禁使用 OpenCC 或其他自動簡繁轉換工具**從一版直轉另一版，也不要讓模型先翻一種語言再改寫成另一種。兩版皆須直接對照英文原文與 `glossary/terms.tsv` 各自獨立翻譯。
+- **引號**：`zh_TW` 用「」『』，`zh_CN` 用“”‘’。
+- **單位**：`zh_TW` 用公尺、公厘，`zh_CN` 用米、毫米。
+
+哪些規則有程式把關：
+
+| 規則 | 檢查 |
+|---|---|
+| 新字串與 fuzzy 條目要有三個模型的譯文 | `translate_batch.py diff`：任一模型缺譯時標 `MISSING`、結束碼 1。`translate_batch.py merge`：新譯文缺三模型候選欄就整批不寫檔 |
+| 程式、安裝腳本、CI 與依賴不能用簡繁轉換工具 | `verify.py` 的 `[簡繁轉換工具]` |
+| 兩岸用語、引號、單位、字形 | `verify.py` 的 `[兩岸用語/…]`（規則在 `glossary/locale.tsv`，`banned` 以 `re:` 開頭的是正規表示式；`data/patterns.json` 的樣板文字也查） |
+| 前後空白與換行數和原文相同 | `verify.py` 的 `[空白換行/…]` |
+| 模型先翻一種語言再改寫成另一種；直接手改 `.po` 新增譯文；手填候選欄，或用同一個模型產出三份候選；`data/patterns.json` 手寫樣板是否經三模型；`install.ps1`、`install.sh`、`mod/*.gd` 裡手寫的中文訊息（不經 `.po`） | 無檢查，靠判斷 |
 
 常見對照範例：
 
@@ -83,16 +95,16 @@
 3. **三模型獨立逐行翻譯**：
    - 同一批次分別交給 **Opus 5.5**、**Neon**、**GPT-6.2 Astra**，各自依本指南與 `glossary/terms.tsv` 填寫 `zh_TW` 與 `zh_CN`，互不參考初稿。每列附上字串在遊戲腳本中的出處，譯者依語境判斷它是按鈕、句子片段還是拼接用的詞。
    - 不是給玩家看的字串（鍵值、色碼、檔名、除錯輸出）照抄原文；msgstr 與 msgid 相同時執行期不會替換，畫面照舊顯示原文。
-   - 每份譯文先過機械檢查：佔位符種類與順序、`{name}`、BBCode、換行數、前後空白必須和原文相同，並套用 `glossary/locale.tsv` 的禁用詞。不過就退回重翻。
+   - 每份譯文交裁定前先過機械檢查：佔位符種類與順序、`{name}`、BBCode、換行數、前後空白必須和原文相同，並套用 `glossary/locale.tsv` 的禁用詞。不過就退回重翻。repo 沒有附這一步的工具，照 `verify.py` 的規則自行檢查；merge 後 `verify.py` 會用同一組規則再查一次。
 4. **交叉比對與裁定**：
-   - 執行 `uv run scripts/translate_batch.py diff --opus ... --neon ... --astra ... --out temp/batches/batch_NNN_diff.tsv`。
-   - 三份一致的格子直接收錄。有歧異的格子交給裁定者：候選譯文不標模型名稱並隨機排序，裁定者選一份或改寫；改寫的版本同樣要過機械檢查。
+   - 執行 `uv run scripts/translate_batch.py diff --opus ... --neon ... --astra ... --out temp/batches/batch_NNN_diff.tsv`。任一模型漏翻的列標 `MISSING`、指令結束碼 1：缺的模型補翻後重跑 diff，不交裁定。
+   - 三份一致的格子，diff 已經填進定案欄 `zh_TW`／`zh_CN`。有歧異的格子交給裁定者：候選譯文不標模型名稱並隨機排序（diff 檔的欄名看得到模型，交給裁定者前要自行去名、打亂；這一步沒有檢查），裁定者選一份或改寫；改寫的版本同樣要過機械檢查。裁定結果直接填進 diff 檔的定案欄空格。
 5. **全域一致性檢查**：
    - 說明文字引用的介面名稱（原文裡的大寫詞組，例如 `TRAIN MEDEVAC`、`SANDBOX`）必須和該按鈕或頁面的譯名相同。
    - 執行時會拼接的句子（`+`、`%` 格式化、陣列挑詞再組句），要把片段的譯文實際組出幾種句子來讀，修正語序、量詞重複與多餘空白。
-   - 這一步的修正放在另一個 TSV，最後一個 merge，重新 merge 定案檔時才不會被蓋掉。
+   - 這一步的修正放在另一個 TSV（欄位 `ctx`、`en`、`zh_TW`、`zh_CN`），最後一個 merge，重新 merge diff 檔時才不會被蓋掉。修正 TSV 只能改已經翻好的條目，空白或 fuzzy 的條目 merge 會拒收。
 6. **回寫與品質閘門**：
-   - 執行 `uv run scripts/translate_batch.py merge <定案 TSV…> <一致性修正 TSV>` 回寫 `.po`。
+   - 執行 `uv run scripts/translate_batch.py merge <diff 檔…> <一致性修正 TSV>` 回寫 `.po`。只要有一格新譯文缺三個模型的候選，整次 merge 都不寫檔。
    - 執行 `uv run scripts/verify.py` 與 `uv run pytest`，修至 0 FAIL。
 7. **雙語實機截圖驗收**：
    - 執行 `uv run scripts/build.py` 後，於實機分別以 `zh_TW` 與 `zh_CN` 檢視主選單、設定頁、HUD 與戰場懸浮卡截圖，確認字形、基線與排版均無截斷或溢框。

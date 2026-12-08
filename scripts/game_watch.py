@@ -346,7 +346,7 @@ def render(
             "1. 直接用這次的傾印與反編譯抽取（在維護者電腦上）：",
             f"   ```\n   {extract_cmd}\n   ```",
             "2. 有「新的待分類字串」或「抽取範圍外的新檔」時，先補 `scripts/extract.py` 的分類規則再抽一次。",
-            "3. `translate_batch.py export` → 三模型翻譯 → `merge` → `verify.py`、`pytest`、`build.py` → 實機巡檢。",
+            "3. `translate_batch.py export` → 三模型各自翻譯 → `diff` → 在 diff 檔裁定 → `merge` → `verify.py`、`pytest`、`build.py` → 實機巡檢。",
             "4. 發版的 commit 一併把 `data/game_builds.json` 的 buildid 改成這一版。",
         ]))
     code_md = None
