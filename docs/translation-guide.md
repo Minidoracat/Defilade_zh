@@ -11,13 +11,15 @@
 - `data/defilade.pot`：由 `scripts/extract.py` 從遊戲原文自動產出的共用範本（勿手動改寫）。
 - `data/zh_TW.po`：**台灣繁體中文**譯文（唯一真相來源）。
 - `data/zh_CN.po`：**中國簡體中文**譯文（唯一真相來源）。
-- `data/patterns.json`：動態拼接字串的正則樣板，每條規則須同時包含 `replace_zh_TW`、`replace_zh_CN` 與正反測資。
+- `data/patterns.json`：手寫的正則樣板，每條規則須同時包含 `replace_zh_TW`、`replace_zh_CN` 與正反測資。`replace` 裡 `$N` 代入第 N 組原文，`$tN` 把第 N 組再翻一次（翻不到用原文），`$TN` 也再翻一次但翻不到就整條不套。`"last": true` 的樣板排在自動樣板之後，只在具體模板都沒中時才試。一般含佔位符的條目（`%d MEN LOW`、`%d TYRE%s BLOWN`、`{NAME} IS DOWN`）不必手寫：`scripts/patterns.py` 在建置與驗證時從 `.po` 自動產生樣板，`verify.py` 會確認每條自動樣板都命中自己、沒有被別條搶先。
+- `data/sinks.json`：自繪文字的翻譯點（繪製呼叫、切字函式掛鉤、要修補的 `.gdc` 清單），由 `scripts/extract.py` 掃描更新。
 - `glossary/terms.tsv`：雙欄軍事與介面術語表（`en | zh_TW | zh_CN | status | note`）。
 - `glossary/locale.tsv`：兩岸用語隔離與防誤用檢查表（`lang | banned | suggest | allow_if_contains | note`）。
 
-`msgctxt` 僅允許兩種值：
-- `ui`：走 Godot `TranslationServer`（用於標準 Control 介面與資料 JSON）。
-- `script`：走本機 `.gdc` 字串常數疊加包（僅限自繪文字；嚴禁放入任何會參與比較或當鍵值的字串）。
+`msgctxt` 只允許三種值：
+- `ui`：Godot Control 的文字（`Button`、`Label` 等），由 `TranslationServer` 在顯示時翻譯。
+- `script`：遊戲自繪的文字，在畫到螢幕時翻譯。遊戲邏輯拿到的永遠是英文原文，所以「這個字串會不會被拿去比較」不必再考慮。
+- `script:<gd 檔>`：一詞多義的逐檔譯文。同一個英文在某個檔裡意思不同時用（例：`OVER` 全域譯「已結束」，`script:scripts/weapons/scope_view.gd` 譯「偏上」）。只在那個檔自己畫字時生效（`verify.py` 會檢查檔案在 `data/sinks.json` 的 `files` 裡），同一個翻譯點畫出的兩種意思分不開，只能選中性譯法。
 
 ---
 
@@ -63,7 +65,10 @@
    - 遊戲品牌名 `Defilade`、製作公司 `RBGames`、玩家名稱、贊助者名單、隨機西式／俄式士兵姓名、聊天室訊息、命令列旗標（`--...`）。
 6. **互動教學按鍵欄（`ui_guide_*`）與自繪換行規範**：
    - 遊戲內 `ui_guide.gd` 的 `_is_keys()` 會將不含 `CLICK/DRAG/WHEEL/PAN` 且每段字數 `<= 3` 的動作欄繪製為鍵盤按鍵方框。因此鍵盤熱鍵（`ESC`、`TAB`、`W A S D`、`F11`）維持英文大寫；滑鼠動作（`CLICK`、`DRAG`、`WHEEL`、`PAN`）請譯為 4 字以上（如「滑鼠點擊」、「按住拖曳」、「滾動滾輪」），確保不誤畫為按鍵框。
-   - 4 處自繪換行介面（`ui_guide`、`coach`、`report_guide`、`command_wheel`）由 `scripts/build.py` 於編譯執行期 JSON 時自動注入 U+200B 避頭尾斷行點，譯文保持自然連續中文即可，切勿為換行手動插入多餘空白或換行符。
+   - 4 處自繪換行介面（`ui_guide`、`coach`、`report_guide`、`command_wheel`）在執行期翻譯時自動插入 U+200B 避頭尾斷行點，譯文保持自然連續中文即可，切勿為換行手動插入多餘空白或換行符。
+7. **複數字尾與片段**：
+   - `%d TYRE%s BLOWN` 這類緊貼英文單字的 `%s` 是複數字尾，譯文照樣保留 `%s`（`verify.py` 檢查佔位符一致），自動樣板執行時會把它拿掉。
+   - 名稱表、方向、地點等片段（`ON THE ROOF`、`TO THE RAILHEAD`）會在執行時被套進別的句子，譯成能直接接進句子的短語。
 
 ---
 
@@ -77,7 +82,7 @@
    - 執行 `uv run scripts/translate_batch.py export --batch-size 120 --out temp/batches`，每批自動帶入腳本來源位置與命中的雙欄術語。
 3. **三模型獨立逐行翻譯**：
    - 同一批次分別交給 **Opus 5.5**、**Neon**、**GPT-6.2 Astra**，各自依本指南與 `glossary/terms.tsv` 填寫 `zh_TW` 與 `zh_CN`，互不參考初稿。每列附上字串在遊戲腳本中的出處，譯者依語境判斷它是按鈕、句子片段還是拼接用的詞。
-   - 不是給玩家看的字串（鍵值、色碼、檔名、除錯輸出）照抄原文；msgstr 與 msgid 相同時疊加包等於沒改。
+   - 不是給玩家看的字串（鍵值、色碼、檔名、除錯輸出）照抄原文；msgstr 與 msgid 相同時執行期不會替換，畫面照舊顯示原文。
    - 每份譯文先過機械檢查：佔位符種類與順序、`{name}`、BBCode、換行數、前後空白必須和原文相同，並套用 `glossary/locale.tsv` 的禁用詞。不過就退回重翻。
 4. **交叉比對與裁定**：
    - 執行 `uv run scripts/translate_batch.py diff --opus ... --neon ... --astra ... --out temp/batches/batch_NNN_diff.tsv`。

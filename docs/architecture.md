@@ -21,19 +21,29 @@
 
 ## 2. 兩層雙語執行期翻譯架構
 
-遊戲本身未啟用 Godot 在地化（`internationalization/locale/translations = []`），但內建 `TextServer` 實測已具備 `ICU / HarfBuzz / Graphite (Built-in)` 與 `FEATURE_BREAK_ITERATORS = true`。大量戰場 HUD、互動教學與懸浮卡直接透過 `Dossier.words()`／`draw_string()` 繪製；同時反編譯實證顯示，主選單等標準 UI 控制項會讀取 `Button.text` 進行邏輯判定（例如 `DEMO_FRONT.first_locked(row.text)` 與 `DEMO_FRONT.mode_locked(b.text)`）。
+遊戲本身未啟用 Godot 在地化（`internationalization/locale/translations = []`），但內建 `TextServer` 實測已具備 `ICU / HarfBuzz / Graphite (Built-in)` 與 `FEATURE_BREAK_ITERATORS = true`。大量戰場 HUD、互動教學與懸浮卡直接透過 `Dossier.words()`／`draw_string()` 繪製；同時反編譯實證顯示，遊戲邏輯會拿顯示字串做比較、查表、網路封包、錄影與語音挑選（例如 `DEMO_FRONT.first_locked(row.text)`、`DEMO_FRONT.mode_locked(b.text)`、喊話字串挑語音檔）。
 
-因此執行期嚴格分為兩層：
+因此原則只有一條：**只在畫到螢幕的那一刻翻譯，遊戲裡的字串常數一條都不改**。執行期分兩層：
 
 | 層級 | `msgctxt` | 適用範圍 | 機制 | 關鍵保證 |
 |---|---|---|---|---|
-| **第二層（優先）** | `ui` | `MenuStyle`、`Button`、`Label`、`RichTextLabel.text`、`OptionButton`、`CheckBox`、`tooltip_text` | 單一自訂 `Translation` 註冊至 `TranslationServer`（精確查表 → 快篩正則樣板 → 4,096 筆上限快取） | **不改變 `node.text` 原文**，確保試玩版鎖定與介面比對邏輯 100% 完好 |
-| **第一層（自繪與資料專用）** | `script` | 不經過 `TranslationServer` 的自繪文字（`hover_plate`、`ui_guide_*`、`first_battle_*`、`squad_talk`、`interrogation`、`speech_bubbles` 等）、`Assets/Campaign/book/*.json` 顯示名與 `Assets/Audio/tutorial/tutorial.json` 旁白字幕 | 啟動時於玩家本機讀取引擎解密後的 `.gdc`／JSON，精準解析 `GDScriptTokenizerBuffer`（完整支援 `NIL`/`BOOL`/`INT`/`FLOAT`/`STRING`/`STRING_NAME`/`NODE_PATH`，全量 1,514 檔 100% 驗證），只替換 `TYPE_STRING (4)` 常數並打包成 `user://defilade_zh/overlay_<lang>.zip` 以 `load_resource_pack(..., true)` 疊加 | 不散布改過的遊戲檔；絕不修改 `STRING_NAME`、`NODE_PATH`、識別字或任何參與邏輯比對的字串；原檔雜湊變動時自動重建 |
+| **控制項** | `ui` | `MenuStyle`、`Button`、`Label`、`RichTextLabel.text`、`OptionButton`、`CheckBox`、`tooltip_text` | 單一自訂 `Translation` 註冊至 `TranslationServer`，由 Godot 的 Control 自動翻譯在顯示時查表 | **不改變 `node.text` 原文**，試玩版鎖定與介面比對邏輯完全不受影響 |
+| **自繪文字** | `script`；一詞多義時 `script:<gd 檔>` | 不經 Control 的自繪文字（`Dossier.words`、`draw_string`、`hover_plate`、`ui_guide_*`、`squad_talk`、`speech_bubbles` 等） | 啟動時在玩家本機讀取引擎解密後的 `.gdc`，只處理 `data/sinks.json` 列的檔案：`draw_string`／`draw_string_outline`／`get_string_size` 的文字引數外包成 `TranslationServer.translate(<引數>, "<gdc 路徑>")`，切字與組句函式（`Dossier.fit`、`Dossier.typeset`、`BubbleGlass.sentence` 等，見 `hooks`）開頭插入 `<參數> = TranslationServer.translate(<參數>, "<gdc 路徑>")`。改好的 `.gdc` 打包成 `user://defilade_zh/overlay_<lang>.zip`，以 `load_resource_pack(..., true)` 疊加 | 字串常數、`STRING_NAME`、`NODE_PATH`、識別字一律不改；比較、查表、網路、錄影與語音拿到的仍是英文。原檔雜湊、`patcher.gd` 或 `PATCH_FORMAT` 變動時自動重建。遊戲更新後對不上的繪製呼叫或掛鉤點只跳過那一處（那段文字留英文）；換行函式的掛鉤對不上時，該函式的切字重導向也一起跳過 |
+
+`Assets/Audio/tutorial/tutorial.json` 的旁白字幕不經上述繪製點，仍以 JSON 疊加，改字幕欄位並依中文子句重算字幕分段；分段時間依英文原句的時間按字數比例分配。試玩版沒有教官語音的 `Assets/Audio/tutorial_mission/lines.json`，教官字幕原本會把英文逐字顯示；疊加包改用遊戲自己的教官台詞表（`FirstBattleLines`）產生這個檔，字幕照中文子句顯示。
+
+### 查表順序
+- Control 自動翻譯（ctx 為空）：`ui` → `script`。
+- 自繪（ctx 為畫字的 `.gdc` 路徑）：該檔的逐檔譯文（`script:<gd 檔>`）→ `script` → `ui`。
+- 精確查表沒中時試樣板，順序是：`data/patterns.json` 的手寫樣板、由 `.po` 裡含佔位符的條目自動產生的樣板（`scripts/patterns.py`，排序與 `translator.gd` 相同）、自動樣板的全大寫變體，最後是手寫樣板裡標了 `"last": true` 的通用樣板（例如無線電把兩三句用「, 」接起來的組句）。樣板的 `%s` 片段用同一個 ctx 再查一次；英文複數字尾（`TYRE%s`）在譯文裡直接拿掉。
+- 遊戲常把字串 `to_upper()` 後才畫（勝負橫幅的理由、戰役單位名）：建置時每條譯文也登記一份全大寫原文的別名（已有同名大寫條目時不蓋過），自動樣板也產生全大寫變體。
+- 多行文字（HUD 逐行拼出的 RichText）整段都沒中時逐行查，翻到的行換成譯文，其他行保留原文。
+- 長段落整段沒中時，在句尾標點（`. ! ? ; :` 後接空白）切段，取每段都查得到的切法逐段換（說明面板把三元運算夾在串接中間、`%s%s` 接兩句的情況）。
 
 ### 關鍵防護與排版機制
-1. **單一 `Translation` 封裝**：Godot 4 `TranslationDomain` 以無序 `HashSet` 儲存多個 `Translation`，因此只註冊一個 `translator.gd` 實例，確保「精確查表 → 正則樣板」順序固定。
+1. **單一 `Translation` 封裝**：Godot 4 `TranslationDomain` 以無序 `HashSet` 儲存多個 `Translation`，因此只註冊一個 `translator.gd` 實例，確保「精確查表 → 樣板」順序固定。
 2. **語系鎖定**：遊戲開機會將 `TranslationServer` 設回 `en`；`bootstrap.gd` 透過 `NOTIFICATION_TRANSLATION_CHANGED` 偵測並切回目標語系（`zh_TW` 或 `zh_CN`），確保 HarfBuzz 套用正確區域字形與中文斷行。
 3. **退出前註銷防崩潰**：Godot 關閉時會先銷毀 GDScript 執行環境再釋放 `TranslationServer`；`bootstrap.gd` 在 `_exit_tree()` 與 `NOTIFICATION_PREDELETE` 主動呼叫 `TranslationServer.remove_translation()` 避免關閉崩潰。
 4. **字型完全分流**：繁體載入 `NotoSansTC[wght].ttf`（台灣字形）、簡體載入 `NotoSansSC[wght].ttf`（中國字形），透過 `FontVariation` 動態掛到遊戲 `Inter` 字型（由 `res://Assets/UI/fonts/Inter.woff2.import` 讀取，不寫死雜湊）與 `ThemeDB.fallback_font`。
-5. **自繪介面 CJK 避頭尾換行（零原始碼散布）**：反編譯確認 `ui_guide.gd`（`_wrap`）、`coach.gd`（`lines_of`）、`report_guide.gd`（`_wrap`）與 `command_wheel.gd`（`_two_lines`）採英文空格 `split(" ")` 手動斷行。`scripts/build.py` 於各群組譯文覆蓋率達標時自動在合法避頭尾斷行點注入 U+200B（零寬空白），`patcher.gd` 於玩家本機僅對這 4 個指定函式內的 `split(" ")` 與串接 `" "` token 做常數索引重導向（改指向追加的 `"\u200b"` 與 `""`），不影響同檔其他函式（如 `_key_parts`），且引擎格式變動時安全跳過。
+5. **自繪介面 CJK 避頭尾換行**：`ui_guide.gd`（`_wrap`）、`coach.gd`（`lines_of`）、`report_guide.gd`（`_wrap`）與 `command_wheel.gd`（`_two_lines`）用 `split(" ")` 手動斷行。`patcher.gd` 只在這 4 個函式的本體裡（以縮排界定）把 `split(" ")` 改成 `split("\u200b")`、串接用的 `" "` 改成 `""`，並在函式開頭以 `<gdc 路徑>#w` 掛鉤；掛鉤找不到時整個函式不改。`translator.gd` 翻譯後在合法斷行點（英文單字、數字與佔位符不拆、遵守中文避頭尾）插入 U+200B，英文原文也在空白後斷，所以沒翻到的字串排版和原版相近。
 6. **Sentry 阻斷實證**：反編譯 `scripts/core/sentry_report.gdc` 確認 `SentryReport._begin()` 於 `ProjectSettings` 的 `sentry/options/dsn` 為空字串時直接返回，不會啟動 SDK 或建立 `SentryReport` 節點；實機 `--headless` 注入後確認無 `[report] on: anonymous` 輸出且未產生新的本機工作階段檔。

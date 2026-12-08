@@ -1,0 +1,105 @@
+{
+  "calls": {
+    "draw_string": 2,
+    "draw_string_outline": 2,
+    "get_string_size": 0
+  },
+  "hooks": {
+    "scripts/ui/bubble_glass.gdc": [
+      [
+        "sentence",
+        "text",
+        ""
+      ]
+    ],
+    "scripts/ui/coach.gdc": [
+      [
+        "lines_of",
+        "s",
+        "#w"
+      ]
+    ],
+    "scripts/ui/command_wheel.gdc": [
+      [
+        "_two_lines",
+        "s",
+        "#w"
+      ]
+    ],
+    "scripts/ui/dossier.gdc": [
+      [
+        "fit",
+        "s",
+        ""
+      ],
+      [
+        "typeset",
+        "s",
+        ""
+      ]
+    ],
+    "scripts/ui/report_guide.gdc": [
+      [
+        "_wrap",
+        "s",
+        "#w"
+      ]
+    ],
+    "scripts/ui/ui_guide.gdc": [
+      [
+        "_wrap",
+        "s",
+        "#w"
+      ]
+    ],
+    "scripts/ui/world_words.gdc": [
+      [
+        "typeset",
+        "s",
+        ""
+      ]
+    ]
+  },
+  "files": [
+    "scripts/core/demo_front.gdc",
+    "scripts/core/showcase.gdc",
+    "scripts/ui/army_bar.gdc",
+    "scripts/ui/base_worth.gdc",
+    "scripts/ui/bubble_glass.gdc",
+    "scripts/ui/build_ring.gdc",
+    "scripts/ui/campaign_glass.gdc",
+    "scripts/ui/campaign_note.gdc",
+    "scripts/ui/coach.gdc",
+    "scripts/ui/command.gdc",
+    "scripts/ui/command_wheel.gdc",
+    "scripts/ui/console_look.gdc",
+    "scripts/ui/delivery_tally.gdc",
+    "scripts/ui/dossier.gdc",
+    "scripts/ui/floor_view.gdc",
+    "scripts/ui/high_command_alerts.gdc",
+    "scripts/ui/hover_plate.gdc",
+    "scripts/ui/hq_caption.gdc",
+    "scripts/ui/key_tips.gdc",
+    "scripts/ui/lobby_parts.gdc",
+    "scripts/ui/menu.gdc",
+    "scripts/ui/mount_top_tool.gdc",
+    "scripts/ui/nuke_countdown.gdc",
+    "scripts/ui/para_aim.gdc",
+    "scripts/ui/patch_notes_view.gdc",
+    "scripts/ui/post_marks.gdc",
+    "scripts/ui/prisoner_intel.gdc",
+    "scripts/ui/report_guide.gdc",
+    "scripts/ui/rts_radar.gdc",
+    "scripts/ui/site_tags.gdc",
+    "scripts/ui/speech_bubbles.gdc",
+    "scripts/ui/tos_fire_plan.gdc",
+    "scripts/ui/tutorial.gdc",
+    "scripts/ui/ui_guide.gdc",
+    "scripts/ui/unit_badge.gdc",
+    "scripts/ui/unit_marks.gdc",
+    "scripts/ui/world_tags.gdc",
+    "scripts/ui/world_words.gdc",
+    "scripts/weapons/fpv_pilot.gdc",
+    "scripts/weapons/scope_view.gdc"
+  ]
+}

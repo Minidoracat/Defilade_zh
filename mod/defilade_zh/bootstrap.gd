@@ -3,6 +3,7 @@ extends Node
 ## 1. 若 DEFILADE_ZH_MODE=dump，執行傾印模式並退出（供本機抽字串與環境探測）
 ## 2. 否則偵測語言（config.cfg / OS.get_locale()）、掛載語系專屬疊加包、註冊單一 Translation 與字型
 ## 3. 監聽語系變更並於退出前註銷 Translation 防止崩潰
+## 4. 若 DEFILADE_ZH_MODE=probe（開發用），載入 DEFILADE_ZH_PROBE 指定的腳本並呼叫 run(self) 後退出
 
 const _TRANSLATOR_SCRIPT := preload("translator.gd")
 const _PATCHER_SCRIPT := preload("patcher.gd")
@@ -14,6 +15,12 @@ var _log_missing: bool = false
 var _translator: Translation = null
 var _miss_timer: float = 0.0
 var _released: bool = false
+var _frames := 0
+var _calls_seen := 0
+var _resolve_seen := 0
+var _max_calls := 0
+var _max_resolve := 0
+var _slow_frames := 0
 
 
 func _resolve_base_dir() -> String:
@@ -71,6 +78,8 @@ func _ready() -> void:
 	if OS.get_environment("DEFILADE_ZH_MODE") == "dump":
 		get_tree().quit()
 		return
+	if OS.get_environment("DEFILADE_ZH_MODE") == "probe":
+		_run_probe.call_deferred()
 	if _lang == "en":
 		set_process(false)
 		return
@@ -93,10 +102,32 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not _log_missing or _translator == null:
 		return
+	# 開發統計：每幀翻譯呼叫數與解析耗時的峰值（命中一次約 0.4 µs，見 tests/probe/safety_probe.gd）
+	var c: int = _translator.get("calls")
+	var r: int = _translator.get("resolve_usec")
+	_frames += 1
+	_max_calls = maxi(_max_calls, c - _calls_seen)
+	_max_resolve = maxi(_max_resolve, r - _resolve_seen)
+	if r - _resolve_seen > 500:
+		_slow_frames += 1
+	_calls_seen = c
+	_resolve_seen = r
 	_miss_timer += delta
 	if _miss_timer >= 15.0:
 		_miss_timer = 0.0
-		_translator.call("flush_misses", "user://defilade_zh/misses_%s.tsv" % _lang)
+		_flush_dev()
+
+
+func _flush_dev() -> void:
+	_translator.call("flush_misses", "user://defilade_zh/misses_%s.tsv" % _lang)
+	var f := FileAccess.open("user://defilade_zh/stats_%s.json" % _lang, FileAccess.WRITE)
+	if f != null:
+		f.store_string(JSON.stringify({
+			"frames": _frames, "calls": _calls_seen, "resolve_usec": _resolve_seen,
+			"max_calls_per_frame": _max_calls, "max_resolve_usec_per_frame": _max_resolve,
+			"frames_over_500us": _slow_frames,
+		}))
+		f.close()
 
 
 func _notification(what: int) -> void:
@@ -106,7 +137,7 @@ func _notification(what: int) -> void:
 			TranslationServer.set_locale.call_deferred(_lang)
 	elif what == NOTIFICATION_WM_CLOSE_REQUEST:
 		if _log_missing and _translator != null:
-			_translator.call("flush_misses", "user://defilade_zh/misses_%s.tsv" % _lang)
+			_flush_dev()
 	elif what == NOTIFICATION_PREDELETE:
 		_release()
 
@@ -121,9 +152,21 @@ func _release() -> void:
 	_released = true
 	if _translator != null:
 		if _log_missing:
-			_translator.call("flush_misses", "user://defilade_zh/misses_%s.tsv" % _lang)
+			_flush_dev()
 		TranslationServer.remove_translation(_translator)
 		_translator = null
+
+
+## 開發用探針（scripts/dev_game.py probe）：在已套用翻譯的遊戲環境裡跑指定腳本。
+func _run_probe() -> void:
+	await get_tree().process_frame
+	var path := OS.get_environment("DEFILADE_ZH_PROBE")
+	var s: Variant = load(path) if path != "" else null
+	if s is GDScript:
+		await s.new().run(self)
+	else:
+		push_warning("[Defilade_zh] 找不到探針腳本: " + path)
+	get_tree().quit()
 
 
 ## 傾印模式：只存出文字／腳本／設定類資源與引擎診斷資訊到 DEFILADE_ZH_DUMP_DIR。

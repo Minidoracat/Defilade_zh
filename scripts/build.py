@@ -14,67 +14,12 @@ from pathlib import Path
 
 import polib
 
+from patterns import runtime_patterns
 from verify import run_verify
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# 自繪換行函式與其文字資料來源腳本對應表
-WRAP_GROUPS: tuple[tuple[str, list[str], set[str]], ...] = (
-    (
-        "scripts/ui/ui_guide.gdc",
-        ["_wrap"],
-        {
-            "scripts/ui/ui_guide.gdc",
-            "scripts/ui/ui_guide_words.gdc",
-            "scripts/ui/ui_guide_sandbox.gdc",
-            "scripts/ui/ui_guide_stats.gdc",
-        },
-    ),
-    (
-        "scripts/ui/coach.gdc",
-        ["lines_of"],
-        {
-            "scripts/ui/coach.gdc",
-            "scripts/modes/first_battle_lines.gdc",
-            "scripts/modes/first_battle_steps.gdc",
-        },
-    ),
-    (
-        "scripts/ui/report_guide.gdc",
-        ["_wrap"],
-        {"scripts/ui/report_guide.gdc"},
-    ),
-    (
-        "scripts/ui/command_wheel.gdc",
-        ["_two_lines"],
-        {"scripts/ui/command_wheel.gdc"},
-    ),
-)
-
-_CJK_RE = re.compile(r"[\u4e00-\u9fff\u3400-\u4dbf]")
-_NO_START = set("，。、？！；：」』）》】.,?!:;…—–·%％")
-_NO_END = set("「『（《【(")
-_ATOM_RE = re.compile(
-    r"(?:%(?:\d+\$)?[-+0 #]*(?:\d+)?(?:\.\d+)?[sdifuxX%]|\{[A-Za-z0-9_]+\}|[A-Za-z0-9_./+\-']+|\s+|.)"
-)
-
-
-def inject_cjk_wrap_breaks(text: str) -> str:
-    """在合法的 CJK 斷行點插入 U+200B（零寬空白），遵循中文避頭尾禁則並保持英文／佔位符完整。"""
-    if len(text) < 6 or not _CJK_RE.search(text):
-        return text
-    atoms = _ATOM_RE.findall(text)
-    if len(atoms) < 2:
-        return text
-    out: list[str] = [atoms[0]]
-    for tok in atoms[1:]:
-        prev = out[-1]
-        # 行首禁則字、純空白或前一個字為行尾禁則字時，緊黏在同一個斷行單位內不插入 U+200B
-        if tok[0] in _NO_START or tok.isspace() or prev[-1] in _NO_END:
-            out[-1] = prev + tok
-        else:
-            out.append(tok)
-    return "\u200b".join(out)
+TUTORIAL_JSON = "Assets/Audio/tutorial/tutorial.json"
 
 FONT_SOURCES: dict[str, str] = {
     "NotoSansTC[wght].ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf",
@@ -121,86 +66,58 @@ def inspect_pe_imports_and_marker(dll_path: Path) -> tuple[list[str], bool]:
     return dlls, has_marker
 
 
+def _gdc_rel(path: str) -> str:
+    rel = path.replace("\\", "/")
+    return rel[:-3] + ".gdc" if rel.endswith(".gd") else rel
+
+
 def compile_lang_bundle(root: Path, lang: str) -> tuple[dict, list[dict]]:
+    """執行期查表：ui 鍵為 msgid；script 鍵為 "script\\u0004msgid"；一詞多義的 msgctxt "script:<檔>.gd" 鍵為 "<檔>.gdc\\u0004msgid"。
+
+    遊戲常數一條都不換（顯示端翻譯）；sinks 是 .gdc 掛鉤規則，由 patcher.gd 在玩家本機套用。
+    """
     po = polib.pofile(str(root / "data" / f"{lang}.po"))
     ui: dict[str, str] = {}
-    scripts: dict[str, dict[str, str]] = {}
-    json_names: dict[str, dict[str, str]] = {}
     tutorial_clips: dict[str, str] = {}
-
-    # 統計各個自繪換行群組的總條目數與已翻譯數，僅在覆蓋率達標時啟用 U+200B 斷行修補
-    group_totals: dict[str, int] = {g[0]: 0 for g in WRAP_GROUPS}
-    group_done: dict[str, int] = {g[0]: 0 for g in WRAP_GROUPS}
-
-    def _norm_gdc_rel(file_path: str) -> str:
-        rel = file_path.replace("\\", "/")
-        if rel.endswith(".gd"):
-            rel = rel[:-3] + ".gdc"
-        return rel
-
-    for e in po:
-        if e.obsolete:
-            continue
-        ctx = e.msgctxt or "ui"
-        translated = ("fuzzy" not in e.flags) and bool(e.msgstr.strip())
-        if ctx == "script":
-            rels = {_norm_gdc_rel(fp) for fp, _ in e.occurrences}
-            for host_gdc, _, src_set in WRAP_GROUPS:
-                if rels & src_set:
-                    group_totals[host_gdc] += 1
-                    if translated:
-                        group_done[host_gdc] += 1
-
-    active_wrap_funcs: dict[str, list[str]] = {}
-    active_wrap_sources: set[str] = set()
-    for host_gdc, funcs, src_set in WRAP_GROUPS:
-        tot = group_totals[host_gdc]
-        done = group_done[host_gdc]
-        if tot > 0 and done / tot >= 0.8:
-            active_wrap_funcs[host_gdc] = funcs
-            active_wrap_sources.update(src_set)
-
     for e in po:
         if e.obsolete or "fuzzy" in e.flags or not e.msgstr.strip():
             continue
         ctx = e.msgctxt or "ui"
         if ctx == "ui":
             ui[e.msgid] = e.msgstr
-        elif ctx == "script":
-            for file_path, line_or_key in e.occurrences:
-                rel = file_path.replace("\\", "/")
-                if rel == "Assets/Audio/tutorial/tutorial.json":
-                    m_clip = re.search(r"tutorial_clip:([^\s]+)", e.comment or "")
-                    if m_clip:
-                        tutorial_clips[m_clip.group(1)] = e.msgstr
-                    elif line_or_key:
-                        tutorial_clips[line_or_key] = e.msgstr
-                    continue
-                if rel.startswith("Assets/Campaign/book/") and rel.endswith(".json"):
-                    json_names.setdefault(rel, {})[e.msgid] = e.msgstr
-                    continue
-                gdc_rel = _norm_gdc_rel(rel)
-                val = inject_cjk_wrap_breaks(e.msgstr) if gdc_rel in active_wrap_sources else e.msgstr
-                scripts.setdefault(gdc_rel, {})[e.msgid] = val
+            continue
+        if ctx.startswith("script:"):
+            ui[_gdc_rel(ctx[len("script:") :]) + "\u0004" + e.msgid] = e.msgstr
+            continue
+        files = set()
+        for file_path, line_or_key in e.occurrences:
+            rel = file_path.replace("\\", "/")
+            files.add(rel)
+            if rel == TUTORIAL_JSON:
+                m_clip = re.search(r"tutorial_clip:([^\s]+)", e.comment or "")
+                if m_clip:
+                    tutorial_clips[m_clip.group(1)] = e.msgstr
+                elif line_or_key:
+                    tutorial_clips[line_or_key] = e.msgstr
+        if files == {TUTORIAL_JSON}:
+            continue
+        ui["script\u0004" + e.msgid] = e.msgstr
+        # 戰役單位名在卡片、無線電等處以 to_upper() 顯示
+        if any(f.startswith("Assets/Campaign/book/") for f in files) and e.msgid.upper() != e.msgid:
+            ui.setdefault("script\u0004" + e.msgid.upper(), e.msgstr.upper())
+
+    # 遊戲常把字串 to_upper() 再畫：沒有同名大寫條目時，大寫原文也查得到同一則譯文
+    # （Control 先查 ui 再查 script，所以 ui 的別名不蓋過已有的 script 大寫條目）
+    for k, v in list(ui.items()):
+        ctx, sep, mid = k.rpartition("\u0004")
+        up = mid.upper()
+        if up != mid and not (not sep and "script\u0004" + up in ui):
+            ui.setdefault(ctx + sep + up, v)
 
     raw_pats = json.loads((root / "data" / "patterns.json").read_text(encoding="utf-8"))
-    pats: list[dict] = []
-    for item in raw_pats:
-        repl = item.get(f"replace_{lang}", "")
-        if repl:
-            pats.append(
-                {
-                    "regex": item["regex"],
-                    "replace": repl,
-                    "prefix": item.get("prefix", ""),
-                    "contains": item.get("contains", ""),
-                }
-            )
-    bundle: dict = {"lang": lang, "ui": ui, "scripts": scripts}
-    if active_wrap_funcs:
-        bundle["wrap_funcs"] = active_wrap_funcs
-    if json_names:
-        bundle["json_names"] = json_names
+    pats = [p.bundle() for p in runtime_patterns(raw_pats, lang, po)]
+    sinks = json.loads((root / "data" / "sinks.json").read_text(encoding="utf-8"))
+    bundle: dict = {"lang": lang, "ui": ui, "sinks": sinks}
     if tutorial_clips:
         bundle["tutorial_clips"] = tutorial_clips
     return bundle, pats
@@ -290,9 +207,8 @@ def main() -> int:
             encoding="utf-8",
             newline="\n",
         )
-        print(
-            f"[✓] 編譯 {lang}：ui={len(bundle['ui'])} 條，script={sum(len(v) for v in bundle['scripts'].values())} 條，patterns={len(pats)} 條"
-        )
+        n_script = sum(1 for k in bundle["ui"] if "\u0004" in k)
+        print(f"[✓] 編譯 {lang}：ui={len(bundle['ui']) - n_script} 條，script={n_script} 條，patterns={len(pats)} 條")
 
     if fonts:
         fdir = mod_dst / "fonts"

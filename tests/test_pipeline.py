@@ -1,11 +1,12 @@
 """Defilade_zh 全管線自動化測試。
 
 涵蓋：
-1. Godot 4.7.1 真實 .gdc 常數表精準讀寫（含與 gdre_tools 反編譯往返驗證）
-2. extract.py 字串分類（ui / script / logic / StringName 防誤切）
-3. verify.py 品質閘門：每一項違規植入後皆必須 FAIL
-4. translate_batch.py 匯出、三模型歧異比對、回寫 .po
-5. dist/hid.dll PE 依賴（僅 KERNEL32.dll）與版本標記匯出
+1. .gdc token 流修補：合成 token 流、40 檔 gdre 反編譯往返、patcher.gd 與 Python 版逐位元一致
+2. translator.gd 查表鏈、樣板、#w 斷行與漏翻記錄（在 gdre_tools 內建的 Godot 執行）
+3. extract.py 字串分類（ui / script / logic / StringName 防誤切）
+4. build.py 執行期查表編譯；verify.py 品質閘門：每一項違規植入後皆必須 FAIL
+5. translate_batch.py 三模型歧異比對
+6. dist/hid.dll PE 依賴（僅 KERNEL32.dll）與版本標記匯出
 """
 from __future__ import annotations
 
@@ -13,6 +14,7 @@ import ctypes
 import json
 import os
 import shutil
+import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -26,11 +28,38 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build as build_mod  # noqa: E402
 import extract as extract_mod  # noqa: E402
 import gdc_const  # noqa: E402
+import patterns as patterns_mod  # noqa: E402
 import translate_batch  # noqa: E402
 import verify as verify_mod  # noqa: E402
 
-SAMPLE_GDC = Path(os.environ.get("DEFILADE_SAMPLE_GDC", str(ROOT / "temp" / "dump" / "scripts" / "ui" / "hover_plate.gdc")))
+DUMP = ROOT / "temp" / "dump"
 GDRE_EXE = Path(os.environ.get("GDRE_TOOLS", str(ROOT / "tools" / "gdre" / "gdre_tools.exe")))
+SINKS = json.loads((ROOT / "data" / "sinks.json").read_text(encoding="utf-8"))
+
+
+def _gdre_env(tmp_path: Path) -> dict[str, str]:
+    iso = tmp_path / "appdata"
+    iso.mkdir(exist_ok=True)
+    env = os.environ.copy()
+    env["APPDATA"] = str(iso)
+    env["LOCALAPPDATA"] = str(iso)
+    env["USERPROFILE"] = str(tmp_path)
+    return env
+
+
+def _run_gd_script(tmp_path: Path, source: str, extra_env: dict[str, str]) -> None:
+    script = tmp_path / "run.gd"
+    script.write_text(source, encoding="utf-8", newline="\n")
+    env = _gdre_env(tmp_path) | extra_env
+    res = subprocess.run(
+        [str(GDRE_EXE), "--headless", "--script", str(script)], env=env, capture_output=True, text=True, check=False, timeout=600
+    )
+    assert res.returncode == 0, res.stdout + res.stderr
+
+
+def _patch_args(rel: str) -> tuple[list[tuple[str, str, str]], list[str]]:
+    hooks = [tuple(h) for h in SINKS["hooks"].get(rel, [])]
+    return hooks, [h[0] for h in hooks if h[2] == "#w"]
 
 
 def _make_mini_repo(tmp_path: Path, tw_entries: list[polib.POEntry], cn_entries: list[polib.POEntry], patterns: list[dict] | None = None) -> Path:
@@ -46,8 +75,13 @@ def _make_mini_repo(tmp_path: Path, tw_entries: list[polib.POEntry], cn_entries:
             po.append(e)
         extract_mod.save_po_lf(po, tmp_path / "data" / f"{lang}.po")
 
-    pats = patterns if patterns is not None else json.loads((ROOT / "data" / "patterns.json").read_text(encoding="utf-8"))
+    # 預設用正式樣板，但 $t 樣板的測資要查完整 po，迷你 repo 裡沒有那些條目
+    pats = patterns if patterns is not None else [
+        p for p in json.loads((ROOT / "data" / "patterns.json").read_text(encoding="utf-8"))
+        if "$t" not in (p["replace_zh_TW"] + p["replace_zh_CN"]).lower()
+    ]
     (tmp_path / "data" / "patterns.json").write_text(json.dumps(pats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    shutil.copy2(ROOT / "data" / "sinks.json", tmp_path / "data" / "sinks.json")
     return tmp_path
 
 
@@ -68,8 +102,9 @@ func f(v, why: String) -> void:
 
     assert by_msg["SINGLE PLAYER"] == "ui"
     assert by_msg["NEEDS A MEDIC"] == "script"
-    assert audit_by_msg["ENEMY"] == "logic"
-    assert audit_by_msg["PatchNotes"] == "logic"
+    # 顯示端翻譯：比較用的字也收（顯示端才翻，比較仍拿英文），玩家檔裡像顯示字的就收
+    assert by_msg["ENEMY"] == "ui"
+    assert "PatchNotes" not in by_msg and "PatchNotes" not in audit_by_msg
     assert not any("get_meta" in msg for _, _, _, msg in audit)
     assert "fitter" not in by_msg
 
@@ -99,72 +134,409 @@ func build(cmd: String) -> String:
     assert audit_by_msg.get("/help") == "logic"
 
 
-def test_inject_cjk_wrap_breaks_respects_kinsoku_and_placeholders() -> None:
-    src = "按 ESC 開啟「戰術選單」，並輸入 %d 或 {panel}。"
-    out = build_mod.inject_cjk_wrap_breaks(src)
-    parts = out.split("\u200b")
-    assert "".join(parts) == src
-    # 英文與佔位符不可被拆開
-    assert any("ESC" in p for p in parts)
-    assert any("%d" in p for p in parts)
-    assert any("{panel}" in p for p in parts)
-    # 行首禁則標點不可單獨落在某段開頭；行尾左引號不可單獨落在段尾
-    for p in parts:
-        assert not p[0] in "，。、？！；：」』）》】"
-        assert not p.endswith("「")
+_SYM = {
+    gdc_const.TK_FUNC: "func", gdc_const.TK_PAREN_OPEN: "(", gdc_const.TK_PAREN_CLOSE: ")", gdc_const.TK_COMMA: ",",
+    gdc_const.TK_PERIOD: ".", gdc_const.TK_COLON: ":", gdc_const.TK_EQUAL: "=", gdc_const.TK_SEMICOLON: ";",
+}
 
 
-@pytest.mark.skipif(
-    not (ROOT / "temp" / "dump" / "scripts" / "ui" / "ui_guide.gdc").exists()
-    or not (ROOT / "temp" / "dump" / "scripts" / "ui" / "report_guide.gdc").exists(),
-    reason="需要本機傾印的 ui_guide.gdc 與 report_guide.gdc",
-)
-def test_gdc_const_node_path_and_wrap_funcs_roundtrip(tmp_path: Path) -> None:
-    # 1. report_guide.gdc 含 VARIANT_NODE_PATH (22)，驗證能完整解析並只改 _wrap
-    rg_raw = (ROOT / "temp" / "dump" / "scripts" / "ui" / "report_guide.gdc").read_bytes()
-    rg_patched, rg_cnt = gdc_const.patch_gdc_bytes(rg_raw, {}, wrap_funcs=["_wrap"])
-    assert rg_cnt == 2
+def _mk_gdc(ids: list[str], consts: list[str], toks: list[tuple[int, int, int]], line_starts: dict[int, tuple[int, int]]) -> bytes:
+    """組一個未壓縮的 GDSC v101：toks 為 (token 型別, 資料, 行號)，line_starts 為 {token 索引: (行號, 欄位)}。"""
+    body = struct.pack("<IIII", len(ids), len(consts), len(line_starts), len(toks))
+    body += b"".join(gdc_const._encode_identifier(n) for n in ids)
+    body += b"".join(gdc_const._encode_string_variant(c) for c in consts)
+    body += b"".join(struct.pack("<II", k, v[0]) for k, v in sorted(line_starts.items()))
+    body += b"".join(struct.pack("<II", k, v[1]) for k, v in sorted(line_starts.items()))
+    body += b"".join(struct.pack("<II", gdc_const._mk(t, d), ln) for t, d, ln in toks)
+    return b"GDSC" + struct.pack("<II", 101, 0) + body
 
-    # 2. ui_guide.gdc 驗證只改 _wrap，不改 _key_parts / _is_keys
-    ug_raw = (ROOT / "temp" / "dump" / "scripts" / "ui" / "ui_guide.gdc").read_bytes()
-    ug_patched, ug_cnt = gdc_const.patch_gdc_bytes(ug_raw, {}, wrap_funcs=["_wrap"])
-    assert ug_cnt == 2
 
-    if GDRE_EXE.exists():
-        p_rg = tmp_path / "report_guide.gdc"
-        p_ug = tmp_path / "ui_guide.gdc"
-        p_rg.write_bytes(rg_patched)
-        p_ug.write_bytes(ug_patched)
-        out_dir = tmp_path / "out"
-        out_dir.mkdir()
-        iso = tmp_path / "appdata"
-        iso.mkdir()
-        env = os.environ.copy()
-        env["APPDATA"] = str(iso)
-        env["LOCALAPPDATA"] = str(iso)
-        env["USERPROFILE"] = str(tmp_path)
+def _render(g: gdc_const.Gdc) -> list[str]:
+    """依行表把 token 流還原成每行一串，方便比對插入結果。"""
+    starts = {e[0] for e in g.lines}
+    lines: list[list[str]] = []
+    for i, t in enumerate(g.toks):
+        if i in starts or not lines:
+            lines.append([])
+        tt, data = gdc_const._ttype(t), gdc_const._tdata(t)
+        if tt == gdc_const.TK_IDENTIFIER:
+            lines[-1].append(g.ids[data])
+        elif tt == gdc_const.TK_CONSTANT:
+            lines[-1].append(repr(g.consts[data]))
+        else:
+            lines[-1].append(_SYM[tt])
+    return [" ".join(x) for x in lines]
+
+
+def test_gdc_patch_wraps_text_args_and_hooks_function_entry() -> None:
+    T = gdc_const
+    ids = ["f", "s", "c", "draw_string", "a", "b", "x", "get_string_size"]
+    I, C, P = T.TK_IDENTIFIER, T.TK_CONSTANT, T
+    toks = [
+        (P.TK_FUNC, 0, 1), (I, 0, 1), (P.TK_PAREN_OPEN, 0, 1), (I, 1, 1), (P.TK_PAREN_CLOSE, 0, 1), (P.TK_COLON, 0, 1),
+        (I, 2, 2), (P.TK_PERIOD, 0, 2), (I, 3, 2), (P.TK_PAREN_OPEN, 0, 2), (I, 4, 2), (P.TK_COMMA, 0, 2), (I, 5, 2),
+        (P.TK_COMMA, 0, 2), (I, 1, 2), (P.TK_PAREN_CLOSE, 0, 2),
+        # 文字引數是 lambda：不包
+        (I, 2, 3), (P.TK_PERIOD, 0, 3), (I, 3, 3), (P.TK_PAREN_OPEN, 0, 3), (I, 4, 3), (P.TK_COMMA, 0, 3), (I, 5, 3),
+        (P.TK_COMMA, 0, 3), (P.TK_FUNC, 0, 3), (P.TK_PAREN_OPEN, 0, 3), (P.TK_PAREN_CLOSE, 0, 3), (P.TK_COLON, 0, 3),
+        (I, 1, 3), (P.TK_PAREN_CLOSE, 0, 3),
+        (I, 6, 4), (P.TK_PERIOD, 0, 4), (I, 7, 4), (P.TK_PAREN_OPEN, 0, 4), (C, 0, 4), (P.TK_PAREN_CLOSE, 0, 4),
+    ]
+    raw = _mk_gdc(ids, ["hello"], toks, {0: (1, 1), 6: (2, 2), 16: (3, 2), 30: (4, 2)})
+    before = T.parse_gdc(raw)
+
+    out, count = T.patch_gdc_bytes(raw, "scripts/ui/t.gdc", T.SINK_CALLS, [("f", "s", "#w")])
+    g = T.parse_gdc(out)
+    assert count == 3
+    assert _render(g) == [
+        "func f ( s ) :",
+        "s = TranslationServer . translate ( s , 'scripts/ui/t.gdc#w' ) ; "
+        "c . draw_string ( a , b , TranslationServer . translate ( s , 'scripts/ui/t.gdc' ) )",
+        "c . draw_string ( a , b , func ( ) : s )",
+        "x . get_string_size ( TranslationServer . translate ( 'hello' , 'scripts/ui/t.gdc' ) )",
+    ]
+    # 原有常數與識別字原封不動，只在尾端追加；行號與欄位不變
+    assert g.const_bytes.startswith(before.const_bytes) and g.consts[:1] == ["hello"]
+    assert g.id_bytes.startswith(before.id_bytes)
+    assert [e[1] for e in g.lines] == [1, 2, 3, 4] and [e[1] for e in g.cols] == [1, 2, 2, 2]
+
+
+def _wrap_fixture() -> bytes:
+    """func w(s): a = s.split(" ") / b = " ".join(a)，函式後接類別層 SEP = " "。"""
+    T = gdc_const
+    I, C = T.TK_IDENTIFIER, T.TK_CONSTANT
+    ids = ["w", "s", "a", "split", "b", "join", "SEP"]
+    toks = [
+        (T.TK_FUNC, 0, 1), (I, 0, 1), (T.TK_PAREN_OPEN, 0, 1), (I, 1, 1), (T.TK_PAREN_CLOSE, 0, 1), (T.TK_COLON, 0, 1),
+        (I, 2, 2), (T.TK_EQUAL, 0, 2), (I, 1, 2), (T.TK_PERIOD, 0, 2), (I, 3, 2), (T.TK_PAREN_OPEN, 0, 2), (C, 0, 2),
+        (T.TK_PAREN_CLOSE, 0, 2),
+        (I, 4, 3), (T.TK_EQUAL, 0, 3), (C, 0, 3), (T.TK_PERIOD, 0, 3), (I, 5, 3), (T.TK_PAREN_OPEN, 0, 3), (I, 2, 3),
+        (T.TK_PAREN_CLOSE, 0, 3),
+        (I, 6, 4), (T.TK_EQUAL, 0, 4), (C, 0, 4),
+    ]
+    return _mk_gdc(ids, [" "], toks, {0: (1, 1), 6: (2, 2), 14: (3, 2), 22: (4, 1)})
+
+
+def test_gdc_wrap_redirect_stays_inside_function_body() -> None:
+    out, count = gdc_const.patch_gdc_bytes(_wrap_fixture(), "scripts/ui/t.gdc", {}, [("w", "s", "#w")], ["w"])
+    assert count == 3
+    assert _render(gdc_const.parse_gdc(out)) == [
+        "func w ( s ) :",
+        "s = TranslationServer . translate ( s , 'scripts/ui/t.gdc#w' ) ; a = s . split ( " + repr("\u200b") + " )",
+        "b = '' . join ( a )",
+        "SEP = ' '",  # 類別層的 " " 不在函式本體裡，不改
+    ]
+
+
+@pytest.mark.parametrize("param", ["a", "t"])
+def test_gdc_wrap_redirect_skipped_when_hook_does_not_match(param: str) -> None:
+    """遊戲更新改了參數名（掛鉤對不上）：切字不重導向，否則英文會變成整段不換行。"""
+    raw = _wrap_fixture()
+    assert gdc_const.patch_gdc_bytes(raw, "scripts/ui/t.gdc", {}, [("w", param, "#w")], ["w"]) == (raw, 0)
+
+
+@pytest.mark.skipif(not DUMP.exists(), reason="需要本機傾印 temp/dump")
+def test_sinks_files_match_dump_scan() -> None:
+    assert SINKS["files"] == sorted(set(gdc_const.scan_sink_files(DUMP, SINKS["calls"])) | set(SINKS["hooks"]))
+
+
+@pytest.mark.skipif(not DUMP.exists() or not GDRE_EXE.exists(), reason="需要本機傾印 temp/dump 與 gdre_tools")
+def test_gdc_patch_all_sinks_decompile_roundtrip(tmp_path: Path) -> None:
+    """40 檔修補前後各反編譯一次：行數相同；不同的行只能是插入的翻譯呼叫或自繪換行的切字重導向。"""
+    src_dir, dst_dir = tmp_path / "src", tmp_path / "dst"
+    src_dir.mkdir()
+    dst_dir.mkdir()
+    for rel in SINKS["files"]:
+        raw = (DUMP / rel).read_bytes()
+        hooks, wrap = _patch_args(rel)
+        patched, count = gdc_const.patch_gdc_bytes(raw, rel, SINKS["calls"], hooks, wrap)
+        assert count > 0, rel
+        name = rel.replace("/", "__")
+        (src_dir / name).write_bytes(raw)
+        (dst_dir / name).write_bytes(patched)
+    texts: dict[str, dict[str, list[str]]] = {}
+    for d in (src_dir, dst_dir):
+        out_dir = tmp_path / f"out_{d.name}"
         res = subprocess.run(
-            [
-                str(GDRE_EXE),
-                "--headless",
-                "--bytecode=4.7.0",
-                f"--output={out_dir}",
-                f"--decompile={p_rg}",
-                f"--decompile={p_ug}",
-            ],
-            env=env,
-            capture_output=True,
-            text=True,
-            check=False,
+            [str(GDRE_EXE), "--headless", "--bytecode=4.7.0", f"--output={out_dir}", *[f"--decompile={p}" for p in sorted(d.iterdir())]],
+            env=_gdre_env(tmp_path), capture_output=True, text=True, check=False, timeout=900,
         )
         assert res.returncode == 0, res.stderr
-        ug_text = (out_dir / "ui_guide.gd").read_text(encoding="utf-8")
-        assert 'for word in s.split("\u200b", false):' in ug_text
-        assert 'line + "" + word' in ug_text
-        # _key_parts 仍維持原空格分割
-        assert 'for word in v.split(" ", false):' in ug_text
-        rg_text = (out_dir / "report_guide.gd").read_text(encoding="utf-8")
-        assert 'for word in s.split("\u200b", false):' in rg_text
+        texts[d.name] = {p.name: p.read_text(encoding="utf-8").splitlines() for p in out_dir.rglob("*.gd")}
+        assert len(texts[d.name]) == len(SINKS["files"])
+    for name, la in texts["src"].items():
+        lb = texts["dst"][name]
+        assert len(la) == len(lb), name
+        for x, y in zip(la, lb):
+            if x != y:
+                # 只能是插入的翻譯呼叫，或換行函式裡 split(" ") 改 "\u200b"、串接的 " " 改 ""
+                assert "TranslationServer.translate(" in y or y == x.replace('split(" "', 'split("\u200b"').replace('" "', '""'), (name, x, y)
+
+
+@pytest.mark.skipif(not DUMP.exists() or not GDRE_EXE.exists(), reason="需要本機傾印 temp/dump 與 gdre_tools")
+def test_patcher_gd_matches_python_bit_for_bit(tmp_path: Path) -> None:
+    out_dir = tmp_path / "gdout"
+    # 合成案例：掛鉤對得上（只改函式本體）與對不上（整個不改，GDScript 版回傳空陣列）
+    (tmp_path / "wrap.gdc").write_bytes(_wrap_fixture())
+    extra = [{"dst": f"syn_{p}", "hooks": [["w", p, "#w"]]} for p in ("s", "a")]
+    (tmp_path / "extra.json").write_text(json.dumps(extra), encoding="utf-8")
+    _run_gd_script(
+        tmp_path,
+        """extends SceneTree
+func _init():
+	var root := OS.get_environment("DZH_ROOT")
+	var P = load(root + "/mod/defilade_zh/patcher.gd")
+	var sinks: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(root + "/data/sinks.json"))
+	var out_dir := OS.get_environment("DZH_OUT")
+	var d := OS.get_environment("DZH_DIR")
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	for rel in sinks.files:
+		var hooks: Array = sinks.hooks.get(rel, [])
+		var wf: Array = []
+		for h in hooks:
+			if h[2] == "#w":
+				wf.append(h[0])
+		var res: PackedByteArray = P.patch_gdc_bytes(FileAccess.get_file_as_bytes(root + "/temp/dump/" + rel), rel, sinks.calls, hooks, wf)
+		var f := FileAccess.open(out_dir + "/" + rel.replace("/", "__"), FileAccess.WRITE)
+		f.store_buffer(res.slice(12).decompress(res.decode_u32(8), FileAccess.COMPRESSION_ZSTD))
+		f.close()
+	for c in JSON.parse_string(FileAccess.get_file_as_string(d + "/extra.json")):
+		var r2: PackedByteArray = P.patch_gdc_bytes(FileAccess.get_file_as_bytes(d + "/wrap.gdc"), "scripts/ui/t.gdc", {}, c.hooks, ["w"])
+		var f2 := FileAccess.open(out_dir + "/" + c.dst, FileAccess.WRITE)
+		f2.store_buffer(r2 if r2.is_empty() else r2.slice(12).decompress(r2.decode_u32(8), FileAccess.COMPRESSION_ZSTD))
+		f2.close()
+	quit()
+""",
+        {"DZH_ROOT": ROOT.as_posix(), "DZH_OUT": out_dir.as_posix(), "DZH_DIR": tmp_path.as_posix()},
+    )
+    for rel in SINKS["files"]:
+        hooks, wrap = _patch_args(rel)
+        patched, _ = gdc_const.patch_gdc_bytes((DUMP / rel).read_bytes(), rel, SINKS["calls"], hooks, wrap)
+        assert (out_dir / rel.replace("/", "__")).read_bytes() == gdc_const._decompress_gdc(patched)[1], rel
+    patched, _ = gdc_const.patch_gdc_bytes(_wrap_fixture(), "scripts/ui/t.gdc", {}, [("w", "s", "#w")], ["w"])
+    assert (out_dir / "syn_s").read_bytes() == gdc_const._decompress_gdc(patched)[1]
+    assert (out_dir / "syn_a").read_bytes() == b""
+
+
+# 三種退路（$TN 必譯組、多行逐行查、長段落切句查）：translator.gd 與 patterns.PatternSet.resolve 要給同樣結果
+FALLBACK_EXACT = {
+    "TANK": "戰車",
+    "OVER": "越過",
+    "NEEDS A MEDIC": "需要醫護兵",
+    "[color=#666]LINE TWO[/color]\n": "[color=#666]第二行[/color]\n",
+    "Alpha one. Beta two. ": "甲一。乙二。",
+    "Gamma three.": "丙三。",
+}
+FALLBACK_PATS = [
+    {"regex": "^(\\d+) TYRES? BLOWN$", "replace": "爆胎 $1 個", "key": "BLOWN"},
+    {"regex": "^([^,a-z]+), ([^a-z]+)$", "replace": "$T1，$T2", "contains": ", "},
+    {"regex": "^(.*?)(.*?)Delta four\\.$", "replace": "$t1$t2丁四。", "key": "Delta"},
+]
+FALLBACK_CASES = {
+    "TANK, OVER": "戰車，越過",  # $TN 每段都要有譯文
+    "TANK, NOPE": "",  # 有一段翻不到就整條不套
+    # 逐行查：帶結尾換行的原字串也查得到，翻不到的行保留原文、空行不動
+    "[b]HEAD[/b]\n3 TYRES BLOWN\n[color=#666]LINE TWO[/color]\n\nNEEDS A MEDIC": "[b]HEAD[/b]\n爆胎 3 個\n[color=#666]第二行[/color]\n\n需要醫護兵",
+    "Alpha one. Beta two. Gamma three.": "甲一。乙二。丙三。",  # 切句：段落取最長的有譯文片段
+    "Alpha one. Beta two. Gamma three. Delta four.": "甲一。乙二。丙三。 丁四。",  # %s%s 的 $t 組也切句；段尾空白補回
+    "Alpha one. Nope two.": "",  # 有一段翻不到就整段不翻
+}
+
+
+def test_python_resolve_mirrors_translator_fallbacks() -> None:
+    ps = patterns_mod.PatternSet([patterns_mod.Pattern(**p) for p in FALLBACK_PATS])
+    assert {s: ps.resolve(s, FALLBACK_EXACT) for s in FALLBACK_CASES} == FALLBACK_CASES
+
+
+@pytest.mark.skipif(not GDRE_EXE.exists(), reason="需要 gdre_tools（內建 Godot）執行 translator.gd")
+def test_translator_lookup_chain_patterns_wrap_and_misses(tmp_path: Path) -> None:
+    bundle = {
+        "ui": {
+            "OPTIONS": "選項",
+            "script\u0004NEEDS A MEDIC": "需要醫護兵",
+            "script\u0004OVER": "越過",
+            "script\u0004TANK": "戰車",
+            "scripts/ui/a.gdc\u0004OVER": "結束",
+            "script\u0004LONG": "按 ESC 開啟「戰術選單」，並輸入代碼。",
+            "script\u0004CLOCK": "剩下1,000人（約12:30）。",
+            **{"script\u0004" + k: v for k, v in FALLBACK_EXACT.items()},
+        }
+    }
+    pats = [
+        {"regex": "^(\\d+) TYRES? BLOWN$", "replace": "爆胎 $1 個", "key": "BLOWN"},
+        {"regex": "^(.+) joined$", "replace": "$t1 加入了", "key": "joined"},
+        {"regex": "^([^,a-z]+), ([^a-z]+)$", "replace": "$T1，$T2", "contains": ", "},
+        {"regex": "^(.+) (\\d+)$", "replace": "$t1 $2"},
+        FALLBACK_PATS[-1],
+    ]
+    (tmp_path / "m.json").write_text(json.dumps(bundle, ensure_ascii=False), encoding="utf-8")
+    (tmp_path / "p.json").write_text(json.dumps(pats, ensure_ascii=False), encoding="utf-8")
+    cases = [
+        ["OPTIONS", ""], ["NEEDS A MEDIC", ""], ["OPTIONS", "scripts/ui/b.gdc"], ["OVER", "scripts/ui/a.gdc"],
+        ["OVER", "scripts/ui/b.gdc"], ["3 TYRES BLOWN", "scripts/ui/b.gdc"], ["TANK 12", ""], ["NOPE 12", ""],
+        ["UNKNOWN WORDS", "scripts/ui/b.gdc"], ["HELLO WORLD", "scripts/ui/a.gdc#w"], ["LONG", "scripts/ui/a.gdc#w"],
+        ["已是中文", "scripts/ui/b.gdc"], ["王小明 joined", "scripts/ui/b.gdc"], ["CLOCK", "scripts/ui/a.gdc#w"],
+        *[[s, "scripts/ui/b.gdc"] for s in FALLBACK_CASES],
+    ]
+    (tmp_path / "cases.json").write_text(json.dumps(cases, ensure_ascii=False), encoding="utf-8")
+    _run_gd_script(
+        tmp_path,
+        """extends SceneTree
+func _init():
+	var d := OS.get_environment("DZH_DIR")
+	var tr = load(OS.get_environment("DZH_ROOT") + "/mod/defilade_zh/translator.gd").new()
+	tr.log_missing = true
+	tr.load_bundle(d + "/m.json", d + "/p.json")
+	var out := []
+	for c in JSON.parse_string(FileAccess.get_file_as_string(d + "/cases.json")):
+		out.append(String(tr._get_message(StringName(c[0]), StringName(c[1]))))
+	var f := FileAccess.open(d + "/out.json", FileAccess.WRITE)
+	f.store_string(JSON.stringify(out))
+	f.close()
+	tr.flush_misses(d + "/misses.tsv")
+	quit()
+""",
+        {"DZH_ROOT": ROOT.as_posix(), "DZH_DIR": tmp_path.as_posix()},
+    )
+    got = dict(zip([f"{s}|{c}" for s, c in cases], json.loads((tmp_path / "out.json").read_text(encoding="utf-8"))))
+    assert got["OPTIONS|"] == "選項"
+    assert got["NEEDS A MEDIC|"] == "需要醫護兵"  # Control 自動翻譯也查得到 script 條目
+    assert got["OPTIONS|scripts/ui/b.gdc"] == "選項"  # 自繪文字查不到 script 時退到 ui
+    assert got["OVER|scripts/ui/a.gdc"] == "結束"  # 逐檔譯文優先
+    assert got["OVER|scripts/ui/b.gdc"] == "越過"
+    assert got["3 TYRES BLOWN|scripts/ui/b.gdc"] == "爆胎 3 個"
+    assert got["TANK 12|"] == "戰車 12"  # $t1 再翻一次
+    assert got["NOPE 12|"] == "NOPE 12"  # $t1 翻不到就用原文
+    assert got["UNKNOWN WORDS|scripts/ui/b.gdc"] == ""  # 沒有譯文：交回 TranslationServer 顯示原文
+    assert got["HELLO WORLD|scripts/ui/a.gdc#w"] == "HELLO \u200bWORLD"  # 沒有譯文也要在空白後可斷行
+    parts = got["LONG|scripts/ui/a.gdc#w"].split("\u200b")
+    assert "".join(parts) == bundle["ui"]["script\u0004LONG"]
+    assert "ESC " in parts and all(p[0] not in "，。、？！；：」』）》】" and not p.endswith("「") for p in parts)
+    assert got["王小明 joined|scripts/ui/b.gdc"] == "王小明 加入了"  # 中文玩家名＋英文模板照樣套
+    assert got["CLOCK|scripts/ui/a.gdc#w"].split("\u200b") == ["剩", "下", "1,000", "人", "（約", "12:30）。"]
+    for src, want in FALLBACK_CASES.items():
+        assert got[src + "|scripts/ui/b.gdc"] == want, src
+    misses = (tmp_path / "misses.tsv").read_text(encoding="utf-8").splitlines()
+    assert misses[0] == "count\tctx\ttext"
+    assert "1\tscripts/ui/b.gdc\tUNKNOWN WORDS" in misses
+    assert "1\tscripts/ui/b.gdc\t[b]HEAD[/b]" in misses  # 只記沒翻到的那一行
+    assert not any("已是中文" in m or "OVER" in m or "TYRES" in m for m in misses)
+
+
+@pytest.mark.skipif(not GDRE_EXE.exists(), reason="需要 gdre_tools（內建 Godot）執行 patcher.gd")
+def test_patcher_captions_split_clauses_keep_timing_and_rebuild_chunks(tmp_path: Path) -> None:
+    src = [{"w": "Get", "t": 1.0, "d": 0.5}, {"w": "down.", "t": 1.5, "d": 0.5}]
+    inp = {
+        "src": src,
+        "lines": {"A": "Get down.", "B": "Untranslated.", "C": "Recorded."},
+        "base": {"lines": {"C": {"file": "c.ogg", "duration": 3.0, "words": [{"w": "Recorded.", "t": 0.2, "d": 1.0}]}}},
+        "ui": {"script\u0004Get down.": "趴下！", "scripts/modes/first_battle_lines.gdc\u0004Recorded.": "錄好了。"},
+        "tut": json.dumps({"clips": [{"file": "t.ogg", "words": src, "chunks": [[0], [1]], "cues": [{"t": 1.2, "target": "none"}]}]}),
+    }
+    (tmp_path / "in.json").write_text(json.dumps(inp, ensure_ascii=False), encoding="utf-8")
+    _run_gd_script(
+        tmp_path,
+        """extends SceneTree
+func _init():
+	var d := OS.get_environment("DZH_DIR")
+	var P = load(OS.get_environment("DZH_ROOT") + "/mod/defilade_zh/patcher.gd")
+	var inp: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(d + "/in.json"))
+	var ph := func(s: String) -> Dictionary: return {"words": [{"w": s, "t": 0.12, "d": 0.5}], "duration": 2.0}
+	var out := {
+		"cap": P.cjk_caption("看夠了。那棟房子後面有敵方步兵，正往這邊來。讓你的兵進壕溝。", inp.src),
+		"coach": JSON.parse_string(P.coach_lines_json(inp.lines, inp.base, inp.ui, ph, 0.55)),
+		"tut": JSON.parse_string(P._patch_tutorial_json(inp.tut, {"t.ogg": "趴下。快！"})),
+	}
+	var f := FileAccess.open(d + "/out.json", FileAccess.WRITE)
+	f.store_string(JSON.stringify(out))
+	f.close()
+	quit()
+""",
+        {"DZH_ROOT": ROOT.as_posix(), "DZH_DIR": tmp_path.as_posix()},
+    )
+    out = json.loads((tmp_path / "out.json").read_text(encoding="utf-8"))
+    cap = out["cap"]
+    # 只在標點後斷（排版會在字之間加空白）；計時攤在英文的 1.0～2.0 秒；同一句滿 10 字就分段
+    assert [w["w"] for w in cap["words"]] == ["看夠了。", "那棟房子後面有敵方步兵，", "正往這邊來。", "讓你的兵進壕溝。"]
+    assert cap["words"][0]["t"] == 1.0 and cap["words"][-1]["t"] + cap["words"][-1]["d"] == pytest.approx(2.0, abs=0.02)
+    assert cap["chunks"] == [[0, 1, 2], [3]]
+    lines = out["coach"]["lines"]
+    assert set(lines) == {"A", "C"}  # 沒有譯文的台詞不放，遊戲照舊用英文
+    assert lines["A"] == {"duration": pytest.approx(1.45), "words": [{"w": "趴下！", "t": 0.12, "d": 0.5}]}
+    assert lines["C"]["file"] == "c.ogg" and lines["C"]["duration"] == 3.0  # 有錄音的沿用錄音計時
+    assert lines["C"]["words"] == [{"w": "錄好了。", "t": 0.2, "d": 1.0}]
+    clip = out["tut"]["clips"][0]
+    assert [w["w"] for w in clip["words"]] == ["趴下。", "快！"] and clip["chunks"] == [[0, 1]]
+    assert clip["cues"] == [{"t": 1.2, "target": "none"}]
+
+
+def test_compile_bundle_has_no_constant_replacements(tmp_path: Path) -> None:
+    occ = [("scripts/ui/hover_plate.gd", "10")]
+    book = [("Assets/Campaign/book/units.json", "rifles")]
+    tut = [("Assets/Audio/tutorial/tutorial.json", "")]
+    tw = [
+        polib.POEntry(msgctxt="ui", msgid="OPTIONS", msgstr="選項", occurrences=occ),
+        polib.POEntry(msgctxt="script", msgid="OVER", msgstr="越過", occurrences=occ),
+        polib.POEntry(msgctxt="script:scripts/ui/hover_plate.gd", msgid="OVER", msgstr="結束", occurrences=occ),
+        polib.POEntry(msgctxt="script", msgid="Rifle squad", msgstr="步槍班", occurrences=book),
+        polib.POEntry(msgctxt="script", msgid="Get down.", msgstr="趴下。", comment="tutorial_clip:t01.ogg", occurrences=tut),
+    ]
+    repo = _make_mini_repo(tmp_path, tw, [])
+    bundle, _ = build_mod.compile_lang_bundle(repo, "zh_TW")
+    assert set(bundle) == {"lang", "ui", "sinks", "tutorial_clips"}
+    assert bundle["ui"] == {
+        "OPTIONS": "選項",
+        "script\u0004OVER": "越過",
+        "scripts/ui/hover_plate.gdc\u0004OVER": "結束",
+        "script\u0004Rifle squad": "步槍班",
+        "script\u0004RIFLE SQUAD": "步槍班",
+    }
+    assert bundle["tutorial_clips"] == {"t01.ogg": "趴下。"}
+    assert bundle["sinks"] == SINKS
+
+
+def test_auto_patterns_cover_plural_slots_numbers_and_skip_loose_templates() -> None:
+    po = polib.POFile()
+    for msgid, msgstr in [
+        ("%d TYRE%s BLOWN", "%d 條輪胎%s 爆胎"),
+        ("A MINUTE, %d LORR%s", "每分鐘 %d 輛卡車%s"),
+        ("{NAME}, GO {SIDE}! {ROUTE}!", "{NAME}，往{SIDE}走！{ROUTE}！"),
+        ("%.1f M", "%.1f 公尺"),
+        ("%d M", "%d 公尺"),
+        ("[color=%s]%s DOWN[/color]", "[color=%s]%s 倒地[/color]"),
+        ("%s.", "%s。"),
+        ("%d IN   %d MAGS   %d NADES%s", "%d 發   %d 個彈匣   %d 枚手榴彈%s"),
+        ("%s joined", "%s 加入了"),
+        ("STATUS: %s", "狀態：%s"),
+        ("%s has lost its last base", "%s 已失去最後一座基地"),
+        ("%s JOINED THE SQUAD", "%s 歸隊"),
+        ("%s joined the squad", "%s 加入小隊"),
+    ]:
+        po.append(polib.POEntry(msgctxt="script", msgid=msgid, msgstr=msgstr))
+    pats = patterns_mod.auto_patterns(po)
+    ps = patterns_mod.PatternSet(pats)
+    lookup = {"LEFT": "左", "JONES": "瓊斯", "  SMOKE": "  煙霧彈", "RED": "紅方"}
+
+    def run(s: str) -> str | None:
+        i = ps.first_hit(s)
+        return None if i is None else patterns_mod.expand(pats[i].replace, pats[i].compiled.search(s), lookup)
+
+    assert run("3 TYRES BLOWN") == "3 條輪胎爆胎"  # 複數字尾不進譯文，夾在中文之間的空白一併拿掉
+    assert run("1 TYRE BLOWN") == "1 條輪胎爆胎"
+    assert run("A MINUTE, 2 LORRIES") == "每分鐘 2 輛卡車"
+    assert run("SMITH, GO LEFT! THE DITCH!") == "SMITH，往左走！THE DITCH！"  # {SLOT} 依名稱對應並再翻一次
+    assert run("1.5 M") == "1.5 公尺" and run("12 M") == "12 公尺"  # 有小數的先試，整數不被搶
+    assert run("[color=#c33]JONES DOWN[/color]") == "[color=#c33]瓊斯 倒地[/color]"  # BBCode 屬性值不翻
+    assert run("ANYTHING.") is None  # 「%s.」會吃掉任何句子，不產生樣板
+    # 字母緊接的 %s 也可能是以空白開頭的附註，不只是複數字尾
+    assert run("30 IN   4 MAGS   2 NADES") == "30 發   4 個彈匣   2 枚手榴彈"
+    assert run("30 IN   4 MAGS   2 NADES  SMOKE") == "30 發   4 個彈匣   2 枚手榴彈  煙霧彈"
+    assert run("王小明 joined") == "王小明 加入了"  # 中文玩家名＋英文模板照樣套
+    assert run("STATUS: ") == "狀態："  # 文字槽可以是空的
+    assert run("已經是中文") is None
+    # 遊戲把整句 to_upper() 再畫：大寫字面的變體也套得到，但排在原本就是大寫的條目之後
+    assert run("RED HAS LOST ITS LAST BASE") == "紅方 已失去最後一座基地"
+    assert run("RED JOINED THE SQUAD") == "紅方 歸隊"
 
 
 def test_verify_passes_clean_bilingual_entries(tmp_path: Path) -> None:
@@ -190,7 +562,8 @@ def test_verify_passes_clean_bilingual_entries(tmp_path: Path) -> None:
         ("反戰車飛彈就緒", "反戰車飛彈就绪", "script", "ATGM READY", "兩岸用語/zh_CN"),
         ("需要醫護兵", "需要医疗兵 %d", "script", "NEEDS A MEDIC", "佔位符/zh_CN"),
         ("[粗體]測試[/b]", "[b]测试[/b]", "ui", "[b]Test[/b]", "BBCode/zh_TW"),
-        ("單人遊戲", "单人游戏", "script", "SINGLE PLAYER", "鍵值保護"),
+        ("結束", "结束", "script:scripts/ui/other.gd", "OVER", "逐檔條目"),
+        ("結束", "结束", "ui:scripts/ui/hover_plate.gd", "OVER", "msgctxt/zh_TW"),
         ("需要醫生", "需要医疗兵", "script", "NEEDS A MEDIC", "術語一致/zh_TW"),
     ],
 )
@@ -235,46 +608,14 @@ def test_translate_batch_diff_detects_consensus_and_divergence(tmp_path: Path) -
     assert lines[2].startswith("DIFF\tscript\tUNDER FIRE")
 
 
-@pytest.mark.skipif(not SAMPLE_GDC.exists(), reason="需要本機實測樣本 hover_plate.gdc")
-def test_gdc_const_patch_and_decompile_roundtrip(tmp_path: Path) -> None:
-    raw = SAMPLE_GDC.read_bytes()
-    consts = gdc_const.extract_string_constants(raw)
-    assert "NEEDS A MEDIC" in consts
-    assert "OUT OF AMMUNITION" in consts
-
-    patched, count = gdc_const.patch_gdc_bytes(
-        raw,
-        {"NEEDS A MEDIC": "需要醫護兵", "OUT OF AMMUNITION": "彈藥耗盡"},
-    )
-    assert count == 2
-    new_consts = gdc_const.extract_string_constants(patched)
-    assert "需要醫護兵" in new_consts
-    assert "彈藥耗盡" in new_consts
-    assert "NEEDS A MEDIC" not in new_consts
-
-    if GDRE_EXE.exists():
-        p_gdc = tmp_path / "hover_plate.gdc"
-        p_gdc.write_bytes(patched)
-        out_dir = tmp_path / "out"
-        out_dir.mkdir()
-        iso = tmp_path / "appdata"
-        iso.mkdir()
-        env = os.environ.copy()
-        env["APPDATA"] = str(iso)
-        env["LOCALAPPDATA"] = str(iso)
-        env["USERPROFILE"] = str(tmp_path)
-        res = subprocess.run(
-            [str(GDRE_EXE), "--headless", "--bytecode=4.7.0", f"--output={out_dir}", f"--decompile={p_gdc}"],
-            env=env,
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        assert res.returncode == 0, res.stderr
-        decompiled = (out_dir / "hover_plate.gd").read_text(encoding="utf-8")
-        assert '"需要醫護兵"' in decompiled
-        assert '"彈藥耗盡"' in decompiled
-        assert '&"fitter"' in decompiled  # STRING_NAME 未受破壞
+@pytest.mark.parametrize(("rel", "ok"), [("scripts/weapons/scope_view.gd", True), ("scripts/ui/scope_view.gd", False)])
+def test_verify_per_file_script_ctx_must_name_a_sink_file(tmp_path: Path, rel: str, ok: bool) -> None:
+    occ = [("scripts/ui/hover_plate.gd", "10"), (rel, "20")]
+    tw = [polib.POEntry(msgctxt=f"script:{rel}", msgid="OVER", msgstr="偏上", occurrences=occ)]
+    cn = [polib.POEntry(msgctxt=f"script:{rel}", msgid="OVER", msgstr="偏上", occurrences=occ)]
+    fails, _ = verify_mod.run_verify(_make_mini_repo(tmp_path, tw, cn))
+    assert (fails == []) is ok
+    assert ok or all("逐檔條目" in f for f in fails)
 
 
 @pytest.mark.skipif(not (ROOT / "dist" / "hid.dll").exists(), reason="需先編譯 dist/hid.dll")

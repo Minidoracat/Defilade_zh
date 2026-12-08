@@ -1,14 +1,16 @@
-"""反編譯本機傾印的 .gdc、精準分類抽取玩家可見文字，並更新 data/defilade.pot 與繁簡 .po。
+"""反編譯本機傾印的 .gdc、分類抽取玩家可見文字，並更新 data/defilade.pot 與繁簡 .po。
 
-核心安全原則（由全量 1,514 檔反編譯實證確立）：
-1. 任何在該腳本中用於比較、字典鍵、.contains/.begins_with/.has、節點/屬性/meta 查詢、
-   或落在已知跨檔比對鍵（DEMO_FRONT / WorldWords.refusal / Faction.NAME 等）的字串，
-   一律歸類為 logic（絕不替換 .gdc 常數）。
-2. 會進入標準 Godot Control（MenuStyle/Button/Label/RichTextLabel/OptionButton/tooltip）
-   的字串一律歸類為 ui，走 TranslationServer 保留 node.text 原文。
-   （MenuStyle.heading / MenuStyle.section 會在執行期呼叫 .to_upper()，因此同步輸出大寫鍵。）
-3. 僅不經 TranslationServer 的自繪文字（Dossier.words / WorldWords / GLASS / draw_string
-   及其專用資料腳本、Campaign/book 名稱、tutorial.json 旁白）才歸類為 script（走本機疊加包）。
+顯示端翻譯：遊戲常數一條都不換，所有譯文都在顯示端查表（TranslationServer），所以這裡只決定
+「要不要翻」與「條目分類」，不再負責保護遊戲邏輯：
+1. 會進入 Godot Control（MenuStyle/Button/Label/RichTextLabel/OptionButton/tooltip）的字串歸 ui。
+   （MenuStyle.heading / MenuStyle.section 與 credits 的 _section 會在執行期呼叫 .to_upper()，因此同步輸出大寫鍵；
+    名單本身不翻，只收 credits_roll.gd WORKS 的區段標題。）
+2. 自繪文字（Dossier / WorldWords / GLASS / draw_string 與其資料腳本、Campaign/book 名稱、
+   tutorial.json 旁白、radio lines.json 無線電字幕）歸 script；patcher 在繪製呼叫包
+   TranslationServer.translate 時查得到。
+3. 只用在比較、字典鍵、查表的值，長得像顯示字（全大寫詞組或一般句子）也收，因為組句後會被畫出；
+   技術字串（路徑、事件代號、格式鍵等）不收。
+4. 一詞多義在 SPLIT_CTX 指定「畫這個字的檔」，另出 msgctxt "script:<檔>" 條目。
 """
 from __future__ import annotations
 
@@ -24,6 +26,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import polib
+
+from gdc_const import scan_sink_files
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -44,16 +48,14 @@ EXCLUDED_FILES: set[str] = {
     "scripts/ui/unit_marks.gd",
     "scripts/ui/rts_radar.gd",
     "scripts/ui/bubble_glass.gd",
-    "scripts/ui/squad_deck.gd",
     "scripts/ui/site_menu.gd",
     "scripts/ui/post_marks.gd",
-    "scripts/ui/team_roster.gd",
     "scripts/ui/rts_panel.gd",
     "scripts/ui/skirmish_note.gd",
     "scripts/ui/sandbox_note.gd",
-    "scripts/ui/campaign_note.gd",
     "scripts/ui/general_plan_view.gd",
     "scripts/ui/sim_lab_page.gd",
+    # squad_deck／team_roster／campaign_note 原本也排除；只在顯示端翻譯，比較不受翻譯影響，改為照常抽取
 }
 
 # scripts/ui/ 以外，明確包含玩家可見文字（自繪或資料表）的腳本與其預設層級
@@ -84,6 +86,7 @@ NON_UI_PLAYER_FILES: dict[str, str] = {
     "scripts/modes/tactical_pause.gd": "script",
     "scripts/modes/campaign_end.gd": "script",
     "scripts/modes/campaign_news.gd": "script",
+    "scripts/modes/rts_conquest.gd": "script",  # news.emit 的旗點戰報，經 dossier 畫出
     "scripts/modes/city_assault.gd": "ui",
     "scripts/modes/defend.gd": "ui",
     "scripts/modes/defend_setup.gd": "ui",
@@ -108,6 +111,16 @@ NON_UI_PLAYER_FILES: dict[str, str] = {
     "scripts/core/game.gd": "ui",
     "scripts/core/steam_gate.gd": "ui",
     "scripts/fx/hq_voice.gd": "script",
+    # 跨檔資料來源：名稱表被其他檔組句後畫出（在顯示端翻）
+    "scripts/ai/squad.gd": "script",
+    "scripts/vehicles/vehicle.gd": "script",
+    "scripts/units/soldier_class.gd": "script",
+    "scripts/logistics/outpost_garrison.gd": "script",
+    "scripts/modes/first_battle.gd": "script",
+    "scripts/core/load_slices.gd": "ui",
+    "scripts/ai/field_order.gd": "script",
+    # rts_brain／rts_force／rts_economy／rts_commander 不收：只流進 SkirmishLab 的將領思路面板
+    # （試玩版已裁掉，skirmish_lab.gd 為 [demo-cut]），內容是 AI 診斷格式（sup=%.0f%s bases=%d…）
 }
 
 # 明確為純 Control 顯示的 scripts/ui/ 檔案（其內全部顯示字串一律走 TranslationServer ui 層）
@@ -183,32 +196,36 @@ ONLY_CONST_BLOCKS: dict[str, set[str]] = {
     "scripts/modes/sandbox_goals.gd": {"WORD"},
     "scripts/modes/sandbox_lobby.gd": {"WORD"},
     "scripts/modes/skirmish_lab.gd": {"WORD"},
+    "scripts/ai/squad.gd": {"BREACH_NAME"},
+    "scripts/vehicles/vehicle.gd": {"KIND_NAME_BASE"},
+    "scripts/units/soldier_class.gd": {"NAME"},
+    "scripts/logistics/outpost_garrison.gd": {"ROLE_NAME"},
+    "scripts/modes/first_battle.gd": {"NOTICE_WORDS"},
+    "scripts/core/load_slices.gd": {"FIRST_LINE"},
+    "scripts/ai/field_order.gd": {"GOAL_NAME"},
 }
 
-# 跨檔案禁止進 script 常數層替換的已知邏輯比對鍵
-CROSS_FILE_FORBIDDEN_SCRIPT: set[str] = {
-    "SINGLE PLAYER",
-    "MULTIPLAYER",
-    "DEFILADE CLIPS",
-    "REPLAYS",
-    "OPTIONS",
-    "CREDITS",
-    "QUIT",
-    "TUTORIAL",
-    "SKIRMISH RTS",
-    "FRONTLINES",
-    "SANDBOX",
-    "PERFORMANCE",
-    "BACK",
-    "HOST",
-    "JOIN",
-    "BLUE",
-    "RED",
-    "GREEN",
-    "AMBER",
-    "BLUFOR",
-    "OPFOR",
-    "REBELS",
+# 只有這些檔保留單一小寫英文字（組句用的名詞，例如「我有 24 men」的 men）
+KEEP_LOWER_WORD_FILES: set[str] = {"scripts/logistics/general_mind.gd"}
+
+# 不管在哪個檔、也不受 ONLY_CONST_BLOCKS 限制，一定會顯示的呼叫引數（呼叫可能跨好幾行）
+FORCED_CALLS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\b_show_loading\s*\("), "ui"),  # 載入卡片的 Label
+    (re.compile(r'\.call\(\s*"plate"|\bplate\(\s*"'), "script"),  # 教學提示牌 lesson_plate
+    (re.compile(r"\bSupplyDropMark\.say\s*\("), "script"),  # 空投提示
+]
+# 這些函式裡的字串會被畫出：town_word() 回傳給「%s UNHELD」組句；教學 _world()/world() 產生地圖標記的字
+DISPLAY_FUNCS: dict[str, set[str]] = {
+    "scripts/logistics/supply_net.gd": {"town_word"},
+    "scripts/modes/first_battle.gd": {"_world"},
+    "scripts/modes/first_battle_acts.gd": {"world"},
+    "scripts/core/game.gd": {"rts_defeat_reason"},  # 勝負橫幅第二行（to_upper() 後畫出）
+}
+FUNC_DECL_RE = re.compile(r"^(?:static\s+)?func\s+([A-Za-z0-9_]+)")
+
+# 一詞多義：在這些檔畫出時另用 msgctxt "script:<檔>" 的譯文（執行期查「畫這個字的檔」）
+SPLIT_CTX: dict[str, set[str]] = {
+    "OVER": {"scripts/weapons/scope_view.gd"},  # 彈道偏上；其他檔是「已結束」
 }
 
 # ── 語句與字串內容過濾規則 ────────────────────────────────────────────────────
@@ -216,14 +233,17 @@ CROSS_FILE_FORBIDDEN_SCRIPT: set[str] = {
 # 整行屬於日誌、斷言、除錯、著色器、正規表示式或引擎設定的語句（直接跳過）
 NON_DISPLAY_LINE_RE = re.compile(
     r"^\s*(?:print|print_rich|print_debug|printerr|push_error|push_warning|assert|_log|log_)\s*\("
+    r"|\b(?:_no|_call_off)\s*\("  # assault_play 的診斷理由：顯示的是 WAIT_WORDS 表裡的值
     r"|^\s*(?:PlayLog|SentryReport|ReportBudget)\."
     r"|RegEx\.create_from_string\s*\("
     r"|shader_type\s+"
     r"|^\s*preload\s*\("
     r"|^\s*(?:const|var)\s+[A-Za-z0-9_]+\s*:\s*=\s*preload\s*\("
+    r"|ScreenFit\.allow_over\s*\("
+    r"|\bfont_names\s*=|\.name\s*=\s*\""
 )
 
-# 邏輯／鍵值／技術用途偵測（在抹去字串字面值後的程式碼行上比對，禁止改 .gdc 常數）
+# 邏輯／鍵值／技術用途偵測（在抹去字串字面值後的程式碼行上比對；只用在這類行的值要長得像顯示字才收）
 LOGIC_LINE_RE = re.compile(
     r"(?:==|!=|\bin\b|\bmatch\b|\bpreload\s*\(|\bload\s*\("
     r"|\.(?:contains|begins_with|ends_with|find|rfind|has|get|has_meta|get_meta|set_meta"
@@ -262,10 +282,12 @@ EXPLICIT_DRAWN_RE = re.compile(
     r"|\bdraw_string\s*\(|\bdraw_multiline_string\s*\()"
 )
 
-# 會呼叫 .to_upper() 的 MenuStyle / 標題輔助函式
-MENU_UPPER_RE = re.compile(r"(?:MenuStyle\.(?:heading|section)|_section)\s*\(\s*\"((?:\\.|[^\"\\])*)\"")
+# 會呼叫 .to_upper() 的 MenuStyle / 標題輔助函式（credits_page 的 _section(box, "…") 第一個引數是容器）
+MENU_UPPER_RE = re.compile(r"(?:MenuStyle\.(?:heading|section)|_section)\s*\(\s*(?:[A-Za-z_]\w*\s*,\s*)?\"((?:\\.|[^\"\\])*)\"")
+CREDIT_HEAD_RE = re.compile(r"\"head\"\s*:\s*\"((?:\\.|[^\"\\])*)\"")
+CREDIT_ROLE_RE = re.compile(r"\[\s*\"(?:\\.|[^\"\\])*\"\s*,\s*\"((?:\\.|[^\"\\])*)\"\s*\]")
 
-# 自繪文字（不經過 Godot TranslationServer，必須走 .gdc 常數疊加）
+# 自繪文字（不經過 Control 自動翻譯；patcher 在繪製呼叫包 TranslationServer.translate）
 DRAWN_TEXT_RE = re.compile(
     r"(?:\b_row\s*\(|Dossier\.words\s*\(|Dossier\.width\s*\(|Dossier\.fit\s*\("
     r"|WorldWords\.(?:plate|held_words)\s*\(|GLASS\.draw"
@@ -293,11 +315,28 @@ SKIP_VALUE_RE = re.compile(
     r"|shader_type\s+.*"
     r"|\[[a-z0-9_-]+\].*"  # 日誌前綴如 [boot], [nettest], [report]
     r"|[A-Za-z0-9_.%\-]+\.(?:gd|gdc|png|jpg|wav|ogg|json|res|scn|cfg|gdshader|ttf|woff2|import|zip|log|txt|csv|tsv)"
+    # 非顯示字串：技術模板（fob:%d、v_%s:%d、%d,%d,%d,%d;）、格式鍵、節點標記、模型檔、事件與語音代號、管線分隔鍵
+    r"|(?=[^%]*%)(?=.*[_:;,|])(?:%[-+0]*\d*(?:\.\d+)?[sdif]|[a-z0-9_,:;|/.\-])+"
+    r"|\{[A-Za-z_]+\}|@[a-z_]+|.*\.glb"
+    r"|[A-Z]+(?:_[A-Z]+)+|[A-Z]\d{2}[a-z]"
+    r"|[a-z_]+(?:\|[a-z_]+)+|[a-z_]+/"
+    r"|[a-z]{1,8}=%.*"  # 狀態摘要如 cq=%s f%s
     r")$"
 )
 
+# 組句與名稱表裡長得像顯示字的值：全大寫詞組（可含佔位符）或兩個字以上的一般句子
+DISPLAY_CAPS_RE = re.compile(r"^(?=.*[A-Z]{2})[^a-z]*$")
+DISPLAY_SENTENCE_RE = re.compile(r"^[\"'“(]?[A-Za-z][A-Za-z'’-]*(?: [A-Za-z'’,.!?:;()%-]+)+[.!?…]?$")
+
 # 單一 PascalCase 節點／類別名稱（例如 OutpostPanel, MatchEnd, ChatChip, PauseBanner）
 PASCAL_NODE_RE = re.compile(r"^[A-Z][a-z0-9]+(?:[A-Z][a-z0-9]+)+$")
+
+_PH_OR_TAG_RE = re.compile(r"%[-+0]*\d*(?:\.\d+)?[sdif]|\{[A-Za-z_]+\}|\[/?[a-z]+[^\]]*\]")
+
+
+def looks_displayed(text: str) -> bool:
+    s = text.strip()
+    return bool(DISPLAY_CAPS_RE.match(_PH_OR_TAG_RE.sub("", s)) or DISPLAY_SENTENCE_RE.match(s))
 
 
 @dataclass
@@ -318,7 +357,7 @@ def unescape_gd_string(raw: str) -> str:
     )
 
 
-def should_skip_literal(text: str) -> bool:
+def should_skip_literal(text: str, keep_lower: bool = False) -> bool:
     s = text.strip()
     if len(s) < 2:
         return True
@@ -328,8 +367,8 @@ def should_skip_literal(text: str) -> bool:
         return True
     if SKIP_VALUE_RE.match(s):
         return True
-    # 單一小寫識別字（如 "supply", "left", "right", "note", "dial", "field"）
-    if re.fullmatch(r"[a-z][a-z0-9_]{1,28}", s):
+    # 單一小寫識別字（如 "supply", "left", "right", "note", "dial", "field"）；組句名詞檔只留純字母單字
+    if re.fullmatch(r"[a-z][a-z0-9_]{1,28}", s) and not (keep_lower and re.fullmatch(r"[a-z]{2,}", s)):
         return True
     # 底線開頭的內部節點／函式名（如 "_icon", "_bg", "_menu_backdrop"）
     if s.startswith("_") and " " not in s:
@@ -495,6 +534,21 @@ def _file_default_layer(rel_path: str, content: str) -> str | None:
     return None
 
 
+TRIPLE_QUOTE_RE = re.compile(r'"""(.*?)"""', re.S)
+
+
+def _flatten_triple_quotes(content: str) -> str:
+    """gdre 把結尾是換行的字串反編譯成跨行的 \"\"\"…\"\"\"；改寫成一般單行字串，逐行掃描才看得到。
+    拿掉的換行補在該行開頭，後面各行的行號不變。"""
+    out = content
+    for m in reversed(list(TRIPLE_QUOTE_RE.finditer(content))):
+        body = m.group(1)
+        esc = re.sub(r'(?<!\\)"', r'\\"', body.replace("\n", "\\n"))
+        line_start = out.rfind("\n", 0, m.start()) + 1
+        out = out[:line_start] + "\n" * body.count("\n") + out[line_start : m.start()] + f'"{esc}"' + out[m.end() :]
+    return out
+
+
 def classify_gd_file(
     rel_path: str,
     content: str,
@@ -508,10 +562,14 @@ def classify_gd_file(
     """
     uses: dict[str, set[str]] = defaultdict(set)
     locs: dict[str, list[tuple[str, str]]] = defaultdict(list)
-
+    content = _flatten_triple_quotes(content)
     default_layer = _file_default_layer(rel_path, content) if player_facing else None
     skip_consts = SKIP_CONST_BLOCKS.get(rel_path, set())
-    only_consts = ONLY_CONST_BLOCKS.get(rel_path)
+    # 不在玩家檔清單、只為了 DISPLAY_FUNCS 進來的檔：只收強制顯示的行
+    only_consts = ONLY_CONST_BLOCKS.get(rel_path) if player_facing else set()
+    keep_lower = rel_path in KEEP_LOWER_WORD_FILES
+    # 組句模板的槽名（{CLOCK} 的 CLOCK）在同檔當字典鍵用，不是顯示字
+    slot_names = set(re.findall(r"\{([A-Z_]+)\}", content))
 
     # Control ui 腳本透過 TranslationServer 比對完整字串，因此需先摺疊常數 "+" 拼接
     scanned = _iter_logical_lines(content, fold_concats=(default_layer == "ui"))
@@ -520,6 +578,11 @@ def classify_gd_file(
     cur_const: str | None = None
     brace_depth = 0
     const_decl_re = re.compile(r"^(?:static\s+)?const\s+([A-Za-z0-9_]+)\s*[:=]")
+    display_funcs = DISPLAY_FUNCS.get(rel_path, set())
+    cur_func: str | None = None
+    forced_open = 0
+    forced_layer = "ui"
+    skip_open = 0
 
     for idx, (lineno, raw_ln, lits, masked) in enumerate(scanned):
         # 更新 const 區塊追蹤
@@ -534,8 +597,33 @@ def classify_gd_file(
         in_skip_const = cur_const in skip_consts
         in_allowed_const = (only_consts is None) or (cur_const in only_consts)
 
+        # 一定顯示的呼叫（可能跨好幾行）與顯示函式：不受檔案清單與 ONLY_CONST_BLOCKS 限制
+        if raw_ln[:1] not in (" ", "\t", ""):
+            m_func = FUNC_DECL_RE.match(masked)
+            cur_func = m_func.group(1) if m_func else None
+        m_call = next((layer for rx, layer in FORCED_CALLS if rx.search(raw_ln)), None)
+        if m_call:
+            forced_open = masked.count("(") - masked.count(")")
+            forced = forced_layer = m_call
+        elif forced_open > 0:
+            forced_open += masked.count("(") - masked.count(")")
+            forced = forced_layer
+        else:
+            forced = "script" if cur_func in display_funcs else None
+        if forced and lits:
+            for text, _ in lits:
+                if not should_skip_literal(text, keep_lower=keep_lower):
+                    locs[text].append((rel_path, str(lineno)))
+                    uses[text].add(forced)
+            continue
+
+        # 日誌呼叫跨好幾行時，括號關上前的續行也一樣跳過
+        if skip_open > 0:
+            skip_open += masked.count("(") - masked.count(")")
+            continue
         # 若整行是日誌／推錯／著色器，直接跳過抽取（但若在 const 外且結束了括號仍要維護狀態）
         if NON_DISPLAY_LINE_RE.search(masked):
+            skip_open = max(0, masked.count("(") - masked.count(")"))
             if cur_const is not None and brace_depth <= 0 and not m_const:
                 cur_const = None
             elif cur_const is not None and brace_depth <= 0 and not masked.rstrip().endswith(("\\", ",", "[", "{", "(")):
@@ -562,14 +650,14 @@ def classify_gd_file(
             is_drawn_ctx = bool(EXPLICIT_DRAWN_RE.search(ctx_window) if default_layer == "ui" else DRAWN_TEXT_RE.search(ctx_window))
 
             for text, is_dict_key in lits:
-                if should_skip_literal(text):
+                if should_skip_literal(text, keep_lower=keep_lower):
                     continue
                 # MenuStyle.heading("Display") -> 實際送到 TranslationServer 的是 "DISPLAY"
                 emit_text = text.upper() if text in upper_texts else text
                 locs[emit_text].append((rel_path, str(lineno)))
 
                 if is_dict_key or is_logic_line:
-                    uses[emit_text].add("logic")
+                    uses[emit_text].add("key" if is_dict_key else "logic")
                 elif PASCAL_NODE_RE.fullmatch(emit_text.strip()):
                     # 純 PascalCase 節點／類別名（如 OutpostPanel）不抽入譯文，歸入 logic 審查
                     uses[emit_text].add("logic")
@@ -595,26 +683,23 @@ def classify_gd_file(
 
     for text, kinds in uses.items():
         first_line = int(locs[text][0][1])
-        # 安全優先序：只要同時出現在邏輯／字典鍵裡，就絕不放進 script 層
-        if "logic" in kinds:
-            if "ui" in kinds:
-                # Control 走 TranslationServer 不會改變 node.text，所以就算同檔有比對也安全
-                items.append(ExtractedItem(text, "ui", locs[text]))
-            else:
-                audit.append((rel_path, "logic", first_line, text))
-        elif "ui" in kinds:
+        # 常數不換、只在顯示端翻，「被邏輯用到」不再是排除理由；只用在邏輯的值要長得像顯示字才收。
+        # 只當字典鍵用的小寫句（WAIT_WORDS、REASONS 的查表鍵）顯示的是表裡的值，不收。
+        logic_only = bool(kinds) and kinds <= {"logic", "key"}
+        if "ui" in kinds:
             items.append(ExtractedItem(text, "ui", locs[text]))
         elif "script" in kinds:
-            if text in CROSS_FILE_FORBIDDEN_SCRIPT:
-                # 跨檔禁止改寫 .gdc 常數的鍵值，自動降級為 ui 層或排入 logic 審查
-                if default_layer == "ui":
-                    items.append(ExtractedItem(text, "ui", locs[text]))
-                else:
-                    audit.append((rel_path, "logic", first_line, text))
-            else:
-                items.append(ExtractedItem(text, "script", locs[text]))
+            items.append(ExtractedItem(text, "script", locs[text]))
+        elif (
+            logic_only
+            and default_layer is not None
+            and text not in slot_names
+            and looks_displayed(text)
+            and not ("logic" not in kinds and text[:1].islower())
+        ):
+            items.append(ExtractedItem(text, default_layer, locs[text]))
         else:
-            audit.append((rel_path, "unknown", first_line, text))
+            audit.append((rel_path, "logic" if logic_only else "unknown", first_line, text))
 
     return items, audit
 
@@ -633,6 +718,43 @@ def extract_campaign_book_json(rel_path: str, data: object) -> list[ExtractedIte
             if isinstance(name, str) and not should_skip_literal(name):
                 item_id = str(entry.get("id", idx))
                 out.append(ExtractedItem(name, "script", [(rel_path, item_id)]))
+    return out
+
+
+def extract_credit_heads(rel_path: str, src: str) -> list[ExtractedItem]:
+    """credits_roll.gd 被整檔排除（名單、作品名不翻），只收 credits_page 會原樣畫出的說明文字：
+    WORKS 的 "head"（_section 轉大寫）、"foot" 與 CC_BY_FOOT（_foot），
+    VOICES 每列的角色與 WORKS 每列小寫開頭的用途說明（_row 第二格；大寫開頭的是作品或套件名）。"""
+    heads = [unescape_gd_string(h).upper() for h in CREDIT_HEAD_RE.findall(src)]
+    texts = re.findall(r"(?:\"foot\"\s*:|const CC_BY_FOOT\s*:?\s*=)\s*\"((?:\\.|[^\"\\])*)\"", src)
+    m = re.search(r"const VOICES\s*:?\s*=\s*\[(.*?)\n\]", src, re.S)
+    texts += CREDIT_ROLE_RE.findall(m.group(1)) if m else []
+    m = re.search(r"const WORKS\s*:?\s*=\s*\[(.*?)\n\]", src, re.S)
+    # 小寫開頭或「專名's」開頭（FRONTLINES' war table…）的是用途說明；其他大寫開頭的是作品或套件名
+    texts += [r for r in CREDIT_ROLE_RE.findall(m.group(1)) if r[:1].islower() or re.match(r"[A-Z]+'s? [a-z]", r)] if m else []
+    return [ExtractedItem(t, "ui", [(rel_path, "")]) for t in dict.fromkeys(heads + [unescape_gd_string(t) for t in texts])]
+
+
+RADIO_TAKE_NUM_RE = re.compile(r" [1-4]\?")
+
+
+def extract_radio_lines(rel_path: str, data: object, chatter_src: str) -> list[ExtractedItem]:
+    """無線電字幕：lines.json 的 text 與 radio_chatter.gd 的 VOCAL_WORDS。
+
+    照 radio_chatter._words() 把 Sargent 改 Sergeant、把「 1?」這類錄音編號去掉，
+    再照 radio_chip.line() 轉大寫（經 Dossier 畫出，查表拿到的是大寫字）。
+    """
+    texts = list((data.get("text") or {}).values()) if isinstance(data, dict) else []
+    m = re.search(r"const VOCAL_WORDS\s*:?\s*=\s*\{([^}]*)\}", chatter_src)
+    if m:
+        texts += re.findall(r':\s*"((?:[^"\\]|\\.)*)"', m.group(1))
+    out: list[ExtractedItem] = []
+    for t in dict.fromkeys(texts):
+        if not isinstance(t, str):
+            continue
+        s = RADIO_TAKE_NUM_RE.sub("?", t.replace("Sargent", "Sergeant")).upper()
+        if not should_skip_literal(s):
+            out.append(ExtractedItem(s, "script", [(rel_path, "")]))
     return out
 
 
@@ -733,6 +855,13 @@ def build_pot(items: list[ExtractedItem], pot_path: Path) -> polib.POFile:
                     merged[key].occurrences.append(occ)
                     existing.add(occ)
 
+    # 一詞多義：畫在 SPLIT_CTX 指定檔的同一原文另出一條逐檔條目
+    for (_, msgid), it in list(merged.items()):
+        for f in SPLIT_CTX.get(msgid, ()):
+            occ = [o for o in it.occurrences if o[0] == f]
+            if occ:
+                merged.setdefault((f"script:{f}", msgid), ExtractedItem(msgid, f"script:{f}", occ, it.comment))
+
     pot = polib.POFile()
     pot.metadata = {
         "Project-Id-Version": "Defilade_zh",
@@ -811,13 +940,24 @@ def main() -> int:
             rel = gd.relative_to(args.decompiled_dir).as_posix()
             if rel in EXCLUDED_FILES:
                 continue
-            if not (rel.startswith("scripts/ui/") or rel in NON_UI_PLAYER_FILES):
+            content = gd.read_text(encoding="utf-8", errors="replace")
+            player = rel.startswith("scripts/ui/") or rel in NON_UI_PLAYER_FILES
+            if not (player or rel in DISPLAY_FUNCS or any(rx.search(content) for rx, _ in FORCED_CALLS)):
                 continue
-            items, audit = classify_gd_file(rel, gd.read_text(encoding="utf-8", errors="replace"))
+            items, audit = classify_gd_file(rel, content, player_facing=player)
             all_items.extend(items)
             all_audit.extend(audit)
 
     if args.dump_dir.exists():
+        # 要修補的 .gdc：含繪製／量測呼叫的檔，加上切字函式掛鉤檔
+        sinks_path = ROOT / "data" / "sinks.json"
+        sinks = json.loads(sinks_path.read_text(encoding="utf-8"))
+        files = sorted(set(scan_sink_files(args.dump_dir, sinks["calls"])) | set(sinks["hooks"]))
+        if files != sinks["files"]:
+            sinks["files"] = files
+            sinks_path.write_text(json.dumps(sinks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+            print(f"[✓] 更新 data/sinks.json：{len(files)} 個要修補的 .gdc")
+
         book_dir = args.dump_dir / "Assets" / "Campaign" / "book"
         if book_dir.exists():
             for jf in sorted(book_dir.glob("*.json")):
@@ -835,6 +975,21 @@ def main() -> int:
                 all_items.extend(extract_tutorial_json("Assets/Audio/tutorial/tutorial.json", data))
             except json.JSONDecodeError:
                 pass
+
+        radio_json = args.dump_dir / "Assets" / "Audio" / "radio" / "lines" / "lines.json"
+        if radio_json.exists():
+            chatter = args.decompiled_dir / "scripts" / "fx" / "radio_chatter.gd"
+            all_items.extend(
+                extract_radio_lines(
+                    "Assets/Audio/radio/lines/lines.json",
+                    json.loads(radio_json.read_text(encoding="utf-8")),
+                    chatter.read_text(encoding="utf-8", errors="replace") if chatter.exists() else "",
+                )
+            )
+
+        credits_roll = args.decompiled_dir / "scripts" / "ui" / "credits_roll.gd"
+        if credits_roll.exists():
+            all_items.extend(extract_credit_heads("scripts/ui/credits_roll.gd", credits_roll.read_text(encoding="utf-8", errors="replace")))
 
     pot = build_pot(all_items, args.pot)
     ui_cnt = sum(1 for e in pot if e.msgctxt == "ui")

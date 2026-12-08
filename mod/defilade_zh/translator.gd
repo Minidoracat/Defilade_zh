@@ -1,31 +1,56 @@
 extends Translation
-## 單一自訂 Translation：精確查表 -> 正則樣板（含快篩與上限快取）-> 除錯漏翻記錄。
+## 單一自訂 Translation：精確查表 -> 正則樣板 -> 除錯漏翻記錄，結果依 (ctx, 原文) 兩層快取。
 ## 只註冊這一個物件，避免 Godot 4 TranslationDomain 的 HashSet 查詢順序不確定。
+## ctx 來源：
+## - ""：Control 自動翻譯，依序查 ui -> script。
+## - "scripts/<檔>.gdc"：.gdc 掛鉤送來的自繪文字，依序查逐檔 -> script -> ui。
+## - 結尾 "#w"：自繪換行函式的輸入，結果在合法斷行點插入 U+200B（沒有譯文就用原文）。
 
-const MAX_CACHE := 4096
-const MAX_MISSES := 2048
+const MAX_CACHE := 8192
+const MAX_MISSES := 4096
+const WRAP_SUFFIX := "#w"
+const NO_START := "，。、？！；：」』）》】.,?!:;…—–·%％)]}”’"
+const NO_END := "「『（《【([{“‘"
+const WORD_CHARS := "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_./+-',:"
 
-var exact_default: Dictionary = {}       # msgid -> msgstr
-var exact_ctx: Dictionary = {}           # "msgctxt\u0004msgid" -> msgstr
+var exact_default: Dictionary = {}       # msgid -> msgstr（ui）
+var exact_ctx: Dictionary = {}           # "ctx\u0004msgid" -> msgstr（script 與逐檔 scripts/<檔>.gdc）
 var patterns: Array = []                 # [{regex, replace, prefix, contains}]
 var log_missing: bool = false
+var calls := 0                           # 開發統計：_get_message 呼叫次數
+var resolve_usec := 0                    # 開發統計：快取沒命中時解析花的微秒
 
-var _cache: Dictionary = {}              # String -> StringName
-var _misses: Dictionary = {}             # String -> int (count)
+var _pat_by_key: Dictionary = {}         # 樣板裡的英文單字 -> [樣板]
+var _pat_rest: Array = []                # 沒有索引單字的樣板（每次都試）
+var _cache: Dictionary = {}              # StringName ctx -> {StringName 原文 -> StringName 結果，&"" 表示沒有譯文}
+var _cache_size := 0
+var _misses: Dictionary = {}             # "ctx\t原文" -> 次數
 var _skip_rx: RegEx = null
+var _cjk_rx: RegEx = null
+var _word_rx: RegEx = null
+var _seg_rx: RegEx = null
 
 
 func _init() -> void:
 	_skip_rx = RegEx.new()
 	# 過濾純數字、純符號、時間/版本/FPS 動態跳動字串，避免汙染漏翻記錄
 	_skip_rx.compile("^([0-9\\s.,:/%+-]+|v[0-9]+\\.[0-9]+.*|.*\\bFPS\\b.*)$")
+	_cjk_rx = RegEx.new()
+	_cjk_rx.compile("[\\x{2e80}-\\x{9fff}\\x{ff00}-\\x{ffef}\\x{200b}]")
+	_word_rx = RegEx.new()
+	_word_rx.compile("[A-Za-z][A-Za-z']*")
+	_seg_rx = RegEx.new()
+	_seg_rx.compile("[.!?;:][ \\t\\n\\r\\f\\v]+")
 
 
 func load_bundle(messages_path: String, patterns_path: String) -> bool:
 	exact_default.clear()
 	exact_ctx.clear()
 	patterns.clear()
+	_pat_by_key.clear()
+	_pat_rest.clear()
 	_cache.clear()
+	_cache_size = 0
 	_misses.clear()
 
 	if not FileAccess.file_exists(messages_path):
@@ -61,61 +86,233 @@ func load_bundle(messages_path: String, patterns_path: String) -> bool:
 				if rx.compile(rx_src) != OK:
 					push_warning("[Defilade_zh] 略過無效樣板: " + rx_src)
 					continue
-				patterns.append({
+				var pat := {
 					"regex": rx,
 					"replace": repl,
 					"prefix": String(item.get("prefix", "")),
 					"contains": String(item.get("contains", "")),
-				})
+				}
+				var idx := patterns.size()
+				patterns.append(pat)
+				var key := String(item.get("key", ""))
+				if key == "":
+					_pat_rest.append(idx)
+				else:
+					if not _pat_by_key.has(key):
+						_pat_by_key[key] = []
+					_pat_by_key[key].append(idx)
 	return true
 
 
-func _lookup(src: String, ctx: String) -> StringName:
+func _get_message(src_message: StringName, context: StringName) -> StringName:
+	calls += 1
+	var sub: Variant = _cache.get(context)
+	if sub != null:
+		var hit: Variant = sub.get(src_message)
+		if hit != null:
+			return hit
+	var t0 := Time.get_ticks_usec()
+	var res := _resolve(String(src_message), String(context))
+	resolve_usec += Time.get_ticks_usec() - t0
+	if sub == null or _cache_size >= MAX_CACHE:
+		if _cache_size >= MAX_CACHE:
+			_cache.clear()
+			_cache_size = 0
+		sub = {}
+		_cache[context] = sub
+	sub[src_message] = res
+	_cache_size += 1
+	return res
+
+
+func _get_plural_message(
+	src_message: StringName,
+	src_plural_message: StringName,
+	n: int,
+	context: StringName
+) -> StringName:
+	var hit := _get_message(src_message if n == 1 else src_plural_message, context)
+	if hit != &"":
+		return hit
+	return _get_message(src_message, context)
+
+
+func _resolve(src: String, ctx: String) -> StringName:
 	if src == "":
 		return &""
-	if ctx != "":
-		var ck := ctx + "\u0004" + src
-		if exact_ctx.has(ck):
-			return StringName(exact_ctx[ck])
-	if exact_default.has(src):
-		return StringName(exact_default[src])
+	var wrap := ctx.ends_with(WRAP_SUFFIX)
+	var file_ctx := ctx.trim_suffix(WRAP_SUFFIX) if wrap else ctx
+	var out := _translate_text(src, file_ctx, 0)
+	if out == "" and log_missing:
+		_record_miss(src, file_ctx)
+	if wrap:
+		return StringName(wrap_breaks(out if out != "" else src))
+	return StringName(out)
 
-	var cache_key := src if ctx == "" else (ctx + "\u0004" + src)
-	if _cache.has(cache_key):
-		return _cache[cache_key]
 
-	var result: StringName = &""
-	for pat in patterns:
-		var pref: String = pat["prefix"]
-		if pref != "" and not src.begins_with(pref):
+func _exact(src: String, ctx: String) -> String:
+	if ctx == "":
+		var v: Variant = exact_default.get(src)
+		if v != null:
+			return v
+		return String(exact_ctx.get("script\u0004" + src, ""))
+	var w: Variant = exact_ctx.get(ctx + "\u0004" + src)
+	if w != null:
+		return w
+	if ctx.begins_with("scripts/"):
+		w = exact_ctx.get("script\u0004" + src)
+		if w != null:
+			return w
+	return String(exact_default.get(src, ""))
+
+
+## 回傳譯文；沒有譯文回傳 ""。樣板 replace 裡的 $tN 表示第 N 組再翻一次（翻不到就用原文），
+## $TN 也是再翻一次，但翻不到就整條樣板不套、改試下一條（scripts/patterns.py expand 同步）。
+## 含 U+200B，或含中文而沒有英文單字時不試樣板（scripts/patterns.py skip_patterns 同步）：中文玩家名＋英文模板照試。
+func _translate_text(src: String, ctx: String, depth: int) -> String:
+	var hit := _exact(src, ctx)
+	if hit != "" or depth > 2 or patterns.is_empty():
+		return hit
+	if src.contains("\u200b") or (_cjk_rx.search(src) != null and _word_rx.search(src) == null):
+		return hit
+	# 候選＝字串裡英文單字索引到的樣板＋沒有 key 的樣板，依清單順序試（scripts/patterns.py PatternSet 同步）
+	var idx: Dictionary = {}
+	for k in _pat_rest:
+		idx[k] = true
+	for wm in _word_rx.search_all(src):
+		var cands: Variant = _pat_by_key.get(wm.get_string())
+		if cands != null:
+			for k in cands:
+				idx[k] = true
+	var order: Array = idx.keys()
+	order.sort()
+	for k in order:
+		var out := _apply_pattern(patterns[k], src, ctx, depth)
+		if out != "":
+			return out
+	if depth == 0 and src.contains("\n"):
+		return _translate_lines(src, ctx)
+	if depth <= 1:
+		return _translate_sentences(src, ctx)
+	return ""
+
+
+## 長段落由幾段各自有譯文的句子拼成（字串串接中間夾三元運算、%s%s 接兩句）：在句尾標點後的空白切開，
+## 每段都查得到才回傳，段落盡量取長；段尾空白查不到時去掉再查、譯文後補回（scripts/patterns.py 同步）。
+func _translate_sentences(src: String, ctx: String) -> String:
+	var cuts: Array[int] = [0]
+	for m in _seg_rx.search_all(src):
+		cuts.append(m.get_end())
+	if cuts[-1] != src.length():
+		cuts.append(src.length())
+	if cuts.size() < 3:
+		return ""
+	var best: Dictionary = {0: ""}
+	for j in range(1, cuts.size()):
+		for i in j:
+			if not best.has(i):
+				continue
+			var seg := src.substr(cuts[i], cuts[j] - cuts[i])
+			var t := _translate_text(seg, ctx, 2)
+			var core := seg.rstrip(" \t\n\r\f\v")
+			if t == "" and core != seg:
+				t = _translate_text(core, ctx, 2)
+				if t != "":
+					t += seg.substr(core.length())
+			if t != "":
+				best[j] = best[i] + t
+				break
+	return best.get(cuts.size() - 1, "")
+
+
+## 多行文字（HUD 逐行拼出的 RichText）整段查不到時逐行查；拼接用的原字串多半帶結尾換行，先帶 \n 查。
+## 至少一行有譯文才回傳，翻不到的行保留原文並記成漏翻（scripts/patterns.py PatternSet.resolve 同步）。
+func _translate_lines(src: String, ctx: String) -> String:
+	var lines := src.split("\n")
+	var missed: PackedStringArray = []
+	for i in lines.size():
+		var ln := lines[i]
+		if ln == "":
 			continue
-		var cont: String = pat["contains"]
-		if cont != "" and not src.contains(cont):
-			continue
-		var rx: RegEx = pat["regex"]
-		var m := rx.search(src)
-		if m != null:
-			var out: String = pat["replace"]
-			for i in range(m.get_group_count(), 0, -1):
-				out = out.replace("$%d" % i, m.get_string(i))
-			result = StringName(out)
-			break
-
-	if _cache.size() >= MAX_CACHE:
-		_cache.clear()
-	_cache[cache_key] = result
-
-	if result == &"" and log_missing:
-		_record_miss(src)
-	return result
+		var t := _translate_text(ln + "\n", ctx, 1).trim_suffix("\n")
+		if t == "":
+			t = _translate_text(ln, ctx, 1)
+		if t != "":
+			lines[i] = t
+		else:
+			missed.append(ln)
+	if missed.size() == lines.size() - lines.count(""):
+		return ""
+	if log_missing:
+		for ln in missed:
+			_record_miss(ln, ctx)
+	return "\n".join(lines)
 
 
-func _record_miss(src: String) -> void:
+func _apply_pattern(pat: Dictionary, src: String, ctx: String, depth: int) -> String:
+	var pref: String = pat["prefix"]
+	if pref != "" and not src.begins_with(pref):
+		return ""
+	var cont: String = pat["contains"]
+	if cont != "" and not src.contains(cont):
+		return ""
+	var m: RegExMatch = (pat["regex"] as RegEx).search(src)
+	if m == null:
+		return ""
+	var out: String = pat["replace"]
+	for i in range(m.get_group_count(), 0, -1):
+		var grp := m.get_string(i)
+		var tk := "$t%d" % i
+		if out.contains(tk):
+			var t := _translate_text(grp, ctx, depth + 1)
+			if t == "" and log_missing:
+				_record_miss(grp, ctx)
+			out = out.replace(tk, t if t != "" else grp)
+		var rk := "$T%d" % i
+		if out.contains(rk):
+			var r := _translate_text(grp, ctx, depth + 1)
+			if r == "":
+				return ""
+			out = out.replace(rk, r)
+		out = out.replace("$%d" % i, grp)
+	return out
+
+
+## 在合法斷行點插入 U+200B：英文單字與佔位符不拆、空白黏在前一段、遵守中文避頭尾。
+## 換行函式的 split(" ") 已被 patcher 改成 split("\u200b")，所以英文原文也要在空白後斷。
+static func wrap_breaks(text: String) -> String:
+	var parts := PackedStringArray()
+	var i := 0
+	var n := text.length()
+	while i < n:
+		var j := i + 1
+		var ch := text[i]
+		if WORD_CHARS.contains(ch):
+			while j < n and WORD_CHARS.contains(text[j]):
+				j += 1
+		elif ch == " " or ch == "\t" or ch == "\n":
+			while j < n and (text[j] == " " or text[j] == "\t" or text[j] == "\n"):
+				j += 1
+		var atom := text.substr(i, j - i)
+		if parts.is_empty() or NO_START.contains(ch) or ch == " " or ch == "\t" or ch == "\n" \
+				or NO_END.contains(parts[parts.size() - 1].right(1)):
+			if parts.is_empty():
+				parts.append(atom)
+			else:
+				parts[parts.size() - 1] += atom
+		else:
+			parts.append(atom)
+		i = j
+	return "\u200b".join(parts)
+
+
+func _record_miss(src: String, ctx: String) -> void:
 	if src.length() < 2 or _misses.size() >= MAX_MISSES:
 		return
-	if _skip_rx != null and _skip_rx.search(src) != null:
+	if _skip_rx.search(src) != null or _cjk_rx.search(src) != null:
 		return
-	_misses[src] = int(_misses.get(src, 0)) + 1
+	var k := ctx + "\t" + src
+	_misses[k] = int(_misses.get(k, 0)) + 1
 
 
 func flush_misses(out_path: String) -> void:
@@ -125,25 +322,8 @@ func flush_misses(out_path: String) -> void:
 	var f := FileAccess.open(out_path, FileAccess.WRITE)
 	if f == null:
 		return
-	f.store_line("count\ttext")
+	f.store_line("count\tctx\ttext")
 	for k in _misses:
-		var clean := String(k).replace("\t", "\\t").replace("\n", "\\n")
+		var clean := String(k).replace("\n", "\\n")
 		f.store_line("%d\t%s" % [int(_misses[k]), clean])
 	f.close()
-
-
-func _get_message(src_message: StringName, context: StringName) -> StringName:
-	return _lookup(String(src_message), String(context))
-
-
-func _get_plural_message(
-	src_message: StringName,
-	src_plural_message: StringName,
-	n: int,
-	context: StringName
-) -> StringName:
-	var src := String(src_message) if n == 1 else String(src_plural_message)
-	var hit := _lookup(src, String(context))
-	if hit != &"":
-		return hit
-	return _lookup(String(src_message), String(context))

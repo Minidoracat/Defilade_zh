@@ -1,6 +1,11 @@
 extends RefCounted
-## 本機 .gdc 常數表精準改寫、自繪 CJK 斷行修補與資料 JSON 疊加包快取。
-## 不散布任何改過的遊戲腳本或資源；每次開機比對原檔雜湊，遊戲更新時自動重建。
+## 本機 .gdc token 流修補（顯示端翻譯）與教學字幕 JSON 疊加包快取。
+## 遊戲字串常數一條都不換：只在繪製／量測呼叫的文字引數外包 TranslationServer.translate，
+## 並在切字函式開頭插入一行翻譯，比較、查表、網路封包、錄影與語音挑選拿到的仍是英文。
+## 不散布任何改過的遊戲腳本或資源；每次開機比對原檔雜湊，遊戲或譯文更新時自動重建。
+## 與 scripts/gdc_const.py 的 patch_gdc_bytes 逐位元一致（比對解壓後的主體）。
+
+const PATCH_FORMAT := 3  # 修補演算法版本；改了演算法就加一，強制重建快取（rules_hash 另含本檔雜湊，忘了加也會重建）
 
 const VARIANT_NIL := 0
 const VARIANT_BOOL := 1
@@ -13,8 +18,44 @@ const HEADER_FLAG_64 := 1
 
 const TK_IDENTIFIER := 2
 const TK_CONSTANT := 3
+const TK_EQUAL := 28
 const TK_FUNC := 60
+const TK_BRACKET_OPEN := 73
+const TK_BRACKET_CLOSE := 74
+const TK_BRACE_OPEN := 75
+const TK_BRACE_CLOSE := 76
 const TK_PAREN_OPEN := 77
+const TK_PAREN_CLOSE := 78
+const TK_COMMA := 79
+const TK_SEMICOLON := 80
+const TK_PERIOD := 81
+const TK_COLON := 84
+
+
+class Gdc:
+	var ver := 0
+	var ids: Dictionary = {}  # 名稱 -> 第一個索引（含追加）
+	var id_cnt := 0
+	var const_cnt := 0
+	var id_bytes := PackedByteArray()
+	var const_bytes := PackedByteArray()
+	var space_idxs: Dictionary = {}  # 值為 " " 的 TYPE_STRING 常數索引
+	var empty_idx := -1  # 第一個值為 "" 的 TYPE_STRING 常數索引
+	var lines := PackedInt32Array()  # [token 索引, 行號] 攤平
+	var cols := PackedInt32Array()  # [token 索引, 欄位] 攤平
+	var toks := PackedInt32Array()  # [type|0x80|data<<8, 行號] 攤平
+
+
+static func _mk(ttype: int, data: int = 0) -> int:
+	return (ttype & 0x7F) | 0x80 | (data << 8)
+
+
+static func _is_opener(tt: int) -> bool:
+	return tt == TK_PAREN_OPEN or tt == TK_BRACKET_OPEN or tt == TK_BRACE_OPEN
+
+
+static func _is_closer(tt: int) -> bool:
+	return tt == TK_PAREN_CLOSE or tt == TK_BRACKET_CLOSE or tt == TK_BRACE_CLOSE
 
 
 static func _encode_string_variant(s: String) -> PackedByteArray:
@@ -26,6 +67,15 @@ static func _encode_string_variant(s: String) -> PackedByteArray:
 	out.encode_u32(4, utf8.size())
 	for i in utf8.size():
 		out[8 + i] = utf8[i]
+	return out
+
+
+static func _encode_identifier(name: String) -> PackedByteArray:
+	var out := PackedByteArray()
+	out.resize(4 + name.length() * 4)
+	out.encode_u32(0, name.length())
+	for i in name.length():
+		out.encode_u32(4 + i * 4, name.unicode_at(i) ^ 0xB6B6B6B6)
 	return out
 
 
@@ -55,241 +105,433 @@ static func _skip_node_path(body: PackedByteArray, pos: int) -> int:
 	return pos
 
 
-## 精準解析 Godot 4.x GDScriptTokenizerBuffer (GDSC) 常數表並只替換 TYPE_STRING 項目，
-## 並可對指定自繪換行函式將 split(" ") 重導向為 split("\u200b") 與 "" 串接。
-## 回傳 PackedByteArray（空陣列表示無需變更或格式不支援而安全跳過）。
-static func patch_gdc_bytes(
-	raw: PackedByteArray,
-	replacements: Dictionary,
-	wrap_funcs: Array = []
-) -> PackedByteArray:
-	if raw.size() < 12 or (replacements.is_empty() and wrap_funcs.is_empty()):
-		return PackedByteArray()
-	if raw.slice(0, 4).get_string_from_ascii() != "GDSC":
-		return PackedByteArray()
-	var ver := raw.decode_u32(4)
+## 解析 GDSC v101；格式不符回傳 null（呼叫端安全跳過，絕不損壞位元組碼）。
+static func parse_gdc(raw: PackedByteArray) -> Gdc:
+	if raw.size() < 12 or raw.slice(0, 4).get_string_from_ascii() != "GDSC" or raw.decode_u32(4) != 101:
+		return null
 	var dsize := raw.decode_u32(8)
 	var body := raw.slice(12).decompress(dsize, FileAccess.COMPRESSION_ZSTD) if dsize > 0 else raw.slice(12)
 	if body.size() < 16:
-		return PackedByteArray()
-
-	var id_cnt := body.decode_u32(0)
-	var const_cnt := body.decode_u32(4)
+		return null
+	var g := Gdc.new()
+	g.ver = raw.decode_u32(4)
+	g.id_cnt = body.decode_u32(0)
+	g.const_cnt = body.decode_u32(4)
 	var line_cnt := body.decode_u32(8)
 	var tok_cnt := body.decode_u32(12)
 	var pos := 16
-
-	# 解析 identifiers（僅當需要 wrap_funcs 時才還原字元，否則快速略過）
-	var need_ids := not wrap_funcs.is_empty() and ver == 101
-	var split_id := -1
-	var target_fn_ids: Dictionary = {}
-	var wanted_fn_set: Dictionary = {}
-	if need_ids:
-		for fn in wrap_funcs:
-			wanted_fn_set[String(fn)] = true
-
-	for idx in id_cnt:
+	for idx in g.id_cnt:
 		if pos + 4 > body.size():
-			return PackedByteArray()
-		var id_len := body.decode_u32(pos)
+			return null
+		var n := body.decode_u32(pos)
 		pos += 4
-		var end_pos := pos + id_len * 4
-		if end_pos > body.size():
-			return PackedByteArray()
-		if need_ids and id_len <= 32:
-			var buf := PackedByteArray()
-			buf.resize(id_len)
-			var ascii_ok := true
-			for k in id_len:
-				var ch := body.decode_u32(pos + k * 4) ^ 0xB6B6B6B6
-				if ch > 0x7F:
-					ascii_ok = false
-					break
-				buf[k] = ch
-			if ascii_ok:
-				var name := buf.get_string_from_ascii()
-				if name == "split":
-					split_id = idx
-				if wanted_fn_set.has(name):
-					target_fn_ids[idx] = true
-		pos = end_pos
-
-	var new_consts := PackedByteArray()
-	var const_start := pos
-	var changed := false
-	var space_idxs: Dictionary = {}
-	var empty_idx := -1
-
-	for cidx in const_cnt:
+		if pos + n * 4 > body.size():
+			return null
+		if n <= 64:  # 只需要比對短名稱（函式、參數、split 等）
+			var s := ""
+			for k in n:
+				s += char(body.decode_u32(pos + k * 4) ^ 0xB6B6B6B6)
+			if not g.ids.has(s):
+				g.ids[s] = idx
+		pos += n * 4
+	var cpos := pos
+	for cidx in g.const_cnt:
 		if pos + 4 > body.size():
-			return PackedByteArray()
-		var item_start := pos
+			return null
 		var header := body.decode_u32(pos)
 		pos += 4
 		var vtype := header & 0xFFFF
 		var flags := header >> 16
-
 		if vtype == VARIANT_NIL:
-			new_consts.append_array(body.slice(item_start, pos))
+			pass
 		elif vtype == VARIANT_BOOL:
 			pos += 4
-			new_consts.append_array(body.slice(item_start, pos))
 		elif vtype == VARIANT_INT or vtype == VARIANT_FLOAT:
 			pos += 8 if (flags & HEADER_FLAG_64) != 0 else 4
-			new_consts.append_array(body.slice(item_start, pos))
 		elif vtype == VARIANT_STRING or vtype == VARIANT_STRING_NAME:
 			if pos + 4 > body.size():
-				return PackedByteArray()
+				return null
 			var slen := body.decode_u32(pos)
 			pos += 4
-			var pad := (4 - (slen % 4)) % 4
-			if pos + slen + pad > body.size():
-				return PackedByteArray()
 			if vtype == VARIANT_STRING:
-				var text := body.slice(pos, pos + slen).get_string_from_utf8()
-				if text == " ":
-					space_idxs[cidx] = true
-				elif text == "" and empty_idx == -1:
-					empty_idx = cidx
-				if replacements.has(text):
-					var dst := String(replacements[text])
-					if dst != "" and dst != text:
-						new_consts.append_array(_encode_string_variant(dst))
-						changed = true
-					else:
-						new_consts.append_array(body.slice(item_start, pos + slen + pad))
-				else:
-					new_consts.append_array(body.slice(item_start, pos + slen + pad))
-			else:
-				# STRING_NAME（如 &"mode_row"）絕不改寫
-				new_consts.append_array(body.slice(item_start, pos + slen + pad))
-			pos += slen + pad
+				if slen == 1 and pos < body.size() and body[pos] == 0x20:
+					g.space_idxs[cidx] = true
+				elif slen == 0 and g.empty_idx < 0:
+					g.empty_idx = cidx
+			pos += slen + (4 - (slen % 4)) % 4
 		elif vtype == VARIANT_NODE_PATH:
-			var np_end := _skip_node_path(body, pos)
-			if np_end < 0:
-				return PackedByteArray()
-			new_consts.append_array(body.slice(item_start, np_end))
-			pos = np_end
+			pos = _skip_node_path(body, pos)
+			if pos < 0:
+				return null
 		else:
-			# 遇到未知常數型別時安全跳過此腳本，絕不損壞位元組碼
 			push_warning("[Defilade_zh] 略過含未支援常數型別 %d 的腳本" % vtype)
-			return PackedByteArray()
+			return null
+	if pos > body.size() or body.size() - pos != line_cnt * 16 + tok_cnt * 8:
+		return null
+	g.id_bytes = body.slice(16, cpos)
+	g.const_bytes = body.slice(cpos, pos)
+	g.lines = body.slice(pos, pos + line_cnt * 8).to_int32_array()
+	g.cols = body.slice(pos + line_cnt * 8, pos + line_cnt * 16).to_int32_array()
+	g.toks = body.slice(pos + line_cnt * 16).to_int32_array()
+	return g
 
-	var tail := body.slice(pos)
-	var new_const_cnt := const_cnt
 
-	# 選擇性修補自繪換行函式（僅限 v101 且 token 區段精準為 8 bytes/token）
-	if need_ids and split_id >= 0 and not target_fn_ids.is_empty() and not space_idxs.is_empty():
-		var expected_tail := line_cnt * 16 + tok_cnt * 8
-		if tail.size() == expected_tail:
-			var tok_base := line_cnt * 16
-			var split_toks: Array[int] = []
-			var join_toks: Array[int] = []
-			var in_target := false
-			for i in tok_cnt:
-				var a := tail.decode_u32(tok_base + i * 8)
-				var ttype := a & 0x7F
-				var tdata := a >> 8
-				if ttype == TK_FUNC:
-					in_target = false
-					if i + 1 < tok_cnt:
-						var na := tail.decode_u32(tok_base + (i + 1) * 8)
-						if (na & 0x7F) == TK_IDENTIFIER and target_fn_ids.has(na >> 8):
-							in_target = true
-					continue
-				if not in_target:
-					continue
-				if ttype == TK_CONSTANT and space_idxs.has(tdata):
-					var is_split_arg := false
-					if i >= 2:
-						var a1 := tail.decode_u32(tok_base + (i - 1) * 8)
-						var a2 := tail.decode_u32(tok_base + (i - 2) * 8)
-						if (a1 & 0x7F) == TK_PAREN_OPEN and (a2 & 0x7F) == TK_IDENTIFIER and (a2 >> 8) == split_id:
-							is_split_arg = true
-					if is_split_arg:
-						split_toks.append(i)
-					else:
-						join_toks.append(i)
-
-			if not split_toks.is_empty():
-				var zws_idx := new_const_cnt
-				new_consts.append_array(_encode_string_variant("\u200b"))
-				new_const_cnt += 1
-				if empty_idx == -1:
-					empty_idx = new_const_cnt
-					new_consts.append_array(_encode_string_variant(""))
-					new_const_cnt += 1
-				for ti in split_toks:
-					var off := tok_base + ti * 8
-					var orig_a := tail.decode_u32(off)
-					tail.encode_u32(off, (orig_a & 0xFF) | (zws_idx << 8))
-					changed = true
-				for ti in join_toks:
-					var off := tok_base + ti * 8
-					var orig_a := tail.decode_u32(off)
-					tail.encode_u32(off, (orig_a & 0xFF) | (empty_idx << 8))
-					changed = true
-
-	if not changed:
-		return PackedByteArray()
-
-	var prefix := body.slice(0, const_start)
-	prefix.encode_u32(4, new_const_cnt)
-	var new_body := PackedByteArray()
-	new_body.append_array(prefix)
-	new_body.append_array(new_consts)
-	new_body.append_array(tail)
-
+static func serialize_gdc(g: Gdc) -> PackedByteArray:
+	var body := PackedByteArray()
+	body.resize(16)
+	body.encode_u32(0, g.id_cnt)
+	body.encode_u32(4, g.const_cnt)
+	body.encode_u32(8, g.lines.size() / 2)
+	body.encode_u32(12, g.toks.size() / 2)
+	body.append_array(g.id_bytes)
+	body.append_array(g.const_bytes)
+	body.append_array(g.lines.to_byte_array())
+	body.append_array(g.cols.to_byte_array())
+	body.append_array(g.toks.to_byte_array())
 	var out := PackedByteArray()
 	out.resize(12)
 	out[0] = 0x47; out[1] = 0x44; out[2] = 0x53; out[3] = 0x43  # GDSC
-	out.encode_u32(4, ver)
-	out.encode_u32(8, new_body.size())
-	out.append_array(new_body.compress(FileAccess.COMPRESSION_ZSTD))
+	out.encode_u32(4, g.ver)
+	out.encode_u32(8, body.size())
+	out.append_array(body.compress(FileAccess.COMPRESSION_ZSTD))
 	return out
 
 
-static func _patch_campaign_json(orig_text: String, name_map: Dictionary) -> String:
-	var parsed: Variant = JSON.parse_string(orig_text)
-	if not (parsed is Dictionary):
-		return ""
-	var defs: Variant = parsed.get("defs", null)
-	if not (defs is Array):
-		return ""
-	var changed := false
-	for item in defs:
-		if item is Dictionary and item.has("name"):
-			var en := String(item["name"])
-			if name_map.has(en):
-				var tr := String(name_map[en])
-				if tr != "" and tr != en:
-					item["name"] = tr
-					changed = true
-	if not changed:
-		return ""
-	return JSON.stringify(parsed)
+static func _ident(g: Gdc, name: String) -> int:
+	if g.ids.has(name):
+		return g.ids[name]
+	g.ids[name] = g.id_cnt
+	g.id_bytes.append_array(_encode_identifier(name))
+	g.id_cnt += 1
+	return g.id_cnt - 1
 
 
-static func _split_cjk_chunks(text: String, max_chunk: int = 3) -> Array[String]:
-	var chunks: Array[String] = []
-	var buf := ""
-	var punc := "，。、？！；：」』）》】.,?!:;"
-	for i in text.length():
-		var ch := text.substr(i, 1)
-		if ch == " ":
-			if buf != "":
-				chunks.append(buf)
-				buf = ""
+static func _const(g: Gdc, text: String) -> int:
+	g.const_bytes.append_array(_encode_string_variant(text))
+	g.const_cnt += 1
+	return g.const_cnt - 1
+
+
+static func _match_close(toks: PackedInt32Array, open_idx: int) -> int:
+	var depth := 0
+	for i in range(open_idx, toks.size() / 2):
+		var tt := toks[i * 2] & 0x7F
+		if _is_opener(tt):
+			depth += 1
+		elif _is_closer(tt):
+			depth -= 1
+			if depth == 0:
+				return i
+	return -1
+
+
+## 具名函式（func 後接識別字）的 token 範圍，攤平成 [func, 結束, …]：到下一個欄位不大於 func 那行的行首 token 為止。
+static func _func_ranges(g: Gdc, fn_ids: Dictionary) -> PackedInt32Array:
+	var toks := g.toks
+	var n := toks.size() / 2
+	var starts := g.cols.size() / 2
+	var out := PackedInt32Array()
+	for i in range(n - 1):
+		if (toks[i * 2] & 0x7F) != TK_FUNC or (toks[i * 2 + 2] & 0x7F) != TK_IDENTIFIER or not fn_ids.has(toks[i * 2 + 2] >> 8):
 			continue
+		var k := -1
+		for j in starts:
+			if g.cols[j * 2] > i:
+				break
+			k = j
+		var c0 := g.cols[k * 2 + 1] if k >= 0 else 1
+		var end := n
+		for j in range(k + 1, starts):
+			if g.cols[j * 2] > i and g.cols[j * 2 + 1] <= c0:
+				end = g.cols[j * 2]
+				break
+		out.append(i)
+		out.append(end)
+	return out
+
+
+## 指定自繪換行函式本體內 split(" ") 的引數改指 "\u200b"、其餘 " " 改指 ""。回傳改了幾個 token。
+static func _redirect_wrap_splits(g: Gdc, wrap_funcs: Array) -> int:
+	if not g.ids.has("split"):
+		return 0
+	var split_id: int = g.ids["split"]
+	var target: Dictionary = {}
+	for fn in wrap_funcs:
+		if g.ids.has(String(fn)):
+			target[g.ids[String(fn)]] = true
+	if target.is_empty() or g.space_idxs.is_empty():
+		return 0
+	var toks := g.toks
+	var split_toks := PackedInt32Array()
+	var join_toks := PackedInt32Array()
+	var ranges := _func_ranges(g, target)
+	for r in range(0, ranges.size(), 2):
+		for i in range(ranges[r], ranges[r + 1]):
+			var a := toks[i * 2]
+			if (a & 0x7F) != TK_CONSTANT or not g.space_idxs.has(a >> 8):
+				continue
+			var is_split_arg := (
+				i >= 2
+				and (toks[i * 2 - 2] & 0x7F) == TK_PAREN_OPEN
+				and (toks[i * 2 - 4] & 0x7F) == TK_IDENTIFIER
+				and (toks[i * 2 - 4] >> 8) == split_id
+			)
+			if is_split_arg:
+				split_toks.append(i)
+			else:
+				join_toks.append(i)
+	if split_toks.is_empty():
+		return 0
+	var zws := _const(g, "\u200b")
+	var empty := g.empty_idx if g.empty_idx >= 0 else _const(g, "")
+	for i in split_toks:
+		toks[i * 2] = (toks[i * 2] & 0xFF) | (zws << 8)
+	for i in join_toks:
+		toks[i * 2] = (toks[i * 2] & 0xFF) | (empty << 8)
+	g.toks = toks
+	return split_toks.size() + join_toks.size()
+
+
+## 找出 calls 指定呼叫的文字引數範圍 [起, 迄)，攤平成 [起0, 迄0, 起1, 迄1, …]。引數內含 lambda 就跳過。
+static func find_call_spans(g: Gdc, calls: Dictionary) -> PackedInt32Array:
+	var want: Dictionary = {}
+	for name in calls:
+		if g.ids.has(String(name)):
+			want[g.ids[String(name)]] = int(calls[name])
+	var spans := PackedInt32Array()
+	if want.is_empty():
+		return spans
+	var toks := g.toks
+	var n := toks.size() / 2
+	for i in range(1, n - 1):
+		var a := toks[i * 2]
+		if (a & 0x7F) != TK_IDENTIFIER or not want.has(a >> 8):
+			continue
+		if (toks[i * 2 + 2] & 0x7F) != TK_PAREN_OPEN or (toks[i * 2 - 2] & 0x7F) == TK_FUNC:
+			continue
+		var close := _match_close(toks, i + 1)
+		if close < 0:
+			continue
+		var k: int = want[a >> 8]
+		var arg := 0
+		var start := i + 2
+		var depth := 0
+		var s := -1
+		var e := -1
+		for j in range(i + 2, close + 1):
+			var tt := toks[j * 2] & 0x7F
+			if j == close or (depth == 0 and tt == TK_COMMA):
+				if arg == k:
+					s = start
+					e = j
+					break
+				arg += 1
+				start = j + 1
+			elif _is_opener(tt):
+				depth += 1
+			elif _is_closer(tt):
+				depth -= 1
+		if s < 0 or s >= e:
+			continue
+		var has_lambda := false
+		for j in range(s, e):
+			if (toks[j * 2] & 0x7F) == TK_FUNC:
+				has_lambda = true
+				break
+		if has_lambda:
+			continue
+		spans.append(s)
+		spans.append(e)
+	return spans
+
+
+## 找函式本體第一個 token。hooks 每項是 [函式名, 參數名, ctx 後綴]；回傳 [[K, 參數識別字索引, 後綴], …]。
+static func find_hook_points(g: Gdc, hooks: Array) -> Array:
+	var points: Array = []
+	var toks := g.toks
+	var n := toks.size() / 2
+	for h in hooks:
+		var fn := String(h[0])
+		var param := String(h[1])
+		if not g.ids.has(fn) or not g.ids.has(param):
+			continue
+		var fn_id: int = g.ids[fn]
+		var p_id: int = g.ids[param]
+		for i in range(n - 2):
+			if (toks[i * 2] & 0x7F) != TK_FUNC or (toks[i * 2 + 2] & 0x7F) != TK_IDENTIFIER:
+				continue
+			if (toks[i * 2 + 2] >> 8) != fn_id or (toks[i * 2 + 4] & 0x7F) != TK_PAREN_OPEN:
+				continue
+			var close := _match_close(toks, i + 2)
+			if close < 0:
+				continue
+			var has_param := false
+			for j in range(i + 3, close):
+				if (toks[j * 2] & 0x7F) == TK_IDENTIFIER and (toks[j * 2] >> 8) == p_id:
+					has_param = true
+					break
+			if not has_param:
+				continue
+			var colon := -1
+			var depth := 0
+			for j in range(close + 1, n):
+				var tt := toks[j * 2] & 0x7F
+				if _is_opener(tt):
+					depth += 1
+				elif _is_closer(tt):
+					depth -= 1
+				elif depth == 0 and tt == TK_COLON:
+					colon = j
+					break
+			if colon < 0:
+				continue
+			points.append([colon + 1, p_id, String(h[2])])
+	return points
+
+
+## 修補單一 .gdc。回傳空陣列表示不需修改或格式不支援（安全跳過）。
+## 換行函式的切字重導向只做在 #w 掛鉤找得到的函式：掛鉤對不上（遊戲更新改了參數）時整個函式留原樣。
+static func patch_gdc_bytes(raw: PackedByteArray, ctx: String, calls: Dictionary, hooks: Array, wrap_funcs: Array) -> PackedByteArray:
+	var g := parse_gdc(raw)
+	if g == null:
+		return PackedByteArray()
+	var wrap_ok: Array = []
+	for h in hooks:
+		if String(h[2]) == "#w" and wrap_funcs.has(h[0]) and not find_hook_points(g, [h]).is_empty():
+			wrap_ok.append(h[0])
+	var changed := _redirect_wrap_splits(g, wrap_ok) if not wrap_ok.is_empty() else 0
+	var spans := find_call_spans(g, calls) if not calls.is_empty() else PackedInt32Array()
+	var points := find_hook_points(g, hooks) if not hooks.is_empty() else []
+	if spans.is_empty() and points.is_empty():
+		return serialize_gdc(g) if changed > 0 else PackedByteArray()
+
+	var ts := _ident(g, "TranslationServer")
+	var tr := _ident(g, "translate")
+	var ctx_const := _const(g, ctx)
+	var hook_at: Dictionary = {}
+	for p in points:
+		hook_at[p[0]] = [p[1], _const(g, ctx + String(p[2])) if String(p[2]) != "" else ctx_const]
+	var opens: Dictionary = {}
+	var closes: Dictionary = {}
+	for i in range(0, spans.size(), 2):
+		opens[spans[i]] = int(opens.get(spans[i], 0)) + 1
+		closes[spans[i + 1]] = int(closes.get(spans[i + 1], 0)) + 1
+
+	var toks := g.toks
+	var n := toks.size() / 2
+	var out := PackedInt32Array()
+	var newidx := PackedInt32Array()
+	newidx.resize(n + 1)
+	var wrap_open := PackedInt32Array([_mk(TK_IDENTIFIER, ts), 0, _mk(TK_PERIOD), 0, _mk(TK_IDENTIFIER, tr), 0, _mk(TK_PAREN_OPEN), 0])
+	for i in n + 1:
+		if closes.has(i):
+			var ln := toks[(i - 1) * 2 + 1]
+			for _c in int(closes[i]):
+				out.append_array(PackedInt32Array([_mk(TK_COMMA), ln, _mk(TK_CONSTANT, ctx_const), ln, _mk(TK_PAREN_CLOSE), ln]))
+		newidx[i] = out.size() / 2  # 行首登記落在插入的第一個 token
+		if i == n:
+			break
+		var ln := toks[i * 2 + 1]
+		if hook_at.has(i):
+			# 與原本第一個敘述同一行、以分號隔開，不新增行表登記
+			var p_id: int = hook_at[i][0]
+			var c_id: int = hook_at[i][1]
+			out.append_array(PackedInt32Array([
+				_mk(TK_IDENTIFIER, p_id), ln, _mk(TK_EQUAL), ln,
+				_mk(TK_IDENTIFIER, ts), ln, _mk(TK_PERIOD), ln, _mk(TK_IDENTIFIER, tr), ln,
+				_mk(TK_PAREN_OPEN), ln, _mk(TK_IDENTIFIER, p_id), ln, _mk(TK_COMMA), ln,
+				_mk(TK_CONSTANT, c_id), ln, _mk(TK_PAREN_CLOSE), ln, _mk(TK_SEMICOLON), ln,
+			]))
+		for _o in int(opens.get(i, 0)):
+			for k in range(1, 8, 2):
+				wrap_open[k] = ln
+			out.append_array(wrap_open)
+		out.append(toks[i * 2])
+		out.append(toks[i * 2 + 1])
+
+	g.lines = _remap(g.lines, newidx)
+	g.cols = _remap(g.cols, newidx)
+	g.toks = out
+	return serialize_gdc(g)
+
+
+static func _remap(tbl: PackedInt32Array, newidx: PackedInt32Array) -> PackedInt32Array:
+	for j in range(0, tbl.size(), 2):
+		tbl[j] = newidx[tbl[j]]
+	return tbl
+
+
+const CLAUSE_END := "，。、？！；：…—"
+const CLAUSE_TAIL := "」』）》】”’"
+const SENT_END := "。？！…"
+const CLAUSE_MAX := 24   # 沒有標點的長句每幾個字斷一次
+const CHUNK_CHARS := 28  # 一段字幕（同時顯示）的字數上限，約一行
+const COACH_REL := "Assets/Audio/tutorial_mission/lines.json"
+const COACH_SCRIPT := "res://scripts/modes/first_battle_lines.gd"
+const COACH_CTX := "scripts/modes/first_battle_lines.gdc"
+
+
+## 中文字幕切成子句。遊戲的字幕排版在「字」之間加一個空白，所以只在標點後斷，避免句中出現空隙。
+static func _clauses(text: String) -> Array[String]:
+	var out: Array[String] = []
+	var buf := ""
+	var n := text.length()
+	var i := 0
+	while i < n:
+		var ch := text[i]
 		buf += ch
-		if punc.contains(ch) or buf.length() >= max_chunk:
-			chunks.append(buf)
+		i += 1
+		var end := CLAUSE_END.contains(ch)
+		if end:
+			while i < n and (CLAUSE_END.contains(text[i]) or CLAUSE_TAIL.contains(text[i])):
+				buf += text[i]
+				i += 1
+		if end or buf.length() >= CLAUSE_MAX:
+			if buf.strip_edges() != "":
+				out.append(buf.strip_edges())
 			buf = ""
-	if buf != "":
-		chunks.append(buf)
-	return chunks
+	if buf.strip_edges() != "":
+		out.append(buf.strip_edges())
+	return out
 
 
+## 把中文子句攤在英文逐字計時的區間上（依字數比例），並依句末與字數重新分段。
+## 回傳 {"words": [{"w","t","d"}], "chunks": [[字索引]]}，格式與遊戲字幕 JSON 相同。
+static func cjk_caption(text: String, src_words: Array) -> Dictionary:
+	var parts := _clauses(text)
+	var words: Array = []
+	var chunks: Array = []
+	if parts.is_empty() or src_words.is_empty() or not (src_words[0] is Dictionary) or not (src_words[-1] is Dictionary):
+		return {"words": words, "chunks": chunks}
+	var t0 := float(src_words[0].get("t", 0.0))
+	var span := maxf(float(src_words[-1].get("t", t0)) + float(src_words[-1].get("d", 0.3)) - t0, 0.5)
+	var total := 0
+	for p in parts:
+		total += p.length()
+	var t := t0
+	var cur: Array = []
+	var cur_len := 0
+	for i in parts.size():
+		var p := parts[i]
+		var d := span * float(p.length()) / float(total)
+		words.append({"w": p, "t": snappedf(t, 0.01), "d": snappedf(maxf(d, 0.08), 0.01)})
+		t += d
+		if not cur.is_empty() and cur_len + p.length() > CHUNK_CHARS:
+			chunks.append(cur)
+			cur = []
+			cur_len = 0
+		cur.append(i)
+		cur_len += p.length()
+		if SENT_END.contains(p.rstrip(CLAUSE_TAIL).right(1)) and cur_len >= 10:
+			chunks.append(cur)
+			cur = []
+			cur_len = 0
+	if not cur.is_empty():
+		chunks.append(cur)
+	return {"words": words, "chunks": chunks}
+
+
+## 教學影片字幕只用於顯示（逐字亮起），換成中文分段不影響遊戲邏輯。chunks 是字的索引，要一起換。
 static func _patch_tutorial_json(orig_text: String, clip_map: Dictionary) -> String:
 	var parsed: Variant = JSON.parse_string(orig_text)
 	if not (parsed is Dictionary):
@@ -304,33 +546,72 @@ static func _patch_tutorial_json(orig_text: String, clip_map: Dictionary) -> Str
 		var fname := String(clip.get("file", ""))
 		if not clip_map.has(fname):
 			continue
-		var tr := String(clip_map[fname]).strip_edges()
-		if tr == "":
-			continue
 		var orig_words: Variant = clip.get("words", [])
-		if not (orig_words is Array) or orig_words.is_empty():
+		if not (orig_words is Array):
 			continue
-		var t_start := float(orig_words[0].get("t", 0.0))
-		var last_w: Dictionary = orig_words[orig_words.size() - 1]
-		var t_end := float(last_w.get("t", t_start)) + maxf(float(last_w.get("d", 0.3)), 0.1)
-		var total_d := maxf(t_end - t_start, 0.5)
-		var chunks := _split_cjk_chunks(tr, 3)
-		if chunks.is_empty():
+		var cap := cjk_caption(String(clip_map[fname]).strip_edges(), orig_words)
+		if cap.words.is_empty():
 			continue
-		var total_len := 0
-		for c in chunks:
-			total_len += maxi(c.length(), 1)
-		var new_words: Array = []
-		var cur_t := t_start
-		for c in chunks:
-			var dur := total_d * float(maxi(c.length(), 1)) / float(total_len)
-			new_words.append({"w": c, "t": snappedf(cur_t, 0.01), "d": snappedf(maxf(dur, 0.08), 0.01)})
-			cur_t += dur
-		clip["words"] = new_words
+		clip["words"] = cap.words
+		clip["chunks"] = cap.chunks
 		changed = true
 	if not changed:
 		return ""
 	return JSON.stringify(parsed)
+
+
+## 互動教學（first_battle）的教官字幕：沒有 lines.json 時遊戲把英文台詞按空白切字顯示。
+## 疊加一份 lines.json：每句換成中文子句，計時沿用英文（有錄音就用錄音的逐字計時，否則用遊戲自己的估算）。
+## 新條目沒有 file 欄位，coach_voice 不會當成有錄音；台詞 id 與英文常數都不動。
+## lines：遊戲的 LINES（id -> 英文）；base：原有 lines.json（沒有就 {}）；placeholder(英文) 回傳遊戲估算的 {"words","duration"}。
+static func coach_lines_json(lines: Dictionary, base: Dictionary, ui: Dictionary, placeholder: Callable, tail: float) -> String:
+	var base_lines: Dictionary = base.get("lines", {}) if base.get("lines", {}) is Dictionary else {}
+	var out_lines := base_lines.duplicate(true)
+	var changed := false
+	for id in lines:
+		var en := String(lines[id])
+		var zh := String(ui.get(COACH_CTX + "\u0004" + en, ui.get("script\u0004" + en, ui.get(en, "")))).strip_edges()
+		if zh == "" or zh == en:
+			continue
+		var e: Dictionary = out_lines.get(id, {}) if out_lines.get(id, {}) is Dictionary else {}
+		var src: Array = e.get("words", []) if e.get("words", []) is Array else []
+		if src.is_empty():
+			var ph: Variant = placeholder.call(en)
+			if not (ph is Dictionary) or not (ph.get("words") is Array):
+				continue
+			src = ph.words
+			e = {"duration": float(ph.get("duration", 0.0)) - tail}  # coach_voice 會再加回 TAIL
+		var cap := cjk_caption(zh, src)
+		if cap.words.is_empty():
+			continue
+		e["words"] = cap.words
+		out_lines[id] = e
+		changed = true
+	if not changed:
+		return ""
+	var out := base.duplicate(true)
+	out["lines"] = out_lines
+	return JSON.stringify(out)
+
+
+static func _coach_json(ui: Dictionary) -> String:
+	if not ResourceLoader.exists(COACH_SCRIPT):
+		return ""
+	var script: Variant = load(COACH_SCRIPT)
+	if not (script is Script):
+		return ""
+	var consts: Dictionary = (script as Script).get_script_constant_map()
+	var has_ph := false
+	for m in (script as Script).get_script_method_list():
+		has_ph = has_ph or m.get("name", "") == "placeholder_text"
+	if not (consts.get("LINES") is Dictionary) or not has_ph:
+		return ""
+	var base: Variant = {}
+	if FileAccess.file_exists("res://" + COACH_REL):
+		base = JSON.parse_string(FileAccess.get_file_as_string("res://" + COACH_REL))
+	if not (base is Dictionary):
+		return ""
+	return coach_lines_json(consts.LINES, base, ui, Callable(script, "placeholder_text"), float(consts.get("TAIL", 0.0)))
 
 
 static func _sha256_bytes(b: PackedByteArray) -> String:
@@ -343,36 +624,30 @@ static func _sha256_bytes(b: PackedByteArray) -> String:
 static func ensure_and_mount(lang: String, messages_path: String) -> bool:
 	if not FileAccess.file_exists(messages_path):
 		return false
-	var msg_bytes := FileAccess.get_file_as_bytes(messages_path)
-	var parsed: Variant = JSON.parse_string(msg_bytes.get_string_from_utf8())
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(messages_path))
 	if not (parsed is Dictionary):
 		return false
-	var scripts_map: Dictionary = parsed.get("scripts", {}) if parsed.get("scripts", {}) is Dictionary else {}
-	var wrap_map: Dictionary = parsed.get("wrap_funcs", {}) if parsed.get("wrap_funcs", {}) is Dictionary else {}
-	var json_names: Dictionary = parsed.get("json_names", {}) if parsed.get("json_names", {}) is Dictionary else {}
+	var sinks: Dictionary = parsed.get("sinks", {}) if parsed.get("sinks", {}) is Dictionary else {}
+	var calls: Dictionary = sinks.get("calls", {}) if sinks.get("calls", {}) is Dictionary else {}
+	var hooks_map: Dictionary = sinks.get("hooks", {}) if sinks.get("hooks", {}) is Dictionary else {}
+	var files: Array = sinks.get("files", []) if sinks.get("files", []) is Array else []
 	var tut_clips: Dictionary = parsed.get("tutorial_clips", {}) if parsed.get("tutorial_clips", {}) is Dictionary else {}
-
-	if scripts_map.is_empty() and wrap_map.is_empty() and json_names.is_empty() and tut_clips.is_empty():
+	var ui: Dictionary = parsed.get("ui", {}) if parsed.get("ui", {}) is Dictionary else {}
+	var coach_json := _coach_json(ui)
+	if files.is_empty() and tut_clips.is_empty() and coach_json == "":
 		return true
 
 	var cache_dir := "user://defilade_zh"
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(cache_dir))
 	var zip_path := "%s/overlay_%s.zip" % [cache_dir, lang]
 	var manifest_path := "%s/overlay_%s.json" % [cache_dir, lang]
-	var msg_hash := _sha256_bytes(msg_bytes)
-
-	var target_gdcs: Dictionary = {}
-	for rel in scripts_map:
-		target_gdcs[String(rel)] = true
-	for rel in wrap_map:
-		target_gdcs[String(rel)] = true
+	# 只有修補規則、教學字幕、教官台詞譯文或演算法（本檔）變了才重建；其他譯文更新不必重建
+	var self_path := messages_path.get_base_dir().path_join("patcher.gd")
+	var self_hash := _sha256_bytes(FileAccess.get_file_as_bytes(self_path)) if FileAccess.file_exists(self_path) else ""
+	var rules_hash := _sha256_bytes(("%d\n%s\n%s\n%s\n%s" % [PATCH_FORMAT, self_hash, JSON.stringify(sinks), JSON.stringify(tut_clips), coach_json]).to_utf8_buffer())
 
 	var current_hashes: Dictionary = {}
-	for rel in target_gdcs:
-		var res_path := "res://" + String(rel)
-		if FileAccess.file_exists(res_path):
-			current_hashes[String(rel)] = _sha256_bytes(FileAccess.get_file_as_bytes(res_path))
-	for rel in json_names:
+	for rel in files:
 		var res_path := "res://" + String(rel)
 		if FileAccess.file_exists(res_path):
 			current_hashes[String(rel)] = _sha256_bytes(FileAccess.get_file_as_bytes(res_path))
@@ -383,7 +658,7 @@ static func ensure_and_mount(lang: String, messages_path: String) -> bool:
 	var need_rebuild := true
 	if FileAccess.file_exists(zip_path) and FileAccess.file_exists(manifest_path):
 		var old_m: Variant = JSON.parse_string(FileAccess.get_file_as_string(manifest_path))
-		if old_m is Dictionary and old_m.get("msg_sha256", "") == msg_hash and old_m.get("files", {}) == current_hashes:
+		if old_m is Dictionary and old_m.get("rules_sha256", "") == rules_hash and old_m.get("files", {}) == current_hashes:
 			var zr := ZIPReader.new()
 			if zr.open(zip_path) == OK:
 				need_rebuild = zr.get_files().is_empty()
@@ -396,30 +671,19 @@ static func ensure_and_mount(lang: String, messages_path: String) -> bool:
 			push_warning("[Defilade_zh] 無法建立疊加包: " + tmp_zip)
 			return false
 		var patched_count := 0
-		for rel in target_gdcs:
-			if not current_hashes.has(rel):
+		for rel in files:
+			if not current_hashes.has(String(rel)):
 				continue
-			var repls: Dictionary = scripts_map.get(rel, {}) if scripts_map.get(rel, {}) is Dictionary else {}
-			var wfns: Array = wrap_map.get(rel, []) if wrap_map.get(rel, []) is Array else []
+			var hooks: Array = hooks_map.get(rel, []) if hooks_map.get(rel, []) is Array else []
+			var wrap_funcs: Array = []
+			for h in hooks:
+				if String(h[2]) == "#w":
+					wrap_funcs.append(String(h[0]))
 			var orig := FileAccess.get_file_as_bytes("res://" + String(rel))
-			var patched := patch_gdc_bytes(orig, repls, wfns)
+			var patched := patch_gdc_bytes(orig, String(rel), calls, hooks, wrap_funcs)
 			if not patched.is_empty():
 				zp.start_file(String(rel))
 				zp.write_file(patched)
-				zp.close_file()
-				patched_count += 1
-
-		for rel in json_names:
-			if not current_hashes.has(rel):
-				continue
-			var nmap: Variant = json_names[rel]
-			if not (nmap is Dictionary) or nmap.is_empty():
-				continue
-			var orig_txt := FileAccess.get_file_as_string("res://" + String(rel))
-			var out_txt := _patch_campaign_json(orig_txt, nmap)
-			if out_txt != "":
-				zp.start_file(String(rel))
-				zp.write_file(out_txt.to_utf8_buffer())
 				zp.close_file()
 				patched_count += 1
 
@@ -432,6 +696,12 @@ static func ensure_and_mount(lang: String, messages_path: String) -> bool:
 				zp.close_file()
 				patched_count += 1
 
+		if coach_json != "":
+			zp.start_file(COACH_REL)
+			zp.write_file(coach_json.to_utf8_buffer())
+			zp.close_file()
+			patched_count += 1
+
 		zp.close()
 
 		if patched_count == 0:
@@ -441,12 +711,15 @@ static func ensure_and_mount(lang: String, messages_path: String) -> bool:
 		var abs_tmp := ProjectSettings.globalize_path(tmp_zip)
 		var abs_zip := ProjectSettings.globalize_path(zip_path)
 		if DirAccess.rename_absolute(abs_tmp, abs_zip) != OK:
+			# 舊包可能被另一個遊戲行程開著：這次不掛（舊包可能是舊演算法），也不寫 manifest，下次開機重建
 			DirAccess.remove_absolute(abs_tmp)
+			push_warning("[Defilade_zh] 無法更新疊加包（可能被其他行程使用）: " + abs_zip)
+			return false
 		var mf := FileAccess.open(manifest_path, FileAccess.WRITE)
 		if mf != null:
 			mf.store_string(JSON.stringify({
 				"lang": lang,
-				"msg_sha256": msg_hash,
+				"rules_sha256": rules_hash,
 				"files": current_hashes,
 				"patched": patched_count,
 			}))

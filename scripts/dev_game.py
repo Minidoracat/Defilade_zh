@@ -4,16 +4,20 @@
   uv run scripts/dev_game.py up --lang zh_TW
   uv run scripts/dev_game.py up --lang zh_CN
   uv run scripts/dev_game.py status
+  uv run scripts/dev_game.py probe --lang zh_TW --probe tests/probe/safety_probe.gd --out temp/probe_zh_TW.json
   uv run scripts/dev_game.py down
 """
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
+from dump import clean_sentry_runs
 from game_paths import find_game_installs, is_our_hid_dll
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,11 +34,14 @@ def resolve_game_dir(arg: Path | None, target: str) -> Path:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Defilade_zh 開發部署與還原工具")
-    ap.add_argument("action", choices=["up", "down", "status"])
+    ap.add_argument("action", choices=["up", "down", "status", "probe"])
     ap.add_argument("--lang", choices=["auto", "zh_TW", "zh_CN", "en"], default="auto")
     ap.add_argument("--target", choices=["all", "demo", "full"], default="demo")
     ap.add_argument("--game-dir", type=Path)
     ap.add_argument("--log-missing", action="store_true")
+    ap.add_argument("--probe", type=Path, help="probe：在已部署的遊戲裡以 headless 執行的探針腳本（.gd，需有 run(host)）")
+    ap.add_argument("--out", type=Path, help="probe：探針寫出的結果 JSON")
+    ap.add_argument("--timeout", type=int, default=180)
     args = ap.parse_args()
 
     game_dir = resolve_game_dir(args.game_dir, args.target)
@@ -45,6 +52,38 @@ def main() -> int:
         print(f"遊戲目錄：{game_dir}")
         print(f"hid.dll ：{'已安裝（Defilade_zh）' if is_our_hid_dll(dst_dll) else ('其他來源！' if dst_dll.exists() else '未安裝')}")
         print(f"mod 目錄：{'存在' if dst_mod.exists() else '不存在'}")
+        return 0
+
+    if args.action == "probe":
+        if not (is_our_hid_dll(dst_dll) and dst_mod.exists()):
+            print("[ERROR] 遊戲目錄尚未部署 Defilade_zh，請先執行 up", file=sys.stderr)
+            return 1
+        if not args.probe or not args.out:
+            print("[ERROR] probe 需要 --probe 與 --out", file=sys.stderr)
+            return 1
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.unlink(missing_ok=True)
+        env = os.environ.copy()
+        env["DEFILADE_ZH_MODE"] = "probe"
+        env["DEFILADE_ZH_PROBE"] = str(args.probe.resolve()).replace("\\", "/")
+        env["DEFILADE_ZH_PROBE_OUT"] = str(args.out.resolve()).replace("\\", "/")
+        if args.lang != "auto":
+            env["DEFILADE_ZH_LANG"] = args.lang
+        log_file = args.out.with_suffix(".log")
+        try:
+            proc = subprocess.run(
+                [str(game_dir / "Defilade.exe"), "--headless", "--log-file", str(log_file.resolve())],
+                cwd=str(game_dir),
+                env=env,
+                timeout=args.timeout,
+                check=False,
+            )
+        finally:
+            clean_sentry_runs()
+        if not args.out.exists():
+            print(f"[ERROR] 探針沒有寫出結果（結束碼 {proc.returncode}），請看 {log_file}", file=sys.stderr)
+            return 1
+        print(f"[✓] 探針完成（結束碼 {proc.returncode}）→ {args.out}")
         return 0
 
     if args.action == "down":

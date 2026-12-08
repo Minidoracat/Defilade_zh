@@ -59,5 +59,219 @@
         "Renderer: vulkan"
       ]
     }
+  },
+  {
+    "id": "pronoun_it",
+    "key": "it",
+    "regex": "^it$",
+    "replace_zh_TW": "它",
+    "replace_zh_CN": "它",
+    "tests": {
+      "match": [
+        {
+          "in": "it",
+          "zh_TW": "它",
+          "zh_CN": "它"
+        }
+      ],
+      "no_match": [
+        "item",
+        "IT",
+        "it is"
+      ]
+    }
+  },
+  {
+    "id": "chapter_number",
+    "regex": "^(\\d+)  ·  ([A-Z][A-Z ]*)$",
+    "replace_zh_TW": "$1  ·  $t2",
+    "replace_zh_CN": "$1  ·  $t2",
+    "tests": {
+      "match": [
+        {
+          "in": "1  ·  YOUR MEN",
+          "zh_TW": "1  ·  你的部隊",
+          "zh_CN": "1  ·  你的部队"
+        }
+      ],
+      "no_match": [
+        "1 · YOUR MEN",
+        "YOUR MEN  ·  1",
+        "7  ·  7 MEN"
+      ]
+    }
+  },
+  {
+    "id": "loading_sized_mission",
+    "key": "mission",
+    "regex": "^building (?:a|an) (.+?) mission -- this takes longer \\.\\.\\.$",
+    "replace_zh_TW": "正在建立$t1任務——需要較長時間…",
+    "replace_zh_CN": "正在生成$t1任务——需要较长时间…",
+    "tests": {
+      "match": [
+        {
+          "in": "building a SMALL mission -- this takes longer ...",
+          "zh_TW": "正在建立小型任務——需要較長時間…",
+          "zh_CN": "正在生成小型任务——需要较长时间…"
+        }
+      ],
+      "no_match": [
+        "building the mission ...",
+        "building the front -- this takes longer ..."
+      ]
+    }
+  },
+  {
+    "id": "steam_lobby_off",
+    "key": "lobby",
+    "regex": "^Steam is not running, so the online lobby is off\\. Start Steam and open the game again\\.$",
+    "replace_zh_TW": "Steam 未執行，線上大廳已關閉。請啟動 Steam 後重新開啟遊戲。",
+    "replace_zh_CN": "Steam 未运行，在线大厅已关闭。请启动 Steam 后重新打开游戏。",
+    "tests": {
+      "match": [
+        {
+          "in": "Steam is not running, so the online lobby is off. Start Steam and open the game again.",
+          "zh_TW": "Steam 未執行，線上大廳已關閉。請啟動 Steam 後重新開啟遊戲。",
+          "zh_CN": "Steam 未运行，在线大厅已关闭。请启动 Steam 后重新打开游戏。"
+        }
+      ],
+      "no_match": [
+        "Steam is not running.",
+        "Steam is not running, so the online lobby is off. Start Steam and open the game again, or play on this network."
+      ]
+    }
+  },
+  {
+    "id": "steam_lobby_off_lan",
+    "key": "lobby",
+    "regex": "^Steam is not running, so the online lobby is off\\. Start Steam and open the game again, or play on this network\\.$",
+    "replace_zh_TW": "Steam 未執行，線上大廳已關閉。請啟動 Steam 後重新開啟遊戲，或在這個區域網路上遊玩。",
+    "replace_zh_CN": "Steam 未运行，在线大厅已关闭。请启动 Steam 后重新打开游戏，或在此局域网内游玩。",
+    "tests": {
+      "match": [
+        {
+          "in": "Steam is not running, so the online lobby is off. Start Steam and open the game again, or play on this network.",
+          "zh_TW": "Steam 未執行，線上大廳已關閉。請啟動 Steam 後重新開啟遊戲，或在這個區域網路上遊玩。",
+          "zh_CN": "Steam 未运行，在线大厅已关闭。请启动 Steam 后重新打开游戏，或在此局域网内游玩。"
+        }
+      ],
+      "no_match": [
+        "Steam is not running, so the online lobby is off. Start Steam and open the game again."
+      ]
+    }
+  },
+  {
+    "id": "scope_readout_hold",
+    "key": "ZERO",
+    "contains": "     ZERO ",
+    "regex": "^(\\d+x)     (ZERO -?\\d+)     (\\d+ M)     (HOLD .+)$",
+    "replace_zh_TW": "$1     $t2     $t3     $t4",
+    "replace_zh_CN": "$1     $t2     $t3     $t4",
+    "tests": {
+      "match": [
+        {
+          "in": "4x     ZERO 100     350 M     HOLD 1.2 UNDER",
+          "zh_TW": "4x     歸零 100     350 公尺     修正 1.2 偏下",
+          "zh_CN": "4x     归零 100     350 米     修正 1.2 偏下"
+        }
+      ],
+      "no_match": [
+        "4x     ZERO 100     350 M",
+        "4x ZERO 100 350 M HOLD 1.2 UNDER"
+      ]
+    }
+  },
+  {
+    "id": "scope_readout",
+    "key": "ZERO",
+    "contains": "     ZERO ",
+    "regex": "^(\\d+x)     (ZERO -?\\d+)     (\\d+ M|R  LASE)$",
+    "replace_zh_TW": "$1     $t2     $t3",
+    "replace_zh_CN": "$1     $t2     $t3",
+    "tests": {
+      "match": [
+        {
+          "in": "4x     ZERO 100     R  LASE",
+          "zh_TW": "4x     歸零 100     R  雷射測距",
+          "zh_CN": "4x     归零 100     R  激光测距"
+        },
+        {
+          "in": "8x     ZERO 300     420 M",
+          "zh_TW": "8x     歸零 300     420 公尺",
+          "zh_CN": "8x     归零 300     420 米"
+        }
+      ],
+      "no_match": [
+        "4x     ZERO 100     350 M     HOLD 1.2 UNDER",
+        "4x ZERO 100 R LASE"
+      ]
+    }
+  },
+  {
+    "id": "radio_vocal_prefix",
+    "last": true,
+    "regex": "^(\\([A-Z ]+\\)|HMM \\.\\.\\.) ([^a-z]+)$",
+    "replace_zh_TW": "$T1$T2",
+    "replace_zh_CN": "$T1$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "(BREATHING) CONTACT, MOVING",
+          "zh_TW": "（呼吸聲）接敵，移動中",
+          "zh_CN": "（呼吸声）接敌，移动中"
+        },
+        {
+          "in": "HMM ... STAY LOW",
+          "zh_TW": "嗯…壓低身子",
+          "zh_CN": "嗯…压低身子"
+        }
+      ],
+      "no_match": [
+        "(BREATHING)",
+        "(breathing) contact"
+      ]
+    }
+  },
+  {
+    "id": "pause_renderer_note",
+    "key": "renderer",
+    "prefix": "renderer ",
+    "regex": "^renderer ([a-z0-9 ._-]+)$",
+    "replace_zh_TW": "渲染器：$1",
+    "replace_zh_CN": "渲染器：$1",
+    "tests": {
+      "match": [
+        {
+          "in": "renderer vulkan",
+          "zh_TW": "渲染器：vulkan",
+          "zh_CN": "渲染器：vulkan"
+        }
+      ],
+      "no_match": [
+        "Renderer vulkan",
+        "renderer"
+      ]
+    }
+  },
+  {
+    "id": "radio_join",
+    "last": true,
+    "contains": ", ",
+    "regex": "^([^,a-z]+), ([^a-z]+)$",
+    "replace_zh_TW": "$T1，$T2",
+    "replace_zh_CN": "$T1，$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "CONTACT, MOVING, STAY LOW",
+          "zh_TW": "接敵，移動中，壓低身子",
+          "zh_CN": "接敌，移动中，压低身子"
+        }
+      ],
+      "no_match": [
+        "Contact, moving",
+        "CONTACT MOVING"
+      ]
+    }
   }
 ]
