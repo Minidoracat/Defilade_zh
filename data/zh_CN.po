@@ -1058,7 +1058,7 @@ msgstr "火力劣势：就地固守"
 #: scripts/ai/assault_play.gd:491
 msgctxt "script"
 msgid "AT THE DOOR: "
-msgstr "已到门口： "
+msgstr "破门 · "
 
 #: scripts/ai/assault_play.gd:493
 msgctxt "script"
@@ -1188,12 +1188,12 @@ msgstr "非进攻命令（指令 %d）"
 #: scripts/ai/assault_play.gd:822
 msgctxt "script"
 msgid "outnumbered (%d of theirs known)"
-msgstr "兵力处于劣势（已知敌军 %d 人）"
+msgstr "outnumbered (%d of theirs known)"
 
 #: scripts/ai/assault_play.gd:835
 msgctxt "script"
 msgid "far, %d m"
-msgstr "距离过远，%d 米"
+msgstr "far, %d m"
 
 #: scripts/ai/assault_play.gd:93
 msgctxt "script"
@@ -1325,7 +1325,7 @@ msgstr "坦克"
 #: scripts/ai/interrogation.gd:1219
 msgctxt "script"
 msgid "TANKS"
-msgstr "坦克"
+msgstr "辆坦克"
 
 #: scripts/ai/interrogation.gd:1221 scripts/units/veterancy.gd:632
 msgctxt "script"
@@ -1340,12 +1340,12 @@ msgstr "装甲运兵车"
 #: scripts/ai/interrogation.gd:1223
 msgctxt "script"
 msgid "ROCKET LAUNCHER"
-msgstr "火箭炮"
+msgstr "门火箭炮"
 
 #: scripts/ai/interrogation.gd:1223
 msgctxt "script"
 msgid "ROCKET LAUNCHERS"
-msgstr "火箭炮"
+msgstr "门火箭炮"
 
 #: scripts/ai/interrogation.gd:1225 scripts/units/veterancy.gd:634
 msgctxt "script"
@@ -1355,7 +1355,7 @@ msgstr "火炮"
 #: scripts/ai/interrogation.gd:1225
 msgctxt "script"
 msgid "GUNS"
-msgstr "火炮"
+msgstr "门火炮"
 
 #: scripts/ai/interrogation.gd:1227
 msgctxt "script"
@@ -1370,7 +1370,7 @@ msgstr "没有 "
 #: scripts/ai/interrogation.gd:1240
 msgctxt "script"
 msgid "ONE "
-msgstr "一个 "
+msgstr "一 "
 
 #: scripts/ai/interrogation.gd:1244
 msgctxt "script"
@@ -1380,7 +1380,7 @@ msgstr "大约 %d %s"
 #: scripts/ai/interrogation.gd:1253
 msgctxt "script"
 msgid "RIGHT HERE"
-msgstr "就在这儿"
+msgstr "这儿"
 
 #: scripts/ai/interrogation.gd:169 scripts/ui/speech_bubbles.gd:202
 msgctxt "script"
@@ -2582,32 +2582,32 @@ msgstr "不知道。你们抓我的时候，他们还在那儿。"
 #: scripts/ai/interrogation.gd:805
 msgctxt "script"
 msgid "MY SECTION. %s, %d METRES %s."
-msgstr "我们班。%s 人，%d 米外，%s 方向。"
+msgstr "我们班。%s，%d 米外，%s 方向。"
 
 #: scripts/ai/interrogation.gd:806
 msgctxt "script"
 msgid "%s LEFT IN MY SECTION. %s, ABOUT %d METRES."
-msgstr "我们班还剩 %s 人。%s 方向，大约 %d 米。"
+msgstr "我们班还剩 %s。%s 方向，大约 %d 米。"
 
 #: scripts/ai/interrogation.gd:808
 msgctxt "script"
 msgid "%s ROUND WHERE YOU TOOK ME. %d METRES %s."
-msgstr "%s 人在你们抓我的地方附近。%d 米外，%s 方向。"
+msgstr "%s 在你们抓我的地方附近。%d 米外，%s 方向。"
 
 #: scripts/ai/interrogation.gd:809
 msgctxt "script"
 msgid "EVERYBODY NEAR MY POSITION. %s, %s, %d METRES."
-msgstr "全都在我阵地附近。%s 人，%s 方向，%d 米。"
+msgstr "全都在我阵地附近。%s，%s 方向，%d 米。"
 
 #: scripts/ai/interrogation.gd:811
 msgctxt "script"
 msgid "%s ALONG THE LINE THERE. %d METRES %s."
-msgstr "%s 人沿着那边的防线。%d 米外，%s 方向。"
+msgstr "%s 在那边的防线一带。%d 米外，%s 方向。"
 
 #: scripts/ai/interrogation.gd:812
 msgctxt "script"
 msgid "THE WHOLE LINE. %s, %s, ABOUT %d METRES OUT."
-msgstr "整条防线。%s 人，%s 方向，大约 %d 米外。"
+msgstr "整条防线。%s，%s 方向，大约 %d 米外。"
 
 #: scripts/ai/interrogation.gd:870
 msgctxt "script"
@@ -2622,32 +2622,32 @@ msgstr "一个都不剩了。"
 #: scripts/ai/interrogation.gd:872 scripts/ai/interrogation.gd:876
 msgctxt "script"
 msgid "%s, LAST I COUNTED."
-msgstr "%s 人，我上次数的时候。"
+msgstr "%s，我上次数的时候。"
 
 #: scripts/ai/interrogation.gd:872
 msgctxt "script"
 msgid "%s. THAT'S ALL."
-msgstr "%s 人。就这些。"
+msgstr "%s。就这些。"
 
 #: scripts/ai/interrogation.gd:873
 msgctxt "script"
 msgid "JUST %s NOW."
-msgstr "现在只剩 %s 人。"
+msgstr "现在只剩 %s。"
 
 #: scripts/ai/interrogation.gd:875
 msgctxt "script"
 msgid "%s OF US."
-msgstr "我们有 %s 人。"
+msgstr "我们有 %s。"
 
 #: scripts/ai/interrogation.gd:875
 msgctxt "script"
 msgid "%s... MAYBE LESS NOW."
-msgstr "%s 人…现在可能更少了。"
+msgstr "%s…现在可能更少了。"
 
 #: scripts/ai/interrogation.gd:876
 msgctxt "script"
 msgid "MAYBE %s. WE'VE LOST A LOT."
-msgstr "可能 %s 人。我们伤亡不小。"
+msgstr "可能还有 %s。我们伤亡不小。"
 
 #: scripts/ai/interrogation.gd:881
 msgctxt "script"
@@ -2703,17 +2703,17 @@ msgstr "武装直升机"
 #: scripts/ai/interrogation.gd:896
 msgctxt "script"
 msgid "GUNSHIPS"
-msgstr "武装直升机"
+msgstr "架武装直升机"
 
 #: scripts/ai/interrogation.gd:898
 msgctxt "script"
 msgid "DRONE TEAM"
-msgstr "无人机小组"
+msgstr "支无人机小组"
 
 #: scripts/ai/interrogation.gd:898
 msgctxt "script"
 msgid "DRONE TEAMS"
-msgstr "无人机小组"
+msgstr "支无人机小组"
 
 #: scripts/ai/interrogation.gd:1231 scripts/ai/interrogation.gd:899
 msgctxt "script"
@@ -2748,12 +2748,12 @@ msgstr "%d 米外，往 %s。"
 #: scripts/ai/interrogation.gd:918
 msgctxt "script"
 msgid "THAT'S THE NEAREST. THERE ARE %s."
-msgstr "那是最近的一个。一共有 %s 个。"
+msgstr "那是最近的一座。一共有 %s 座。"
 
 #: scripts/ai/interrogation.gd:919
 msgctxt "script"
 msgid "THERE'S %s OF THEM."
-msgstr "一共有 %s 个。"
+msgstr "一共有 %s 座。"
 
 #: scripts/ai/interrogation.gd:924
 msgctxt "script"
@@ -2768,7 +2768,7 @@ msgstr "他们守着 %s 那片地方。"
 #: scripts/ai/interrogation.gd:926
 msgctxt "script"
 msgid "NO BASE. THE REST ARE %s."
-msgstr "没有基地了。剩下的人都在 %s。"
+msgstr "没有基地了。剩下的人都在 %s 方向。"
 
 #: scripts/ai/interrogation.gd:929
 msgctxt "script"
@@ -2929,13 +2929,13 @@ msgstr "下士"
 #: scripts/weapons/scope_view.gd:857
 msgctxt "script"
 msgid "LEFT"
-msgstr "左"
+msgstr "左侧"
 
 #: scripts/ai/squad_talk.gd:1010 scripts/ai/squad_talk.gd:1024
 #: scripts/weapons/scope_view.gd:857
 msgctxt "script"
 msgid "RIGHT"
-msgstr "右"
+msgstr "右侧"
 
 #: scripts/ai/squad_talk.gd:1027
 msgctxt "script"
@@ -3092,27 +3092,27 @@ msgstr "中士"
 #: scripts/ai/squad_talk.gd:164
 msgctxt "script"
 msgid "BASE OF FIRE HERE! ASSAULT TEAM GOES ROUND THE {SIDE}!"
-msgstr "火力组在这儿架枪！突击组从 {SIDE} 迂回！"
+msgstr "火力组在这儿架枪！突击组从{SIDE}迂回！"
 
 #: scripts/ai/squad_talk.gd:165
 msgctxt "script"
 msgid "THE {SIDE} SIDE HAS THE COVER. ASSAULT TEAM, THAT'S YOUR WAY!"
-msgstr "{SIDE} 有掩体。突击组，走那边！"
+msgstr "{SIDE}有掩体。突击组，走那边！"
 
 #: scripts/ai/squad_talk.gd:166
 msgctxt "script"
 msgid "WE FIX THEM FROM HERE. THREE OF YOU, ROUND THE {SIDE}!"
-msgstr "我们在这儿牵制他们！你们三个，从 {SIDE} 绕过去！"
+msgstr "我们在这儿牵制他们！你们三个，从{SIDE}绕过去！"
 
 #: scripts/ai/squad_talk.gd:167
 msgctxt "script"
 msgid "GUN STAYS WITH ME! ASSAULT TEAM, ROUND THE {SIDE} ON MY WORD!"
-msgstr "机枪留在我这儿！突击组，听我口令从 {SIDE} 迂回！"
+msgstr "机枪留在我这儿！突击组，听我口令从{SIDE}迂回！"
 
 #: scripts/ai/squad_talk.gd:168
 msgctxt "script"
 msgid "I WANT A BASE OF FIRE! ASSAULT TEAM, READY TO GO {SIDE}!"
-msgstr "火力组准备掩护！突击组，准备往 {SIDE} 走！"
+msgstr "火力组准备掩护！突击组，准备往{SIDE}走！"
 
 #: scripts/ai/squad_talk.gd:1684 scripts/ai/squad_talk.gd:1727
 msgctxt "script"
@@ -3839,7 +3839,7 @@ msgstr "他们撤了！换计划！"
 #: scripts/ai/squad_talk.gd:273
 msgctxt "script"
 msgid "BACKBLAST CLEAR! ROCKET!"
-msgstr "尾焰区无人！火箭弹发射！"
+msgstr "尾焰区清空！火箭弹发射！"
 
 #: scripts/ai/squad_talk.gd:273
 msgctxt "script"
@@ -3904,7 +3904,7 @@ msgstr "来晚了。人已经不在了。"
 #: scripts/ai/squad_talk.gd:284
 msgctxt "script"
 msgid "CONTACT {DIR}!"
-msgstr "{DIR} 接敌！"
+msgstr "接敌，{DIR}！"
 
 #: scripts/ai/squad_talk.gd:284
 msgctxt "script"
@@ -3914,7 +3914,7 @@ msgstr "接敌！{PLACE}，{DIR}！"
 #: scripts/ai/squad_talk.gd:284
 msgctxt "script"
 msgid "ENEMY {DIR}! {RANGE} METRES!"
-msgstr "敌人在 {DIR}！{RANGE} 米！"
+msgstr "敌人在{DIR}！{RANGE} 米！"
 
 #: scripts/ai/squad_talk.gd:285
 msgctxt "script"
@@ -3924,17 +3924,17 @@ msgstr "发现目标！{PLACE}！"
 #: scripts/ai/squad_talk.gd:285
 msgctxt "script"
 msgid "MOVEMENT {DIR}! {PLACE}!"
-msgstr "{DIR} 有动静！{PLACE}！"
+msgstr "有动静，{DIR}！{PLACE}！"
 
 #: scripts/ai/squad_talk.gd:285 scripts/ai/squad_talk.gd:299
 msgctxt "script"
 msgid "{PLACE}! {CLOCK} O'CLOCK!"
-msgstr "{PLACE}！{CLOCK} 点钟方向！"
+msgstr "{PLACE}！{CLOCK}点钟方向！"
 
 #: scripts/ai/squad_talk.gd:286
 msgctxt "script"
 msgid "CONTACT, {CLOCK} O'CLOCK, {RANGE} METRES!"
-msgstr "接敌，{CLOCK} 点钟方向，{RANGE} 米！"
+msgstr "接敌，{CLOCK}点钟方向，{RANGE} 米！"
 
 #: scripts/ai/squad_talk.gd:286
 msgctxt "script"
@@ -3944,7 +3944,7 @@ msgstr "我看见他了！{PLACE}！"
 #: scripts/ai/squad_talk.gd:287
 msgctxt "script"
 msgid "CONTACT {DIR}! {RANGE} METRES, {PLACE}!"
-msgstr "{DIR} 接敌！{RANGE} 米，{PLACE}！"
+msgstr "接敌，{DIR}！{RANGE} 米，{PLACE}！"
 
 #: scripts/ai/squad_talk.gd:287
 msgctxt "script"
@@ -4014,7 +4014,7 @@ msgstr "还有！{PLACE}，{DIR}！"
 #: scripts/ai/squad_talk.gd:294
 msgctxt "script"
 msgid "NEW CONTACT {CLOCK} O'CLOCK!"
-msgstr "新敌情，{CLOCK} 点钟方向！"
+msgstr "新敌情，{CLOCK}点钟方向！"
 
 #: scripts/ai/squad_talk.gd:294
 msgctxt "script"
@@ -4074,7 +4074,7 @@ msgstr "{DIR}！{PLACE}！"
 #: scripts/ai/squad_talk.gd:300
 msgctxt "script"
 msgid "{CLOCK} O'CLOCK! {PLACE}!"
-msgstr "{CLOCK} 点钟方向！{PLACE}！"
+msgstr "{CLOCK}点钟方向！{PLACE}！"
 
 #: scripts/ai/squad_talk.gd:300
 msgctxt "script"
@@ -4139,7 +4139,7 @@ msgstr "找掩体！还击！"
 #: scripts/ai/squad_talk.gd:307
 msgctxt "script"
 msgid "GET SOME FIRE ON THAT {PLACE}!"
-msgstr "朝那个 {PLACE} 开火！"
+msgstr "朝那边的{PLACE}开火！"
 
 #: scripts/ai/squad_talk.gd:308
 msgctxt "script"
@@ -4169,97 +4169,97 @@ msgstr "明白！"
 #: scripts/ai/squad_talk.gd:313
 msgctxt "script"
 msgid "{NAME}! TAKE {MATE}, GO {SIDE}!"
-msgstr "{NAME}！带上 {MATE}，往 {SIDE} 去！"
+msgstr "{NAME}！带上 {MATE}，往{SIDE}去！"
 
 #: scripts/ai/squad_talk.gd:313
 msgctxt "script"
 msgid "{NAME}, {MATE}! FLANK {SIDE}, {ROUTE}!"
-msgstr "{NAME}、{MATE}！从 {SIDE} 包抄，{ROUTE}！"
+msgstr "{NAME}、{MATE}！从{SIDE}包抄，{ROUTE}！"
 
 #: scripts/ai/squad_talk.gd:314
 msgctxt "script"
 msgid "WE GO ROUND THE {SIDE}! {NAME}, YOU LEAD!"
-msgstr "我们从 {SIDE} 绕过去！{NAME}，你带头！"
+msgstr "我们从{SIDE}绕过去！{NAME}，你带头！"
 
 #: scripts/ai/squad_talk.gd:314
 msgctxt "script"
 msgid "{NAME}! YOU AND {MATE}! {SIDE}, {ROUTE}!"
-msgstr "{NAME}！你和 {MATE}！走 {SIDE}，{ROUTE}！"
+msgstr "{NAME}！你和 {MATE}！走{SIDE}，{ROUTE}！"
 
 #: scripts/ai/squad_talk.gd:315
 msgctxt "script"
 msgid "FLANK {SIDE}! {NAME}, {MATE}, GO {ROUTE}!"
-msgstr "从 {SIDE} 包抄！{NAME}、{MATE}，走 {ROUTE}！"
+msgstr "从{SIDE}包抄！{NAME}、{MATE}，{ROUTE}！"
 
 #: scripts/ai/squad_talk.gd:315
 msgctxt "script"
 msgid "{NAME}! GET ROUND ON THE {SIDE}! TAKE {MATE}!"
-msgstr "{NAME}！从 {SIDE} 绕过去！带上 {MATE}！"
+msgstr "{NAME}！从{SIDE}绕过去！带上 {MATE}！"
 
 #: scripts/ai/squad_talk.gd:317
 msgctxt "script"
 msgid "{NAME}! WORK YOUR WAY {SIDE}!"
-msgstr "{NAME}！往 {SIDE} 摸过去！"
+msgstr "{NAME}！往{SIDE}摸过去！"
 
 #: scripts/ai/squad_talk.gd:317
 msgctxt "script"
 msgid "{NAME}, GO {SIDE}! {ROUTE}!"
-msgstr "{NAME}，往 {SIDE} 去！{ROUTE}！"
+msgstr "{NAME}，往{SIDE}去！{ROUTE}！"
 
 #: scripts/ai/squad_talk.gd:318
 msgctxt "script"
 msgid "{NAME}! GET ROUND ON THE {SIDE}!"
-msgstr "{NAME}！从 {SIDE} 绕过去！"
+msgstr "{NAME}！从{SIDE}绕过去！"
 
 #: scripts/ai/squad_talk.gd:318
 msgctxt "script"
 msgid "{NAME}! {SIDE} FLANK, {ROUTE}!"
-msgstr "{NAME}！从 {SIDE} 包抄，{ROUTE}！"
+msgstr "{NAME}！从{SIDE}包抄，{ROUTE}！"
 
 #: scripts/ai/squad_talk.gd:320
 msgctxt "script"
 msgid "COVER ME! I'M GOING ROUND THE {SIDE}!"
-msgstr "掩护我！我从 {SIDE} 绕过去！"
+msgstr "掩护我！我从{SIDE}绕过去！"
 
 #: scripts/ai/squad_talk.gd:320
 msgctxt "script"
 msgid "I'M GOING {SIDE}! COVER ME!"
-msgstr "我走 {SIDE}！掩护我！"
+msgstr "我走{SIDE}！掩护我！"
 
 #: scripts/ai/squad_talk.gd:321
 msgctxt "script"
 msgid "I'LL GO {SIDE}! {ROUTE}!"
-msgstr "我走 {SIDE}！{ROUTE}！"
+msgstr "我走{SIDE}！{ROUTE}！"
 
 #: scripts/ai/squad_talk.gd:321
 msgctxt "script"
 msgid "KEEP HIM BUSY! I'M GOING {SIDE}!"
-msgstr "牵制住他！我走 {SIDE}！"
+msgstr "牵制住他！我走{SIDE}！"
 
 #: scripts/ai/squad_talk.gd:323
 msgctxt "script"
 msgid "I'M TAKING {NAME} {SIDE}! COVER US!"
-msgstr "我带 {NAME} 走 {SIDE}！掩护我们！"
+msgstr "我带 {NAME} 走{SIDE}！掩护我们！"
 
 #: scripts/ai/squad_talk.gd:323
 msgctxt "script"
 msgid "{NAME}, WITH ME! WE GO {SIDE}!"
-msgstr "{NAME}，跟我来！我们走 {SIDE}！"
+msgstr "{NAME}，跟我来！我们走{SIDE}！"
 
 #: scripts/ai/squad_talk.gd:324
 msgctxt "script"
 msgid "WE'RE GOING {SIDE}! {NAME}, WITH ME!"
-msgstr "我们走 {SIDE}！{NAME}，跟我来！"
+msgstr "我们走{SIDE}！{NAME}，跟我来！"
 
 #: scripts/ai/squad_talk.gd:324
 msgctxt "script"
 msgid "{NAME}! ON ME! {SIDE}, {ROUTE}!"
-msgstr "{NAME}！跟上我！走 {SIDE}，{ROUTE}！"
+msgstr "{NAME}！跟上我！走{SIDE}，{ROUTE}！"
 
 #: scripts/ai/squad_talk.gd:326
 msgctxt "script"
 msgid "NOT {SIDE}! WE'LL GET CUT DOWN!"
-msgstr "别走 {SIDE}！会被打成筛子的！"
+msgstr "别走{SIDE}！会被打成筛子的！"
 
 #: scripts/ai/squad_talk.gd:326
 msgctxt "script"
@@ -4269,17 +4269,17 @@ msgstr "{SIDE}？那边全是开阔地，{LEADER}！"
 #: scripts/ai/squad_talk.gd:327
 msgctxt "script"
 msgid "THERE'S NO COVER {SIDE}, {LEADER}!"
-msgstr "{SIDE} 没有掩体，{LEADER}！"
+msgstr "{SIDE}没有掩体，{LEADER}！"
 
 #: scripts/ai/squad_talk.gd:327
 msgctxt "script"
 msgid "{SIDE} IS ALL OPEN GROUND!"
-msgstr "{SIDE} 全是开阔地！"
+msgstr "{SIDE}全是开阔地！"
 
 #: scripts/ai/squad_talk.gd:328
 msgctxt "script"
 msgid "WE'LL NEVER MAKE IT {SIDE}!"
-msgstr "走 {SIDE}，我们根本过不去！"
+msgstr "走{SIDE}，我们根本过不去！"
 
 #: scripts/ai/squad_talk.gd:328
 msgctxt "script"
@@ -4289,47 +4289,47 @@ msgstr "{SIDE}？！那片全在他眼皮底下！"
 #: scripts/ai/squad_talk.gd:330
 msgctxt "script"
 msgid "GO {ALT}! {ALT_ROUTE}!"
-msgstr "走 {ALT}！{ALT_ROUTE}！"
+msgstr "走{ALT}！{ALT_ROUTE}！"
 
 #: scripts/ai/squad_talk.gd:330
 msgctxt "script"
 msgid "WHY NOT {ALT}? THERE'S COVER!"
-msgstr "干吗不走 {ALT}？那边有掩体！"
+msgstr "干吗不走{ALT}？那边有掩体！"
 
 #: scripts/ai/squad_talk.gd:330
 msgctxt "script"
 msgid "{ALT}'S GOT BETTER COVER!"
-msgstr "{ALT} 的掩体更好！"
+msgstr "{ALT}的掩体更好！"
 
 #: scripts/ai/squad_talk.gd:331
 msgctxt "script"
 msgid "WHAT ABOUT {ALT}?!"
-msgstr "那 {ALT} 呢？！"
+msgstr "那{ALT}呢？！"
 
 #: scripts/ai/squad_talk.gd:331
 msgctxt "script"
 msgid "{ALT} IS SAFER, {LEADER}!"
-msgstr "{ALT} 更安全，{LEADER}！"
+msgstr "{ALT}更安全，{LEADER}！"
 
 #: scripts/ai/squad_talk.gd:331
 msgctxt "script"
 msgid "{LEADER}, {ALT}! {ALT_ROUTE}!"
-msgstr "{LEADER}，走 {ALT}！{ALT_ROUTE}！"
+msgstr "{LEADER}，走{ALT}！{ALT_ROUTE}！"
 
 #: scripts/ai/squad_talk.gd:333
 msgctxt "script"
 msgid "WE'RE ALREADY ON THE {ALT}!"
-msgstr "我们已经在 {ALT} 了！"
+msgstr "我们已经在{ALT}了！"
 
 #: scripts/ai/squad_talk.gd:333
 msgctxt "script"
 msgid "{ALT} IS QUICKER FROM HERE!"
-msgstr "从这儿走 {ALT} 更快！"
+msgstr "从这儿走{ALT}更快！"
 
 #: scripts/ai/squad_talk.gd:334
 msgctxt "script"
 msgid "WE'RE CLOSER TO THE {ALT}, {LEADER}!"
-msgstr "我们离 {ALT} 更近，{LEADER}！"
+msgstr "我们离{ALT}更近，{LEADER}！"
 
 #: scripts/ai/squad_talk.gd:334
 msgctxt "script"
@@ -4364,42 +4364,42 @@ msgstr "他还在开火，{LEADER}！还不行！"
 #: scripts/ai/squad_talk.gd:340
 msgctxt "script"
 msgid "ALL RIGHT, {ALT} THEN! MOVE!"
-msgstr "行，那就走 {ALT}！行动！"
+msgstr "行，那就走{ALT}！行动！"
 
 #: scripts/ai/squad_talk.gd:340
 msgctxt "script"
 msgid "FINE. {ALT}! GO!"
-msgstr "行。走 {ALT}！快！"
+msgstr "行。走{ALT}！快！"
 
 #: scripts/ai/squad_talk.gd:340
 msgctxt "script"
 msgid "GOOD CALL. {ALT}! GO!"
-msgstr "说得对。走 {ALT}！快！"
+msgstr "说得对。走{ALT}！快！"
 
 #: scripts/ai/squad_talk.gd:341
 msgctxt "script"
 msgid "OKAY, OKAY. {ALT}! MOVE!"
-msgstr "行，行。走 {ALT}！快走！"
+msgstr "行，行。走{ALT}！快走！"
 
 #: scripts/ai/squad_talk.gd:341
 msgctxt "script"
 msgid "{ALT} IT IS! GO, GO!"
-msgstr "就走 {ALT}！快，快！"
+msgstr "就走{ALT}！快，快！"
 
 #: scripts/ai/squad_talk.gd:343
 msgctxt "script"
 msgid "DON'T ARGUE! GO {SIDE}!"
-msgstr "别争了！走 {SIDE}！"
+msgstr "别争了！走{SIDE}！"
 
 #: scripts/ai/squad_talk.gd:343
 msgctxt "script"
 msgid "I SAID {SIDE}! MOVE!"
-msgstr "我说了走 {SIDE}！快上！"
+msgstr "我说了走{SIDE}！快上！"
 
 #: scripts/ai/squad_talk.gd:343
 msgctxt "script"
 msgid "NO! {SIDE}! NOW!"
-msgstr "不行！走 {SIDE}！马上！"
+msgstr "不行！走{SIDE}！马上！"
 
 #: scripts/ai/squad_talk.gd:344
 msgctxt "script"
@@ -4409,7 +4409,7 @@ msgstr "走就是了！{SIDE}！"
 #: scripts/ai/squad_talk.gd:344
 msgctxt "script"
 msgid "NO TIME! {SIDE}!"
-msgstr "没时间了！走 {SIDE}！"
+msgstr "没时间了！走{SIDE}！"
 
 #: scripts/ai/squad_talk.gd:344
 msgctxt "script"
@@ -4474,17 +4474,17 @@ msgstr "什么？！"
 #: scripts/ai/squad_talk.gd:352
 msgctxt "script"
 msgid "I SAID {FINAL}! {FINAL}!"
-msgstr "我说 {FINAL}！{FINAL}！"
+msgstr "我说{FINAL}！{FINAL}！"
 
 #: scripts/ai/squad_talk.gd:352
 msgctxt "script"
 msgid "{FINAL} SIDE! MOVE!"
-msgstr "往 {FINAL} 边！快走！"
+msgstr "往{FINAL}！快走！"
 
 #: scripts/ai/squad_talk.gd:352
 msgctxt "script"
 msgid "{FINAL}! GO {FINAL}!"
-msgstr "{FINAL}！往 {FINAL} 走！"
+msgstr "{FINAL}！往{FINAL}走！"
 
 #: scripts/ai/squad_talk.gd:353
 msgctxt "script"
@@ -4534,7 +4534,7 @@ msgstr "收到，正在移动！"
 #: scripts/ai/squad_talk.gd:361
 msgctxt "script"
 msgid "GOING {FINAL}!"
-msgstr "往 {FINAL} 走！"
+msgstr "往{FINAL}走！"
 
 #: scripts/ai/squad_talk.gd:361
 msgctxt "script"
@@ -4544,7 +4544,7 @@ msgstr "我们走了！"
 #: scripts/ai/squad_talk.gd:361
 msgctxt "script"
 msgid "{MATE}, ON ME!"
-msgstr "{MATE}，跟我来！"
+msgstr "{MATE} 跟我来！"
 
 #: scripts/ai/squad_talk.gd:362
 msgctxt "script"
@@ -4609,27 +4609,27 @@ msgstr "所有火力往他身上招呼！"
 #: scripts/ai/squad_talk.gd:370
 msgctxt "script"
 msgid "FLANK {SIDE}! GO, GO!"
-msgstr "从 {SIDE} 包抄！快，快！"
+msgstr "从{SIDE}包抄！快，快！"
 
 #: scripts/ai/squad_talk.gd:370
 msgctxt "script"
 msgid "YOU HEARD IT! {SIDE}! MOVE!"
-msgstr "都听见了吧！往 {SIDE}！快！"
+msgstr "都听见了吧！往{SIDE}！快！"
 
 #: scripts/ai/squad_talk.gd:370
 msgctxt "script"
 msgid "{NAME}, {MATE}! {SIDE}! NOW!"
-msgstr "{NAME}、{MATE}！往 {SIDE}！马上！"
+msgstr "{NAME}, {MATE}！往{SIDE}！马上！"
 
 #: scripts/ai/squad_talk.gd:371
 msgctxt "script"
 msgid "ORDERS ARE {SIDE}! MOVE!"
-msgstr "命令是往 {SIDE}！行动！"
+msgstr "命令是往{SIDE}！行动！"
 
 #: scripts/ai/squad_talk.gd:371
 msgctxt "script"
 msgid "WE'RE GOING {SIDE}! {NAME}, LEAD!"
-msgstr "咱们往 {SIDE} 走！{NAME}，你带头！"
+msgstr "咱们往{SIDE}走！{NAME}，你带头！"
 
 #: scripts/ai/squad_talk.gd:374
 msgctxt "script"
@@ -4649,7 +4649,7 @@ msgstr "{TEAM}，下一个掩体！走！"
 #: scripts/ai/squad_talk.gd:375
 msgctxt "script"
 msgid "COVER {TEAM}! {TEAM}, MOVE!"
-msgstr "掩护 {TEAM}！{TEAM}，前进！"
+msgstr "掩护{TEAM}！{TEAM}，前进！"
 
 #: scripts/ai/squad_talk.gd:375
 msgctxt "script"
@@ -4679,7 +4679,7 @@ msgstr "跟我来！走！"
 #: scripts/ai/squad_talk.gd:377
 msgctxt "script"
 msgid "{TEAM} MOVING!"
-msgstr "{TEAM} 正在移动！"
+msgstr "{TEAM}正在移动！"
 
 #: scripts/ai/squad_talk.gd:377
 msgctxt "script"
@@ -4709,12 +4709,12 @@ msgstr "我们就位了！"
 #: scripts/ai/squad_talk.gd:379
 msgctxt "script"
 msgid "{TEAM} SET!"
-msgstr "{TEAM} 就位！"
+msgstr "{TEAM}就位！"
 
 #: scripts/ai/squad_talk.gd:380
 msgctxt "script"
 msgid "{TEAM} SET! GO!"
-msgstr "{TEAM} 就位！走！"
+msgstr "{TEAM}就位！走！"
 
 #: scripts/ai/squad_talk.gd:382
 msgctxt "script"
@@ -5120,7 +5120,7 @@ msgstr "他们在哪儿？！"
 #: scripts/ai/squad_talk.gd:426
 msgctxt "script"
 msgid "LAST SEEN {DIR}!"
-msgstr "最后看到在 {DIR}！"
+msgstr "最后看到在{DIR}！"
 
 #: scripts/ai/squad_talk.gd:426
 msgctxt "script"
@@ -5140,7 +5140,7 @@ msgstr "保持警惕！"
 #: scripts/ai/squad_talk.gd:426
 msgctxt "script"
 msgid "WATCH THAT {PLACE_SHORT}!"
-msgstr "盯紧那边的 {PLACE_SHORT}！"
+msgstr "盯紧那边的{PLACE_SHORT}！"
 
 #: scripts/ai/squad_talk.gd:427
 msgctxt "script"
@@ -5155,7 +5155,7 @@ msgstr "他还在那儿，我敢肯定。"
 #: scripts/ai/squad_talk.gd:427
 msgctxt "script"
 msgid "LAST I SAW, {PLACE}!"
-msgstr "最后看见时在 {PLACE}！"
+msgstr "最后看见时在{PLACE}！"
 
 #: scripts/ai/squad_talk.gd:429
 msgctxt "script"
@@ -5200,7 +5200,7 @@ msgstr "把他找出来！"
 #: scripts/ai/squad_talk.gd:433
 msgctxt "script"
 msgid "SOMEWHERE {DIR}!"
-msgstr "大概在 {DIR} 那边！"
+msgstr "大概在{DIR}一带！"
 
 #: scripts/ai/squad_talk.gd:437
 msgctxt "script"
@@ -5245,7 +5245,7 @@ msgstr "趴好！"
 #: scripts/ai/squad_talk.gd:440
 msgctxt "script"
 msgid "HE'S {DIR}! STAY LOW!"
-msgstr "他在 {DIR}！压低身子！"
+msgstr "他在{DIR}！压低身子！"
 
 #: scripts/ai/squad_talk.gd:442
 msgctxt "script"
@@ -6166,7 +6166,7 @@ msgstr "遭到射击！从哪儿打来的？！"
 #: scripts/ai/squad_talk.gd:901
 msgctxt "script"
 msgid "FLANKING {FINAL}!"
-msgstr "从 {FINAL} 侧翼包抄！"
+msgstr "从{FINAL}包抄！"
 
 #: scripts/ai/squad_talk.gd:901
 msgctxt "script"
@@ -6387,7 +6387,7 @@ msgstr "只去侦察"
 #: scripts/logistics/general_mind.gd:241
 msgctxt "script"
 msgid "no %s"
-msgstr "没有 %s"
+msgstr "0 %s"
 
 #: scripts/logistics/general_mind.gd:260
 msgctxt "script"
@@ -6397,12 +6397,12 @@ msgstr "我判断敌军约有 %s 和 %s"
 #: scripts/logistics/general_mind.gd:261 scripts/logistics/general_mind.gd:269
 msgctxt "script"
 msgid "fighting vehicle"
-msgstr "作战车辆"
+msgstr "辆作战车辆"
 
 #: scripts/logistics/general_mind.gd:261 scripts/logistics/general_mind.gd:269
 msgctxt "script"
 msgid "fighting vehicles"
-msgstr "作战车辆"
+msgstr "辆作战车辆"
 
 #: scripts/logistics/general_mind.gd:263
 msgctxt "script"
@@ -6447,7 +6447,7 @@ msgstr "先侦察 %s：我掌握的情况还不足以发起进攻。"
 #: scripts/logistics/general_mind.gd:290
 msgctxt "script"
 msgid "%s %s. I rate it %.2f. %s %s"
-msgstr "%s %s。我的评分为 %.2f。%s %s"
+msgstr "%s %s。我的评分为 %.2f。%s%s"
 
 #: scripts/logistics/general_mind.gd:294
 msgctxt "script"
@@ -6539,7 +6539,7 @@ msgstr "有 %d 处工事已标定，尚未开挖"
 #: scripts/logistics/general_mind.gd:360
 msgctxt "script"
 msgid "I am on %s of the position at (%d, %d); %s."
-msgstr "我正在构筑 %s，阵地位于 (%d, %d)；%s。"
+msgstr "我当前的作业进度是 %s，阵地位于 (%d, %d)；%s。"
 
 #: scripts/logistics/general_mind.gd:364
 msgctxt "script"
@@ -6609,7 +6609,7 @@ msgstr "%d 秒，除非另一方案好上 %.2f 倍"
 #: scripts/logistics/general_mind.gd:398
 msgctxt "script"
 msgid "He stays with a plan"
-msgstr "他坚持一个计划"
+msgstr "他坚持一个计划的时间"
 
 #: scripts/logistics/general_mind.gd:399 scripts/ui/unit_stats.gd:279
 #: scripts/ui/unit_stats.gd:282 scripts/ui/unit_stats.gd:407
@@ -6655,7 +6655,7 @@ msgstr "%d 秒"
 #: scripts/logistics/general_mind.gd:401
 msgctxt "script"
 msgid "A group that cannot mass is called off after"
-msgstr "无法集结的群取消行动前等待"
+msgstr "群无法集结时的等待上限"
 
 #: scripts/logistics/general_mind.gd:402
 msgctxt "script"
@@ -6700,7 +6700,7 @@ msgstr "第 %d 群已编成，任务：%s。"
 #: scripts/logistics/general_mind.gd:418
 msgctxt "script"
 msgid "Group %d (%s) is now %s."
-msgstr "第 %d 群（%s）现在%s。"
+msgstr "第 %d 群（%s）当前状态：%s。"
 
 #: scripts/logistics/general_mind.gd:421
 msgctxt "script"
@@ -6750,7 +6750,7 @@ msgstr "后方工事"
 #: scripts/logistics/general_mind.gd:48
 msgctxt "script"
 msgid "nothing more"
-msgstr "没有其他工事"
+msgstr "已无后续工事"
 
 #: scripts/logistics/general_mind.gd:48
 msgctxt "script"
@@ -8607,12 +8607,12 @@ msgstr "无特种部队"
 #: scripts/ui/command.gd:3988
 msgctxt "script"
 msgid "ONE HIND PER HELIPAD"
-msgstr "每个停机坪限一架雌鹿"
+msgstr "每座直升机坪限一架雌鹿"
 
 #: scripts/ui/command.gd:3991
 msgctxt "script"
 msgid "ONE AIRCRAFT PER HELIPAD"
-msgstr "每个停机坪限一架飞行器"
+msgstr "每座直升机坪限一架飞行器"
 
 #: scripts/ui/command.gd:4018
 msgctxt "script"
@@ -8637,7 +8637,7 @@ msgstr "%s 停摆，无基地"
 #: scripts/ui/command.gd:4059
 msgctxt "script"
 msgid "%s IS CUT OFF"
-msgstr "%s 已被切断"
+msgstr "%s 补给中断"
 
 #: scripts/ui/command.gd:4062
 msgctxt "script"
@@ -8667,7 +8667,7 @@ msgstr "，%d 人"
 #: scripts/ui/command.gd:4288 scripts/ui/command.gd:4315
 msgctxt "script"
 msgid "NO TENT"
-msgstr "无救护帐篷"
+msgstr "无医疗帐篷"
 
 #: scripts/ui/command.gd:4290
 msgctxt "script"
@@ -11036,7 +11036,7 @@ msgstr "玩家接管"
 #: scripts/ui/ui_guide_sandbox.gd:49
 msgctxt "script"
 msgid "HELD"
-msgstr "休止"
+msgstr "选中"
 
 #: scripts/ui/sandbox_squads.gd:158 scripts/ui/ui_guide_sandbox.gd:163
 msgctxt "script"
@@ -14974,7 +14974,7 @@ msgstr "被毁的 "
 #: scripts/units/veterancy.gd:565
 msgctxt "script"
 msgid "Got home from "
-msgstr "脱险归队，此前乘坐 "
+msgstr "平安归队，脱离 "
 
 #: scripts/units/veterancy.gd:575
 msgctxt "script"
@@ -22665,7 +22665,7 @@ msgstr "拐角"
 #: scripts/ai/squad_talk.gd:1092
 msgctxt "script"
 msgid "WALL"
-msgstr "墙后"
+msgstr "矮墙"
 
 #: scripts/ai/squad_talk.gd:1093 scripts/ui/ui_guide_words.gd:218
 #: scripts/ui/ui_guide_words.gd:224
@@ -22886,17 +22886,17 @@ msgstr "无人机小组"
 #: scripts/logistics/general_mind.gd:39
 msgctxt "script"
 msgid "a combined attack on"
-msgstr "发动联合进攻，目标是"
+msgstr "合成兵种进攻"
 
 #: scripts/logistics/general_mind.gd:39
 msgctxt "script"
 msgid "an air assault on"
-msgstr "发动空中突击，目标是"
+msgstr "空中突击"
 
 #: scripts/logistics/general_mind.gd:39
 msgctxt "script"
 msgid "an armoured attack on"
-msgstr "发动装甲进攻，目标是"
+msgstr "装甲进攻"
 
 #: scripts/logistics/general_mind.gd:42
 msgctxt "script"
@@ -23117,7 +23117,7 @@ msgstr "他在每座基地挖多少个坦克掩体"
 #: scripts/logistics/general_roster.gd:133
 msgctxt "script"
 msgid "the bunkers he roofs at a base"
-msgstr "他在每座基地修筑多少座带顶盖的掩体"
+msgstr "他在每座基地加盖多少座碉堡"
 
 #: scripts/logistics/general_roster.gd:134
 msgctxt "script"
@@ -23176,12 +23176,12 @@ msgctxt "script"
 msgid ""
 "how long he waits after losing an ambulance or a utility vehicle before he "
 "buys another"
-msgstr "损失救护车或通用车辆后，他会等多久才补购一辆"
+msgstr "损失救护车或多用途车后，他会等多久才补购一辆"
 
 #: scripts/logistics/general_roster.gd:146
 msgctxt "script"
 msgid "the most ambulances, and the most utility vehicles, he buys in a match"
-msgstr "一局之内，他购买救护车和通用车辆的数量上限各是多少"
+msgstr "一局之内，他购买救护车和多用途车的数量上限各是多少"
 
 #: scripts/logistics/general_roster.gd:147
 msgctxt "script"
@@ -23379,12 +23379,12 @@ msgstr ""
 #: scripts/logistics/general_roster.gd:46
 msgctxt "script"
 msgid "the odds he wants before an attack goes in"
-msgstr "己方与敌方的兵力比达到多少，他才会进攻"
+msgstr "他发动进攻所需的兵力比"
 
 #: scripts/logistics/general_roster.gd:47
 msgctxt "script"
 msgid "the odds he wants for a raid"
-msgstr "己方与敌方的兵力比达到多少，他才会发动袭击"
+msgstr "他发动袭击所需的兵力比"
 
 #: scripts/logistics/general_roster.gd:48
 msgctxt "script"
@@ -23394,7 +23394,7 @@ msgstr "处于劣势时他愿意接受的兵力比"
 #: scripts/logistics/general_roster.gd:49
 msgctxt "script"
 msgid "the odds at which he pulls an attack back"
-msgstr "己方与敌方的兵力比降到多少，他就会中止进攻并撤兵"
+msgstr "他中止进攻并撤兵的兵力比"
 
 #: scripts/logistics/general_roster.gd:50
 msgctxt "script"
@@ -23529,7 +23529,7 @@ msgstr "他把多大比例的收入用于战壕、铁丝网、地雷和火炮"
 #: scripts/logistics/general_roster.gd:79
 msgctxt "script"
 msgid "how many bunkers he roofs his trenches with"
-msgstr "他在战壕上加盖多少座掩体"
+msgstr "他在战壕上加盖多少座碉堡"
 
 #: scripts/logistics/general_roster.gd:80
 msgctxt "script"
@@ -24460,7 +24460,7 @@ msgstr "我血快流干了！"
 #: scripts/ui/speech_bubbles.gd:141
 msgctxt "script"
 msgid "MEDIC!"
-msgstr "卫生员！"
+msgstr "医疗兵！"
 
 #: scripts/ui/speech_bubbles.gd:145
 msgctxt "script"

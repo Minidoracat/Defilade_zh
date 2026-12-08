@@ -76,12 +76,18 @@
 2. **分批匯出**：
    - 執行 `uv run scripts/translate_batch.py export --batch-size 120 --out temp/batches`，每批自動帶入腳本來源位置與命中的雙欄術語。
 3. **三模型獨立逐行翻譯**：
-   - 將同一批次 TSV 分別交給 **Opus 5.5**、**Neon**、**GPT-6.2 Astra**，依本指南與 `glossary/terms.tsv` 逐行獨立填寫 `zh_TW` 與 `zh_CN` 兩欄（不參考彼此初稿）。
+   - 同一批次分別交給 **Opus 5.5**、**Neon**、**GPT-6.2 Astra**，各自依本指南與 `glossary/terms.tsv` 填寫 `zh_TW` 與 `zh_CN`，互不參考初稿。每列附上字串在遊戲腳本中的出處，譯者依語境判斷它是按鈕、句子片段還是拼接用的詞。
+   - 不是給玩家看的字串（鍵值、色碼、檔名、除錯輸出）照抄原文；msgstr 與 msgid 相同時疊加包等於沒改。
+   - 每份譯文先過機械檢查：佔位符種類與順序、`{name}`、BBCode、換行數、前後空白必須和原文相同，並套用 `glossary/locale.tsv` 的禁用詞。不過就退回重翻。
 4. **交叉比對與裁定**：
    - 執行 `uv run scripts/translate_batch.py diff --opus ... --neon ... --astra ... --out temp/batches/batch_NNN_diff.tsv`。
-   - 三模型一致且合乎術語表的條目直接收錄；存在歧異的條目逐條依遊戲語境與軍事精準度裁定（新增術語同步補入 `glossary/terms.tsv`）。
-5. **回寫與品質閘門**：
-   - 執行 `uv run scripts/translate_batch.py merge <定案 TSV>` 回寫 `.po`。
+   - 三份一致的格子直接收錄。有歧異的格子交給裁定者：候選譯文不標模型名稱並隨機排序，裁定者選一份或改寫；改寫的版本同樣要過機械檢查。
+5. **全域一致性檢查**：
+   - 說明文字引用的介面名稱（原文裡的大寫詞組，例如 `TRAIN MEDEVAC`、`SANDBOX`）必須和該按鈕或頁面的譯名相同。
+   - 執行時會拼接的句子（`+`、`%` 格式化、陣列挑詞再組句），要把片段的譯文實際組出幾種句子來讀，修正語序、量詞重複與多餘空白。
+   - 這一步的修正放在另一個 TSV，最後一個 merge，重新 merge 定案檔時才不會被蓋掉。
+6. **回寫與品質閘門**：
+   - 執行 `uv run scripts/translate_batch.py merge <定案 TSV…> <一致性修正 TSV>` 回寫 `.po`。
    - 執行 `uv run scripts/verify.py` 與 `uv run pytest`，修至 0 FAIL。
-6. **雙語實機截圖驗收**：
+7. **雙語實機截圖驗收**：
    - 執行 `uv run scripts/build.py` 後，於實機分別以 `zh_TW` 與 `zh_CN` 檢視主選單、設定頁、HUD 與戰場懸浮卡截圖，確認字形、基線與排版均無截斷或溢框。
