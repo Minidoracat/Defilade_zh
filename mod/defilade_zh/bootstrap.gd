@@ -96,6 +96,7 @@ func _ready() -> void:
 		return
 
 	_FONT_SCRIPT.apply(_base_dir, _lang)
+	RenderingServer.frame_pre_draw.connect(_FONT_SCRIPT.sync_menu_fonts)
 
 	var tr: Translation = _TRANSLATOR_SCRIPT.new()
 	tr.locale = _lang

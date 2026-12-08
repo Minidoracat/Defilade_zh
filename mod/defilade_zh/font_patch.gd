@@ -1,12 +1,21 @@
 extends RefCounted
-## 依語系掛載思源黑體（zh_TW -> NotoSansTC，zh_CN -> NotoSansSC）：
-## 掛到 ThemeDB.fallback_font 的 fallbacks 最前面；macOS 另外掛到遊戲介面字型 Inter。
+## 依語系掛載思源黑體（zh_TW -> NotoSansTC，zh_CN -> NotoSansSC），粗細跟著那段文字的拉丁字型（_cjk_for）：
+## 掛到 ThemeDB.fallback_font 與遊戲介面 MenuStyle 每個粗細的 fallbacks；macOS 另外掛到介面字型 Inter 本體。
 
 # 用原始路徑載入才會拿到介面用的那一份（ResourceCache 以原始路徑為鍵）；
 # 直接載 res://.godot/imported/ 的 .fontdata 會得到另一份，掛上去也沒用。
 const _INTER := "res://Assets/UI/fonts/Inter.woff2"
 # 介面還沒載入 Inter 時留住這一份，介面之後載入才會拿到同一份
 static var _keep: Array[Font] = []
+
+# 介面字型都來自 MenuStyle.font(粗細, …)：每種粗細一個 FontVariation，快取在它的 static var _fonts
+const _MENU_STYLE := "res://scripts/ui/menu_style.gd"
+# OpenType 'wght' 軸。鍵一定要用 int tag：寫成 &"wght"／"wght" 引擎不認，思源黑體會停在預設的 Thin 100（Mac 實機探針）
+const _WGHT := 2003265652
+static var _noto: FontFile = null
+static var _menu_style: Script = null
+static var _by_weight := {}  # 粗細 -> 該粗細的思源黑體
+static var _seen := -1
 
 
 static func apply(base_dir: String, lang: String) -> void:
@@ -21,24 +30,21 @@ static func apply(base_dir: String, lang: String) -> void:
 	if ff.load_dynamic_font(font_path) != OK:
 		push_warning("[Defilade_zh] 載入字型失敗: " + font_path)
 		return
+	_noto = ff
+	if ResourceLoader.exists(_MENU_STYLE):
+		_menu_style = load(_MENU_STYLE)
 
-	var cjk := FontVariation.new()
-	cjk.base_font = ff
-	cjk.variation_opentype = { &"wght": 450 }
-	# 實機截圖後可微調 baseline_offset 與 spacing_top/bottom
-	cjk.baseline_offset = 0.0
-
-	# Inter 缺中文字。Windows 版遊戲靠系統字型回退補字（微軟正黑體／雅黑，粗細跟著介面走）；
-	# macOS 版遊戲的回退找到的是 PingFangUI.ttc，引擎載不進來（實機整排方框），只能把思源黑體掛上去，粗細固定 450。
+	# Inter 缺中文字。macOS 版遊戲的系統字型回退找到的是 PingFangUI.ttc，引擎載不進來（實機整排方框），
+	# MenuStyle 的粗細還沒同步前（第一幀、Dossier 複製的數字字型）靠 Inter 本體這一份補字。
 	if OS.get_name() == "macOS":
 		var inter_res: Resource = load(_INTER) if ResourceLoader.exists(_INTER) else null
 		if not (inter_res is FontFile):
 			push_warning("[Defilade_zh] 找不到介面字型 %s，中文會顯示成方框" % _INTER)
 		else:
 			var inter_font: FontFile = inter_res
-			var next_fb: Array[Font] = [cjk]
+			var next_fb: Array[Font] = [_cjk_for(450)]
 			for existing in inter_font.fallbacks:
-				if existing != null and existing != cjk:
+				if existing != null and existing != next_fb[0]:
 					next_fb.append(existing)
 			inter_font.fallbacks = next_fb
 			_keep = [inter_font]
@@ -46,8 +52,34 @@ static func apply(base_dir: String, lang: String) -> void:
 	var fallback_font := ThemeDB.fallback_font
 	if fallback_font is FontFile:
 		var fb_file: FontFile = fallback_font
-		var fb_list: Array[Font] = [cjk]
+		var fb_list: Array[Font] = [_cjk_for(fb_file.font_weight)]
 		for existing in fb_file.fallbacks:
-			if existing != null and existing != cjk:
+			if existing != null and existing != fb_list[0]:
 				fb_list.append(existing)
 		fb_file.fallbacks = fb_list
+
+
+## 替 MenuStyle 的每個 FontVariation 掛上對應粗細的思源黑體（掛在 Inter 本體只能有一種粗細）。
+## 每次繪製前呼叫；只在快取數量變了才處理。遊戲改版找不到 _fonts 時什麼都不做：Windows 回到系統字型，macOS 用 Inter 本體那一份。
+static func sync_menu_fonts() -> void:
+	if _menu_style == null or _noto == null:
+		return
+	var fonts: Variant = _menu_style.get("_fonts")
+	if not (fonts is Dictionary) or (fonts as Dictionary).size() == _seen:
+		return
+	_seen = (fonts as Dictionary).size()
+	for v in (fonts as Dictionary).values():
+		if v is FontVariation and (v as FontVariation).fallbacks.is_empty():
+			(v as FontVariation).fallbacks = [_cjk_for(int((v as FontVariation).variation_opentype.get(_WGHT, 400)))]
+
+
+## 配給某個粗細拉丁字型的思源黑體。照系統字型回退的挑法：超過 500 用 700，其餘 400
+## （Windows 現行介面的微軟正黑體／雅黑只有這兩種粗細；1:1 對應的 550 看起來比現行細）。
+static func _cjk_for(latin_weight: int) -> FontVariation:
+	var w := 700 if latin_weight > 500 else 400
+	if not _by_weight.has(w):
+		var v := FontVariation.new()
+		v.base_font = _noto
+		v.variation_opentype = { _WGHT: w }
+		_by_weight[w] = v
+	return _by_weight[w]
