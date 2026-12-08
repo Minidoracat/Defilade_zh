@@ -1,6 +1,7 @@
 en	zh_TW	zh_CN	status	note
 Rifleman	步槍兵	步枪兵	approved	基礎步兵
-Medic	醫護兵	医疗兵	approved	戰地醫療人員
+Medic	醫護兵	医疗兵/卫生员	approved	戰地醫療人員
+Medic tent	醫療帳篷	医疗帐篷	approved	野戰醫療設施，不是兵種
 Engineer	工兵	工兵	approved	工程與載具維修兵種
 Soldier	士兵	士兵	approved	通用單兵
 Infantry	步兵	步兵	approved	步兵兵種
@@ -8,8 +9,8 @@ Tank	戰車	坦克	approved	台灣用戰車、中國用坦克
 ATGM	反戰車飛彈	反坦克导弹	approved	兩岸軍事核心差異詞
 IFV	步兵戰車	步兵战车	approved	裝甲兵種
 APC	裝甲運兵車	装甲运兵车	approved	裝甲兵種
-FOB	前進作戰基地	前进作战基地	approved	亦可在極短欄寫 FOB
-Trench	壕溝	战壕	approved	戰場工事
+FOB	前進作戰基地/FOB	前进作战基地/FOB	approved	亦可在極短欄寫 FOB
+Trench	壕溝/壕	战壕/堑壕/壕	approved	戰場工事；射擊壕、反戰車壕等複合詞亦可
 Mortar	迫擊砲	迫击炮	approved	間接火力武器
 Missile	飛彈	导弹	approved	含防空與反裝甲飛彈
 Rocket	火箭彈/火箭	火箭弹/火箭	approved	視語境區分彈藥或發射器
@@ -23,7 +24,7 @@ Radar	雷達	雷达	approved	防空雷達
 Laser	雷射	激光	approved	兩岸用語差異
 Suppression	壓制	压制	approved	火力壓制
 Under fire	遭受火力壓制/交火中	遭到火力压制/交火中	approved	戰場狀態提示
-Track	履帶	履带	approved	履帶載具行走機構
+Track	履帶	履带	draft	履帶載具行走機構；動詞、道路（dirt track）不適用
 Tyre	輪胎	轮胎	approved	英式拼法 tyre
 Supply	補給	补给	approved	後勤補給
 Supply Lorry	補給卡車	补给卡车	approved	英式 lorry
@@ -37,9 +38,10 @@ Resolution	解析度	分辨率	approved	畫面設定
 Fullscreen	全螢幕	全屏	approved	畫面設定
 Default	預設	默认	approved	介面預設值
 Replays	重播	回放	approved	重播／回放錄影
-Credits	製作群	制作人员	approved	製作名單
+Credits	製作群	制作人员	draft	主選單製作名單；徵召頁的 credits 是點數，不適用
 Tutorial	教學	教程	approved	新手教學
 Skirmish	遭遇戰	遭遇战	approved	自訂遭遇戰模式
+Skirmish line	散兵線	散兵线	approved	攻勢強度名稱，不是遊戲模式
 Sandbox	沙盒	沙盒	approved	沙盒模式
 Campaign	戰役	战役	approved	戰役模式
 Frontlines	前線	前线	approved	前線模式
@@ -54,14 +56,14 @@ Outpost	前哨站	前哨站	approved	前線防禦據點
 Barracks	兵營	兵营	approved	步兵生產建築
 Ammo truck	彈藥車	弹药车	approved	彈藥補給車輛
 Machine gun	機槍	机枪	approved	輕重機槍
-Artillery	火砲/砲兵	火炮/炮兵	approved	間接支援火砲
+Artillery	火砲/砲兵/砲	火炮/炮兵/炮	approved	間接支援火砲；火箭砲等複合詞亦可
 Air defence	防空	防空	approved	英式拼法 defence
 Air strike	空襲/空中支援	空袭/空中支援	approved	空中打擊支援
 Sniper	狙擊手	狙击手	approved	偵察狙擊單位
 Marksman	特等射手	精确射手	approved	班組精準射手
-Drone	無人機	无人机	approved	偵察或攻擊無人機
+Drone	無人機/無人	无人机/无人	approved	偵察或攻擊無人機；地面無人車亦可
 Prisoner	戰俘/俘虜	战俘/俘虏	approved	投降俘虜系統
-Ambush	伏擊	伏击	approved	交戰姿態
+Ambush	伏擊/埋伏/設伏	伏击/埋伏/设伏	approved	交戰姿態
 Hold fire	停止射擊/停火	停火/停止射击	draft	交戰控制指令
 Fire free	自由射擊	自由开火	draft	交戰控制指令
 Squad	小隊/班	小队/班	draft	視語境與 Section 區分

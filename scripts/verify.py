@@ -24,7 +24,8 @@ import polib
 
 ROOT = Path(__file__).resolve().parent.parent
 
-PRINTF_RE = re.compile(r"%(?:%|[0-9]*\$)?[-+0 #]*(?:\d+)?(?:\.\d+)?[sdifuxX%]")
+# Godot 格式字串：%% 為字面百分號；修飾只有 + - 0 寬度 .精度 *，型別 s c d o x X f v（「0% is」不是佔位符）
+PRINTF_RE = re.compile(r"%%|%[-+0]*(?:\d+|\*)?(?:\.(?:\d+|\*))?[scdoxXfv]")
 BRACE_RE = re.compile(r"\{([a-zA-Z0-9_]+)\}")
 BBCODE_RE = re.compile(r"\[/?([a-zA-Z_]+)(?:=[^\]]*)?\]")
 
@@ -153,21 +154,30 @@ def run_verify(root: Path = ROOT, allow_fuzzy: bool = False) -> tuple[list[str],
                     f"[兩岸用語/{lang}] ctx={ctx!r} msgid={msgid!r} 含禁用詞 {banned!r}（建議改用 {suggest!r}）：{msgstr!r}"
                 )
 
+    # 長詞先比對並遮掉，短詞不再重複命中（例：Skirmish line 不要求含「遭遇戰」）
+    terms_by_len = sorted(terms_rows, key=lambda r: -len((r.get("en") or "").strip()))
+
     def check_terms(lang: str, msgid: str, msgstr: str, ctx: str) -> None:
-        for r in terms_rows:
-            if (r.get("status") or "").strip().lower() != "approved":
-                continue
+        if msgstr == msgid:
+            return  # 照抄原文的鍵值、檔名等不是譯文
+        # {ambush} 這類具名佔位符不是術語
+        text = BRACE_RE.sub("", msgid)
+        for r in terms_by_len:
             en = (r.get("en") or "").strip()
             expected = (r.get(lang) or "").strip()
             if not en or not expected:
                 continue
-            # 以英文單字邊界比對原文
-            if re.search(rf"\b{re.escape(en)}\b", msgid, re.IGNORECASE):
-                alts = [a.strip() for a in expected.split("/") if a.strip()]
-                if not any(a in msgstr for a in alts):
-                    fails.append(
-                        f"[術語一致/{lang}] ctx={ctx!r} msgid={msgid!r} 命中術語 {en!r}，譯文須含 {alts!r}：{msgstr!r}"
-                    )
+            pat = re.compile(rf"\b{re.escape(en)}\b", re.IGNORECASE)
+            if not pat.search(text):
+                continue
+            text = pat.sub(" ", text)
+            if (r.get("status") or "").strip().lower() != "approved":
+                continue
+            alts = [a.strip() for a in expected.split("/") if a.strip()]
+            if not any(a in msgstr for a in alts):
+                fails.append(
+                    f"[術語一致/{lang}] ctx={ctx!r} msgid={msgid!r} 命中術語 {en!r}，譯文須含 {alts!r}：{msgstr!r}"
+                )
 
     for lang, mapping in (("zh_TW", tw_map), ("zh_CN", cn_map)):
         for (ctx, msgid), entry in mapping.items():

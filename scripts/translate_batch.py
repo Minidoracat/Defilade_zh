@@ -194,17 +194,18 @@ def cmd_merge(args: argparse.Namespace) -> int:
             for row in csv.DictReader(fh, delimiter="\t"):
                 ctx = (row.get("ctx") or "").strip()
                 en = unescape_tsv(row.get("en") or "")
-                tw = unescape_tsv(row.get("zh_TW") or "").strip()
-                cn = unescape_tsv(row.get("zh_CN") or "").strip()
+                # 不 strip：拼接片段的前後空白是原文的一部分
+                tw = unescape_tsv(row.get("zh_TW") or "")
+                cn = unescape_tsv(row.get("zh_CN") or "")
                 key = (ctx, en)
-                if tw and key in tw_map:
+                if tw.strip() and key in tw_map:
                     e = tw_map[key]
                     if e.msgstr != tw or "fuzzy" in e.flags:
                         e.msgstr = tw
                         if "fuzzy" in e.flags:
                             e.flags.remove("fuzzy")
                         updated_tw += 1
-                if cn and key in cn_map:
+                if cn.strip() and key in cn_map:
                     e = cn_map[key]
                     if e.msgstr != cn or "fuzzy" in e.flags:
                         e.msgstr = cn
