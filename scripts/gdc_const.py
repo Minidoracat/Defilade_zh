@@ -319,6 +319,34 @@ def find_call_spans(g: Gdc, calls: dict[str, int]) -> list[tuple[int, int]]:
     return spans
 
 
+def _hook_param_ok(g: Gdc, open_idx: int, close: int, p_id: int) -> bool | None:
+    """參數直接在 open_idx 的括號內（前一個 token 是 ( 或 ,）。找不到回 None；
+    標了 String／StringName 以外的型別（含 := 推斷）回 False：掛上翻譯會編譯失敗。與 patcher.gd 的 _hook_param_ok 一致。"""
+    toks = g.toks
+    depth = 0
+    for j in range(open_idx + 1, close):
+        tt = _ttype(toks[j])
+        if tt in _OPENERS:
+            depth += 1
+        elif tt in _CLOSERS:
+            depth -= 1
+        elif (
+            depth == 0
+            and tt == TK_IDENTIFIER
+            and _tdata(toks[j]) == p_id
+            and _ttype(toks[j - 1]) in (TK_PAREN_OPEN, TK_COMMA)
+        ):
+            if _ttype(toks[j + 1]) != TK_COLON:
+                return True
+            ty = toks[j + 2]
+            return (
+                _ttype(ty) == TK_IDENTIFIER
+                and g.ids[_tdata(ty)] in ("String", "StringName")
+                and _ttype(toks[j + 3]) in (TK_COMMA, TK_PAREN_CLOSE, TK_EQUAL)
+            )
+    return None
+
+
 def find_hook_points(g: Gdc, hooks: list[tuple[str, str, str]]) -> tuple[list[tuple[int, int, str]], list[str]]:
     """找函式本體第一個 token。回傳 ([(K, 參數識別字索引, ctx 後綴)], 略過原因)。"""
     points: list[tuple[int, int, str]] = []
@@ -339,9 +367,7 @@ def find_hook_points(g: Gdc, hooks: list[tuple[str, str, str]]) -> tuple[list[tu
             ):
                 continue
             close = _match_close(toks, i + 2)
-            has_param = any(
-                _ttype(toks[j]) == TK_IDENTIFIER and _tdata(toks[j]) == p_id for j in range(i + 3, close)
-            )
+            param_ok = _hook_param_ok(g, i + 2, close, p_id) if close >= 0 else None
             colon = -1
             depth = 0
             for j in range(close + 1, len(toks)):
@@ -353,8 +379,11 @@ def find_hook_points(g: Gdc, hooks: list[tuple[str, str, str]]) -> tuple[list[tu
                 elif depth == 0 and tt == TK_COLON:
                     colon = j
                     break
-            if close < 0 or not has_param or colon < 0:
+            if close < 0 or param_ok is None or colon < 0:
                 skipped.append(f"{fn}: 參數或本體起點不符（token {i}）")
+                continue
+            if not param_ok:
+                skipped.append(f"{fn}: 參數 {param} 的型別不是 String，掛上翻譯會編譯失敗")
                 continue
             points.append((colon + 1, p_id, suffix))
             found += 1

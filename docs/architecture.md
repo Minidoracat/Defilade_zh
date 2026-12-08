@@ -21,7 +21,7 @@
 
 ## 2. 兩層雙語執行期翻譯架構
 
-遊戲本身未啟用 Godot 在地化（`internationalization/locale/translations = []`），但內建 `TextServer` 實測已具備 `ICU / HarfBuzz / Graphite (Built-in)` 與 `FEATURE_BREAK_ITERATORS = true`。大量戰場 HUD、互動教學與懸浮卡直接透過 `Dossier.words()`／`draw_string()` 繪製；同時反編譯實證顯示，遊戲邏輯會拿顯示字串做比較、查表、網路封包、錄影與語音挑選（例如 `DEMO_FRONT.first_locked(row.text)`、`DEMO_FRONT.mode_locked(b.text)`、喊話字串挑語音檔）。
+遊戲本身未啟用 Godot 在地化（`internationalization/locale/translations = []`）。內建 `TextServer` 是 `ICU / HarfBuzz / Graphite (Built-in)`，`FEATURE_BREAK_ITERATORS = true`，但遊戲沒附 ICU 資料檔，`get_support_data()` 是空的，所以 `Label`／`RichTextLabel` 只會在空白處斷行（見下方「ICU 斷行資料」）。大量戰場 HUD、互動教學與懸浮卡直接透過 `Dossier.words()`／`draw_string()` 繪製；同時反編譯實證顯示，遊戲邏輯會拿顯示字串做比較、查表、網路封包、錄影與語音挑選（例如 `DEMO_FRONT.first_locked(row.text)`、`DEMO_FRONT.mode_locked(b.text)`、喊話字串挑語音檔）。
 
 因此原則只有一條：**只在畫到螢幕的那一刻翻譯，遊戲裡的字串常數一條都不改**。執行期分兩層：
 
@@ -45,5 +45,10 @@
 2. **語系鎖定**：遊戲開機會將 `TranslationServer` 設回 `en`；`bootstrap.gd` 透過 `NOTIFICATION_TRANSLATION_CHANGED` 偵測並切回目標語系（`zh_TW` 或 `zh_CN`），確保 HarfBuzz 套用正確區域字形與中文斷行。
 3. **退出前註銷防崩潰**：Godot 關閉時會先銷毀 GDScript 執行環境再釋放 `TranslationServer`；`bootstrap.gd` 在 `_exit_tree()` 與 `NOTIFICATION_PREDELETE` 主動呼叫 `TranslationServer.remove_translation()` 避免關閉崩潰。
 4. **字型完全分流**：繁體載入 `NotoSansTC[wght].ttf`（台灣字形）、簡體載入 `NotoSansSC[wght].ttf`（中國字形），透過 `FontVariation` 動態掛到遊戲 `Inter` 字型（由 `res://Assets/UI/fonts/Inter.woff2.import` 讀取，不寫死雜湊）與 `ThemeDB.fallback_font`。
-5. **自繪介面 CJK 避頭尾換行**：`ui_guide.gd`（`_wrap`）、`coach.gd`（`lines_of`）、`report_guide.gd`（`_wrap`）與 `command_wheel.gd`（`_two_lines`）用 `split(" ")` 手動斷行。`patcher.gd` 只在這 4 個函式的本體裡（以縮排界定）把 `split(" ")` 改成 `split("\u200b")`、串接用的 `" "` 改成 `""`，並在函式開頭以 `<gdc 路徑>#w` 掛鉤；掛鉤找不到時整個函式不改。`translator.gd` 翻譯後在合法斷行點（英文單字、數字與佔位符不拆、遵守中文避頭尾）插入 U+200B，英文原文也在空白後斷，所以沒翻到的字串排版和原版相近。
-6. **Sentry 阻斷實證**：反編譯 `scripts/core/sentry_report.gdc` 確認 `SentryReport._begin()` 於 `ProjectSettings` 的 `sentry/options/dsn` 為空字串時直接返回，不會啟動 SDK 或建立 `SentryReport` 節點；實機 `--headless` 注入後確認無 `[report] on: anonymous` 輸出且未產生新的本機工作階段檔。
+5. **ICU 斷行資料**：發布包附上 Godot 4.7.1-stable 的 `thirdparty/icu4c/icudt_godot.dat`（版本與遊戲引擎相同，建置時核對 SHA-256）。中文模式下，`bootstrap.gd` 在 `_init` 讀完設定後、掛疊加包之前呼叫 `TextServer.load_support_data()`。必須在任何文字排版之前載入：實測先排過一次版再載入，之後的排版仍只在空白斷行。載入後 `Label`／`RichTextLabel` 的中文依 Unicode 斷行規則逐字斷行，「，」「。」不會落到行首。
+6. **自繪介面 CJK 避頭尾換行**：`ui_guide.gd`（`_wrap`）、`coach.gd`（`lines_of`）、`report_guide.gd`（`_wrap`）與 `command_wheel.gd`（`_two_lines`）用 `split(" ")` 手動斷行。`patcher.gd` 只在這 4 個函式的本體裡（以縮排界定）把 `split(" ")` 改成 `split("\u200b")`、串接用的 `" "` 改成 `""`，並在函式開頭以 `<gdc 路徑>#w` 掛鉤；掛鉤找不到時整個函式不改。`translator.gd` 翻譯後在合法斷行點（英文單字、數字與佔位符不拆、遵守中文避頭尾）插入 U+200B，英文原文也在空白後斷，所以沒翻到的字串排版和原版相近。
+7. **Sentry 阻斷實證**：反編譯 `scripts/core/sentry_report.gdc` 確認 `SentryReport._begin()` 於 `ProjectSettings` 的 `sentry/options/dsn` 為空字串時直接返回，不會啟動 SDK 或建立 `SentryReport` 節點；實機 `--headless` 注入後確認無 `[report] on: anonymous` 輸出且未產生新的本機工作階段檔。
+8. **修補自檢**：遊戲更新後，修補過的腳本可能編不過。兩道防護：
+   - 修補時：掛鉤只套在沒標型別或標 `String`／`StringName` 的參數上，型別不合就略過該掛鉤（`patcher.gd` 與 `gdc_const.py` 同一套判斷）。
+   - 掛上疊加包後：`patcher.gd` 立刻用遊戲自己的路徑（`res://…/x.gd`）逐一載入修補過的腳本。主場景緊接著也會載入它們，所以只是提前，進主選單的時間不變。
+   - 有檔編不過時，引用它的其他腳本雖然編譯成功，static 初值卻都沒跑，引擎也不會補跑，這次開機已經不能用。所以把這些檔記進 `overlay_<lang>.json` 的 `excluded`，跳出提示後結束遊戲；下次開機重建疊加包時不修補它們，其他檔照常翻譯。修補規則或遊戲檔一變，`excluded` 就清空重驗。

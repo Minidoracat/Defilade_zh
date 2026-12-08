@@ -46,7 +46,7 @@ jobs:
         shell: pwsh
         run: |
           $ver = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME } else { "v0.0.0-dev" }
-          uv run scripts/build.py --version $ver --download-fonts
+          uv run scripts/build.py --version $ver --download
       - uses: actions/upload-artifact@v4
         with:
           name: defilade-zh-win64

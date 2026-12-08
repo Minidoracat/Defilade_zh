@@ -21,9 +21,21 @@ ROOT = Path(__file__).resolve().parent.parent
 
 TUTORIAL_JSON = "Assets/Audio/tutorial/tutorial.json"
 
-FONT_SOURCES: dict[str, str] = {
-    "NotoSansTC[wght].ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf",
-    "NotoSansSC[wght].ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+# 打包時放進 defilade_zh/ 的第三方檔案：相對路徑 → (網址, SHA-256)。SHA-256 為 None 表示跟著上游最新版。
+GODOT_TAG = "4.7.1-stable"  # ICU 斷行資料要跟遊戲引擎同一版
+DOWNLOADS: dict[str, tuple[str, str | None]] = {
+    "fonts/NotoSansTC[wght].ttf": ("https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf", None),
+    "fonts/NotoSansSC[wght].ttf": ("https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf", None),
+    "licenses/OFL-NotoSansTC.txt": ("https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstc/OFL.txt", None),
+    "licenses/OFL-NotoSansSC.txt": ("https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/OFL.txt", None),
+    "icudt_godot.dat": (
+        f"https://raw.githubusercontent.com/godotengine/godot/{GODOT_TAG}/thirdparty/icu4c/icudt_godot.dat",
+        "64e407b570a21a4b740531a14cd95f0cefc46cef3d8224fd09a0dd386fb7016a",
+    ),
+    "licenses/ICU-LICENSE.txt": (
+        f"https://raw.githubusercontent.com/godotengine/godot/{GODOT_TAG}/thirdparty/icu4c/LICENSE",
+        "e55522d81edc687a341a4411e0776e54ca654e90147f354a90458aaced4116af",
+    ),
 }
 
 
@@ -123,21 +135,26 @@ def compile_lang_bundle(root: Path, lang: str) -> tuple[dict, list[dict]]:
     return bundle, pats
 
 
-def ensure_fonts(root: Path, download: bool) -> list[Path]:
+def ensure_downloads(root: Path, download: bool) -> dict[str, Path]:
+    """回傳已在快取裡（必要時先下載）且雜湊相符的檔案：相對路徑 → 快取路徑。"""
     cache_dir = root / "fonts_cache"
     cache_dir.mkdir(parents=True, exist_ok=True)
-    out: list[Path] = []
-    for fname, url in FONT_SOURCES.items():
-        dst = cache_dir / fname
+    out: dict[str, Path] = {}
+    for rel, (url, sha) in DOWNLOADS.items():
+        dst = cache_dir / rel.replace("/", "_")
         if not dst.exists():
             if not download:
                 continue
-            print(f"[…] 下載字型 {fname}...")
+            print(f"[…] 下載 {rel}...")
             req = urllib.request.Request(url, headers={"User-Agent": "Defilade_zh-Builder"})
-            with urllib.request.urlopen(req, timeout=120) as resp, dst.open("wb") as fh:
+            part = dst.with_name(dst.name + ".part")  # 下載中斷不留半個檔
+            with urllib.request.urlopen(req, timeout=120) as resp, part.open("wb") as fh:
                 shutil.copyfileobj(resp, fh)
+            part.replace(dst)
             print(f"[✓] 已快取 {dst.name}（{dst.stat().st_size / 1048576:.1f} MB）")
-        out.append(dst)
+        if sha and sha256_file(dst) != sha:
+            raise SystemExit(f"[ERROR] {dst} 的 SHA-256 與預期不符，刪掉後重新下載")
+        out[rel] = dst
     return out
 
 
@@ -152,8 +169,8 @@ def sha256_file(path: Path) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description="建置並打包 Defilade_zh（Nexus Mods / Release 共用 ZIP）")
     ap.add_argument("--version", default="v0.1.0-dev")
-    ap.add_argument("--download-fonts", action="store_true", help="缺少字型快取時從 Google Fonts 下載")
-    ap.add_argument("--allow-missing-fonts", action="store_true", help="離線測試允許略過字型檔")
+    ap.add_argument("--download", action="store_true", help="快取缺少字型、ICU 斷行資料或授權檔時先下載")
+    ap.add_argument("--allow-missing", action="store_true", help="離線測試允許略過缺少的下載檔")
     ap.add_argument("--allow-fuzzy", action="store_true")
     ap.add_argument("--skip-verify", action="store_true")
     args = ap.parse_args()
@@ -180,10 +197,11 @@ def main() -> int:
         return 1
     print("[✓] dist/hid.dll 驗證通過（僅相依 KERNEL32.dll，具版本標記）")
 
-    fonts = ensure_fonts(ROOT, download=args.download_fonts)
-    if len(fonts) < len(FONT_SOURCES) and not args.allow_missing_fonts:
+    downloads = ensure_downloads(ROOT, download=args.download)
+    missing = sorted(set(DOWNLOADS) - set(downloads))
+    if missing and not args.allow_missing:
         print(
-            "[ERROR] 缺少完整 Noto Sans TC + SC 字型。請加 --download-fonts 下載（或離線測試改加 --allow-missing-fonts）。",
+            f"[ERROR] 缺少 {', '.join(missing)}。請加 --download 下載（或離線測試改加 --allow-missing）。",
             file=sys.stderr,
         )
         return 1
@@ -210,11 +228,9 @@ def main() -> int:
         n_script = sum(1 for k in bundle["ui"] if "\u0004" in k)
         print(f"[✓] 編譯 {lang}：ui={len(bundle['ui']) - n_script} 條，script={n_script} 條，patterns={len(pats)} 條")
 
-    if fonts:
-        fdir = mod_dst / "fonts"
-        fdir.mkdir(parents=True, exist_ok=True)
-        for fp in fonts:
-            shutil.copy2(fp, fdir / fp.name)
+    for rel, src in downloads.items():
+        (mod_dst / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, mod_dst / rel)
 
     zip_name = f"Defilade_zh-win64-{args.version}.zip"
     zip_path = ROOT / "dist" / zip_name

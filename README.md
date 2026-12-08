@@ -53,7 +53,7 @@ irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/uninstall.ps1
 ```ini
 [defilade_zh]
 lang = "auto"           ; auto（依系統語系）| zh_TW（繁體台灣）| zh_CN（簡體中國）| en（停用）
-log_missing = false     ; 除錯用：記錄未翻譯字串到 user://defilade_zh/misses.tsv
+log_missing = false     ; 除錯用：記錄未翻譯字串到 user://defilade_zh/misses_<語系>.tsv
 disable_sentry = true   ; 啟用中文化時停用錯誤回報，避免將模組相關紀錄送給開發者
 ```
 
@@ -81,8 +81,8 @@ uv run pytest
 # 編譯 Windows hid.dll（需 MSVC Build Tools）
 loader\win\build_win.bat
 
-# 打包發布壓縮檔與 SHA256SUMS.txt
-uv run scripts/build.py
+# 打包發布壓縮檔與 SHA256SUMS.txt（--download：快取缺少字型、ICU 斷行資料或授權檔時先下載到 fonts_cache/）
+uv run scripts/build.py --download
 ```
 
 詳細架構與翻譯規範請見：
@@ -97,4 +97,5 @@ uv run scripts/build.py
 
 - **程式碼（C 載入器、GDScript、Python 腳本、安裝腳本）**：[MIT License](LICENSE)
 - **繁體與簡體中文譯文（`data/*.po`、`data/patterns.json`、`glossary/*.tsv`）**：[CC BY 4.0](LICENSE-CC-BY-4.0.txt)
-- **字型（Noto Sans TC / Noto Sans SC）**：SIL Open Font License 1.1（由建置腳本自 Google Fonts 下載打包）
+- **字型（Noto Sans TC / Noto Sans SC）**：SIL Open Font License 1.1（由建置腳本自 Google Fonts 下載打包，授權全文附在發布包的 `defilade_zh/licenses/`）
+- **ICU 斷行資料（`defilade_zh/icudt_godot.dat`，取自 Godot 4.7.1-stable）**：Unicode License V3（授權全文附在發布包的 `defilade_zh/licenses/ICU-LICENSE.txt`）

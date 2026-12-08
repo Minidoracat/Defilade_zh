@@ -201,20 +201,32 @@ def test_gdc_patch_wraps_text_args_and_hooks_function_entry() -> None:
     assert [e[1] for e in g.lines] == [1, 2, 3, 4] and [e[1] for e in g.cols] == [1, 2, 2, 2]
 
 
-def _wrap_fixture() -> bytes:
-    """func w(s): a = s.split(" ") / b = " ".join(a)，函式後接類別層 SEP = " "。"""
+def _wrap_fixture(ann: tuple = ()) -> bytes:
+    """func w(s<ann>): a = s.split(" ") / b = " ".join(a)，函式後接類別層 SEP = " "。ann 是參數後的型別標註 token。"""
     T = gdc_const
     I, C = T.TK_IDENTIFIER, T.TK_CONSTANT
-    ids = ["w", "s", "a", "split", "b", "join", "SEP"]
+    ids = ["w", "s", "a", "split", "b", "join", "SEP", "String", "int"]
     toks = [
-        (T.TK_FUNC, 0, 1), (I, 0, 1), (T.TK_PAREN_OPEN, 0, 1), (I, 1, 1), (T.TK_PAREN_CLOSE, 0, 1), (T.TK_COLON, 0, 1),
+        (T.TK_FUNC, 0, 1), (I, 0, 1), (T.TK_PAREN_OPEN, 0, 1), (I, 1, 1), *ann, (T.TK_PAREN_CLOSE, 0, 1), (T.TK_COLON, 0, 1),
         (I, 2, 2), (T.TK_EQUAL, 0, 2), (I, 1, 2), (T.TK_PERIOD, 0, 2), (I, 3, 2), (T.TK_PAREN_OPEN, 0, 2), (C, 0, 2),
         (T.TK_PAREN_CLOSE, 0, 2),
         (I, 4, 3), (T.TK_EQUAL, 0, 3), (C, 0, 3), (T.TK_PERIOD, 0, 3), (I, 5, 3), (T.TK_PAREN_OPEN, 0, 3), (I, 2, 3),
         (T.TK_PAREN_CLOSE, 0, 3),
         (I, 6, 4), (T.TK_EQUAL, 0, 4), (C, 0, 4),
     ]
-    return _mk_gdc(ids, [" "], toks, {0: (1, 1), 6: (2, 2), 14: (3, 2), 22: (4, 1)})
+    k = len(ann)
+    return _mk_gdc(ids, [" "], toks, {0: (1, 1), 6 + k: (2, 2), 14 + k: (3, 2), 22 + k: (4, 1)})
+
+
+_COLON, _EQ = (gdc_const.TK_COLON, 0, 1), (gdc_const.TK_EQUAL, 0, 1)
+_STR, _INT, _SPACE = (gdc_const.TK_IDENTIFIER, 7, 1), (gdc_const.TK_IDENTIFIER, 8, 1), (gdc_const.TK_CONSTANT, 0, 1)
+# 參數型別標註 → 掛不掛得上（標了 String 以外的型別，掛上翻譯會編譯失敗）
+WRAP_ANN = {
+    "string": ((_COLON, _STR), True),
+    "string_default": ((_COLON, _STR, _EQ, (gdc_const.TK_IDENTIFIER, 6, 1)), True),
+    "int": ((_COLON, _INT), False),
+    "infer": ((_COLON, _EQ, _SPACE), False),
+}
 
 
 def test_gdc_wrap_redirect_stays_inside_function_body() -> None:
@@ -233,6 +245,15 @@ def test_gdc_wrap_redirect_skipped_when_hook_does_not_match(param: str) -> None:
     """遊戲更新改了參數名（掛鉤對不上）：切字不重導向，否則英文會變成整段不換行。"""
     raw = _wrap_fixture()
     assert gdc_const.patch_gdc_bytes(raw, "scripts/ui/t.gdc", {}, [("w", param, "#w")], ["w"]) == (raw, 0)
+
+
+@pytest.mark.parametrize("ann", WRAP_ANN)
+def test_gdc_hook_skipped_when_param_typed_other_than_string(ann: str) -> None:
+    """遊戲更新把參數改成 int 之類的型別：掛鉤與切字重導向整個略過，腳本才編得過。"""
+    toks, hooked = WRAP_ANN[ann]
+    raw = _wrap_fixture(toks)
+    out, count = gdc_const.patch_gdc_bytes(raw, "scripts/ui/t.gdc", {}, [("w", "s", "#w")], ["w"])
+    assert (count == 3) if hooked else ((out, count) == (raw, 0))
 
 
 @pytest.mark.skipif(not DUMP.exists(), reason="需要本機傾印 temp/dump")
@@ -276,9 +297,11 @@ def test_gdc_patch_all_sinks_decompile_roundtrip(tmp_path: Path) -> None:
 @pytest.mark.skipif(not DUMP.exists() or not GDRE_EXE.exists(), reason="需要本機傾印 temp/dump 與 gdre_tools")
 def test_patcher_gd_matches_python_bit_for_bit(tmp_path: Path) -> None:
     out_dir = tmp_path / "gdout"
-    # 合成案例：掛鉤對得上（只改函式本體）與對不上（整個不改，GDScript 版回傳空陣列）
-    (tmp_path / "wrap.gdc").write_bytes(_wrap_fixture())
-    extra = [{"dst": f"syn_{p}", "hooks": [["w", p, "#w"]]} for p in ("s", "a")]
+    # 合成案例：掛鉤對得上（只改函式本體）、對不上或參數型別不合（整個不改，GDScript 版回傳空陣列）
+    for name, ann in ({"plain": ()} | {n: a for n, (a, _) in WRAP_ANN.items()}).items():
+        (tmp_path / f"wrap_{name}.gdc").write_bytes(_wrap_fixture(ann))
+    extra = [{"dst": f"syn_{p}", "src": "wrap_plain.gdc", "hooks": [["w", p, "#w"]]} for p in ("s", "a")]
+    extra += [{"dst": f"syn_{n}", "src": f"wrap_{n}.gdc", "hooks": [["w", "s", "#w"]]} for n in WRAP_ANN]
     (tmp_path / "extra.json").write_text(json.dumps(extra), encoding="utf-8")
     _run_gd_script(
         tmp_path,
@@ -301,7 +324,7 @@ func _init():
 		f.store_buffer(res.slice(12).decompress(res.decode_u32(8), FileAccess.COMPRESSION_ZSTD))
 		f.close()
 	for c in JSON.parse_string(FileAccess.get_file_as_string(d + "/extra.json")):
-		var r2: PackedByteArray = P.patch_gdc_bytes(FileAccess.get_file_as_bytes(d + "/wrap.gdc"), "scripts/ui/t.gdc", {}, c.hooks, ["w"])
+		var r2: PackedByteArray = P.patch_gdc_bytes(FileAccess.get_file_as_bytes(d + "/" + c.src), "scripts/ui/t.gdc", {}, c.hooks, ["w"])
 		var f2 := FileAccess.open(out_dir + "/" + c.dst, FileAccess.WRITE)
 		f2.store_buffer(r2 if r2.is_empty() else r2.slice(12).decompress(r2.decode_u32(8), FileAccess.COMPRESSION_ZSTD))
 		f2.close()
@@ -313,9 +336,10 @@ func _init():
         hooks, wrap = _patch_args(rel)
         patched, _ = gdc_const.patch_gdc_bytes((DUMP / rel).read_bytes(), rel, SINKS["calls"], hooks, wrap)
         assert (out_dir / rel.replace("/", "__")).read_bytes() == gdc_const._decompress_gdc(patched)[1], rel
-    patched, _ = gdc_const.patch_gdc_bytes(_wrap_fixture(), "scripts/ui/t.gdc", {}, [("w", "s", "#w")], ["w"])
-    assert (out_dir / "syn_s").read_bytes() == gdc_const._decompress_gdc(patched)[1]
-    assert (out_dir / "syn_a").read_bytes() == b""
+    for c in extra:
+        patched, n = gdc_const.patch_gdc_bytes((tmp_path / c["src"]).read_bytes(), "scripts/ui/t.gdc", {}, [tuple(h) for h in c["hooks"]], ["w"])
+        assert (out_dir / c["dst"]).read_bytes() == (gdc_const._decompress_gdc(patched)[1] if n else b""), c["dst"]
+    assert (out_dir / "syn_a").read_bytes() == b"" and (out_dir / "syn_int").read_bytes() == b""
 
 
 # 三種退路（$TN 必譯組、多行逐行查、長段落切句查）：translator.gd 與 patterns.PatternSet.resolve 要給同樣結果

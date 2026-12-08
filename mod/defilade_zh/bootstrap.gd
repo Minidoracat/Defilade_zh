@@ -70,8 +70,19 @@ func _init() -> void:
 	_load_config()
 	if _lang == "en":
 		return
+	_load_break_data()
 	var msg_path := _base_dir.path_join("messages_%s.json" % _lang)
 	_PATCHER_SCRIPT.ensure_and_mount(_lang, msg_path)
+
+
+## 遊戲沒附 ICU 斷行資料（Godot 的 icudt_godot.dat），沒有它 TextServer 只在空白斷行：中文整段被硬切，「，」也會落到行首。
+## 資料版本要和引擎內建的 ICU 相同（Godot 4.7.1-stable）。要在任何文字排版之前載入：實測先排過一次版再載，之後仍只在空白斷行。
+func _load_break_data() -> void:
+	var ts := TextServerManager.get_primary_interface()
+	var path := _base_dir.path_join("icudt_godot.dat")
+	if ts != null and ts.has_feature(TextServer.FEATURE_USE_SUPPORT_DATA) and ts.get_support_data().is_empty() and FileAccess.file_exists(path):
+		if not ts.load_support_data(path):
+			push_warning("[Defilade_zh] 無法載入斷行資料: " + path)
 
 
 func _ready() -> void:

@@ -5,7 +5,11 @@ extends RefCounted
 ## 不散布任何改過的遊戲腳本或資源；每次開機比對原檔雜湊，遊戲或譯文更新時自動重建。
 ## 與 scripts/gdc_const.py 的 patch_gdc_bytes 逐位元一致（比對解壓後的主體）。
 
-const PATCH_FORMAT := 3  # 修補演算法版本；改了演算法就加一，強制重建快取（rules_hash 另含本檔雜湊，忘了加也會重建）
+const PATCH_FORMAT := 4  # 修補演算法版本；改了演算法就加一，強制重建快取（rules_hash 另含本檔雜湊，忘了加也會重建）
+const RESTART_MSG := {
+	"zh_TW": "遊戲更新後，中文化有 %d 個腳本修補失敗。請重新啟動遊戲：這幾個腳本會改用原版，其他部分照常顯示中文。",
+	"zh_CN": "游戏更新后，中文化有 %d 个脚本修补失败。请重新启动游戏：这几个脚本会改用原版，其他部分照常显示中文。",
+}
 
 const VARIANT_NIL := 0
 const VARIANT_BOOL := 1
@@ -345,6 +349,31 @@ static func find_call_spans(g: Gdc, calls: Dictionary) -> PackedInt32Array:
 	return spans
 
 
+## 參數直接在 open_idx 的括號內（前一個 token 是 ( 或 ,），沒標型別或標 String／StringName 才回 true。
+## 其他型別（含 := 推斷）掛上翻譯會編譯失敗；與 gdc_const._hook_param_ok 一致。
+static func _hook_param_ok(g: Gdc, open_idx: int, close: int, p_id: int) -> bool:
+	var toks := g.toks
+	var depth := 0
+	for j in range(open_idx + 1, close):
+		var tt := toks[j * 2] & 0x7F
+		if _is_opener(tt):
+			depth += 1
+		elif _is_closer(tt):
+			depth -= 1
+		elif depth == 0 and tt == TK_IDENTIFIER and (toks[j * 2] >> 8) == p_id:
+			var pt := toks[(j - 1) * 2] & 0x7F
+			if pt != TK_PAREN_OPEN and pt != TK_COMMA:
+				continue
+			if (toks[(j + 1) * 2] & 0x7F) != TK_COLON:
+				return true
+			var ty := toks[(j + 2) * 2]
+			if (ty & 0x7F) != TK_IDENTIFIER or ((ty >> 8) != g.ids.get("String", -2) and (ty >> 8) != g.ids.get("StringName", -2)):
+				return false
+			var after := toks[(j + 3) * 2] & 0x7F
+			return after == TK_COMMA or after == TK_PAREN_CLOSE or after == TK_EQUAL
+	return false
+
+
 ## 找函式本體第一個 token。hooks 每項是 [函式名, 參數名, ctx 後綴]；回傳 [[K, 參數識別字索引, 後綴], …]。
 static func find_hook_points(g: Gdc, hooks: Array) -> Array:
 	var points: Array = []
@@ -363,14 +392,7 @@ static func find_hook_points(g: Gdc, hooks: Array) -> Array:
 			if (toks[i * 2 + 2] >> 8) != fn_id or (toks[i * 2 + 4] & 0x7F) != TK_PAREN_OPEN:
 				continue
 			var close := _match_close(toks, i + 2)
-			if close < 0:
-				continue
-			var has_param := false
-			for j in range(i + 3, close):
-				if (toks[j * 2] & 0x7F) == TK_IDENTIFIER and (toks[j * 2] >> 8) == p_id:
-					has_param = true
-					break
-			if not has_param:
+			if close < 0 or not _hook_param_ok(g, i + 2, close, p_id):
 				continue
 			var colon := -1
 			var depth := 0
@@ -621,6 +643,32 @@ static func _sha256_bytes(b: PackedByteArray) -> String:
 	return h.finish().hex_encode()
 
 
+static func _gd_key(rel: String) -> String:
+	return "res://" + rel.get_basename() + ".gd"  # 遊戲用 .gd 路徑載入（.remap 指到 .gdc），快取鍵是 .gd
+
+
+static func _write_json(path: String, data: Dictionary) -> bool:
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_string(JSON.stringify(data))
+	var ok := f.get_error() == OK
+	f.close()
+	return ok
+
+
+## 掛上疊加包後，用遊戲自己的路徑逐一載入修補過的腳本（主場景緊接著就會載入它們，這裡只是提前）；回傳編不過的清單。
+static func _verify_mounted(rels: Array) -> Array:
+	var t0 := Time.get_ticks_msec()
+	var bad: Array = []
+	for rel in rels:
+		var s: Variant = load(_gd_key(rel))
+		if not (s is GDScript and (s as GDScript).can_instantiate()):
+			bad.append(rel)
+	print("[Defilade_zh] 腳本自檢 %d 檔，失敗 %d，%d ms" % [rels.size(), bad.size(), Time.get_ticks_msec() - t0])
+	return bad
+
+
 static func ensure_and_mount(lang: String, messages_path: String) -> bool:
 	if not FileAccess.file_exists(messages_path):
 		return false
@@ -647,45 +695,54 @@ static func ensure_and_mount(lang: String, messages_path: String) -> bool:
 	var rules_hash := _sha256_bytes(("%d\n%s\n%s\n%s\n%s" % [PATCH_FORMAT, self_hash, JSON.stringify(sinks), JSON.stringify(tut_clips), coach_json]).to_utf8_buffer())
 
 	var current_hashes: Dictionary = {}
+	var orig: Dictionary = {}  # rel -> 原版位元組（重建與自檢退回用）
 	for rel in files:
 		var res_path := "res://" + String(rel)
 		if FileAccess.file_exists(res_path):
-			current_hashes[String(rel)] = _sha256_bytes(FileAccess.get_file_as_bytes(res_path))
+			var b := FileAccess.get_file_as_bytes(res_path)
+			orig[String(rel)] = b
+			current_hashes[String(rel)] = _sha256_bytes(b)
 	var tut_rel := "Assets/Audio/tutorial/tutorial.json"
 	if not tut_clips.is_empty() and FileAccess.file_exists("res://" + tut_rel):
 		current_hashes[tut_rel] = _sha256_bytes(FileAccess.get_file_as_bytes("res://" + tut_rel))
 
+	# excluded：這組規則與原檔下修補後編不過的檔。zip 裡還有它們就表示排除還沒生效，要重建。
+	var manifest: Dictionary = {}
+	var excluded: Array = []
+	var in_zip := PackedStringArray()
 	var need_rebuild := true
 	if FileAccess.file_exists(zip_path) and FileAccess.file_exists(manifest_path):
 		var old_m: Variant = JSON.parse_string(FileAccess.get_file_as_string(manifest_path))
 		if old_m is Dictionary and old_m.get("rules_sha256", "") == rules_hash and old_m.get("files", {}) == current_hashes:
+			manifest = old_m
+			excluded = old_m.get("excluded", []) if old_m.get("excluded", []) is Array else []
 			var zr := ZIPReader.new()
 			if zr.open(zip_path) == OK:
-				need_rebuild = zr.get_files().is_empty()
+				in_zip = zr.get_files()
 				zr.close()
+				need_rebuild = in_zip.is_empty() or excluded.any(func(r: Variant) -> bool: return in_zip.has(String(r)))
 
 	if need_rebuild:
+		in_zip = PackedStringArray()
 		var tmp_zip := "%s.%d.tmp" % [zip_path, OS.get_process_id()]
 		var zp := ZIPPacker.new()
 		if zp.open(tmp_zip) != OK:
 			push_warning("[Defilade_zh] 無法建立疊加包: " + tmp_zip)
 			return false
-		var patched_count := 0
 		for rel in files:
-			if not current_hashes.has(String(rel)):
+			if not orig.has(String(rel)) or excluded.has(rel):
 				continue
 			var hooks: Array = hooks_map.get(rel, []) if hooks_map.get(rel, []) is Array else []
 			var wrap_funcs: Array = []
 			for h in hooks:
 				if String(h[2]) == "#w":
 					wrap_funcs.append(String(h[0]))
-			var orig := FileAccess.get_file_as_bytes("res://" + String(rel))
-			var patched := patch_gdc_bytes(orig, String(rel), calls, hooks, wrap_funcs)
+			var patched := patch_gdc_bytes(orig[String(rel)], String(rel), calls, hooks, wrap_funcs)
 			if not patched.is_empty():
 				zp.start_file(String(rel))
 				zp.write_file(patched)
 				zp.close_file()
-				patched_count += 1
+				in_zip.append(String(rel))
 
 		if not tut_clips.is_empty() and current_hashes.has(tut_rel):
 			var orig_tut := FileAccess.get_file_as_string("res://" + tut_rel)
@@ -694,17 +751,17 @@ static func ensure_and_mount(lang: String, messages_path: String) -> bool:
 				zp.start_file(tut_rel)
 				zp.write_file(out_tut.to_utf8_buffer())
 				zp.close_file()
-				patched_count += 1
+				in_zip.append(tut_rel)
 
 		if coach_json != "":
 			zp.start_file(COACH_REL)
 			zp.write_file(coach_json.to_utf8_buffer())
 			zp.close_file()
-			patched_count += 1
+			in_zip.append(COACH_REL)
 
 		zp.close()
 
-		if patched_count == 0:
+		if in_zip.is_empty():
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp_zip))
 			return true
 
@@ -715,19 +772,36 @@ static func ensure_and_mount(lang: String, messages_path: String) -> bool:
 			DirAccess.remove_absolute(abs_tmp)
 			push_warning("[Defilade_zh] 無法更新疊加包（可能被其他行程使用）: " + abs_zip)
 			return false
-		var mf := FileAccess.open(manifest_path, FileAccess.WRITE)
-		if mf != null:
-			mf.store_string(JSON.stringify({
-				"lang": lang,
-				"rules_sha256": rules_hash,
-				"files": current_hashes,
-				"patched": patched_count,
-			}))
-			mf.close()
+		manifest = {
+			"lang": lang,
+			"rules_sha256": rules_hash,
+			"files": current_hashes,
+			"patched": in_zip.size(),
+			"excluded": excluded,
+		}
+		_write_json(manifest_path, manifest)
 
 	if not FileAccess.file_exists(zip_path):
 		return true
-	var ok := ProjectSettings.load_resource_pack(zip_path, true)
-	if not ok:
+	# 掛載前已在快取裡的腳本是遊戲先用原版載入的，本來就沒修補，不必驗
+	var pending: Array = []
+	for rel in in_zip:
+		if rel.ends_with(".gdc") and not ResourceLoader.has_cached(_gd_key(rel)):
+			pending.append(rel)
+	if not ProjectSettings.load_resource_pack(zip_path, true):
 		push_warning("[Defilade_zh] 掛載疊加包失敗: " + zip_path)
-	return ok
+		return false
+	var bad := _verify_mounted(pending)
+	if bad.is_empty():
+		return true
+	# 同一條編譯鏈上引用壞檔的腳本雖然 valid，static 初值都沒跑（引擎不補跑，就地重編實測會當掉）：
+	# 這次開機已經壞了，記下排除清單後結束，請玩家重開；下次開機重建時不修補這些檔
+	push_warning("[Defilade_zh] 修補後無法編譯，下次開機改用原版: " + ", ".join(PackedStringArray(bad)))
+	manifest["excluded"] = excluded + bad
+	if not _write_json(manifest_path, manifest):
+		push_warning("[Defilade_zh] 無法寫入 " + manifest_path)
+		return false
+	if DisplayServer.get_name() != "headless":
+		OS.alert(RESTART_MSG.get(lang, RESTART_MSG["zh_TW"]) % bad.size(), "Defilade_zh")
+	OS.kill(OS.get_process_id())  # 不用 quit()：quit 前主場景的 _ready 還會在壞掉的 static 上跑一次
+	return false
