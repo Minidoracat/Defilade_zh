@@ -33,9 +33,9 @@ irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1 |
 # -Lang 可填 auto、zh_TW、zh_CN、en；省略 -Lang 時保留原本的設定；改成 -Uninstall 則是移除
 ```
 
-### 方式二：Nexus Mods / 手動解壓（支援 Vortex）
+### 方式二：手動解壓（支援 Vortex）
 
-1. 從 Nexus Mods 或 GitHub Releases 下載 `Defilade_zh-win64-vX.Y.Z.zip`。
+1. 從 [GitHub Releases](https://github.com/Minidoracat/Defilade_zh/releases/latest) 下載 `Defilade_zh-win64-vX.Y.Z.zip`（Nexus Mods 頁面之後上架）。
 2. 使用 Vortex 直接安裝，或手動解壓到遊戲根目錄（與 `Defilade.exe` 同一層），確保目錄內出現：
    - `hid.dll`
    - `defilade_zh/` 資料夾
