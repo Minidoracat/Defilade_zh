@@ -79,8 +79,11 @@ function Get-ZhKind([string]$culture) {
     if ($culture -like "zh*") { return "tw" }
     return "en"
 }
-# 遊戲設成 auto 時看 Windows 顯示語言（Godot 的 OS.get_locale 讀 GetUserDefaultUILanguage），不是中文就用繁中
-$UiKind = Get-ZhKind (Get-UICulture).Name
+# 遊戲設成 auto 時看 Windows 顯示語言（Godot 的 OS.get_locale 讀 GetUserDefaultUILanguage），不是中文就用繁中。
+# 先讀使用者設定的顯示語言：Windows PowerShell 5.1 在 UTF-8 等主控台字碼頁下，Get-UICulture 會把中文濾掉、回報 en-US
+$DisplayLang = @((Get-ItemProperty "HKCU:\Control Panel\Desktop" -Name PreferredUILanguages -ErrorAction SilentlyContinue).PreferredUILanguages)[0]
+if (-not $DisplayLang) { $DisplayLang = (Get-UICulture).Name }
+$UiKind = Get-ZhKind $DisplayLang
 $AutoGame = if ($UiKind -eq "cn") { "zh_CN" } else { "zh_TW" }
 # 選單語言：顯示語言是英文、地區格式是中文的人（常見於英文版 Windows）也給中文選單
 $SysKind = if ($UiKind -ne "en") { $UiKind } else { Get-ZhKind (Get-Culture).Name }

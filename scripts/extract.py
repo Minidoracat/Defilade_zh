@@ -67,6 +67,7 @@ NON_UI_PLAYER_FILES: dict[str, str] = {
     "scripts/units/veterancy.gd": "script",
     "scripts/vehicles/rearm_ring.gd": "script",
     "scripts/weapons/fpv_pilot.gd": "script",
+    "scripts/weapons/ied_looks.gd": "script",  # WORD：擺放 IED 時 tab 上的外觀名稱（"IED  ·  TYRES"）
     "scripts/weapons/scope_view.gd": "script",
     "scripts/world/capture_post.gd": "script",
     "scripts/world/campaign_front.gd": "ui",
@@ -302,7 +303,7 @@ SKIP_VALUE_RE = re.compile(
     r"|--[a-zA-Z0-9_=-]+"
     r"|res://.*|user://.*|https?://.*"
     r"|/?[a-z0-9_]+(?:/[a-z0-9_.-]+)+"
-    r"|/[A-Za-z0-9_.-]+\.(?:gd|gdc|png|jpg|wav|ogg|json|res|scn|cfg|gdshader)"
+    r"|/?[A-Za-z0-9_.-]*\.(?:gd|gdc|png|jpg|wav|ogg|json|res|scn|cfg|gdshader)"  # 含拼路徑用的 ".res"
     r"|[a-z][a-z0-9_]*_[a-z0-9_]+"
     r"|[a-z][a-z0-9_]*:[a-z0-9_:]*"  # 屬性／標記路徑如 color:a, keys:camera
     r"|[A-Z]{1,3}[0-9]{2,4}"  # 音效／台詞代碼如 BS001, HC059, T01, F01, T16
@@ -912,8 +913,11 @@ def merge_into_po(pot: polib.POFile, po_path: Path, lang: str) -> tuple[int, int
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="反編譯並分類抽取 Defilade 原文，更新 .pot 與繁簡 .po")
-    ap.add_argument("--dump-dir", type=Path, default=ROOT / "temp" / "dump")
-    ap.add_argument("--decompiled-dir", type=Path, default=ROOT / "temp" / "decompiled")
+    ap.add_argument(
+        "--dump-dir", type=Path, action="append",
+        help="可重複：試玩版與正式版各給一個，和 --decompiled-dir 依序配對（預設 temp/dump）",
+    )
+    ap.add_argument("--decompiled-dir", type=Path, action="append", help="可重複（預設 temp/decompiled）")
     ap.add_argument(
         "--gdre",
         type=Path,
@@ -925,50 +929,57 @@ def main() -> int:
     ap.add_argument("--no-merge", action="store_true", help="只產出 .pot，不合併進 zh_TW.po / zh_CN.po")
     args = ap.parse_args()
 
-    if not args.skip_decompile and args.dump_dir.exists():
-        if not args.gdre.exists():
-            print(f"[ERROR] 找不到 gdre_tools：{args.gdre}（可用 --gdre 或 GDRE_TOOLS 指定）", file=sys.stderr)
-            return 1
-        cnt = decompile_dump(args.dump_dir, args.decompiled_dir, args.gdre, args.bytecode)
-        print(f"[✓] 已反編譯 {cnt} 個 .gdc 到 {args.decompiled_dir}")
+    # 試玩版與正式版共用同一份譯文：兩版都要抽，只抽一版會把另一版獨有的原文標成過時，建置時就漏翻
+    dumps: list[Path] = args.dump_dir or [ROOT / "temp" / "dump"]
+    decomps: list[Path] = args.decompiled_dir or [ROOT / "temp" / "decompiled"]
+    if len(dumps) != len(decomps):
+        print("[ERROR] --dump-dir 與 --decompiled-dir 的數量要一樣（依序配對）", file=sys.stderr)
+        return 1
+
+    if not args.skip_decompile and any(d.exists() for d in dumps) and not args.gdre.exists():
+        print(f"[ERROR] 找不到 gdre_tools：{args.gdre}（可用 --gdre 或 GDRE_TOOLS 指定）", file=sys.stderr)
+        return 1
 
     all_items: list[ExtractedItem] = []
-    all_audit: list[tuple[str, str, int, str]] = []
+    all_audit: set[tuple[str, str, int, str]] = set()  # 兩版相同的行只記一次
+    sinks_path = ROOT / "data" / "sinks.json"
+    sinks = json.loads(sinks_path.read_text(encoding="utf-8"))
+    sink_files: set[str] = set()
 
-    if args.decompiled_dir.exists():
-        for gd in sorted(args.decompiled_dir.rglob("*.gd")):
-            rel = gd.relative_to(args.decompiled_dir).as_posix()
-            if rel in EXCLUDED_FILES:
-                continue
-            content = gd.read_text(encoding="utf-8", errors="replace")
-            player = rel.startswith("scripts/ui/") or rel in NON_UI_PLAYER_FILES
-            if not (player or rel in DISPLAY_FUNCS or any(rx.search(content) for rx, _ in FORCED_CALLS)):
-                continue
-            items, audit = classify_gd_file(rel, content, player_facing=player)
-            all_items.extend(items)
-            all_audit.extend(audit)
+    for dump_dir, decompiled_dir in zip(dumps, decomps):
+        if not args.skip_decompile and dump_dir.exists():
+            cnt = decompile_dump(dump_dir, decompiled_dir, args.gdre, args.bytecode)
+            print(f"[✓] 已反編譯 {cnt} 個 .gdc 到 {decompiled_dir}")
 
-    if args.dump_dir.exists():
-        # 要修補的 .gdc：含繪製／量測呼叫的檔，加上切字函式掛鉤檔
-        sinks_path = ROOT / "data" / "sinks.json"
-        sinks = json.loads(sinks_path.read_text(encoding="utf-8"))
-        files = sorted(set(scan_sink_files(args.dump_dir, sinks["calls"])) | set(sinks["hooks"]))
-        if files != sinks["files"]:
-            sinks["files"] = files
-            sinks_path.write_text(json.dumps(sinks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
-            print(f"[✓] 更新 data/sinks.json：{len(files)} 個要修補的 .gdc")
+        if decompiled_dir.exists():
+            for gd in sorted(decompiled_dir.rglob("*.gd")):
+                rel = gd.relative_to(decompiled_dir).as_posix()
+                if rel in EXCLUDED_FILES:
+                    continue
+                content = gd.read_text(encoding="utf-8", errors="replace")
+                player = rel.startswith("scripts/ui/") or rel in NON_UI_PLAYER_FILES
+                if not (player or rel in DISPLAY_FUNCS or any(rx.search(content) for rx, _ in FORCED_CALLS)):
+                    continue
+                items, audit = classify_gd_file(rel, content, player_facing=player)
+                all_items.extend(items)
+                all_audit.update(audit)
 
-        book_dir = args.dump_dir / "Assets" / "Campaign" / "book"
+        if not dump_dir.exists():
+            continue
+        # 要修補的 .gdc：含繪製／量測呼叫的檔，加上切字函式掛鉤檔（兩版取聯集；修補時遊戲裡沒有的檔會跳過）
+        sink_files |= set(scan_sink_files(dump_dir, sinks["calls"]))
+
+        book_dir = dump_dir / "Assets" / "Campaign" / "book"
         if book_dir.exists():
             for jf in sorted(book_dir.glob("*.json")):
-                rel = jf.relative_to(args.dump_dir).as_posix()
+                rel = jf.relative_to(dump_dir).as_posix()
                 try:
                     data = json.loads(jf.read_text(encoding="utf-8"))
                 except json.JSONDecodeError:
                     continue
                 all_items.extend(extract_campaign_book_json(rel, data))
 
-        tut_json = args.dump_dir / "Assets" / "Audio" / "tutorial" / "tutorial.json"
+        tut_json = dump_dir / "Assets" / "Audio" / "tutorial" / "tutorial.json"
         if tut_json.exists():
             try:
                 data = json.loads(tut_json.read_text(encoding="utf-8"))
@@ -976,9 +987,9 @@ def main() -> int:
             except json.JSONDecodeError:
                 pass
 
-        radio_json = args.dump_dir / "Assets" / "Audio" / "radio" / "lines" / "lines.json"
+        radio_json = dump_dir / "Assets" / "Audio" / "radio" / "lines" / "lines.json"
         if radio_json.exists():
-            chatter = args.decompiled_dir / "scripts" / "fx" / "radio_chatter.gd"
+            chatter = decompiled_dir / "scripts" / "fx" / "radio_chatter.gd"
             all_items.extend(
                 extract_radio_lines(
                     "Assets/Audio/radio/lines/lines.json",
@@ -987,9 +998,16 @@ def main() -> int:
                 )
             )
 
-        credits_roll = args.decompiled_dir / "scripts" / "ui" / "credits_roll.gd"
+        credits_roll = decompiled_dir / "scripts" / "ui" / "credits_roll.gd"
         if credits_roll.exists():
             all_items.extend(extract_credit_heads("scripts/ui/credits_roll.gd", credits_roll.read_text(encoding="utf-8", errors="replace")))
+
+    if any(d.exists() for d in dumps):
+        files = sorted(sink_files | set(sinks["hooks"]))
+        if files != sinks["files"]:
+            sinks["files"] = files
+            sinks_path.write_text(json.dumps(sinks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+            print(f"[✓] 更新 data/sinks.json：{len(files)} 個要修補的 .gdc")
 
     pot = build_pot(all_items, args.pot)
     ui_cnt = sum(1 for e in pot if e.msgctxt == "ui")

@@ -253,7 +253,7 @@ msgid "RADAR SEARCHING"
 msgstr "雷達搜索中"
 
 #: scripts/ui/hover_plate.gd:593 scripts/ui/hull_readout.gd:637
-#: scripts/ui/hull_readout.gd:643
+#: scripts/ui/hull_readout.gd:643 scripts/weapons/ied_looks.gd:25
 msgctxt "script"
 msgid "CRATES"
 msgstr "補給箱"
@@ -915,7 +915,7 @@ msgstr "油罐車"
 #: Assets/Campaign/book/units.json:grad
 msgctxt "script"
 msgid "Grads"
-msgstr "冰雹火箭砲"
+msgstr "冰雹火箭車"
 
 #: Assets/Campaign/book/units.json:heli
 msgctxt "script"
@@ -3608,7 +3608,7 @@ msgstr "站穩腳跟了！"
 #: scripts/ai/squad_talk.gd:248
 msgctxt "script"
 msgid "IN!"
-msgstr "進來了！"
+msgstr "攻進去了！"
 
 #: scripts/ai/squad_talk.gd:248
 msgctxt "script"
@@ -8191,7 +8191,7 @@ msgstr "防空"
 #: scripts/ui/ui_guide_words.gd:361 scripts/units/soldier_class.gd:57
 msgctxt "script"
 msgid "MANPADS"
-msgstr "肩射防空飛彈"
+msgstr "肩射飛彈"
 
 #: scripts/ui/command.gd:22313
 msgctxt "script"
@@ -8409,7 +8409,7 @@ msgstr "飛毛腿"
 #: scripts/ui/ui_guide_words.gd:308
 msgctxt "script"
 msgid "IED"
-msgstr "簡易爆炸裝置"
+msgstr "土製炸彈"
 
 #: scripts/ui/command.gd:290
 msgctxt "script"
@@ -8693,7 +8693,7 @@ msgstr "存續期間可解鎖特等射手與戰車。"
 #: scripts/ui/command.gd:6995 scripts/ui/hull_readout.gd:760
 msgctxt "script"
 msgid "LAYING"
-msgstr "施放煙幕中"
+msgstr "作業中"
 
 #: scripts/ui/command.gd:700
 msgctxt "script"
@@ -9935,7 +9935,7 @@ msgstr "引爆"
 #: scripts/ui/ied_marks.gd:328
 msgctxt "script"
 msgid "IED  ·  "
-msgstr "簡易爆炸裝置  ·  "
+msgstr "土製炸彈  ·  "
 
 #: scripts/ui/ied_place.gd:138
 msgctxt "script"
@@ -10004,7 +10004,7 @@ msgstr "物資點"
 #: scripts/ui/level_tab.gd:447
 msgctxt "script"
 msgid "UP"
-msgstr "已上地面"
+msgstr "上來"
 
 #: scripts/ui/level_tab.gd:450
 msgctxt "script"
@@ -11590,7 +11590,7 @@ msgstr "步槍"
 #: scripts/ui/squad_pips.gd:100
 msgctxt "script"
 msgid "LMG"
-msgstr "輕機槍"
+msgstr "機槍"
 
 #: scripts/ui/squad_pips.gd:73
 msgctxt "script"
@@ -27940,7 +27940,7 @@ msgstr "重機槍"
 #: scripts/modes/royale_loot.gd:41
 msgctxt "ui"
 msgid "MANPADS"
-msgstr "肩射防空飛彈"
+msgstr "肩射飛彈"
 
 #: scripts/modes/royale_loot.gd:41
 msgctxt "ui"
@@ -29433,7 +29433,7 @@ msgstr "m4 s3 l4 z0 v1 r1 t2 E"
 #: scripts/ui/lobby_parts.gd:351
 msgctxt "script"
 msgid "JOIN"
-msgstr "加入房間"
+msgstr "加入"
 
 #: scripts/ui/nuke_countdown.gd:232 scripts/ui/nuke_countdown.gd:322
 #: scripts/ui/sandbox_squads.gd:75 scripts/ui/ui_guide_sandbox.gd:276
@@ -31426,7 +31426,7 @@ msgstr "進入射程"
 #: Assets/Audio/radio/lines/lines.json
 msgctxt "script"
 msgid "INCOMING"
-msgstr "有東西過來了！"
+msgstr "來襲！"
 
 #: Assets/Audio/radio/lines/lines.json
 msgctxt "script"
@@ -33032,7 +33032,7 @@ msgstr "空位"
 #: scripts/ui/team_roster.gd:446
 msgctxt "script"
 msgid "HOST"
-msgstr "建立房間"
+msgstr "房主"
 
 #: scripts/ui/team_roster.gd:464
 msgctxt "script"
@@ -33576,6 +33576,31 @@ msgstr "%s 已失去最後一座基地"
 msgctxt "script"
 msgid "%s has no infantry left and no base"
 msgstr "%s 已無步兵，也無基地"
+
+#: scripts/weapons/ied_looks.gd:25
+msgctxt "script"
+msgid "BIN"
+msgstr "垃圾桶"
+
+#: scripts/weapons/ied_looks.gd:25
+msgctxt "script"
+msgid "BIN BAGS"
+msgstr "垃圾袋"
+
+#: scripts/weapons/ied_looks.gd:25
+msgctxt "script"
+msgid "BOXES"
+msgstr "紙箱"
+
+#: scripts/weapons/ied_looks.gd:25
+msgctxt "script"
+msgid "TYRE"
+msgstr "輪胎"
+
+#: scripts/weapons/ied_looks.gd:25
+msgctxt "script"
+msgid "TYRES"
+msgstr "輪胎堆"
 
 #~ msgctxt "script"
 #~ msgid "by a bay of it"

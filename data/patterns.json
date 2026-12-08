@@ -273,5 +273,206 @@
         "CONTACT MOVING"
       ]
     }
+  },
+  {
+    "id": "storey_hatch_up",
+    "key": "UP",
+    "contains": " / ",
+    "regex": "^(\\d+) / (\\d+) UP((?:, \\d+ WAIT)?)$",
+    "replace_zh_TW": "$1 / $2 上來$t3",
+    "replace_zh_CN": "$1 / $2 上来$t3",
+    "tests": {
+      "match": [
+        {
+          "in": "3 / 8 UP",
+          "zh_TW": "3 / 8 上來",
+          "zh_CN": "3 / 8 上来"
+        },
+        {
+          "in": "3 / 8 UP, 2 WAIT",
+          "zh_TW": "3 / 8 上來，2 人等候",
+          "zh_CN": "3 / 8 上来，2 人等候"
+        }
+      ],
+      "no_match": [
+        "BRING 3 UP",
+        "3 / 8 UPS"
+      ]
+    }
+  },
+  {
+    "id": "storey_hatch_down",
+    "key": "DOWN",
+    "contains": " / ",
+    "regex": "^(\\d+) / (\\d+) DOWN((?:, \\d+ WAIT)?)$",
+    "replace_zh_TW": "$1 / $2 下去$t3",
+    "replace_zh_CN": "$1 / $2 下去$t3",
+    "tests": {
+      "match": [
+        {
+          "in": "0 / 4 DOWN",
+          "zh_TW": "0 / 4 下去",
+          "zh_CN": "0 / 4 下去"
+        },
+        {
+          "in": "1 / 4 DOWN, 3 WAIT",
+          "zh_TW": "1 / 4 下去，3 人等候",
+          "zh_CN": "1 / 4 下去，3 人等候"
+        }
+      ],
+      "no_match": [
+        "DOWN",
+        "1 / 4 DOWNED"
+      ]
+    }
+  },
+  {
+    "id": "ied_look_tab",
+    "prefix": "IED  ·  ",
+    "regex": "^IED  ·  ([A-Z][A-Z ]*)$",
+    "replace_zh_TW": "土製炸彈  ·  $T1",
+    "replace_zh_CN": "简易炸弹  ·  $T1",
+    "tests": {
+      "match": [
+        {
+          "in": "IED  ·  TYRES",
+          "zh_TW": "土製炸彈  ·  輪胎堆",
+          "zh_CN": "简易炸弹  ·  轮胎堆"
+        },
+        {
+          "in": "IED  ·  BIN BAGS",
+          "zh_TW": "土製炸彈  ·  垃圾袋",
+          "zh_CN": "简易炸弹  ·  垃圾袋"
+        }
+      ],
+      "no_match": [
+        "IED  ·  ",
+        "IED · TYRES"
+      ]
+    }
+  },
+  {
+    "id": "nickname_quotes",
+    "prefix": "“",
+    "regex": "^“([^“”]+)”$",
+    "replace_zh_TW": "「$T1」",
+    "replace_zh_CN": "“$T1”",
+    "tests": {
+      "match": [
+        {
+          "in": "“CAT”",
+          "zh_TW": "「九命貓」",
+          "zh_CN": "“九命猫”"
+        }
+      ],
+      "no_match": [
+        "“CAT” and “OWL”",
+        "\"CAT\""
+      ]
+    }
+  },
+  {
+    "id": "fpv_callsign",
+    "regex": "^(BLINK|HORNET|WASP|KESTREL|MAGPIE|RAVEN|SWIFT|OWL) (\\d+)$",
+    "replace_zh_TW": "$T1 $2",
+    "replace_zh_CN": "$T1 $2",
+    "tests": {
+      "match": [
+        {
+          "in": "OWL 3",
+          "zh_TW": "貓頭鷹 3",
+          "zh_CN": "猫头鹰 3"
+        },
+        {
+          "in": "HORNET 12",
+          "zh_TW": "虎頭蜂 12",
+          "zh_CN": "胡蜂 12"
+        }
+      ],
+      "no_match": [
+        "OWL",
+        "SQUAD 3"
+      ]
+    }
+  },
+  {
+    "id": "roster_tags_you_host",
+    "key": "HOST",
+    "prefix": "YOU  ·  HOST",
+    "regex": "^YOU  ·  HOST$",
+    "replace_zh_TW": "你  ·  房主",
+    "replace_zh_CN": "你  ·  房主",
+    "tests": {
+      "match": [
+        {
+          "in": "YOU  ·  HOST",
+          "zh_TW": "你  ·  房主",
+          "zh_CN": "你  ·  房主"
+        }
+      ],
+      "no_match": [
+        "YOU  ·  HOST  ·  OUT"
+      ]
+    }
+  },
+  {
+    "id": "roster_tags_you_host_out",
+    "key": "HOST",
+    "prefix": "YOU  ·  HOST",
+    "regex": "^YOU  ·  HOST  ·  OUT$",
+    "replace_zh_TW": "你  ·  房主  ·  出局",
+    "replace_zh_CN": "你  ·  房主  ·  出局",
+    "tests": {
+      "match": [
+        {
+          "in": "YOU  ·  HOST  ·  OUT",
+          "zh_TW": "你  ·  房主  ·  出局",
+          "zh_CN": "你  ·  房主  ·  出局"
+        }
+      ],
+      "no_match": [
+        "YOU  ·  HOST"
+      ]
+    }
+  },
+  {
+    "id": "roster_tags_host_out",
+    "key": "HOST",
+    "prefix": "HOST  ·  ",
+    "regex": "^HOST  ·  OUT$",
+    "replace_zh_TW": "房主  ·  出局",
+    "replace_zh_CN": "房主  ·  出局",
+    "tests": {
+      "match": [
+        {
+          "in": "HOST  ·  OUT",
+          "zh_TW": "房主  ·  出局",
+          "zh_CN": "房主  ·  出局"
+        }
+      ],
+      "no_match": [
+        "HOST"
+      ]
+    }
+  },
+  {
+    "id": "roster_tags_you_out",
+    "key": "OUT",
+    "prefix": "YOU  ·  ",
+    "regex": "^YOU  ·  OUT$",
+    "replace_zh_TW": "你  ·  出局",
+    "replace_zh_CN": "你  ·  出局",
+    "tests": {
+      "match": [
+        {
+          "in": "YOU  ·  OUT",
+          "zh_TW": "你  ·  出局",
+          "zh_CN": "你  ·  出局"
+        }
+      ],
+      "no_match": [
+        "YOU"
+      ]
+    }
   }
 ]

@@ -14954,7 +14954,7 @@ msgid "RADAR SEARCHING"
 msgstr ""
 
 #: scripts/ui/hover_plate.gd:593 scripts/ui/hull_readout.gd:637
-#: scripts/ui/hull_readout.gd:643
+#: scripts/ui/hull_readout.gd:643 scripts/weapons/ied_looks.gd:25
 msgctxt "script"
 msgid "CRATES"
 msgstr ""
@@ -24785,6 +24785,31 @@ msgstr ""
 #: scripts/weapons/fpv_pilot.gd:947
 msgctxt "script"
 msgid "BLINK 1"
+msgstr ""
+
+#: scripts/weapons/ied_looks.gd:25
+msgctxt "script"
+msgid "BIN"
+msgstr ""
+
+#: scripts/weapons/ied_looks.gd:25
+msgctxt "script"
+msgid "BIN BAGS"
+msgstr ""
+
+#: scripts/weapons/ied_looks.gd:25
+msgctxt "script"
+msgid "BOXES"
+msgstr ""
+
+#: scripts/weapons/ied_looks.gd:25
+msgctxt "script"
+msgid "TYRE"
+msgstr ""
+
+#: scripts/weapons/ied_looks.gd:25
+msgctxt "script"
+msgid "TYRES"
 msgstr ""
 
 #: scripts/weapons/scope_view.gd:1041
