@@ -215,7 +215,10 @@ function Get-Package($release, [string]$tmpDir) {
         }
     }
     if (-not $expected) { throw (T "sha_missing" $zipAsset.name) }
-    $actual = (Get-FileHash -Path $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+    # 不用 Get-FileHash：它在 Windows PowerShell 5.1 是 Utility 模組的腳本函式，PSModulePath 帶著 PowerShell 7 的路徑時（從 pwsh 開的視窗）會找不到
+    $fs = [System.IO.File]::OpenRead($archive)
+    try { $actual = ([System.BitConverter]::ToString([System.Security.Cryptography.SHA256]::Create().ComputeHash($fs)) -replace '-', '').ToLowerInvariant() }
+    finally { $fs.Dispose() }
     if ($actual -ne $expected) { throw (T "sha_bad" $expected $actual) }
     Write-Host ("[✓] " + (T "sha_ok" $release.tag_name)) -ForegroundColor Green
     return $archive
