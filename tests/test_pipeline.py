@@ -27,9 +27,12 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build as build_mod  # noqa: E402
+import dump as dump_mod  # noqa: E402
 import extract as extract_mod  # noqa: E402
+import game_watch  # noqa: E402
 import gdc_const  # noqa: E402
 import patterns as patterns_mod  # noqa: E402
+import steam_watch  # noqa: E402
 import translate_batch  # noqa: E402
 import verify as verify_mod  # noqa: E402
 
@@ -718,3 +721,142 @@ $code = [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes('{ROOT / "instal
     assert "[3]" in out.stdout, out.stdout + out.stderr
     assert sorted(p.name for p in game.iterdir()) == ["Defilade.exe"], out.stdout + out.stderr
     assert not cache.exists()
+
+
+def _fake_game(tmp_path: Path, dll: bytes | None, mod: bool) -> tuple[Path, Path, Path]:
+    game = tmp_path / "game"
+    game.mkdir(parents=True)
+    if dll is not None:
+        (game / "hid.dll").write_bytes(dll)
+    if mod:
+        (game / "defilade_zh").mkdir()
+        (game / "defilade_zh" / "bootstrap.gd").write_text("installed", encoding="utf-8")
+        (game / "defilade_zh" / "config.cfg").write_text('lang = "zh_CN"\n', encoding="utf-8")
+    src = tmp_path / "src"
+    src.mkdir()
+    (src / "bootstrap.gd").write_text("repo", encoding="utf-8")
+    dll_src = tmp_path / "hid_src.dll"
+    dll_src.write_bytes(b"MZ defilade_zh_loader_version repo")
+    return game, src, dll_src
+
+
+def _snapshot(d: Path) -> dict[str, bytes]:
+    return {p.relative_to(d).as_posix(): p.read_bytes() for p in sorted(d.rglob("*")) if p.is_file()}
+
+
+def test_mod_in_game_never_touches_player_install(tmp_path: Path) -> None:
+    ours = b"MZ defilade_zh_loader_version v0.1.0"
+    # 已安裝：原地使用，位元組完全不變（含語言設定）
+    game, src, dll_src = _fake_game(tmp_path / "a", ours, mod=True)
+    before = _snapshot(game)
+    with dump_mod.mod_in_game(game, src, dll_src) as installed:
+        assert installed and _snapshot(game) == before
+    assert _snapshot(game) == before
+
+    # 沒安裝：暫放 repo 版本，結束後清乾淨
+    game, src, dll_src = _fake_game(tmp_path / "b", None, mod=False)
+    with dump_mod.mod_in_game(game, src, dll_src) as installed:
+        assert not installed and (game / "defilade_zh" / "bootstrap.gd").read_text(encoding="utf-8") == "repo"
+        assert (game / "hid.dll").exists()
+    assert list(game.iterdir()) == []
+
+    # 只有我們的 hid.dll：dll 留著，暫放的 mod 刪掉
+    game, src, dll_src = _fake_game(tmp_path / "c", ours, mod=False)
+    with dump_mod.mod_in_game(game, src, dll_src):
+        pass
+    assert [p.name for p in game.iterdir()] == ["hid.dll"] and (game / "hid.dll").read_bytes() == ours
+
+    # 別人的 hid.dll：拒絕，什麼都不動
+    game, src, dll_src = _fake_game(tmp_path / "d", b"MZ other loader", mod=False)
+    with pytest.raises(RuntimeError), dump_mod.mod_in_game(game, src, dll_src):
+        pass
+    assert [p.name for p in game.iterdir()] == ["hid.dll"]
+
+    # 上次中途當掉留下的暫放：先清掉再照常放
+    game, src, dll_src = _fake_game(tmp_path / "e", b"MZ defilade_zh_loader_version stale", mod=False)
+    (game / "defilade_zh").mkdir()
+    (game / "defilade_zh" / dump_mod.PLACED).write_text("dll", encoding="utf-8")
+    with dump_mod.mod_in_game(game, src, dll_src) as installed:
+        assert not installed and (game / "hid.dll").read_bytes() == dll_src.read_bytes()
+    assert list(game.iterdir()) == []
+
+
+def test_steam_build_parsing_and_issue_markers() -> None:
+    assert game_watch.read_manifest('"buildid"\t\t"27136715"\n"StateFlags"\t\t"4"') == ("27136715", True)
+    assert game_watch.read_manifest('"StateFlags" "1026"\n"buildid" "27136716"') == ("27136716", False)
+    demo = {"status": "success", "data": {"1": {"depots": {"branches": {"public": {"buildid": "27136715", "timeupdated": "9"}}}}}}
+    assert steam_watch.parse_api(demo, "1") == ("27136715", 9)
+    assert steam_watch.parse_api({"status": "success", "data": {"2": {"common": {}}}}, "2") is None  # 還沒上市
+    info = (
+        'AppID : 1, change number : 5\n"depots" { "11" { "manifests" { "public" { "gid" "777" } } }\n'
+        '"branches" { "beta" { "buildid" "30" } "public" { "buildid" "20" "timeupdated" "8" } } }\n'
+        "AppID : 2, change number : 6\n\"common\" { }\n"
+    )
+    assert steam_watch.parse_app_info(info, "1") == ("20", 8)
+    assert steam_watch.parse_app_info(info, "2") is None
+    assert steam_watch.is_newer("28140000", "27136715") and steam_watch.is_newer("1", None)
+    assert not steam_watch.is_newer("27136715", "27136715") and not steam_watch.is_newer("2814", "27136715")
+    issues = [{"number": 1, "body": steam_watch.marker("hub", "1", "28140000") + "\n..."}]
+    assert steam_watch.match_issue(issues, steam_watch.marker("hub", "1", "2814")) is None
+    assert steam_watch.match_issue(issues, steam_watch.marker("hub", "1", "28140000"))["number"] == 1
+
+
+def test_game_watch_code_checks_flag_breaking_changes(tmp_path: Path) -> None:
+    T = gdc_const
+    I, C = T.TK_IDENTIFIER, T.TK_CONSTANT
+    wrap = _mk_gdc(
+        ["wrap", "s", "split"], [" "],
+        [(T.TK_FUNC, 0, 1), (I, 0, 1), (T.TK_PAREN_OPEN, 0, 1), (I, 1, 1), (T.TK_PAREN_CLOSE, 0, 1), (T.TK_COLON, 0, 1),
+         (I, 1, 2), (T.TK_PERIOD, 0, 2), (I, 2, 2), (T.TK_PAREN_OPEN, 0, 2), (C, 0, 2), (T.TK_PAREN_CLOSE, 0, 2)],
+        {0: (1, 1), 6: (2, 2)},
+    )
+    dump_dir = tmp_path / "dump"
+    (dump_dir / "scripts" / "ui").mkdir(parents=True)
+    (dump_dir / "scripts" / "ui" / "w.gdc").write_bytes(wrap)
+    (dump_dir / "scripts" / "ui" / "v.gdc").write_bytes(wrap[:4] + struct.pack("<I", 100) + wrap[8:])
+    (dump_dir / "scripts" / "ui" / "m.gdc").write_bytes(_mk_gdc(["draw_multiline_string"], [], [(I, 0, 1)], {0: (1, 1)}))
+    sinks = {"files": ["scripts/ui/w.gdc"], "hooks": {"scripts/ui/coach.gdc": [["lines_of", "s", "#w"]]}}
+    facts = game_watch.gdc_facts(dump_dir, sinks["hooks"])
+    sc = {"target": "已安裝的 v0.1.0", "result": (40, 0, [])}
+
+    fresh = {c.name: c.ok for c in game_watch.code_checks(sinks, sinks, facts, None, build_mod.GODOT_TAG, sc)}
+    assert fresh == {
+        "遊戲引擎版本": True, ".gdc 格式": False, "切字函式掛鉤": False, "要修補的檔案清單": True,
+        "新的自繪換行函式": None, "修補器沒處理的文字繪製 API": False, "掛上中文化後的自檢": True,
+    }
+    base = dict(facts, split_funcs=[])
+    moved = {"files": ["scripts/ui/w.gdc", "scripts/ui/new.gdc"], "hooks": sinks["hooks"]}
+    checks = {c.name: c for c in game_watch.code_checks(
+        sinks, moved, facts, base, "4.8-stable", {"target": "x", "result": (40, 2, ["a.gdc", "b.gdc"])}
+    )}
+    assert checks["新的自繪換行函式"].items == ["scripts/ui/w.gdc:wrap"]
+    assert checks["要修補的檔案清單"].items == ["+ scripts/ui/new.gdc"]
+    assert checks["修補器沒處理的文字繪製 API"].ok  # 基準已經有的不算新問題
+    assert not checks["遊戲引擎版本"].ok and checks["掛上中文化後的自檢"].items == ["a.gdc", "b.gdc"]
+    assert facts["hook_skips"] == ["scripts/ui/coach.gdc: 檔案不見了"]
+
+
+def test_game_watch_text_checks_and_log_parsing(tmp_path: Path) -> None:
+    repo, new = polib.POFile(), polib.POFile()
+    repo.append(polib.POEntry(msgctxt="ui", msgid="OLD"))
+    new.append(polib.POEntry(msgctxt="ui", msgid="OLD"))
+    new.append(polib.POEntry(msgctxt="script", msgid="NEW LINE", occurrences=[("scripts/ui/x.gd", "3")]))
+    audit = tmp_path / "audit.tsv"
+    audit.write_text("file\tkind\tline\ttext\nscripts/ui/x.gd\tunknown\t9\tmaybe\n", encoding="utf-8")
+    checks, added = game_watch.text_checks(repo, new, audit, tmp_path, {"hashes": {}}, None, complete=False)
+    by = {c.name: c for c in checks}
+    assert not by["新增原文"].ok and by["新增原文"].items == ["scripts/ui/x.gd：1 條"] and added == ["[script] 'NEW LINE'"]
+    assert not by["新的待分類字串"].ok
+    assert by["抽取範圍外的新檔"].ok is None and by["移除的原文（參考）"].ok is None
+
+    ok_log = "Godot Engine v4.7.1.stable.defilade_mt7v.a13 (2026)\n[Defilade_zh] 腳本自檢 40 檔，失敗 0，12198 ms\n"
+    bad_log = "[Defilade_zh] 腳本自檢 40 檔，失敗 2，900 ms\nWARNING: [Defilade_zh] 修補後無法編譯，下次開機改用原版: a.gdc, b.gdc\n"
+    assert game_watch.engine_version(ok_log) == "4.7.1-stable" and game_watch.engine_version("Godot Engine v4.8.stable.x") == "4.8-stable"
+    assert game_watch.parse_selfcheck(ok_log) == (40, 0, [])
+    assert game_watch.parse_selfcheck(bad_log) == (40, 2, ["a.gdc", "b.gdc"])
+    assert game_watch.parse_selfcheck("Godot Engine v4.7.1.stable\n") is None
+
+    game = Path("C:/Program Files (x86)/Steam/steamapps/common/Defilade Demo")
+    leaky = f"{ROOT}\\temp\\watch 失敗；{game}\\hid.dll；{Path.home()}\\x"
+    clean = game_watch.sanitize(leaky, game)
+    assert clean == "<repo>\\temp\\watch 失敗；<game>\\hid.dll；<home>\\x"

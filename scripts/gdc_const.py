@@ -270,6 +270,33 @@ def _redirect_wrap_splits(g: Gdc, wrap_funcs: list[str]) -> int:
     return len(split_toks) + len(join_toks)
 
 
+def split_space_funcs(g: Gdc) -> list[str]:
+    """列出本體含 split(" ") 的具名函式：自繪換行的候選，遊戲更新多出來的要考慮掛 #w（只供分析，patcher.gd 不需要）。"""
+    if "split" not in g.ids or " " not in g.consts:
+        return []
+    split_id = g.ids.index("split")
+    space_idxs = {i for i, v in enumerate(g.consts) if v == " "}
+    toks = g.toks
+    fn_ids = {
+        _tdata(toks[i + 1])
+        for i in range(len(toks) - 1)
+        if _ttype(toks[i]) == TK_FUNC and _ttype(toks[i + 1]) == TK_IDENTIFIER
+    }
+    out: set[str] = set()
+    for start, end in _func_ranges(g, fn_ids):
+        for i in range(max(start, 2), end):
+            if (
+                _ttype(toks[i]) == TK_CONSTANT
+                and _tdata(toks[i]) in space_idxs
+                and _ttype(toks[i - 1]) == TK_PAREN_OPEN
+                and _ttype(toks[i - 2]) == TK_IDENTIFIER
+                and _tdata(toks[i - 2]) == split_id
+            ):
+                out.add(g.ids[_tdata(toks[start + 1])])
+                break
+    return sorted(out)
+
+
 def _match_close(toks: list[list[int]], open_idx: int) -> int:
     depth = 0
     for i in range(open_idx, len(toks)):

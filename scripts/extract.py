@@ -928,6 +928,8 @@ def main() -> int:
     ap.add_argument("--skip-decompile", action="store_true", help="直接使用已存在的 --decompiled-dir")
     ap.add_argument("--pot", type=Path, default=ROOT / "data" / "defilade.pot")
     ap.add_argument("--no-merge", action="store_true", help="只產出 .pot，不合併進 zh_TW.po / zh_CN.po")
+    ap.add_argument("--audit", type=Path, default=ROOT / "temp" / "extract_audit.tsv", help="分類稽核表輸出位置")
+    ap.add_argument("--sinks-out", type=Path, help="算出的修補清單一律寫到這裡（預設：有變動才更新 data/sinks.json）")
     args = ap.parse_args()
 
     # 試玩版與正式版共用同一份譯文：兩版都要抽，只抽一版會把另一版獨有的原文標成過時，建置時就漏翻
@@ -1005,10 +1007,11 @@ def main() -> int:
 
     if any(d.exists() for d in dumps):
         files = sorted(sink_files | set(sinks["hooks"]))
-        if files != sinks["files"]:
+        if args.sinks_out or files != sinks["files"]:
+            out_path = args.sinks_out or sinks_path
             sinks["files"] = files
-            sinks_path.write_text(json.dumps(sinks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
-            print(f"[✓] 更新 data/sinks.json：{len(files)} 個要修補的 .gdc")
+            out_path.write_text(json.dumps(sinks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+            print(f"[✓] 更新 {out_path}：{len(files)} 個要修補的 .gdc")
 
     pot = build_pot(all_items, args.pot)
     ui_cnt = sum(1 for e in pot if e.msgctxt == "ui")
@@ -1016,7 +1019,7 @@ def main() -> int:
     logic_cnt = sum(1 for _, k, _, _ in all_audit if k == "logic")
     unk_cnt = sum(1 for _, k, _, _ in all_audit if k == "unknown")
 
-    audit_path = ROOT / "temp" / "extract_audit.tsv"
+    audit_path = args.audit
     audit_path.parent.mkdir(parents=True, exist_ok=True)
     with audit_path.open("w", encoding="utf-8", newline="\n") as fh:
         fh.write("file\tkind\tline\ttext\n")

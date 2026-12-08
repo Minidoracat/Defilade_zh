@@ -52,3 +52,17 @@
    - 修補時：掛鉤只套在沒標型別或標 `String`／`StringName` 的參數上，型別不合就略過該掛鉤（`patcher.gd` 與 `gdc_const.py` 同一套判斷）。
    - 掛上疊加包後：`patcher.gd` 立刻用遊戲自己的路徑（`res://…/x.gd`）逐一載入修補過的腳本。主場景緊接著也會載入它們，所以只是提前，進主選單的時間不變。
    - 有檔編不過時，引用它的其他腳本雖然編譯成功，static 初值卻都沒跑，引擎也不會補跑，這次開機已經不能用。所以把這些檔記進 `overlay_<lang>.json` 的 `excluded`，跳出提示後結束遊戲；下次開機重建疊加包時不修補它們，其他檔照常翻譯。修補規則或遊戲檔一變，`excluded` 就清空重驗。
+
+## 3. 遊戲更新監測
+
+遊戲更新可能帶來新的原文（要補譯），也可能讓修補器或載入器失效（要改程式）。監測分兩段，issue 一律由 GitHub Actions 開：
+
+- **偵測**（`.github/workflows/game-watch.yml`，每 30 分鐘）：從 api.steamcmd.net 讀 Steam 公開分支的 buildid，失敗時改用 steamcmd 匿名登入。比 `data/game_builds.json` 記的已支援 build 新，就開「遊戲更新」issue。
+- **分析**（`scripts/game_watch.py`，維護者電腦上的工作排程）：等本機 Steam 更新完（appmanifest 的 `StateFlags` 為 4）、遊戲沒在跑，才傾印、反編譯、抽取，再和已支援 build 的分析結果比對。遊戲目錄已裝中文化時原地使用，不寫任何檔；自檢開機時把 `user://` 改到暫存資料夾，不碰玩家的快取與設定。分析結果交給同一個 workflow：需要補譯開「補譯」issue，需要改程式開「程式」issue，兩者都連回「遊戲更新」issue；都不需要就在「遊戲更新」issue 留言後關閉。
+
+| 類別 | 檢查 |
+|---|---|
+| 補譯 | 新增原文（相對 repo 的 pot）、extract 分不出的新字串、抽取規則沒涵蓋的新腳本 |
+| 程式 | 遊戲引擎版本（ICU 斷行資料要同版）、`.gdc` 格式、切字函式掛鉤、要修補的檔案清單、新的 `split(" ")` 自繪換行函式、修補器沒處理的文字繪製 API、掛上中文化後的腳本自檢 |
+
+公開的 issue 只列檔名、函式名與數量，不放原文全文與反編譯內容；完整報告留在維護者本機。發版時把 `data/game_builds.json` 的 buildid 更新成這次支援的版本。
