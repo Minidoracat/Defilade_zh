@@ -292,8 +292,13 @@ def main() -> int:
     args = ap.parse_args()
 
     fails, warns = run_verify(ROOT, allow_fuzzy=args.allow_fuzzy)
-    for w in warns:
+    untr_tw = sum(1 for w in warns if w.startswith("[未翻譯/zh_TW]"))
+    untr_cn = sum(1 for w in warns if w.startswith("[未翻譯/zh_CN]"))
+    other_warns = [w for w in warns if not w.startswith("[未翻譯/")]
+    for w in other_warns:
         print(f"WARN {w}")
+    if untr_tw or untr_cn:
+        print(f"WARN [未翻譯] zh_TW 尚有 {untr_tw} 條、zh_CN 尚有 {untr_cn} 條待翻譯")
     for f in fails:
         print(f"FAIL {f}")
 

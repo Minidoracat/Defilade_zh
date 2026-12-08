@@ -46,3 +46,23 @@ Frontlines	前線	前线	approved	前線模式
 Bradley	布萊德雷	布雷德利	draft	載具音譯
 Stryker	史崔克	斯特赖克	draft	載具音譯
 Leopard 2A4	Leopard 2A4	Leopard 2A4	approved	型號保留原文
+Anti-aliasing	反鋸齒	抗锯齿	approved	兩岸畫面設定差異詞
+Frame rate	影格率	帧率	approved	兩岸畫面設定差異詞
+Vertical sync	垂直同步	垂直同步	approved	畫面設定
+Forward base	前進基地	前进基地	approved	前線基地建築
+Outpost	前哨站	前哨站	approved	前線防禦據點
+Barracks	兵營	兵营	approved	步兵生產建築
+Ammo truck	彈藥車	弹药车	approved	彈藥補給車輛
+Machine gun	機槍	机枪	approved	輕重機槍
+Artillery	火砲/砲兵	火炮/炮兵	approved	間接支援火砲
+Air defence	防空	防空	approved	英式拼法 defence
+Air strike	空襲/空中支援	空袭/空中支援	approved	空中打擊支援
+Sniper	狙擊手	狙击手	approved	偵察狙擊單位
+Marksman	特等射手	精确射手	approved	班組精準射手
+Drone	無人機	无人机	approved	偵察或攻擊無人機
+Prisoner	戰俘/俘虜	战俘/俘虏	approved	投降俘虜系統
+Ambush	伏擊	伏击	approved	交戰姿態
+Hold fire	停止射擊/停火	停火/停止射击	draft	交戰控制指令
+Fire free	自由射擊	自由开火	draft	交戰控制指令
+Squad	小隊/班	小队/班	draft	視語境與 Section 區分
+Garrison	進駐/駐守	进驻/驻守	draft	建築與工事駐防

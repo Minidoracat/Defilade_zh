@@ -39,5 +39,25 @@
         "choose your unit"
       ]
     }
+  },
+  {
+    "id": "graphics_renderer_note",
+    "prefix": "the men think, see and shoot",
+    "contains": "Renderer:",
+    "regex": "^the men think, see and shoot the same at every preset\\. Renderer: (.+)$",
+    "replace_zh_TW": "所有畫質預設下，士兵的思考、視野與射擊表現完全一致。渲染器：$1",
+    "replace_zh_CN": "所有画质预设下，士兵的思考、视野与射击表现完全一致。渲染器：$1",
+    "tests": {
+      "match": [
+        {
+          "in": "the men think, see and shoot the same at every preset. Renderer: vulkan",
+          "zh_TW": "所有畫質預設下，士兵的思考、視野與射擊表現完全一致。渲染器：vulkan",
+          "zh_CN": "所有画质预设下，士兵的思考、视野与射击表现完全一致。渲染器：vulkan"
+        }
+      ],
+      "no_match": [
+        "Renderer: vulkan"
+      ]
+    }
   }
 ]

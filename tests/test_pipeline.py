@@ -74,6 +74,99 @@ func f(v, why: String) -> void:
     assert "fitter" not in by_msg
 
 
+def test_extract_folds_multiline_ui_concats_and_uppercases_menu_heading() -> None:
+    gd = '''
+extends Control
+const DATA := {
+\t"internal_key": "Visible Label",
+}
+func build(cmd: String) -> String:
+\tadd_child(MenuStyle.section("Display"))
+\tmatch cmd:
+\t\t"/help", "/?":
+\t\t\treturn "OK"
+\treturn "First half of the sentence "\\
+\t\t+ "and the second half."
+'''
+    items, audit = extract_mod.classify_gd_file("scripts/ui/menu.gd", gd)
+    by_msg = {i.msgid: i.msgctxt for i in items}
+    audit_by_msg = {msg: kind for _, kind, _, msg in audit}
+
+    assert by_msg["DISPLAY"] == "ui"
+    assert by_msg["Visible Label"] == "ui"
+    assert by_msg["First half of the sentence and the second half."] == "ui"
+    assert "internal_key" not in by_msg
+    assert audit_by_msg.get("/help") == "logic"
+
+
+def test_inject_cjk_wrap_breaks_respects_kinsoku_and_placeholders() -> None:
+    src = "按 ESC 開啟「戰術選單」，並輸入 %d 或 {panel}。"
+    out = build_mod.inject_cjk_wrap_breaks(src)
+    parts = out.split("\u200b")
+    assert "".join(parts) == src
+    # 英文與佔位符不可被拆開
+    assert any("ESC" in p for p in parts)
+    assert any("%d" in p for p in parts)
+    assert any("{panel}" in p for p in parts)
+    # 行首禁則標點不可單獨落在某段開頭；行尾左引號不可單獨落在段尾
+    for p in parts:
+        assert not p[0] in "，。、？！；：」』）》】"
+        assert not p.endswith("「")
+
+
+@pytest.mark.skipif(
+    not (ROOT / "temp" / "dump" / "scripts" / "ui" / "ui_guide.gdc").exists()
+    or not (ROOT / "temp" / "dump" / "scripts" / "ui" / "report_guide.gdc").exists(),
+    reason="需要本機傾印的 ui_guide.gdc 與 report_guide.gdc",
+)
+def test_gdc_const_node_path_and_wrap_funcs_roundtrip(tmp_path: Path) -> None:
+    # 1. report_guide.gdc 含 VARIANT_NODE_PATH (22)，驗證能完整解析並只改 _wrap
+    rg_raw = (ROOT / "temp" / "dump" / "scripts" / "ui" / "report_guide.gdc").read_bytes()
+    rg_patched, rg_cnt = gdc_const.patch_gdc_bytes(rg_raw, {}, wrap_funcs=["_wrap"])
+    assert rg_cnt == 2
+
+    # 2. ui_guide.gdc 驗證只改 _wrap，不改 _key_parts / _is_keys
+    ug_raw = (ROOT / "temp" / "dump" / "scripts" / "ui" / "ui_guide.gdc").read_bytes()
+    ug_patched, ug_cnt = gdc_const.patch_gdc_bytes(ug_raw, {}, wrap_funcs=["_wrap"])
+    assert ug_cnt == 2
+
+    if GDRE_EXE.exists():
+        p_rg = tmp_path / "report_guide.gdc"
+        p_ug = tmp_path / "ui_guide.gdc"
+        p_rg.write_bytes(rg_patched)
+        p_ug.write_bytes(ug_patched)
+        out_dir = tmp_path / "out"
+        out_dir.mkdir()
+        iso = tmp_path / "appdata"
+        iso.mkdir()
+        env = os.environ.copy()
+        env["APPDATA"] = str(iso)
+        env["LOCALAPPDATA"] = str(iso)
+        env["USERPROFILE"] = str(tmp_path)
+        res = subprocess.run(
+            [
+                str(GDRE_EXE),
+                "--headless",
+                "--bytecode=4.7.0",
+                f"--output={out_dir}",
+                f"--decompile={p_rg}",
+                f"--decompile={p_ug}",
+            ],
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert res.returncode == 0, res.stderr
+        ug_text = (out_dir / "ui_guide.gd").read_text(encoding="utf-8")
+        assert 'for word in s.split("\u200b", false):' in ug_text
+        assert 'line + "" + word' in ug_text
+        # _key_parts 仍維持原空格分割
+        assert 'for word in v.split(" ", false):' in ug_text
+        rg_text = (out_dir / "report_guide.gd").read_text(encoding="utf-8")
+        assert 'for word in s.split("\u200b", false):' in rg_text
+
+
 def test_verify_passes_clean_bilingual_entries(tmp_path: Path) -> None:
     tw = [
         polib.POEntry(msgctxt="ui", msgid="SINGLE PLAYER", msgstr="單人遊戲", occurrences=[("scripts/ui/tester_menu.gd", "872")]),
