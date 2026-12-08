@@ -23,7 +23,7 @@ jobs:
   verify:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v5
       - run: uv sync
       - run: uv run scripts/verify.py
@@ -33,7 +33,7 @@ jobs:
     needs: verify
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ilammy/msvc-dev-cmd@v1
       - uses: astral-sh/setup-uv@v5
       - run: uv sync
@@ -63,7 +63,7 @@ jobs:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.test_macos_build }}
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: sh loader/mac/build_mac.sh
 
   release:
@@ -71,7 +71,7 @@ jobs:
     needs: build-win
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v4
         with:
           name: defilade-zh-win64
