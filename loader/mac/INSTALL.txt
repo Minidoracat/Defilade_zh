@@ -6,7 +6,7 @@ Defilade 繁簡中文化（Defilade_zh）macOS 安裝說明
 
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"
 
-用這個壓縮檔離線安裝：把下面指令最後的路徑換成這個 zip 的位置。
+用下載好的這個安裝檔安裝：把下面指令最後的路徑換成這個 zip 的位置（Safari 自動解開成資料夾時，改填那個資料夾）。
 
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)" _ --zip ~/Downloads/Defilade_zh-macos-vX.Y.Z.zip
 
@@ -22,7 +22,7 @@ Defilade 繁簡中文化（Defilade_zh）macOS 安裝說明
 
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"
 
-用这个压缩包离线安装：把下面命令最后的路径换成这个 zip 的位置。
+用下载好的这个安装包安装：把下面命令最后的路径换成这个 zip 的位置（Safari 自动解压成文件夹时，改填那个文件夹）。
 
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)" _ --zip ~/Downloads/Defilade_zh-macos-vX.Y.Z.zip
 
@@ -38,7 +38,7 @@ Install with one command (run it again later to update, change the language or u
 
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"
 
-Offline install from this zip: replace the last path with where this zip is.
+Install from this downloaded package: replace the last path with where this zip is (if Safari unzipped it into a folder, use that folder).
 
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)" _ --zip ~/Downloads/Defilade_zh-macos-vX.Y.Z.zip
 

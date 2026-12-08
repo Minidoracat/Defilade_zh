@@ -23,8 +23,8 @@ DYLIB = "libgodotsteam.macos.template_release.universal.dylib"
 LOADER = b"\xcf\xfa\xed\xfe defilade_zh_loader_version"
 
 
-def _game(tmp_path: Path) -> tuple[Path, Path]:
-    game = tmp_path / "Defilade Demo"
+def _game(parent: Path, folder: str = "Defilade Demo") -> tuple[Path, Path]:
+    game = parent / folder
     app = game / "Defilade.app"
     (app / "Contents" / "MacOS").mkdir(parents=True)
     (app / "Contents" / "Frameworks").mkdir()
@@ -105,18 +105,19 @@ def test_menu_without_input_explains_usage(tmp_path: Path) -> None:
     assert sorted(p.name for p in game.iterdir()) == ["Defilade.app"]
 
 
-@pytest.mark.parametrize("tampered", [False, True])
-def test_download_latest_release_checks_sha256(tmp_path: Path, tampered: bool) -> None:
+@pytest.mark.parametrize("case", ["ok", "tampered", "missing"])
+def test_download_latest_release_checks_sha256(tmp_path: Path, case: str) -> None:
     game, app = _game(tmp_path)
     zip_name = "Defilade_zh-macos-v9.9.9.zip"
     data = _pkg(tmp_path / zip_name).read_bytes()
-    digest = hashlib.sha256(data + (b"x" if tampered else b"")).hexdigest()
+    digest = hashlib.sha256(data + (b"x" if case == "tampered" else b"")).hexdigest()
     files = {
         "/r/tag/v9.9.9": b"release page",
-        f"/r/download/v9.9.9/{zip_name}": data,
         # 發布時兩個平台合成一份 SHA256SUMS.txt
         "/r/download/v9.9.9/SHA256SUMS.txt": f"{'0' * 64}  Defilade_zh-win64-v9.9.9.zip\n{digest}  {zip_name}\n".encode(),
     }
+    if case != "missing":
+        files[f"/r/download/v9.9.9/{zip_name}"] = data
 
     class Handler(http.server.BaseHTTPRequestHandler):
         def do_HEAD(self) -> None:
@@ -149,11 +150,14 @@ def test_download_latest_release_checks_sha256(tmp_path: Path, tampered: bool) -
     finally:
         server.shutdown()
     installed = (app / "Contents" / "MacOS" / DYLIB).exists() or (game / "defilade_zh").exists()
-    if tampered:
-        assert r.returncode != 0 and not installed, r.stdout + r.stderr
-    else:
+    if case == "ok":
         assert r.returncode == 0, r.stdout + r.stderr
         assert (game / "defilade_zh" / "VERSION").read_text(encoding="utf-8").strip() == "v9.9.9"
+    else:
+        assert r.returncode != 0 and not installed, r.stdout + r.stderr
+    if case == "missing":
+        # 404 要說這一版還沒有 macOS 安裝檔（訊息帶版本），不是叫人檢查網路
+        assert "v9.9.9" in r.stderr, r.stdout + r.stderr
 
 
 def test_refuses_game_with_library_validation(tmp_path: Path) -> None:
@@ -173,6 +177,63 @@ def test_refuses_game_with_library_validation(tmp_path: Path) -> None:
     subprocess.run(["codesign", "--force", "--sign", "-", "-o", "runtime", str(app)], check=True, capture_output=True)
     original.write_bytes(b"original")
     r = _run(tmp_path, "--game-dir", str(game), "--zip", str(_pkg(tmp_path / "pkg.zip")), "--no-menu")
-    assert r.returncode != 0 and str(app) in r.stderr, r.stdout + r.stderr
+    assert r.returncode != 0 and str(app) in r.stdout, r.stdout + r.stderr
     assert sorted(p.name for p in game.iterdir()) == ["Defilade.app"]
     assert sorted(p.name for p in (app / "Contents" / "MacOS").iterdir()) == ["Defilade"]
+
+
+@pytest.mark.parametrize(("flags", "allowed"), [("0x2(adhoc)", True), ("0x0(none)", False)])
+def test_installs_only_on_adhoc_signed_game(tmp_path: Path, flags: str, allowed: bool) -> None:
+    # 正式版若改用 Developer ID 簽章或公證，加了檔案後系統會不會拒絕開啟還沒實測，先不裝。
+    # 測試機做不出 Developer ID 簽章，所以換掉 PATH 上的 codesign
+    game, app = _game(tmp_path)
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    (bin_dir / "codesign").write_text(
+        f"#!/bin/sh\necho 'CodeDirectory v=20500 size=1 flags={flags} hashes=1+0 location=embedded' >&2\n", encoding="utf-8")
+    (bin_dir / "codesign").chmod(0o755)
+    r = _run(tmp_path, "--game-dir", str(game), "--zip", str(_pkg(tmp_path / "pkg.zip")), "--no-menu",
+             env={"PATH": f"{bin_dir}:{os.environ['PATH']}"})
+    if allowed:
+        assert r.returncode == 0, r.stdout + r.stderr
+    else:
+        assert r.returncode != 0 and str(app) in r.stdout, r.stdout + r.stderr
+        assert sorted(p.name for p in game.iterdir()) == ["Defilade.app"]
+
+
+def test_installs_from_unzipped_folder_and_uninstalls_after_game_layout_change(tmp_path: Path) -> None:
+    game, app = _game(tmp_path)
+    folder = tmp_path / "Defilade_zh-macos-v9.9.9"
+    with zipfile.ZipFile(_pkg(tmp_path / "pkg.zip")) as zf:
+        zf.extractall(folder)  # Safari 預設會把下載的 zip 自動解開成資料夾
+    r = _run(tmp_path, "--game-dir", str(game), "--zip", str(folder), "--no-menu")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert (app / "Contents" / "MacOS" / DYLIB).read_bytes() == LOADER
+    # 遊戲改版把原版搬走時載入器找不到它，Steam 元件會壞：不能再裝，但一定要能移除
+    (app / "Contents" / "Frameworks" / DYLIB).unlink()
+    r = _run(tmp_path, "--game-dir", str(game), "--zip", str(folder), "--no-menu")
+    assert r.returncode != 0, r.stdout + r.stderr
+    r = _run(tmp_path, "--game-dir", str(game), "--uninstall")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert sorted(p.name for p in game.iterdir()) == ["Defilade.app"]
+    assert sorted(p.name for p in (app / "Contents" / "MacOS").iterdir()) == ["Defilade"]
+
+
+def test_finds_games_in_every_steam_library_and_skips_ones_it_cannot_install(tmp_path: Path) -> None:
+    steam = tmp_path / "home" / "Library" / "Application Support" / "Steam"
+    external = tmp_path / "External Drive" / "SteamLibrary"
+    for lib, app_id, folder in ((steam, "5592220", "Defilade Demo"), (external, "5246700", "Defilade")):
+        (lib / "steamapps" / "common").mkdir(parents=True)
+        (lib / "steamapps" / f"appmanifest_{app_id}.acf").write_text(
+            f'"AppState"\n{{\n\t"appid"\t\t"{app_id}"\n\t"installdir"\t\t"{folder}"\n}}\n', encoding="utf-8")
+    (steam / "steamapps" / "libraryfolders.vdf").write_text(
+        f'"libraryfolders"\n{{\n\t"0"\n\t{{\n\t\t"path"\t\t"{steam}"\n\t}}\n'
+        f'\t"1"\n\t{{\n\t\t"path"\t\t"{external}"\n\t}}\n}}\n', encoding="utf-8")
+    demo, demo_app = _game(steam / "steamapps" / "common")
+    full, full_app = _game(external / "steamapps" / "common", "Defilade")
+    (full_app / "Contents" / "MacOS" / DYLIB).write_bytes(b"other mod")
+    r = _run(tmp_path, "--zip", str(_pkg(tmp_path / "pkg.zip")), "--no-menu")
+    # 正式版那一份不能裝（其他模組的檔案），試玩版照裝
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert (demo_app / "Contents" / "MacOS" / DYLIB).read_bytes() == LOADER and (demo / "defilade_zh").is_dir()
+    assert (full_app / "Contents" / "MacOS" / DYLIB).read_bytes() == b"other mod" and not (full / "defilade_zh").exists()

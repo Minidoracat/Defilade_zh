@@ -44,6 +44,10 @@ LOADERS = {
     "macos": ("libgodotsteam.macos.template_release.universal.dylib", "sh loader/mac/build_mac.sh"),
 }
 
+# macOS 版不修補的腳本：FPV 無人機 OSD 用 SystemFont（Menlo）畫字，macOS 版遊戲載不進系統的中文字型
+# （回退找到 PingFangUI.ttc 也載不進來，實機中文整排方框），所以 Mac 上 OSD 維持英文
+MACOS_SKIP_SINKS = {"scripts/weapons/fpv_pilot.gdc"}
+
 
 def inspect_pe_imports_and_marker(dll_path: Path) -> tuple[list[str], bool]:
     data = dll_path.read_bytes()
@@ -226,6 +230,8 @@ def main() -> int:
 
     for lang in ("zh_TW", "zh_CN"):
         bundle, pats = compile_lang_bundle(ROOT, lang)
+        if args.platform == "macos":
+            bundle["sinks"]["files"] = [f for f in bundle["sinks"]["files"] if f not in MACOS_SKIP_SINKS]
         (mod_dst / f"messages_{lang}.json").write_text(
             json.dumps(bundle, ensure_ascii=False, separators=(",", ":")),
             encoding="utf-8",

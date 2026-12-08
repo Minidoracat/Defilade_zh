@@ -7,10 +7,11 @@
 #
 #   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)" _ --no-menu --lang zh_TW
 #
-# 其他參數：--target all|demo|full、--game-dir <遊戲資料夾或 .app>、--zip <本機安裝檔>、--repo <owner/name>
+# 其他參數：--target all|demo|full、--game-dir <遊戲資料夾或 .app>、--zip <下載好的安裝檔，或 Safari 自動解開的資料夾>、--repo <owner/name>
 # 只用 macOS 內建的指令：python3、strings、otool 在沒裝 Xcode 指令列工具的 Mac 上會跳出安裝提示。
 # 寫成 macOS 內建的 bash 3.2 能跑的語法（不用關聯陣列、${x,,}、mapfile）。
 set -u
+unset CDPATH  # 設了 CDPATH 時 cd 會多印一行路徑，混進 $(cd … && pwd) 的結果
 
 DYLIB="libgodotsteam.macos.template_release.universal.dylib"
 MARKER="defilade_zh_loader_version"
@@ -131,6 +132,15 @@ t() {
         tw.hardened) s="%s 啟用了程式庫驗證，這個中文化的載入方式無法使用，已停止安裝（遊戲沒有被修改）。" ;;
         cn.hardened) s="%s 启用了库验证，这个汉化的加载方式无法使用，已停止安装（游戏没有被修改）。" ;;
         en.hardened) s="%s enforces library validation, so the localization cannot load; installation stopped (the game was not changed)." ;;
+        tw.unverified_sign) s="%s 的簽章方式和驗證過的版本不同，為了避免遊戲打不開，已停止安裝（遊戲沒有被修改）。請等中文化更新後再執行一次。" ;;
+        cn.unverified_sign) s="%s 的签名方式和验证过的版本不同，为了避免游戏打不开，已停止安装（游戏没有被修改）。请等汉化更新后再运行一次。" ;;
+        en.unverified_sign) s="%s is signed differently from the versions we have tested; installation stopped so the game keeps working (the game was not changed). Try again after the localization is updated." ;;
+        tw.layout) s="%s 裡找不到原版的 Steam 元件，可能是遊戲更新改了檔案配置，已停止安裝。遊戲若無法啟動，請用同一個指令移除中文化。" ;;
+        cn.layout) s="%s 里找不到原版的 Steam 组件，可能是游戏更新改了文件布局，已停止安装。游戏若无法启动，请用同一个命令移除汉化。" ;;
+        en.layout) s="The original Steam component is missing from %s, maybe because a game update changed its layout; installation stopped. If the game does not start, run the same command to uninstall." ;;
+        tw.download_fail) s="下載失敗，請檢查網路後再試一次。" ;;
+        cn.download_fail) s="下载失败，请检查网络后再试一次。" ;;
+        en.download_fail) s="Download failed. Check your network and try again." ;;
         tw.no_perm) s="macOS 不允許寫入 %s。請到「系統設定 → 隱私權與安全性 → App 管理」允許目前使用的終端機 App，重新開啟終端機後再執行一次。" ;;
         cn.no_perm) s="macOS 不允许写入 %s。请到“系统设置 → 隐私与安全性 → App 管理”允许当前使用的终端 App，重新打开终端后再运行一次。" ;;
         en.no_perm) s="macOS does not allow writing to %s. Allow your terminal app in System Settings › Privacy & Security › App Management, reopen the terminal and run this again." ;;
@@ -214,11 +224,11 @@ lang_name() {
     esac
 }
 
-# 有原版 libgodotsteam 的 .app 才是遊戲本體；結果放 APP
+# 有原版 libgodotsteam 的 .app 才是遊戲本體；已裝了載入器的也算（遊戲改版搬走原版後仍要能移除）。結果放 APP
 app_of() {
     local a
     for a in "$1"/*.app; do
-        if [ -f "$a/Contents/Frameworks/$DYLIB" ]; then APP=$a; return 0; fi
+        if [ -f "$a/Contents/Frameworks/$DYLIB" ] || ours "$a/Contents/MacOS/$DYLIB"; then APP=$a; return 0; fi
     done
     return 1
 }
@@ -295,15 +305,20 @@ state() {
 
 assert_game_closed() { ! pgrep -x Defilade >/dev/null 2>&1 || die "$(t running)"; }
 
-# 遊戲啟用 Hardened Runtime 的程式庫驗證時，ad-hoc 簽章的載入器載不進去，連 Steam 元件都會跟著壞
-check_loadable() {
-    local info
-    info=$(codesign -dv --entitlements - "$1" 2>&1) || return 0
+# 能不能裝到這個 .app；不能時印出原因並回傳 1
+installable() {
+    local lib="$1/Contents/MacOS/$DYLIB" info flags
+    if [ -e "$lib" ] && ! ours "$lib"; then warn "$(t foreign "$lib")"; return 1; fi
+    # 遊戲改版把原版搬走時，載入器找不到它，連 Steam 元件都會壞
+    if [ ! -f "$1/Contents/Frameworks/$DYLIB" ]; then warn "$(t layout "$1")"; return 1; fi
+    info=$(codesign -dv --entitlements - "$1" 2>&1) || return 0  # 沒有簽章：只有測試用的假 app 會這樣
+    # 例：flags=0x2(adhoc)、flags=0x10002(adhoc,runtime)
+    flags=",$(printf '%s\n' "$info" | sed -n 's/.*flags=0x[0-9a-fA-F]*(\([^)]*\)).*/\1/p' | head -n 1),"
+    # 只裝在實測過的 ad-hoc 簽章上：Developer ID 簽章或公證過的 app 加了檔案，系統會不會拒絕開啟還沒實測
+    case "$flags" in *,adhoc,*) ;; *) warn "$(t unverified_sign "$1")"; return 1 ;; esac
+    # 啟用 Hardened Runtime 的程式庫驗證時，ad-hoc 簽章的載入器載不進去，連 Steam 元件都會跟著壞
     case "$info" in *disable-library-validation*) return 0 ;; esac
-    # 例：flags=0x10002(adhoc,runtime)
-    case ",$(printf '%s\n' "$info" | sed -n 's/.*flags=0x[0-9a-fA-F]*(\([^)]*\)).*/\1/p' | head -n 1)," in
-        *,runtime,* | *,library-validation,*) die "$(t hardened "$1")" ;;
-    esac
+    case "$flags" in *,runtime,* | *,library-validation,*) warn "$(t hardened "$1")"; return 1 ;; esac
     return 0
 }
 
@@ -313,8 +328,14 @@ RELEASES_URL() { printf '%s' "${DEFILADE_ZH_RELEASES_URL:-https://github.com/$RE
 latest_tag() {
     local url
     TAG=""
-    url=$(curl -fsSLI -o /dev/null -w '%{url_effective}' "$(RELEASES_URL)/latest" 2>/dev/null) || return 1
+    url=$(curl -fsSLI --connect-timeout 10 -m 30 -o /dev/null -w '%{url_effective}' "$(RELEASES_URL)/latest" 2>/dev/null) || return 1
     case "$url" in */tag/*) TAG=${url##*/tag/} ;; *) return 1 ;; esac
+}
+
+# 下載 $1 存成 $2；HTTP 錯誤（例如 404）時用 $3 當訊息結束，斷線或逾時說下載失敗
+fetch() {
+    curl -fsSL --connect-timeout 10 --retry 2 -o "$2" "$1" 2>/dev/null
+    case $? in 0) ;; 22) die "$3" ;; *) die "$(t download_fail)" ;; esac
 }
 
 # 下載並驗證安裝檔；結果放 PKG
@@ -322,8 +343,8 @@ get_package() {
     if [ -n "$ZIP_PATH" ]; then PKG=$ZIP_PATH; return; fi
     local zip="Defilade_zh-macos-$TAG.zip" expected actual
     printf '%s[…] %s%s\n' "$C_HEAD" "$(t downloading "$zip")" "$C_END"
-    curl -fsSL -o "$WORK/$zip" "$(RELEASES_URL)/download/$TAG/$zip" 2>/dev/null || die "$(t no_mac_pkg "$TAG")"
-    curl -fsSL -o "$WORK/SHA256SUMS.txt" "$(RELEASES_URL)/download/$TAG/SHA256SUMS.txt" 2>/dev/null || die "$(t sha_missing "$zip")"
+    fetch "$(RELEASES_URL)/download/$TAG/$zip" "$WORK/$zip" "$(t no_mac_pkg "$TAG")"
+    fetch "$(RELEASES_URL)/download/$TAG/SHA256SUMS.txt" "$WORK/SHA256SUMS.txt" "$(t sha_missing "$zip")"
     expected=$(tr -d '\r' < "$WORK/SHA256SUMS.txt" | awk -v f="$zip" '{ n = $2; sub(/^\*/, "", n) } n == f && $1 ~ /^[0-9a-fA-F]+$/ && length($1) == 64 { print tolower($1); exit }')
     [ -n "$expected" ] || die "$(t sha_missing "$zip")"
     actual=$(shasum -a 256 "$WORK/$zip" | awk '{ print $1 }')
@@ -334,29 +355,39 @@ get_package() {
 
 # 安裝或更新：保留原本 config.cfg 的設定；$1 不是空字串時語言改成它
 do_install() {
-    local new_lang=$1 name dir app lib mod tmp stage="$WORK/stage"
+    local new_lang=$1 name dir app lib mod new tmp stage="$WORK/stage" games=""
     assert_game_closed
+    # 不能裝的遊戲印出原因後略過（例：正式版的簽章還沒驗證時，試玩版照裝）
     while IFS=$'\t' read -r name dir app <&3; do
         [ -n "$dir" ] || continue
-        lib="$app/Contents/MacOS/$DYLIB"
-        [ -e "$lib" ] && ! ours "$lib" && die "$(t foreign "$lib")"
-        check_loadable "$app"
+        installable "$app" && games="$games$name	$dir	$app
+"
     done 3<<EOF
 $GAMES
 EOF
+    [ -n "$games" ] || exit 1
     get_package
-    rm -rf "$stage"
-    mkdir -p "$stage" && unzip -q -o "$PKG" -d "$stage" || die "$(t bad_zip)"
+    if [ -d "$PKG" ]; then
+        stage=$PKG  # Safari 預設會把下載的 zip 自動解開成資料夾
+    else
+        rm -rf "$stage"
+        mkdir -p "$stage" && unzip -q -o "$PKG" -d "$stage" || die "$(t bad_zip)"
+    fi
     [ -f "$stage/$DYLIB" ] && [ -f "$stage/defilade_zh/bootstrap.gd" ] || die "$(t bad_zip)"
     while IFS=$'\t' read -r name dir app <&3; do
         [ -n "$dir" ] || continue
         lib="$app/Contents/MacOS/$DYLIB"
         mod="$dir/defilade_zh"
-        # 先放資料再放載入器：載入器寫不進去時，遊戲照常是原版
-        rm -f "$WORK/config.old"
-        [ -f "$mod/config.cfg" ] && cp "$mod/config.cfg" "$WORK/config.old"
-        rm -rf "$mod" && cp -R "$stage/defilade_zh" "$mod" || die "$(t no_perm "$dir")"
-        cfg_merge "$WORK/config.old" "$mod/config.cfg" "$new_lang"
+        new="$dir/.defilade_zh.new"
+        # 新資料完整放到旁邊再換上，複製到一半失敗時舊的安裝和設定都還在；載入器最後才放，
+        # 載入器寫不進去時，全新安裝的遊戲照常是原版
+        rm -rf "$new"
+        if ! cp -R "$stage/defilade_zh" "$new" 2>/dev/null; then
+            rm -rf "$new" 2>/dev/null
+            die "$(t no_perm "$dir")"
+        fi
+        cfg_merge "$mod/config.cfg" "$new/config.cfg" "$new_lang"
+        rm -rf "$mod" && mv "$new" "$mod" || die "$(t no_perm "$dir")"
         # 換新檔而不是原地覆寫：Apple Silicon 會記住載入過的檔案簽章，原地改內容下次啟動會被系統結束
         tmp="$app/Contents/MacOS/.$DYLIB.new"
         if ! { cp "$stage/$DYLIB" "$tmp" 2>/dev/null && mv -f "$tmp" "$lib"; }; then
@@ -367,7 +398,7 @@ EOF
         state "$dir" "$app"
         ok "$(t installed_to "$dir" "$(lang_name "$ST_LANG")")"
     done 3<<EOF
-$GAMES
+$games
 EOF
     say ""
     printf '%s%s%s\n' "$C_WARN" "$(t done_install)" "$C_END"
@@ -401,6 +432,7 @@ do_uninstall() {
             found=1
         fi
         rm -f "$app/Contents/MacOS/.$DYLIB.new" 2>/dev/null
+        rm -rf "$dir/.defilade_zh.new" 2>/dev/null
         if [ -e "$mod" ]; then rm -rf "$mod" || die "$(t no_perm "$dir")"; found=1; fi
         if [ "$found" = 1 ]; then ok "$(t removed "$dir")"; else say "$(t nothing_removed "$dir")"; fi
     done 3<<EOF
@@ -445,9 +477,10 @@ select_game_lang() {
 
 show_menu() {
     local name dir app any all_latest label choice
+    TAG=""
     while :; do
-        TAG=""
-        [ -n "$ZIP_PATH" ] || latest_tag
+        # 最新版本只查一次；查不到時每次回到選單再查
+        [ -n "$ZIP_PATH" ] || [ -n "$TAG" ] || latest_tag
         [ -t 1 ] && printf '\033[H\033[2J'
         printf '%s============================================================%s\n' "$C_HEAD" "$C_END"
         printf '%s  %s%s\n' "$C_HEAD" "$(t title)" "$C_END"
@@ -535,7 +568,9 @@ main() {
     done
     case "$LANG_ARG" in "" | auto | zh_TW | zh_CN | en) ;; *) die "$(t bad_arg "--lang $LANG_ARG")" ;; esac
     case "$TARGET" in all | demo | full) ;; *) die "$(t bad_arg "--target $TARGET")" ;; esac
-    if [ -n "$ZIP_PATH" ]; then
+    if [ -d "$ZIP_PATH" ]; then
+        ZIP_PATH=$(cd "$ZIP_PATH" && pwd)
+    elif [ -n "$ZIP_PATH" ]; then
         [ -f "$ZIP_PATH" ] || die "$(t bad_zip)"
         ZIP_PATH=$(cd "$(dirname "$ZIP_PATH")" && pwd)/$(basename "$ZIP_PATH")
     fi

@@ -29,10 +29,12 @@ static func apply(base_dir: String, lang: String) -> void:
 	cjk.baseline_offset = 0.0
 
 	# Inter 缺中文字。Windows 版遊戲靠系統字型回退補字（微軟正黑體／雅黑，粗細跟著介面走）；
-	# macOS 版遊戲不會回退（實機整排方框），只能把思源黑體掛上去，粗細固定 450。
-	if OS.get_name() == "macOS" and ResourceLoader.exists(_INTER):
-		var inter_res: Resource = load(_INTER)
-		if inter_res is FontFile:
+	# macOS 版遊戲的回退找到的是 PingFangUI.ttc，引擎載不進來（實機整排方框），只能把思源黑體掛上去，粗細固定 450。
+	if OS.get_name() == "macOS":
+		var inter_res: Resource = load(_INTER) if ResourceLoader.exists(_INTER) else null
+		if not (inter_res is FontFile):
+			push_warning("[Defilade_zh] 找不到介面字型 %s，中文會顯示成方框" % _INTER)
+		else:
 			var inter_font: FontFile = inter_res
 			var next_fb: Array[Font] = [cjk]
 			for existing in inter_font.fallbacks:

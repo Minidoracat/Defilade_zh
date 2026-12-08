@@ -75,6 +75,7 @@ jobs:
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
+    # macOS 建置失敗也不發布：只發 Windows 的話 releases/latest 會指向沒有 macOS 檔的版本，Mac 的安裝指令立刻壞掉
     needs: [build-win, build-mac]
     runs-on: windows-latest
     steps:
@@ -119,6 +120,7 @@ jobs:
           [IO.File]::WriteAllText("$PWD\dist\SHA256SUMS.txt", ($sums -join "`n") + "`n")
           $win = (Get-ChildItem dist\win\Defilade_zh-win64-*.zip | Select-Object -First 1).FullName
           $mac = (Get-ChildItem dist\mac\Defilade_zh-macos-*.zip | Select-Object -First 1).FullName
+          if (-not $win -or -not $mac) { throw "缺少 Windows 或 macOS 的發布包" }
           gh release create $env:GITHUB_REF_NAME $win $mac dist\SHA256SUMS.txt `
             --title "Defilade_zh $env:GITHUB_REF_NAME" `
             --notes-file notes.md

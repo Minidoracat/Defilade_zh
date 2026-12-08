@@ -75,7 +75,7 @@ disable_sentry = true   ; 啟用中文化時停用錯誤回報，避免將模組
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)" _ --no-menu --lang zh_TW
 # --lang 可填 auto、zh_TW、zh_CN、en；省略時保留原本的設定；改成 --uninstall 則是移除
-# 離線安裝：加上 --zip ~/Downloads/Defilade_zh-macos-vX.Y.Z.zip
+# 用下載好的安裝檔：加上 --zip ~/Downloads/Defilade_zh-macos-vX.Y.Z.zip（Safari 自動解開成資料夾時，改填那個資料夾）
 ```
 
 安裝內容（遊戲資料夾就是 Steam「瀏覽本機檔案」打開的那一層）：
@@ -83,7 +83,9 @@ disable_sentry = true   ; 啟用中文化時停用錯誤回報，避免將模組
 - `Defilade.app/Contents/MacOS/libgodotsteam.macos.template_release.universal.dylib`：載入器（遊戲原本的同名檔在 `Contents/Frameworks/`，不會被動到）
 - `defilade_zh/`：放在 `Defilade.app` 旁邊
 
-移除：執行同一個指令選「移除中文化」，或刪除上面這兩樣。若 macOS 跳出「終端機想要修改其他 App」或安裝時說不允許寫入，請到「系統設定 → 隱私權與安全性 → App 管理」允許你用的終端機 App。
+移除：執行同一個指令選「移除中文化」，或刪除上面這兩樣。若 macOS 跳出「終端機想要修改其他 App」或安裝時說不允許寫入，請到「系統設定 → 隱私權與安全性 → App 管理」允許你用的終端機 App。遊戲更新後若無法啟動，先用同一個指令移除中文化。
+
+macOS 上 FPV 無人機畫面的儀表文字維持英文：那個畫面用系統等寬字型畫字，macOS 版遊戲沒辦法替它補上中文字。
 
 ---
 
