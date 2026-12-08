@@ -1,0 +1,691 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Defilade_zh\n"
+"Language: zh_TW\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: scripts/ui/hover_plate.gd:408
+msgctxt "script"
+msgid "ENEMY"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:440
+msgctxt "script"
+msgid "HEALTH"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:452
+msgctxt "script"
+msgid "STOPPED, ENEMY NEAR"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:454 scripts/ui/hover_plate.gd:456
+msgctxt "script"
+msgid "BUILDERS"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:456
+msgctxt "script"
+msgid "FULL"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:469
+msgctxt "script"
+msgid "PARTNER'S   "
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:473
+msgctxt "script"
+msgid "DOWN"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:479
+msgctxt "script"
+msgid "%d REVIVED"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:485
+msgctxt "script"
+msgid "SECTION"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:487
+msgctxt "script"
+msgid "NEEDS A MEDIC"
+msgstr "需要醫護兵"
+
+#: scripts/ui/hover_plate.gd:490
+msgctxt "script"
+msgid "OUT OF AMMUNITION"
+msgstr "彈藥耗盡"
+
+#: scripts/ui/hover_plate.gd:492
+msgctxt "script"
+msgid "+%d MAGS"
+msgstr "+%d 彈匣"
+
+#: scripts/ui/hover_plate.gd:492
+msgctxt "script"
+msgid "AMMO"
+msgstr "彈藥"
+
+#: scripts/ui/hover_plate.gd:497
+msgctxt "script"
+msgid "UNDER FIRE"
+msgstr "遭受火力壓制"
+
+#: scripts/ui/hover_plate.gd:499
+msgctxt "script"
+msgid "HOLDING WHERE YOU SENT HIM"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:500
+msgctxt "script"
+msgid "MOVING TO YOUR ORDER"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:510
+msgctxt "script"
+msgid "SUPPLY LORRY"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:517
+msgctxt "script"
+msgid "HOLDING"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:517
+msgctxt "script"
+msgid "MOVING"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:524
+msgctxt "script"
+msgid "LEFT TRACK OFF"
+msgstr "左側履帶斷裂"
+
+#: scripts/ui/hover_plate.gd:526
+msgctxt "script"
+msgid "RIGHT TRACK OFF"
+msgstr "右側履帶斷裂"
+
+#: scripts/ui/hover_plate.gd:529
+msgctxt "script"
+msgid "%d TYRE%s BLOWN"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:531
+msgctxt "script"
+msgid "RUNNING GEAR GONE"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:534
+msgctxt "script"
+msgid ", ENGINEER AT WORK"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:535
+msgctxt "script"
+msgid ", NEEDS AN ENGINEER"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:535
+msgctxt "script"
+msgid ", SLOWED"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:538
+msgctxt "script"
+msgid "TRACK COMING OFF"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:549
+msgctxt "script"
+msgid "CABIN"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:552
+msgctxt "script"
+msgid "IN THE AIR"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:552
+msgctxt "script"
+msgid "LANDED"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:555
+msgctxt "script"
+msgid "CARRIES INFANTRY"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:557
+msgctxt "script"
+msgid "DELIVERS SUPPLY FROM THE MAP EDGE TO A BASE"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:564
+msgctxt "script"
+msgid "HELLFIRE"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:565
+msgctxt "script"
+msgid "ROCKETS"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:566
+msgctxt "script"
+msgid "FLARES"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:568
+msgctxt "script"
+msgid "RE-ARM WAITS FOR %d SUPPLY"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:573
+msgctxt "script"
+msgid "%d:%02d LEFT"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:573
+msgctxt "script"
+msgid "RE-ARMING"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:575
+msgctxt "script"
+msgid "NO FLARES, GOING HOME TO RE-ARM"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:584
+msgctxt "script"
+msgid "EMPTY, RE-ARMING AT A BASE"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:586
+msgctxt "script"
+msgid "LOCKED ON, FIRING"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:588
+msgctxt "script"
+msgid "LOCKING ON TO A GUNSHIP"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:590
+msgctxt "script"
+msgid "RADAR SEARCHING"
+msgstr "雷達搜索中"
+
+#: scripts/ui/hover_plate.gd:593
+msgctxt "script"
+msgid "CRATES"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:598 scripts/ui/hover_plate.gd:666
+#: scripts/ui/hover_plate.gd:721
+msgctxt "script"
+msgid "AMMUNITION"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:602
+msgctxt "script"
+msgid "LAUNCHERS"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:605
+msgctxt "script"
+msgid "ISSUING"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:607
+msgctxt "script"
+msgid "LOW, GOING TO A BASE FOR MORE"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:609
+msgctxt "script"
+msgid "LOADING AT THE BASE"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:611
+msgctxt "script"
+msgid "LOADED, RETURNING TO ITS SPOT"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:613
+msgctxt "script"
+msgid "PARKS AND ISSUES WHERE IT IS SENT"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:619
+msgctxt "script"
+msgid "DRIVING IN TO ITS SITE"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:621
+msgctxt "script"
+msgid "SETTING UP"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:623
+msgctxt "script"
+msgid "READY TO CALL IN TANKS AND TECHNICALS"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:627
+msgctxt "script"
+msgid "PACKING UP TO MOVE"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:629
+msgctxt "script"
+msgid "ON THE MOVE"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:630
+msgctxt "script"
+msgid "CALLED"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:631
+msgctxt "script"
+msgid "ON THE WAY"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:632
+msgctxt "script"
+msgid "ARRIVED"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:637
+msgctxt "script"
+msgid "ABOARD"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:637
+msgctxt "script"
+msgid "BRIDGE"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:648
+msgctxt "script"
+msgid "CREW"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:655 scripts/ui/hover_plate.gd:658
+msgctxt "script"
+msgid "OUTPOST"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:670 scripts/ui/hover_plate.gd:675
+#: scripts/ui/hover_plate.gd:676
+msgctxt "script"
+msgid "TRENCH"
+msgstr "壕溝"
+
+#: scripts/ui/hover_plate.gd:672
+msgctxt "script"
+msgid "NOBODY, ITS BASE IS LOST"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:675
+msgctxt "script"
+msgid "DUG THROUGH"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:676
+msgctxt "script"
+msgid "%d%% DUG"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:682
+msgctxt "script"
+msgid "  +%d"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:682
+msgctxt "script"
+msgid "RUNNERS"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:685
+msgctxt "script"
+msgid "MEDEVACS"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:716
+msgctxt "script"
+msgid "NO ROAD"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:716 scripts/ui/hover_plate.gd:718
+#: scripts/ui/hover_plate.gd:719
+msgctxt "script"
+msgid "SUPPLY LINE"
+msgstr "補給線"
+
+#: scripts/ui/hover_plate.gd:718
+msgctxt "script"
+msgid "LIVE"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:719
+msgctxt "script"
+msgid "ROAD CUT"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:728
+msgctxt "script"
+msgid "WAITING FOR A ROAD"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:734
+msgctxt "script"
+msgid "+%d A MINUTE  ·  %s A DELIVERY"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:734
+msgctxt "script"
+msgid "SUPPLY"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:738
+msgctxt "script"
+msgid "DEFENDERS"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:739
+msgctxt "script"
+msgid "UNDEFENDED, LOST IN %d S"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:759
+msgctxt "script"
+msgid "NEEDS MEN ON IT"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:763
+msgctxt "script"
+msgid "OFFLINE, NO BASE"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:765
+msgctxt "script"
+msgid "OFFLINE, ROAD CUT"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:767
+msgctxt "script"
+msgid "ONLINE"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:767
+msgctxt "script"
+msgid "STATUS"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:769
+msgctxt "script"
+msgid "IN PRODUCTION"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:772
+msgctxt "script"
+msgid "QUEUED"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:774
+msgctxt "script"
+msgid "IDLE"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:774
+msgctxt "script"
+msgid "PRODUCTION"
+msgstr ""
+
+#: scripts/ui/hover_plate.gd:778
+msgctxt "script"
+msgid "MEDEVAC"
+msgstr "醫療後送"
+
+#: scripts/ui/hover_plate.gd:779
+msgctxt "script"
+msgid "BEING TREATED"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:1682
+msgctxt "script"
+msgid "YOUR SIDE"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:1002 scripts/ui/tester_menu.gd:1024
+#: scripts/ui/tester_menu.gd:1180 scripts/ui/tester_menu.gd:1268
+#: scripts/ui/tester_menu.gd:1394 scripts/ui/tester_menu.gd:1404
+#: scripts/ui/tester_menu.gd:1432 scripts/ui/tester_menu.gd:1459
+msgctxt "ui"
+msgid "BACK"
+msgstr "返回"
+
+#: scripts/ui/tester_menu.gd:1009
+msgctxt "ui"
+msgid "Multiplayer"
+msgstr "多人遊戲"
+
+#: scripts/ui/tester_menu.gd:1012
+msgctxt "ui"
+msgid ""
+"Steam is not running, so the online lobby is off. Start Steam and open the "
+"game again"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:1017 scripts/ui/tester_menu.gd:3105
+msgctxt "ui"
+msgid "HOST"
+msgstr "建立房間"
+
+#: scripts/ui/tester_menu.gd:1020 scripts/ui/tester_menu.gd:3108
+msgctxt "ui"
+msgid "JOIN"
+msgstr "加入房間"
+
+#: scripts/ui/tester_menu.gd:1055
+msgctxt "ui"
+msgid "Options"
+msgstr "選項"
+
+#: scripts/ui/tester_menu.gd:1084
+msgctxt "ui"
+msgid "the men think, see and shoot the same at every preset. Renderer: "
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:1092
+msgctxt "ui"
+msgid "from the next match"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:1156
+msgctxt "ui"
+msgid "the battle, not the menus"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:1187
+msgctxt "ui"
+msgid "Choose a map"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:1284
+msgctxt "ui"
+msgid "Choose your side"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:1385
+msgctxt "ui"
+msgid "WATCH THE AI PLAY"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:1389 scripts/ui/tester_menu.gd:2886
+msgctxt "ui"
+msgid "The AI plays all six sides."
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:1390 scripts/ui/tester_menu.gd:2887
+msgctxt "ui"
+msgid "The AI plays all three sides."
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:1390 scripts/ui/tester_menu.gd:2887
+msgctxt "ui"
+msgid "The AI plays both sides."
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:1410
+msgctxt "ui"
+msgid "Join a game"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:1416
+msgctxt "ui"
+msgid "or the host's address or invite code, from their HOST page"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:1420
+msgctxt "ui"
+msgid "CONNECT"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:1425
+msgctxt "ui"
+msgid "COPY RETURN CODE"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:1440
+msgctxt "ui"
+msgid "Host a game"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:1445
+msgctxt "ui"
+msgid "COPY INVITE CODE"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:1453
+msgctxt "ui"
+msgid "LET PLAYER IN"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:1457
+msgctxt "ui"
+msgid "PLAY"
+msgstr "開始遊戲"
+
+#: scripts/ui/tester_menu.gd:1458
+msgctxt "ui"
+msgid "STOP HOSTING"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:2829
+msgctxt "ui"
+msgid "Hold more flags than the enemy. His tickets run down."
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:2893
+msgctxt "ui"
+msgid "Six sides, every army on the map twice. Everyone for himself."
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:2900
+msgctxt "ui"
+msgid "Three sides, one of each army. Every side fights the other two."
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:2908
+msgctxt "ui"
+msgid ". The same kit as yours fights as the %s, in %s bands."
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:3142
+msgctxt "ui"
+msgid "no games found on this network yet …"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:851
+msgctxt "ui"
+msgid "Isometric RTS, demo"
+msgstr "等角視角即時戰略・試玩版"
+
+#: scripts/ui/tester_menu.gd:851
+msgctxt "ui"
+msgid "Isometric RTS, test build"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:872
+msgctxt "ui"
+msgid "SINGLE PLAYER"
+msgstr "單人遊戲"
+
+#: scripts/ui/tester_menu.gd:876
+msgctxt "ui"
+msgid "MULTIPLAYER"
+msgstr "多人遊戲"
+
+#: scripts/ui/tester_menu.gd:886
+msgctxt "ui"
+msgid "DEFILADE CLIPS"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:896
+msgctxt "ui"
+msgid "REPLAYS"
+msgstr "重播"
+
+#: scripts/ui/tester_menu.gd:899
+msgctxt "ui"
+msgid "OPTIONS"
+msgstr "選項"
+
+#: scripts/ui/tester_menu.gd:904
+msgctxt "ui"
+msgid "CREDITS"
+msgstr "製作群"
+
+#: scripts/ui/tester_menu.gd:906
+msgctxt "ui"
+msgid "QUIT"
+msgstr "離開"
+
+#: scripts/ui/tester_menu.gd:925
+msgctxt "ui"
+msgid "Single player"
+msgstr "單人遊戲"
+
+#: scripts/ui/tester_menu.gd:930
+msgctxt "ui"
+msgid "TUTORIAL"
+msgstr "教學"
+
+#: scripts/ui/tester_menu.gd:936
+msgctxt "ui"
+msgid "SKIRMISH RTS"
+msgstr "遭遇戰 RTS"
+
+#: scripts/ui/tester_menu.gd:947
+msgctxt "ui"
+msgid "FRONTLINES"
+msgstr "前線戰役"
+
+#: scripts/ui/tester_menu.gd:963
+msgctxt "ui"
+msgid "SANDBOX"
+msgstr "沙盒模式"
+
+#: scripts/ui/tester_menu.gd:971
+msgctxt "ui"
+msgid "PERFORMANCE"
+msgstr "效能測試"

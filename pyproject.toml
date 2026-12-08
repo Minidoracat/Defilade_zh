@@ -1,0 +1,14 @@
+[project]
+name = "defilade-zh"
+version = "0.1.0"
+description = "Defilade 繁體中文（台灣）與簡體中文（中國）在地化專案"
+requires-python = ">=3.11"
+dependencies = [
+    "polib>=1.2.0",
+    "zstandard>=0.23.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]

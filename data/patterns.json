@@ -1,0 +1,43 @@
+[
+  {
+    "id": "demo_footer",
+    "prefix": "DEMO · ",
+    "contains": "RBGames",
+    "regex": "^DEMO · (v[0-9.]+\\s+build\\s+.+?) · © (20[0-9]{2} RBGames)$",
+    "replace_zh_TW": "試玩版 · $1 · © $2",
+    "replace_zh_CN": "试玩版 · $1 · © $2",
+    "tests": {
+      "match": [
+        {
+          "in": "DEMO · v0.1.212  build 04 Dec 06:23 · © 2026 RBGames",
+          "zh_TW": "試玩版 · v0.1.212  build 04 Dec 06:23 · © 2026 RBGames",
+          "zh_CN": "试玩版 · v0.1.212  build 04 Dec 06:23 · © 2026 RBGames"
+        }
+      ],
+      "no_match": [
+        "DEMO_PLAYER_NAME",
+        "Player said DEMO · hi"
+      ]
+    }
+  },
+  {
+    "id": "menu_hint_bar",
+    "prefix": "↑↓ choose",
+    "contains": "F11",
+    "regex": "^↑↓ choose\\s+ENTER select\\s+F11 fullscreen\\s+F3 frame time$",
+    "replace_zh_TW": "↑↓ 選擇      ENTER 確定      F11 全螢幕      F3 影格時間",
+    "replace_zh_CN": "↑↓ 选择      ENTER 确认      F11 全屏      F3 帧时间",
+    "tests": {
+      "match": [
+        {
+          "in": "↑↓ choose      ENTER select      F11 fullscreen      F3 frame time",
+          "zh_TW": "↑↓ 選擇      ENTER 確定      F11 全螢幕      F3 影格時間",
+          "zh_CN": "↑↓ 选择      ENTER 确认      F11 全屏      F3 帧时间"
+        }
+      ],
+      "no_match": [
+        "choose your unit"
+      ]
+    }
+  }
+]

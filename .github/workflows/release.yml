@@ -1,0 +1,82 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      test_macos_build:
+        description: 'Run experimental macOS Universal 2 compile check (not uploaded to Release)'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run scripts/verify.py
+      - run: uv run pytest
+
+  build-win:
+    needs: verify
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: loader\win\build_win.bat
+      - name: Assert hid.dll depends only on KERNEL32.dll
+        shell: pwsh
+        run: |
+          $out = dumpbin /nologo /dependents dist\hid.dll | Out-String
+          $deps = [regex]::Matches($out, '(?m)^\s+([A-Za-z0-9._-]+\.dll)\s*$') | ForEach-Object { $_.Groups[1].Value.ToUpperInvariant() }
+          if ($deps.Count -ne 1 -or $deps[0] -ne "KERNEL32.DLL") {
+            throw "Unexpected DLL dependencies: $($deps -join ', ')"
+          }
+      - name: Package Windows / Nexus Mods ZIP
+        shell: pwsh
+        run: |
+          $ver = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME } else { "v0.0.0-dev" }
+          uv run scripts/build.py --version $ver --download-fonts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: defilade-zh-win64
+          path: |
+            dist/Defilade_zh-win64-*.zip
+            dist/SHA256SUMS.txt
+
+  # macOS 編譯檢查（等 Mac 實機驗證通過後再納入正式 Release）
+  build-mac-check:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.test_macos_build }}
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh loader/mac/build_mac.sh
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build-win
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: defilade-zh-win64
+          path: dist
+      - name: Create GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $zip = (Get-ChildItem dist\Defilade_zh-win64-*.zip | Select-Object -First 1).FullName
+          gh release create $env:GITHUB_REF_NAME $zip dist\SHA256SUMS.txt `
+            --title "Defilade_zh $env:GITHUB_REF_NAME" `
+            --generate-notes

@@ -1,0 +1,39 @@
+# 本機工作暫存、反編譯產物、建置輸出、字型快取與個人代理設定
+temp/
+dist/
+notes/
+tools/
+fonts_cache/
+
+# 編譯中間檔與本機編譯產物
+*.obj
+*.exp
+*.lib
+*.pdb
+*.ilk
+*.dll
+*.dylib
+*.so
+
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# 代理與編輯器本機檔
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.claude/
+.omp/
+.agents/
+.codex/
+.gemini/
+.cursor/
+.gitnexus/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,193 @@
+extends Node
+## Defilade_zh Autoload 主入口：
+## 1. 若 DEFILADE_ZH_MODE=dump，執行傾印模式並退出（供本機抽字串與環境探測）
+## 2. 否則偵測語言（config.cfg / OS.get_locale()）、掛載語系專屬疊加包、註冊單一 Translation 與字型
+## 3. 監聽語系變更並於退出前註銷 Translation 防止崩潰
+
+const _TRANSLATOR_SCRIPT := preload("translator.gd")
+const _PATCHER_SCRIPT := preload("patcher.gd")
+const _FONT_SCRIPT := preload("font_patch.gd")
+
+var _base_dir: String = ""
+var _lang: String = "zh_TW"
+var _log_missing: bool = false
+var _translator: Translation = null
+var _miss_timer: float = 0.0
+var _released: bool = false
+
+
+func _resolve_base_dir() -> String:
+	var sp: String = get_script().resource_path
+	if sp != "":
+		return sp.get_base_dir()
+	return OS.get_executable_path().get_base_dir().path_join("defilade_zh")
+
+
+func _load_config() -> void:
+	var cfg := ConfigFile.new()
+	var cfg_path := _base_dir.path_join("config.cfg")
+	var raw_lang := "auto"
+	if cfg.load(cfg_path) == OK:
+		raw_lang = String(cfg.get_value("defilade_zh", "lang", "auto")).strip_edges()
+		_log_missing = bool(cfg.get_value("defilade_zh", "log_missing", false))
+
+	var env_lang := OS.get_environment("DEFILADE_ZH_LANG").strip_edges()
+	if env_lang != "":
+		raw_lang = env_lang
+
+	_lang = _normalize_lang(raw_lang)
+
+
+static func _normalize_lang(raw: String) -> String:
+	var lower := raw.to_lower().replace("-", "_")
+	if lower == "en" or lower == "off" or lower == "disabled":
+		return "en"
+	if lower == "zh_cn" or lower == "zh_sg" or lower == "zh_hans" or lower == "sc":
+		return "zh_CN"
+	if lower == "zh_tw" or lower == "zh_hk" or lower == "zh_mo" or lower == "zh_hant" or lower == "tc":
+		return "zh_TW"
+	# auto：依作業系統語系決定
+	var sys := OS.get_locale().to_lower().replace("-", "_")
+	if sys.begins_with("zh_cn") or sys.begins_with("zh_sg") or sys.contains("hans"):
+		return "zh_CN"
+	if sys.begins_with("zh"):
+		return "zh_TW"
+	return "zh_TW"
+
+
+func _init() -> void:
+	_base_dir = _resolve_base_dir()
+	if OS.get_environment("DEFILADE_ZH_MODE") == "dump":
+		_run_dump()
+		return
+	_load_config()
+	if _lang == "en":
+		return
+	var msg_path := _base_dir.path_join("messages_%s.json" % _lang)
+	_PATCHER_SCRIPT.ensure_and_mount(_lang, msg_path)
+
+
+func _ready() -> void:
+	if OS.get_environment("DEFILADE_ZH_MODE") == "dump":
+		get_tree().quit()
+		return
+	if _lang == "en":
+		set_process(false)
+		return
+
+	_FONT_SCRIPT.apply(_base_dir, _lang)
+
+	var tr: Translation = _TRANSLATOR_SCRIPT.new()
+	tr.locale = _lang
+	tr.log_missing = _log_missing
+	var msg_path := _base_dir.path_join("messages_%s.json" % _lang)
+	var pat_path := _base_dir.path_join("patterns_%s.json" % _lang)
+	if tr.load_bundle(msg_path, pat_path):
+		_translator = tr
+		TranslationServer.add_translation(_translator)
+		TranslationServer.set_locale(_lang)
+		get_tree().root.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_ALWAYS
+	set_process(_log_missing)
+
+
+func _process(delta: float) -> void:
+	if not _log_missing or _translator == null:
+		return
+	_miss_timer += delta
+	if _miss_timer >= 15.0:
+		_miss_timer = 0.0
+		_translator.call("flush_misses", "user://defilade_zh/misses_%s.tsv" % _lang)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and _translator != null and _lang != "en":
+		# 遊戲開機會主動設回 en，偵測到偏離時延遲切回目標語系
+		if TranslationServer.get_locale() != _lang:
+			TranslationServer.set_locale.call_deferred(_lang)
+	elif what == NOTIFICATION_WM_CLOSE_REQUEST:
+		if _log_missing and _translator != null:
+			_translator.call("flush_misses", "user://defilade_zh/misses_%s.tsv" % _lang)
+	elif what == NOTIFICATION_PREDELETE:
+		_release()
+
+
+func _exit_tree() -> void:
+	_release()
+
+
+func _release() -> void:
+	if _released:
+		return
+	_released = true
+	if _translator != null:
+		if _log_missing:
+			_translator.call("flush_misses", "user://defilade_zh/misses_%s.tsv" % _lang)
+		TranslationServer.remove_translation(_translator)
+		_translator = null
+
+
+## 傾印模式：只存出文字／腳本／設定類資源與引擎診斷資訊到 DEFILADE_ZH_DUMP_DIR。
+func _run_dump() -> void:
+	var out_dir := OS.get_environment("DEFILADE_ZH_DUMP_DIR")
+	if out_dir == "":
+		return
+	DirAccess.make_dir_recursive_absolute(out_dir)
+
+	var wanted_ext := {
+		"gdc": true,
+		"gd": true,
+		"scn": true,
+		"tscn": true,
+		"res": true,
+		"tres": true,
+		"json": true,
+		"gdextension": true,
+		"import": true,
+		"cfg": true,
+	}
+	var dumped := 0
+	var stack: Array[String] = ["res://"]
+	while not stack.is_empty():
+		var cur: String = stack.pop_back()
+		var d := DirAccess.open(cur)
+		if d == null:
+			continue
+		d.list_dir_begin()
+		var name := d.get_next()
+		while name != "":
+			if not name.begins_with(".") or name == ".godot":
+				var full := cur.path_join(name) if cur != "res://" else ("res://" + name)
+				if d.current_is_dir():
+					if name != "imported" and name != "shader_cache":
+						stack.append(full)
+				else:
+					var ext := name.get_extension().to_lower()
+					if wanted_ext.has(ext):
+						var rel := full.trim_prefix("res://")
+						var dst := out_dir.path_join(rel)
+						DirAccess.make_dir_recursive_absolute(dst.get_base_dir())
+						var raw := FileAccess.get_file_as_bytes(full)
+						var wf := FileAccess.open(dst, FileAccess.WRITE)
+						if wf != null:
+							wf.store_buffer(raw)
+							wf.close()
+							dumped += 1
+			name = d.get_next()
+		d.list_dir_end()
+
+	# 寫入引擎診斷摘要（供檢驗 ICU 斷行、Sentry 狀態、autoload 清單）
+	var ts := TextServerManager.get_primary_interface()
+	var diag := {
+		"dumped_files": dumped,
+		"os_name": OS.get_name(),
+		"os_locale": OS.get_locale(),
+		"ts_locale": TranslationServer.get_locale(),
+		"text_server": ts.get_name() if ts != null else "null",
+		"has_break_iterators": ts.has_feature(TextServer.FEATURE_BREAK_ITERATORS) if ts != null else false,
+		"sentry_dsn": str(ProjectSettings.get_setting("sentry/options/dsn", "<unset>")),
+		"sentry_sample_rate": str(ProjectSettings.get_setting("sentry/options/sample_rate", "<unset>")),
+	}
+	var df := FileAccess.open(out_dir.path_join("_meta.json"), FileAccess.WRITE)
+	if df != null:
+		df.store_string(JSON.stringify(diag, "  "))
+		df.close()
