@@ -1,27 +1,12 @@
 extends RefCounted
-## 依語系掛載思源黑體（zh_TW -> NotoSansTC，zh_CN -> NotoSansSC），
-## 動態尋找遊戲的 Inter .fontdata（不寫死雜湊）並同步掛到 ThemeDB.fallback_font。
+## 依語系掛載思源黑體（zh_TW -> NotoSansTC，zh_CN -> NotoSansSC）：
+## 掛到 ThemeDB.fallback_font 的 fallbacks 最前面；macOS 另外掛到遊戲介面字型 Inter。
 
-
-static func _find_inter_fontdata() -> String:
-	var imp := "res://Assets/UI/fonts/Inter.woff2.import"
-	if FileAccess.file_exists(imp):
-		var cfg := ConfigFile.new()
-		if cfg.load(imp) == OK:
-			var p := String(cfg.get_value("remap", "path", ""))
-			if p != "" and ResourceLoader.exists(p):
-				return p
-	var dir := DirAccess.open("res://.godot/imported")
-	if dir != null:
-		dir.list_dir_begin()
-		var fn := dir.get_next()
-		while fn != "":
-			if fn.begins_with("Inter") and fn.ends_with(".fontdata"):
-				dir.list_dir_end()
-				return "res://.godot/imported/" + fn
-			fn = dir.get_next()
-		dir.list_dir_end()
-	return ""
+# 用原始路徑載入才會拿到介面用的那一份（ResourceCache 以原始路徑為鍵）；
+# 直接載 res://.godot/imported/ 的 .fontdata 會得到另一份，掛上去也沒用。
+const _INTER := "res://Assets/UI/fonts/Inter.woff2"
+# 介面還沒載入 Inter 時留住這一份，介面之後載入才會拿到同一份
+static var _keep: Array[Font] = []
 
 
 static func apply(base_dir: String, lang: String) -> void:
@@ -43,9 +28,10 @@ static func apply(base_dir: String, lang: String) -> void:
 	# 實機截圖後可微調 baseline_offset 與 spacing_top/bottom
 	cjk.baseline_offset = 0.0
 
-	var inter_path := _find_inter_fontdata()
-	if inter_path != "":
-		var inter_res: Resource = load(inter_path)
+	# Inter 缺中文字。Windows 版遊戲靠系統字型回退補字（微軟正黑體／雅黑，粗細跟著介面走）；
+	# macOS 版遊戲不會回退（實機整排方框），只能把思源黑體掛上去，粗細固定 450。
+	if OS.get_name() == "macOS" and ResourceLoader.exists(_INTER):
+		var inter_res: Resource = load(_INTER)
 		if inter_res is FontFile:
 			var inter_font: FontFile = inter_res
 			var next_fb: Array[Font] = [cjk]
@@ -53,6 +39,7 @@ static func apply(base_dir: String, lang: String) -> void:
 				if existing != null and existing != cjk:
 					next_fb.append(existing)
 			inter_font.fallbacks = next_fb
+			_keep = [inter_font]
 
 	var fallback_font := ThemeDB.fallback_font
 	if fallback_font is FontFile:
