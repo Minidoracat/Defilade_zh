@@ -9,7 +9,7 @@
   - `GDEXTENSION_INITIALIZATION_CORE`：依 `config.cfg`（預設開啟）清空 `sentry/options/dsn` 並將 `sentry/options/sample_rate` 設為 `0.0`，避免將模組期間的錯誤送給開發者。
   - `GDEXTENSION_INITIALIZATION_SCENE`：註冊 `autoload/DefiladeZh = "*<UTF-8 絕對路徑>/defilade_zh/bootstrap.gd"`。
 - 以 MSVC `/LD /O2 /MT /W4 /WX` 編譯，CI 與 `scripts/build.py` 強制斷言 DLL 僅相依 `KERNEL32.dll` 並匯出 `defilade_zh_loader_version` 識別標記。
-- **優點**：完全不動任何遊戲原檔（不改名、不修改 `Defilade.exe` 或 `Defilade.pck`），Nexus Mods／Vortex 可直接解壓部署，Steam 更新與驗證完整性不會覆蓋載入器，並與其他載入點（如 `libsentry`、`avrt.dll`、`dwmapi.dll`）和平共存。
+- **優點**：完全不動任何遊戲原檔（不改名、不修改 `Defilade.exe` 或 `Defilade.pck`），下載的 zip 解壓到遊戲資料夾即可部署，Steam 更新與驗證完整性不會覆蓋載入器，並與其他載入點（如 `libsentry`、`avrt.dll`、`dwmapi.dll`）和平共存。
 
 ### macOS（`libgodotsteam` 同名 dylib，只新增檔案）
 - 遊戲是 Godot `4.7.1` 自編版，`Defilade.app` 與內附的 `Contents/Frameworks/libgodotsteam.macos.template_release.universal.dylib` 都是 ad-hoc 簽章，沒有 Hardened Runtime，也沒有 entitlements（Demo buildid 27136715 實機檢查）。
