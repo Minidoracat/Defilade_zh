@@ -8,6 +8,7 @@
 5. translate_batch.py 三模型歧異比對
 6. dist/hid.dll PE 依賴（僅 KERNEL32.dll）與版本標記匯出
 7. install.ps1 照 irm | iex 的方式載入後：安裝、更新保留語言、改語言、拒絕覆蓋他人 hid.dll、移除
+8. 遊戲更新監測：傾印不動玩家安裝、buildid 判斷、文本／程式檢查、issue 去重與開關、失敗重試與重送
 """
 from __future__ import annotations
 
@@ -780,6 +781,12 @@ def test_mod_in_game_never_touches_player_install(tmp_path: Path) -> None:
         assert not installed and (game / "hid.dll").read_bytes() == dll_src.read_bytes()
     assert list(game.iterdir()) == []
 
+    # with 本體出錯（例如自檢逾時）：暫放的照樣清乾淨
+    game, src, dll_src = _fake_game(tmp_path / "f", None, mod=False)
+    with pytest.raises(TimeoutError), dump_mod.mod_in_game(game, src, dll_src):
+        raise TimeoutError
+    assert list(game.iterdir()) == []
+
 
 def test_steam_build_parsing_and_issue_markers() -> None:
     assert game_watch.read_manifest('"buildid"\t\t"27136715"\n"StateFlags"\t\t"4"') == ("27136715", True)
@@ -814,26 +821,41 @@ def test_game_watch_code_checks_flag_breaking_changes(tmp_path: Path) -> None:
     (dump_dir / "scripts" / "ui").mkdir(parents=True)
     (dump_dir / "scripts" / "ui" / "w.gdc").write_bytes(wrap)
     (dump_dir / "scripts" / "ui" / "v.gdc").write_bytes(wrap[:4] + struct.pack("<I", 100) + wrap[8:])
+    (dump_dir / "scripts" / "ui" / "z.gdc").write_bytes(wrap[:8] + struct.pack("<I", 999) + b"\x28\xb5\x2f\xfdbroken")
     (dump_dir / "scripts" / "ui" / "m.gdc").write_bytes(_mk_gdc(["draw_multiline_string"], [], [(I, 0, 1)], {0: (1, 1)}))
     sinks = {"files": ["scripts/ui/w.gdc"], "hooks": {"scripts/ui/coach.gdc": [["lines_of", "s", "#w"]]}}
     facts = game_watch.gdc_facts(dump_dir, sinks["hooks"])
+    assert facts["parse_fail"] == ["scripts/ui/v.gdc", "scripts/ui/z.gdc"]  # 版本不對、zstd 壞掉都不能讓分析整個失敗
+    assert facts["hook_missing"] == ["scripts/ui/coach.gdc"]
+    other = tmp_path / "other" / "scripts" / "ui"
+    other.mkdir(parents=True)
+    (other / "coach.gdc").write_bytes(wrap)
+    assert game_watch.gdc_facts(dump_dir, sinks["hooks"], [tmp_path / "other"])["hook_missing"] == []  # 另一版才有的檔
     sc = {"target": "已安裝的 v0.1.0", "result": (40, 0, [])}
 
-    fresh = {c.name: c.ok for c in game_watch.code_checks(sinks, sinks, facts, None, build_mod.GODOT_TAG, sc)}
+    fresh = {c.name: c.ok for c in game_watch.code_checks(sinks, sinks, facts, None, build_mod.GODOT_TAG, sc, [], True)}
     assert fresh == {
         "遊戲引擎版本": True, ".gdc 格式": False, "切字函式掛鉤": False, "要修補的檔案清單": True,
-        "新的自繪換行函式": None, "修補器沒處理的文字繪製 API": False, "掛上中文化後的自檢": True,
+        "抽不到原文的來源檔": True, "新的自繪換行函式": None, "修補器沒處理的文字繪製 API": False, "掛上中文化後的自檢": True,
     }
     base = dict(facts, split_funcs=[])
     moved = {"files": ["scripts/ui/w.gdc", "scripts/ui/new.gdc"], "hooks": sinks["hooks"]}
+    lost = ["Assets/Audio/radio/lines/lines.json"]
     checks = {c.name: c for c in game_watch.code_checks(
-        sinks, moved, facts, base, "4.8-stable", {"target": "x", "result": (40, 2, ["a.gdc", "b.gdc"])}
+        sinks, moved, facts, base, "4.8-stable", {"target": "x", "result": (40, 2, ["a.gdc", "b.gdc"])}, lost, True
     )}
     assert checks["新的自繪換行函式"].items == ["scripts/ui/w.gdc:wrap"]
     assert checks["要修補的檔案清單"].items == ["+ scripts/ui/new.gdc"]
     assert checks["修補器沒處理的文字繪製 API"].ok  # 基準已經有的不算新問題
     assert not checks["遊戲引擎版本"].ok and checks["掛上中文化後的自檢"].items == ["a.gdc", "b.gdc"]
-    assert facts["hook_skips"] == ["scripts/ui/coach.gdc: 檔案不見了"]
+    assert checks["切字函式掛鉤"].items == ["scripts/ui/coach.gdc: 檔案不見了"] and checks["抽不到原文的來源檔"].items == lost
+
+    # 另一版沒有基準傾印：只在另一版才有的修補檔看起來不見了、少了，不能報
+    shrunk = {"files": [], "hooks": sinks["hooks"]}
+    partial = {c.name: c.ok for c in game_watch.code_checks(sinks, shrunk, facts, None, build_mod.GODOT_TAG, sc, [], False)}
+    assert partial["切字函式掛鉤"] and partial["要修補的檔案清單"]
+    full = {c.name: c.ok for c in game_watch.code_checks(sinks, shrunk, facts, None, build_mod.GODOT_TAG, sc, [], True)}
+    assert not full["切字函式掛鉤"] and not full["要修補的檔案清單"]
 
 
 def test_game_watch_text_checks_and_log_parsing(tmp_path: Path) -> None:
@@ -860,3 +882,175 @@ def test_game_watch_text_checks_and_log_parsing(tmp_path: Path) -> None:
     leaky = f"{ROOT}\\temp\\watch 失敗；{game}\\hid.dll；{Path.home()}\\x"
     clean = game_watch.sanitize(leaky, game)
     assert clean == "<repo>\\temp\\watch 失敗；<game>\\hid.dll；<home>\\x"
+    # 例外訊息裡的路徑是 repr（雙反斜線）
+    err = str(FileNotFoundError(2, "No such file", str(ROOT / "temp" / "a.json")))
+    assert game_watch.sanitize(err, game) == "[Errno 2] No such file: '<repo>\\\\temp\\\\a.json'"
+
+
+def test_game_watch_text_checks_against_base_and_lost_sources(tmp_path: Path) -> None:
+    C = gdc_const.TK_CONSTANT
+    new_dump = tmp_path / "dump"
+    for rel, consts in {
+        "scripts/sim/new_ai.gdc": ["ENEMY TANK DESTROYED", "fire_rate"],  # 抽取範圍外、像顯示文字 → 要報
+        "scripts/sim/known.gdc": ["NEW LINE"],  # 已經在 pot 裡 → 不報
+        "scripts/ui/new_panel.gdc": ["HOLD THE LINE"],  # 在抽取範圍內，由「新增原文」負責
+    }.items():
+        (new_dump / rel).parent.mkdir(parents=True, exist_ok=True)
+        (new_dump / rel).write_bytes(_mk_gdc(["x"], consts, [(C, i, 1) for i in range(len(consts))], {0: (1, 1)}))
+    (new_dump / "scripts" / "sim" / "broken.gdc").write_bytes(b"GDSC\x65\x00\x00\x00\xe7\x03\x00\x00junk")
+    base = tmp_path / "base"
+    base.mkdir()
+    (base / "facts.json").write_text(json.dumps({"hashes": {"scripts/sim/old.gdc": "h"}}), encoding="utf-8")
+    header = "file\tkind\tline\ttext\n"
+    (base / "audit.tsv").write_text(header + "scripts/ui/x.gd\tunknown\t9\tmaybe\n", encoding="utf-8")
+    audit = tmp_path / "audit.tsv"
+    audit.write_text(header + "scripts/ui/x.gd\tunknown\t9\tmaybe\nscripts/ui/x.gd\tunknown\t12\tother\n", encoding="utf-8")
+    repo, new = polib.POFile(), polib.POFile()
+    repo.append(polib.POEntry(msgctxt="ui", msgid="OLD"))
+    new.append(polib.POEntry(msgctxt="script", msgid="NEW LINE", occurrences=[("scripts/sim/known.gd", "1")]))
+    facts = {
+        "hashes": {p.relative_to(new_dump).as_posix(): "h" for p in new_dump.rglob("*.gdc")},
+        "parse_fail": ["scripts/sim/broken.gdc"],
+    }
+    checks, _ = game_watch.text_checks(repo, new, audit, new_dump, facts, base, complete=True)
+    by = {c.name: c for c in checks}
+    assert by["新的待分類字串"].detail.startswith("1 條")  # 基準已經有的不算
+    assert by["抽取範圍外的新檔"].items == ["scripts/sim/new_ai.gdc：1 個像顯示文字的字串"]
+    assert by["移除的原文（參考）"].ok and by["移除的原文（參考）"].detail.startswith("1 條")
+
+    # 資料檔格式一變，extract 會靜默抽不到：repo 有原文、檔案還在、這次卻一條都沒有
+    data = tmp_path / "data_dump"
+    for rel in ("Assets/radio/lines.json", "Assets/book/units.json", "scripts/ui/y.gdc"):
+        (data / rel).parent.mkdir(parents=True, exist_ok=True)
+        (data / rel).write_text("{}", encoding="utf-8")
+    repo_pot = polib.POFile()
+    for i, occ in enumerate(["Assets/radio/lines.json", "Assets/book/units.json:tos", "scripts/ui/y.gd", "scripts/ui/gone.gd"]):
+        repo_pot.append(polib.POEntry(msgid=f"S{i}", occurrences=[(occ, "")]))
+    assert game_watch.lost_sources(repo_pot, polib.POFile(), data) == [
+        "Assets/book/units.json", "Assets/radio/lines.json", "scripts/ui/y.gd",  # gone.gd 檔案也不見了，不算
+    ]
+    still = polib.POFile()
+    still.append(polib.POEntry(msgid="S0", occurrences=[("Assets/radio/lines.json", "")]))
+    assert "Assets/radio/lines.json" not in game_watch.lost_sources(repo_pot, still, data)
+
+
+class _FakeGh:
+    """記住 issue 與留言的假 gh，只實作 steam_watch 會呼叫的子指令；mutations 數會改 GitHub 狀態的呼叫。"""
+
+    def __init__(self) -> None:
+        self.issues: dict[int, dict] = {}
+        self.mutations = 0
+
+    def __call__(self, *args: str, stdin: str | None = None) -> str:
+        if args[0] == "api":
+            return "\n".join(json.dumps({"number": n, "state": i["state"], "body": i["body"]}) for n, i in self.issues.items())
+        if args[0] == "label":
+            return ""
+        if args[1] == "create":
+            self.mutations += 1
+            n = len(self.issues) + 1
+            self.issues[n] = {"title": args[3], "body": stdin, "state": "open", "comments": []}
+            return f"https://github.com/o/r/issues/{n}\n"
+        issue = self.issues[int(args[2])]
+        if args[1] == "view":
+            return json.dumps({"comments": [{"body": c} for c in issue["comments"]]})
+        self.mutations += 1
+        if args[1] == "comment":
+            issue["comments"].append(stdin)
+        else:
+            issue["state"] = {"close": "closed", "reopen": "open"}[args[1]]
+        return ""
+
+
+def test_post_report_issue_lifecycle(monkeypatch: pytest.MonkeyPatch) -> None:
+    fake = _FakeGh()
+    monkeypatch.setattr(steam_watch, "gh", fake)
+    monkeypatch.setattr(steam_watch, "load_builds", lambda: {"5592220": {"name": "試玩版", "buildid": "100"},
+                                                            "5246700": {"name": "正式版", "buildid": None}})
+
+    def post(bid: str, text: str | None, code: str | None) -> None:
+        steam_watch.post_report({"appid": "5592220", "buildid": bid, "summary": f"摘要 {text} {code}",
+                                 "text": text, "code": code}, False)
+
+    def state() -> dict[int, tuple[str, int]]:
+        return {n: (i["state"], len(i["comments"])) for n, i in fake.issues.items()}
+
+    post("200", "缺譯", "掛鉤壞了")  # 偵測 #1、補譯 #2、程式 #3
+    assert [i["title"].split(" ")[0] for i in fake.issues.values()] == ["[遊戲更新]", "[補譯]", "[程式]"]
+    assert "#2" in fake.issues[1]["comments"][0] and "#3" in fake.issues[1]["comments"][0]
+    n = fake.mutations
+    post("200", "缺譯", "掛鉤壞了")  # 同一份重送：零動作
+    assert fake.mutations == n
+
+    post("300", None, "傾印連續失敗 3 次")  # 偵測 #4、程式 #5
+    post("300", "缺譯", None)  # 修好後重跑：開補譯 #6，失敗那則留言後關閉
+    assert state()[5] == ("closed", 1) and state()[6] == ("open", 0)
+    assert state()[4] == ("open", 2) and "#6" in fake.issues[4]["comments"][1]
+    post("300", "缺譯", "新的程式問題")  # 又不一樣：關掉的程式 issue 留言並重開
+    assert state()[5] == ("open", 2) and "新的程式問題" in fake.issues[5]["comments"][1]
+
+    post("400", None, None)  # 都不需要：留言後關閉偵測 issue
+    assert state()[7] == ("closed", 1)
+    fake.issues[7]["state"] = "open"  # 維護者手動重開
+    post("400", None, None)  # 重送不會把它關回去
+    assert state()[7] == ("open", 1)
+
+    # 已經支援過的版本查不到公開分支：來源出錯，要讓 job 失敗；還沒上市的正式版查不到是正常的
+    monkeypatch.setattr(steam_watch, "fetch_api", lambda appid: None)
+    with pytest.raises(RuntimeError):
+        steam_watch.detect("api", "", True)
+    monkeypatch.setattr(steam_watch, "fetch_api", lambda appid: ("100", 0) if appid == "5592220" else None)
+    assert steam_watch.detect("api", "", True) == 0
+
+
+def test_game_watch_process_retries_and_resends(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(game_watch, "WATCH", tmp_path / "watch")
+    man = tmp_path / "appmanifest_5592220.acf"
+    monkeypatch.setattr(game_watch, "manifest_of", lambda inst: man)
+    inst = game_watch.GameInstall(5592220, "試玩版", tmp_path / "game")
+    builds = {"5592220": {"name": "試玩版", "buildid": "100"}}
+    sent: list[dict] = []
+    tries = {"n": 0}
+
+    def steam(bid: str, flags: str = "4") -> None:
+        man.write_text(f'"buildid" "{bid}"\n"StateFlags" "{flags}"', encoding="utf-8")
+
+    def fail(*_: object) -> dict:
+        tries["n"] += 1
+        raise game_watch.AnalysisError("傾印", "hid.dll 沒載入")
+
+    def ok(appid: str, game: Path, bid: str, builds: dict) -> dict:
+        return {"appid": appid, "buildid": bid, "summary": "s", "text": "缺譯", "code": None}
+
+    monkeypatch.setattr(game_watch, "dispatch", lambda rep, game: sent.append(rep))
+    monkeypatch.setattr(game_watch, "analyze", fail)
+    steam("200")
+    assert game_watch.process(inst, builds) is None and game_watch.process(inst, builds) is None and not sent
+    res = game_watch.process(inst, builds)  # 第 3 次失敗：送失敗報告，當程式 issue
+    assert res["posted"] and sent[0]["code"] and sent[0]["text"] is None and "傾印" in sent[0]["summary"]
+    assert game_watch.process(inst, builds)["posted"] and tries["n"] == 3 and len(sent) == 1  # 之後不再重試
+
+    steam("300", "1026")  # Steam 還在更新
+    assert game_watch.process(inst, builds) is None and tries["n"] == 3
+
+    def bump(appid: str, game: Path, bid: str, builds: dict) -> dict:
+        steam("301")  # 分析途中 Steam 又更新
+        return ok(appid, game, bid, builds)
+
+    steam("300")
+    monkeypatch.setattr(game_watch, "analyze", bump)
+    assert game_watch.process(inst, builds) is None and not game_watch.work_dir("5592220", "300").exists()
+
+    def down(rep: dict, game: Path) -> None:
+        raise RuntimeError("gh 斷線")
+
+    monkeypatch.setattr(game_watch, "analyze", ok)
+    monkeypatch.setattr(game_watch, "dispatch", down)
+    assert game_watch.process(inst, builds)["posted"] is False
+    monkeypatch.setattr(game_watch, "analyze", fail)  # 下一輪直接重送，不重新分析
+    monkeypatch.setattr(game_watch, "dispatch", lambda rep, game: sent.append(rep))
+    assert game_watch.process(inst, builds)["posted"] and sent[-1]["buildid"] == "301" and tries["n"] == 3
+
+    steam("100")  # 已支援的 build：分析但不送
+    monkeypatch.setattr(game_watch, "analyze", ok)
+    assert game_watch.process(inst, builds)["post"] is False and len(sent) == 2
