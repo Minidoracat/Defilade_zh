@@ -18,7 +18,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v10.4.2
       - run: uv sync
       - run: uv run scripts/verify.py
       - run: uv run pytest
@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ilammy/msvc-dev-cmd@v1
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v10.4.2
       - run: uv sync
       - run: loader\win\build_win.bat
       - name: Assert hid.dll depends only on KERNEL32.dll
@@ -45,7 +45,7 @@ jobs:
         run: |
           $ver = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME } else { "v0.0.0-dev" }
           uv run scripts/build.py --version $ver --download
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: defilade-zh-win64
           path: |
@@ -57,7 +57,7 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v10.4.2
       - run: uv sync
       - run: sh loader/mac/build_mac.sh
       - run: uv run pytest tests/test_macos.py
@@ -66,7 +66,7 @@ jobs:
           ver="v0.0.0-dev"
           if [ "$GITHUB_REF_TYPE" = tag ]; then ver="$GITHUB_REF_NAME"; fi
           uv run scripts/build.py --platform macos --version "$ver" --download
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: defilade-zh-macos
           path: |
@@ -80,11 +80,11 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: defilade-zh-win64
           path: dist/win
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: defilade-zh-macos
           path: dist/mac
