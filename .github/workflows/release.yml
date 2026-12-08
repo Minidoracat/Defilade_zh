@@ -15,6 +15,10 @@ on:
 permissions:
   contents: write
 
+# Windows runner 主控台是 cp1252，腳本印中文會 UnicodeEncodeError
+env:
+  PYTHONUTF8: "1"
+
 jobs:
   verify:
     runs-on: windows-latest
