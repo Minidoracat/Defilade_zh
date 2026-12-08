@@ -140,8 +140,8 @@ def run_selfcheck(game_dir: Path, work: Path) -> dict:
     return {"target": target, "result": parse_selfcheck(text)}
 
 
-def gdc_facts(dump_dir: Path, hooks: dict[str, list], others: list[Path] = ()) -> dict:
-    """整包 .gdc 的雜湊、讀不懂的檔、含 split(" ") 的函式、用到的其他文字繪製 API、切字掛鉤的檔不見與對不上、字型同步用的遊戲變數不見。
+def gdc_facts(dump_dir: Path, hooks: dict[str, list], others: list[Path] = (), file_calls: dict[str, dict] | None = None) -> dict:
+    """整包 .gdc 的雜湊、讀不懂的檔、含 split(" ") 的函式、用到的其他文字繪製 API、切字掛鉤與逐檔呼叫的檔不見與對不上、字型同步用的遊戲變數不見。
     others 是另一版的傾印：sinks.json 兩版共用，只在另一版才有的檔不算不見。"""
     hashes: dict[str, str] = {}
     parse_fail: list[str] = []
@@ -166,17 +166,20 @@ def gdc_facts(dump_dir: Path, hooks: dict[str, list], others: list[Path] = ()) -
     ]
     hook_missing: list[str] = []
     hook_skips: list[str] = []
-    for rel, hs in hooks.items():
+    file_calls = file_calls or {}
+    for rel in sorted(set(hooks) | set(file_calls)):
         p = dump_dir / rel
         if not p.exists():
             if not any((o / rel).exists() for o in others):
                 hook_missing.append(rel)
             continue
         try:
-            _, skipped = gdc_const.find_hook_points(gdc_const.parse_gdc(p.read_bytes()), [tuple(h) for h in hs])
+            g = gdc_const.parse_gdc(p.read_bytes())
+            _, skipped = gdc_const.find_hook_points(g, [tuple(h) for h in hooks.get(rel, [])])
         except GDC_ERRORS:
             continue  # 讀不懂的檔已列在 parse_fail
         hook_skips += [f"{rel}: {s}" for s in skipped]
+        hook_skips += [f"{rel}: 找不到 {n}() 的文字引數" for n, k in file_calls.get(rel, {}).items() if not gdc_const.find_call_spans(g, {n: k})]
     return {
         "hashes": hashes, "parse_fail": parse_fail, "split_funcs": split_funcs,
         "text_apis": text_apis, "hook_missing": hook_missing, "hook_skips": hook_skips, "font_vars": font_vars,
@@ -362,7 +365,7 @@ def render(
             ref,
             "### 處理方式",
             "- 遊戲引擎版本：改 `scripts/build.py` 的 `GODOT_TAG` 與 ICU 資料雜湊、`scripts/extract.py` 的 `BYTECODE`，確認 gdre_tools 支援新版。",
-            "- .gdc 格式、切字函式掛鉤、修補清單、自繪換行函式：改 `data/sinks.json`；動到修補演算法時 `scripts/gdc_const.py` 與 "
+            "- .gdc 格式、切字函式掛鉤、逐檔呼叫（`file_calls`）、修補清單、自繪換行函式：改 `data/sinks.json`；動到修補演算法時 `scripts/gdc_const.py` 與 "
             "`mod/defilade_zh/patcher.gd` 要同步，並把 `PATCH_FORMAT` 加一。",
             "- 文字繪製 API：修補器只包 `draw_string`／`draw_string_outline`／`get_string_size`，新的 API 要評估加進 `SINK_CALLS`。",
             "- 抽不到原文的來源檔：資料檔（電台、教學、書、名單）或腳本的格式變了，改 `scripts/extract.py` 對應的解析，否則玩家會看到英文。",
@@ -461,7 +464,7 @@ def analyze(appid: str, game_dir: Path, buildid: str, builds: dict) -> dict:
     extract_cmd = _step("抽取", _run_extract, work, pairs)
 
     repo_sinks = json.loads((ROOT / "data" / "sinks.json").read_text(encoding="utf-8"))
-    facts = _step("比對", gdc_facts, work / "dump", repo_sinks["hooks"], [d for d, _ in pairs[1:]])
+    facts = _step("比對", gdc_facts, work / "dump", repo_sinks["hooks"], [d for d, _ in pairs[1:]], repo_sinks.get("file_calls", {}))
     (work / "facts.json").write_text(json.dumps(facts, ensure_ascii=False), encoding="utf-8")
     selfcheck = _step("自檢", run_selfcheck, game_dir, work)
 

@@ -2,6 +2,7 @@ extends RefCounted
 ## 本機 .gdc token 流修補（顯示端翻譯）與教學字幕 JSON 疊加包快取。
 ## 遊戲字串常數一條都不換：只在繪製／量測呼叫的文字引數外包 TranslationServer.translate，
 ## 並在切字函式開頭插入一行翻譯，比較、查表、網路封包、錄影與語音挑選拿到的仍是英文。
+## sinks.file_calls 逐檔登記遊戲自己的繪製包裝函式（例：Dossier.words），讓那個檔用自己的 ctx 先翻（一詞多義）。
 ## 不散布任何改過的遊戲腳本或資源；每次開機比對原檔雜湊，遊戲或譯文更新時自動重建。
 ## 與 scripts/gdc_const.py 的 patch_gdc_bytes 逐位元一致（比對解壓後的主體）。
 
@@ -677,6 +678,7 @@ static func ensure_and_mount(lang: String, messages_path: String) -> bool:
 		return false
 	var sinks: Dictionary = parsed.get("sinks", {}) if parsed.get("sinks", {}) is Dictionary else {}
 	var calls: Dictionary = sinks.get("calls", {}) if sinks.get("calls", {}) is Dictionary else {}
+	var file_calls: Dictionary = sinks.get("file_calls", {}) if sinks.get("file_calls", {}) is Dictionary else {}
 	var hooks_map: Dictionary = sinks.get("hooks", {}) if sinks.get("hooks", {}) is Dictionary else {}
 	var files: Array = sinks.get("files", []) if sinks.get("files", []) is Array else []
 	var tut_clips: Dictionary = parsed.get("tutorial_clips", {}) if parsed.get("tutorial_clips", {}) is Dictionary else {}
@@ -737,7 +739,8 @@ static func ensure_and_mount(lang: String, messages_path: String) -> bool:
 			for h in hooks:
 				if String(h[2]) == "#w":
 					wrap_funcs.append(String(h[0]))
-			var patched := patch_gdc_bytes(orig[String(rel)], String(rel), calls, hooks, wrap_funcs)
+			var own: Variant = file_calls.get(rel, {})
+			var patched := patch_gdc_bytes(orig[String(rel)], String(rel), calls.merged(own, true) if own is Dictionary else calls, hooks, wrap_funcs)
 			if not patched.is_empty():
 				zp.start_file(String(rel))
 				zp.write_file(patched)

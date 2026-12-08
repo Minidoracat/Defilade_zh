@@ -4,6 +4,7 @@ extends RefCounted
 ## - consts：每個被修補腳本（含不修補的對照檔）的常數表雜湊必須完全相同（遊戲常數一條都不換）；
 ## - shouts：語音挑選拿到的行號必須相同；
 ## - sentence、width、fit：中文版必須回中文，寬度依中文計算；
+## - trench_*：戰壕列用自己的 ctx（sinks.file_calls）量 FIRE，中文版 trench_kind_w == trench_fire_w != trench_fire_other_w，英文版三者相同；
 ## - us_*：單次翻譯成本（微秒），用來估每幀成本。
 
 const CONTROL_FILES := ["scripts/ai/squad_talk.gdc", "scripts/fx/battle_shouts.gdc", "scripts/core/net.gdc"]
@@ -37,6 +38,11 @@ func run(host: Node) -> void:
 	r["width_raw_tr"] = f.get_string_size(TranslationServer.translate("FALL BACK!", DOSSIER_CTX), HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
 	r["fit"] = Dossier.fit(f, "GO! GO! GO!", 16, 400.0)
 	r["typeset"] = Dossier.typeset("GO! GO! GO!")
+	var bar := TrenchBar.new()
+	r["trench_kind_w"] = bar._kind_rect(0).size.x - 14.0  # _kind_rect 先 Dossier.type()，caps_font 才有值
+	r["trench_fire_w"] = Dossier.width(Dossier.caps_font, TranslationServer.translate("FIRE", "scripts/ui/trench_bar.gdc"), 9)
+	r["trench_fire_other_w"] = Dossier.width(Dossier.caps_font, "FIRE", 9)
+	bar.free()
 
 	var n := 100000
 	var t0 := Time.get_ticks_usec()

@@ -5,7 +5,8 @@ extends RefCounted
 ##   DEFILADE_ZH_TOUR      步驟清單 JSON 檔
 ##   DEFILADE_ZH_TOUR_OUT  截圖與 tour_<lang>_<步驟清單檔名>.json 的輸出資料夾
 ## 步驟：["wait", 秒]、["until", 按鈕英文原文, 最多等幾秒]、["shot", 名稱]、["press", 按鈕英文原文]、["key", "Escape"]、
-##       ["click", x 比例, y 比例]、["buttons"]
+##       ["click", x 比例, y 比例]、["buttons"]、["fpv"]（讓我方無人機操作員起飛、進 FPV 畫面）、["fpvinfo"]（記錄 OSD 字型的 fallbacks）、
+##       ["trench"]（照建造轉盤選「戰壕」，進挖壕模式、顯示戰壕列）、["tr", 原文, ctx]（記錄執行期查到的譯文）
 
 var _host: Node
 var _out := ""
@@ -63,6 +64,26 @@ func run(host: Node) -> void:
 					await host.get_tree().process_frame
 			"buttons":
 				entry["visible"] = _visible_buttons()
+			"fpv":
+				entry["result"] = await _fly_fpv()
+				entry["ok"] = _fpv_script().get("current") != null
+			"fpvinfo":
+				var pilot: Variant = _fpv_script().get("current")
+				if is_instance_valid(pilot):
+					var f: FontVariation = (pilot as Object).get("_font")
+					entry["base"] = str(f.base_font) if f != null else "no _font"
+					entry["fallbacks"] = [] if f == null else f.fallbacks.map(func(x: Font) -> String: return "%s %s" % [x.get_font_name(), str((x as FontVariation).variation_opentype) if x is FontVariation else ""])
+				entry["ok"] = is_instance_valid(pilot)
+			"trench":
+				var cmd := _find_by_class(&"CommandLayer")
+				if cmd != null:
+					cmd.call("_ring_chose", 0)  # Tool.TRENCH
+					await host.get_tree().create_timer(1.0).timeout
+					var bar: Variant = cmd.get("_trench_bar")
+					entry["visible"] = bar != null and (bar as CanvasItem).is_visible_in_tree()
+				entry["ok"] = cmd != null and bool(cmd.call("brush_active"))
+			"tr":
+				entry["out"] = TranslationServer.translate(StringName(String(st[1])), StringName(String(st[2])))
 		_log.append(entry)
 	var f := FileAccess.open(_out.path_join("tour_%s_%s.json" % [TranslationServer.get_locale(), tour_path.get_file().get_basename()]), FileAccess.WRITE)
 	f.store_string(JSON.stringify(_log, " "))
@@ -89,3 +110,52 @@ func _visible_buttons() -> Array:
 	var acc: Array = []
 	_buttons(_host.get_tree().root, acc)
 	return acc.map(func(b: BaseButton) -> String: return String(b.get("text")).strip_edges())
+
+
+func _fpv_script() -> Script:
+	return load("res://scripts/weapons/fpv_pilot.gd")
+
+
+func _find_by_class(cls: StringName) -> Node:
+	for n in _host.get_tree().root.find_children("*", "", true, false):
+		var s: Script = n.get_script()
+		if s != null and s.get_global_name() == cls:
+			return n
+	return null
+
+## 照遊戲 command.gd 的 _fly_fpv()：找我方成員裡有 body.drone_op 的，呼叫 FpvPilot.request(game, op)。
+## 沒有就照遊戲測試情境 _run_drone_orders() 用 _spawn_squad 生成一個 DRONE 小隊（只在探針裡，玩家不會這樣）。
+func _fly_fpv() -> String:
+	var g: Node = null
+	for n in _host.get_tree().root.find_children("*", "", true, false):
+		var s: Script = n.get_script()
+		if s != null and s.get_global_name() == &"Game":
+			g = n
+			break
+	if g == null:
+		return "no Game node"
+	var note := ""
+	if _operators(g).is_empty():
+		var team: int = g.get("player_team")
+		g.call("_spawn_squad", team, (g.get("squads") as Array).size(), g.call("_home", team), [SoldierClass.Kind.DRONE])
+		await _host.get_tree().create_timer(3.0).timeout
+		note = "spawned DRONE squad; "
+	var ops := _operators(g)
+	for op in ops:
+		_fpv_script().call("request", g, op)
+		if _fpv_script().get("current") != null:
+			return note + "flying (%d operator(s))" % ops.size()
+	return note + "no pilot; %d operator(s)" % ops.size()
+
+
+func _operators(g: Node) -> Array:
+	var ops := []
+	for sq in g.get("squads"):
+		if sq.get("team") != g.get("player_team"):
+			continue
+		for m in sq.get("members"):
+			if is_instance_valid(m) and m.get("body") != null:
+				var op: Variant = m.body.get("drone_op")
+				if op != null and is_instance_valid(op):
+					ops.append(op)
+	return ops

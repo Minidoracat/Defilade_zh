@@ -24934,6 +24934,11 @@ msgctxt "script"
 msgid "CITY SQUARE"
 msgstr ""
 
+#: scripts/ui/trench_bar.gd:42
+msgctxt "script:scripts/ui/trench_bar.gd"
+msgid "FIRE"
+msgstr ""
+
 #: scripts/weapons/scope_view.gd:1046
 msgctxt "script:scripts/weapons/scope_view.gd"
 msgid "OVER"

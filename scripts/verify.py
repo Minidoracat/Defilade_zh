@@ -9,7 +9,7 @@
 6. 兩岸用語隔離（glossary/locale.tsv）：zh_TW 禁中國用語／簡體字，zh_CN 禁台灣用語／繁體字；banned 以 re: 開頭的是正規表示式
 7. data/patterns.json 正則可編譯、具 ^...$ 嚴格錨點、且繁簡正反測資全部通過（$tN 以 po 譯文代入）
 8. 由 po 模板自動產生的樣板：合成樣本必須命中，且第一個命中的就是自己
-9. data/sinks.json 結構（繪製呼叫表、掛鉤表、修補清單）
+9. data/sinks.json 結構（繪製呼叫表、逐檔呼叫表、掛鉤表、修補清單）
 10. 未審 fuzzy 檢查（預設 FAIL，開發期可用 --allow-fuzzy 改為 WARN）
 11. 短字串寬度警戒（WARN，寫入 temp/wide.tsv）
 12. 簡繁轉換工具：程式、安裝腳本、CI 與依賴裡不能出現簡繁轉換套件或系統 API（繁簡要各自從英文翻譯）
@@ -398,6 +398,15 @@ def run_verify(root: Path = ROOT, allow_fuzzy: bool = False) -> tuple[list[str],
             for h in lst:
                 if not (isinstance(h, list) and len(h) == 3 and all(isinstance(x, str) and x for x in h[:2]) and h[2] in ("", "#w")):
                     fails.append(f"[sinks] {rel} 的掛鉤格式錯誤：{h!r}")
+    # 逐檔呼叫表：遊戲自己的繪製包裝函式，讓不直接呼叫 draw_string 的檔用自己的 ctx 先翻；檔不在 files 就不會修補
+    file_calls = sinks.get("file_calls", {})
+    if not (isinstance(file_calls, dict) and all(
+        isinstance(m, dict) and all(isinstance(n, str) and n and isinstance(k, int) and k >= 0 for n, k in m.items())
+        for m in file_calls.values()
+    )):
+        fails.append("[sinks] file_calls 必須是 {gdc: {函式名: 文字引數位置}}")
+    elif isinstance(files, list):
+        fails += [f"[sinks] file_calls 的 {rel} 不在 files" for rel in file_calls if rel not in files]
     # 逐檔譯文只在那個檔自己畫字時查得到（執行期 ctx 是畫字的 .gdc）；樣板只由 ui／script 條目產生，逐檔條目不能含佔位符
     if isinstance(files, list):
         for lang, mapping in (("zh_TW", tw_map), ("zh_CN", cn_map)):

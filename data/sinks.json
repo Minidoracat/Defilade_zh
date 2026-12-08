@@ -4,6 +4,12 @@
     "draw_string_outline": 2,
     "get_string_size": 0
   },
+  "file_calls": {
+    "scripts/ui/trench_bar.gdc": {
+      "width": 1,
+      "words": 3
+    }
+  },
   "hooks": {
     "scripts/ui/bubble_glass.gdc": [
       [
@@ -93,6 +99,7 @@
     "scripts/ui/site_tags.gdc",
     "scripts/ui/speech_bubbles.gdc",
     "scripts/ui/tos_fire_plan.gdc",
+    "scripts/ui/trench_bar.gdc",
     "scripts/ui/tutorial.gdc",
     "scripts/ui/ui_guide.gdc",
     "scripts/ui/unit_badge.gdc",

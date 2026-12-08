@@ -1,7 +1,7 @@
 """Defilade_zh 全管線自動化測試。
 
 涵蓋：
-1. .gdc token 流修補：合成 token 流、40 檔 gdre 反編譯往返、patcher.gd 與 Python 版逐位元一致
+1. .gdc token 流修補：合成 token 流、所有修補檔 gdre 反編譯往返、patcher.gd 與 Python 版逐位元一致
 2. translator.gd 查表鏈、樣板、#w 斷行與漏翻記錄（在 gdre_tools 內建的 Godot 執行）
 3. extract.py 字串分類（ui / script / logic / StringName 防誤切）
 4. build.py 執行期查表編譯；verify.py 品質閘門：每一項違規植入後皆必須 FAIL
@@ -62,9 +62,9 @@ def _run_gd_script(tmp_path: Path, source: str, extra_env: dict[str, str]) -> No
     assert res.returncode == 0, res.stdout + res.stderr
 
 
-def _patch_args(rel: str) -> tuple[list[tuple[str, str, str]], list[str]]:
+def _patch_args(rel: str) -> tuple[dict[str, int], list[tuple[str, str, str]], list[str]]:
     hooks = [tuple(h) for h in SINKS["hooks"].get(rel, [])]
-    return hooks, [h[0] for h in hooks if h[2] == "#w"]
+    return SINKS["calls"] | SINKS["file_calls"].get(rel, {}), hooks, [h[0] for h in hooks if h[2] == "#w"]
 
 
 def _make_mini_repo(tmp_path: Path, tw_entries: list[polib.POEntry], cn_entries: list[polib.POEntry], patterns: list[dict] | None = None) -> Path:
@@ -263,19 +263,23 @@ def test_gdc_hook_skipped_when_param_typed_other_than_string(ann: str) -> None:
 
 @pytest.mark.skipif(not DUMP.exists(), reason="需要本機傾印 temp/dump")
 def test_sinks_files_match_dump_scan() -> None:
-    assert SINKS["files"] == sorted(set(gdc_const.scan_sink_files(DUMP, SINKS["calls"])) | set(SINKS["hooks"]))
+    assert SINKS["files"] == sorted(set(gdc_const.scan_sink_files(DUMP, SINKS["calls"])) | set(SINKS["hooks"]) | set(SINKS["file_calls"]))
+    # 逐檔呼叫的函式名打錯時，同檔其他呼叫照包、兩份修補器同錯也一致，只有這裡抓得到（量一種字、畫另一種字）
+    for rel, own in SINKS["file_calls"].items():
+        g = gdc_const.parse_gdc((DUMP / rel).read_bytes())
+        assert [n for n, k in own.items() if not gdc_const.find_call_spans(g, {n: k})] == [], rel
 
 
 @pytest.mark.skipif(not DUMP.exists() or not GDRE_EXE.exists(), reason="需要本機傾印 temp/dump 與 gdre_tools")
 def test_gdc_patch_all_sinks_decompile_roundtrip(tmp_path: Path) -> None:
-    """40 檔修補前後各反編譯一次：行數相同；不同的行只能是插入的翻譯呼叫或自繪換行的切字重導向。"""
+    """所有修補檔修補前後各反編譯一次：行數相同；不同的行只能是插入的翻譯呼叫或自繪換行的切字重導向。"""
     src_dir, dst_dir = tmp_path / "src", tmp_path / "dst"
     src_dir.mkdir()
     dst_dir.mkdir()
     for rel in SINKS["files"]:
         raw = (DUMP / rel).read_bytes()
-        hooks, wrap = _patch_args(rel)
-        patched, count = gdc_const.patch_gdc_bytes(raw, rel, SINKS["calls"], hooks, wrap)
+        calls, hooks, wrap = _patch_args(rel)
+        patched, count = gdc_const.patch_gdc_bytes(raw, rel, calls, hooks, wrap)
         assert count > 0, rel
         name = rel.replace("/", "__")
         (src_dir / name).write_bytes(raw)
@@ -324,7 +328,7 @@ func _init():
 		for h in hooks:
 			if h[2] == "#w":
 				wf.append(h[0])
-		var res: PackedByteArray = P.patch_gdc_bytes(FileAccess.get_file_as_bytes(root + "/temp/dump/" + rel), rel, sinks.calls, hooks, wf)
+		var res: PackedByteArray = P.patch_gdc_bytes(FileAccess.get_file_as_bytes(root + "/temp/dump/" + rel), rel, sinks.calls.merged(sinks.file_calls.get(rel, {}), true), hooks, wf)
 		var f := FileAccess.open(out_dir + "/" + rel.replace("/", "__"), FileAccess.WRITE)
 		f.store_buffer(res.slice(12).decompress(res.decode_u32(8), FileAccess.COMPRESSION_ZSTD))
 		f.close()
@@ -338,8 +342,8 @@ func _init():
         {"DZH_ROOT": ROOT.as_posix(), "DZH_OUT": out_dir.as_posix(), "DZH_DIR": tmp_path.as_posix()},
     )
     for rel in SINKS["files"]:
-        hooks, wrap = _patch_args(rel)
-        patched, _ = gdc_const.patch_gdc_bytes((DUMP / rel).read_bytes(), rel, SINKS["calls"], hooks, wrap)
+        calls, hooks, wrap = _patch_args(rel)
+        patched, _ = gdc_const.patch_gdc_bytes((DUMP / rel).read_bytes(), rel, calls, hooks, wrap)
         assert (out_dir / rel.replace("/", "__")).read_bytes() == gdc_const._decompress_gdc(patched)[1], rel
     for c in extra:
         patched, n = gdc_const.patch_gdc_bytes((tmp_path / c["src"]).read_bytes(), "scripts/ui/t.gdc", {}, [tuple(h) for h in c["hooks"]], ["w"])
@@ -819,6 +823,22 @@ def test_verify_per_file_script_ctx_must_name_a_sink_file(tmp_path: Path, rel: s
     assert ok or all("逐檔條目" in f for f in fails)
 
 
+@pytest.mark.parametrize(
+    ("file_calls", "tag"),
+    [({"scripts/ui/not_listed.gdc": {"words": 3}}, "不在 files"), ({"scripts/ui/trench_bar.gdc": {"words": -1}}, "必須是")],
+)
+def test_verify_rejects_bad_file_calls(tmp_path: Path, file_calls: dict, tag: str) -> None:
+    # 檔不在 files 時執行期不會修補它，逐檔呼叫靜默失效
+    repo = _make_mini_repo(tmp_path, [], [])
+    p = repo / "data" / "sinks.json"
+    sinks = json.loads(p.read_text(encoding="utf-8"))
+    sinks["file_calls"] = file_calls
+    p.write_text(json.dumps(sinks, ensure_ascii=False), encoding="utf-8", newline="\n")
+    fails, _ = verify_mod.run_verify(repo)
+    hits = [f for f in fails if "file_calls" in f]
+    assert len(hits) == 1 and tag in hits[0], fails
+
+
 @pytest.mark.skipif(not (ROOT / "dist" / "hid.dll").exists(), reason="需先編譯 dist/hid.dll")
 def test_hid_dll_deps_and_marker_export() -> None:
     dll_path = ROOT / "dist" / "hid.dll"
@@ -1008,6 +1028,10 @@ def test_game_watch_code_checks_flag_breaking_changes(tmp_path: Path) -> None:
     (dump_dir / "scripts" / "weapons" / "fpv_pilot.gdc").write_bytes(_mk_gdc(["current"], [], [(I, 0, 1)], {0: (1, 1)}))
     (dump_dir / "scripts" / "ui" / "menu_style.gdc").write_bytes(_mk_gdc(["_fonts"], [], [(I, 0, 1)], {0: (1, 1)}))
     assert game_watch.gdc_facts(dump_dir, sinks["hooks"])["font_vars"] == ["scripts/weapons/fpv_pilot.gdc: 找不到 _font"]
+    # 逐檔呼叫：包裝函式改名或檔不見都要報，否則那個檔的逐檔譯文靜默退回全域譯文
+    fc = game_watch.gdc_facts(dump_dir, {}, file_calls={"scripts/ui/w.gdc": {"split": 0, "words": 3}, "scripts/ui/gone.gdc": {"words": 3}})
+    assert fc["hook_missing"] == ["scripts/ui/gone.gdc"]
+    assert fc["hook_skips"] == ["scripts/ui/w.gdc: 找不到 words() 的文字引數"]
     sc = {"target": "已安裝的 v0.1.0", "result": (40, 0, [])}
 
     fresh = {c.name: c.ok for c in game_watch.code_checks(sinks, sinks, facts, None, build_mod.GODOT_TAG, sc, [], True)}

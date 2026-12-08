@@ -229,6 +229,7 @@ FUNC_DECL_RE = re.compile(r"^(?:static\s+)?func\s+([A-Za-z0-9_]+)")
 # 一詞多義：在這些檔畫出時另用 msgctxt "script:<檔>" 的譯文（執行期查「畫這個字的檔」）
 SPLIT_CTX: dict[str, set[str]] = {
     "OVER": {"scripts/weapons/scope_view.gd"},  # 彈道偏上；其他檔是「已結束」
+    "FIRE": {"scripts/ui/trench_bar.gd"},  # 戰壕種類「射擊壕」；其他檔是「開火」（file_calls 讓它用自己的 ctx）
 }
 
 # ── 語句與字串內容過濾規則 ────────────────────────────────────────────────────
@@ -1007,7 +1008,7 @@ def main() -> int:
             all_items.extend(extract_credit_heads("scripts/ui/credits_roll.gd", credits_roll.read_text(encoding="utf-8", errors="replace")))
 
     if any(d.exists() for d in dumps):
-        files = sorted(sink_files | set(sinks["hooks"]))
+        files = sorted(sink_files | set(sinks["hooks"]) | set(sinks.get("file_calls", {})))
         if args.sinks_out or files != sinks["files"]:
             out_path = args.sinks_out or sinks_path
             sinks["files"] = files

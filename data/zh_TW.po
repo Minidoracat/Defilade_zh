@@ -33659,6 +33659,11 @@ msgctxt "script"
 msgid "CITY SQUARE"
 msgstr ""
 
+#: scripts/ui/trench_bar.gd:42
+msgctxt "script:scripts/ui/trench_bar.gd"
+msgid "FIRE"
+msgstr "射擊壕"
+
 #~ msgctxt "script"
 #~ msgid "by a bay of it"
 #~ msgstr "在其中一段壕溝旁"

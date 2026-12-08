@@ -12,14 +12,14 @@
 - `data/zh_TW.po`：**台灣繁體中文**譯文（唯一真相來源）。
 - `data/zh_CN.po`：**中國簡體中文**譯文（唯一真相來源）。
 - `data/patterns.json`：手寫的正則樣板，每條規則須同時包含 `replace_zh_TW`、`replace_zh_CN` 與正反測資。`replace` 裡 `$N` 代入第 N 組原文，`$tN` 把第 N 組再翻一次（翻不到用原文），`$TN` 也再翻一次但翻不到就整條不套。`"last": true` 的樣板排在自動樣板之後，只在具體模板都沒中時才試。一般含佔位符的條目（`%d MEN LOW`、`%d TYRE%s BLOWN`、`{NAME} IS DOWN`）不必手寫：`scripts/patterns.py` 在建置與驗證時從 `.po` 自動產生樣板，`verify.py` 會確認每條自動樣板都命中自己、沒有被別條搶先。
-- `data/sinks.json`：自繪文字的翻譯點（繪製呼叫、切字函式掛鉤、要修補的 `.gdc` 清單），由 `scripts/extract.py` 掃描更新。
+- `data/sinks.json`：自繪文字的翻譯點（繪製呼叫、逐檔呼叫、切字函式掛鉤、要修補的 `.gdc` 清單），清單由 `scripts/extract.py` 掃描更新。
 - `glossary/terms.tsv`：雙欄軍事與介面術語表（`en | zh_TW | zh_CN | status | note`）。
 - `glossary/locale.tsv`：兩岸用語隔離與防誤用檢查表（`lang | banned | suggest | allow_if_contains | note`）。
 
 `msgctxt` 只允許三種值：
 - `ui`：Godot Control 的文字（`Button`、`Label` 等），由 `TranslationServer` 在顯示時翻譯。
 - `script`：遊戲自繪的文字，在畫到螢幕時翻譯。遊戲邏輯拿到的永遠是英文原文，所以「這個字串會不會被拿去比較」不必再考慮。
-- `script:<gd 檔>`：一詞多義的逐檔譯文。同一個英文在某個檔裡意思不同時用（例：`OVER` 全域譯「已結束」，`script:scripts/weapons/scope_view.gd` 譯「偏上」）。只在那個檔自己畫字時生效（`verify.py` 會檢查檔案在 `data/sinks.json` 的 `files` 裡），同一個翻譯點畫出的兩種意思分不開，只能選中性譯法。
+- `script:<gd 檔>`：一詞多義的逐檔譯文。同一個英文在某個檔裡意思不同時用（例：`OVER` 全域譯「已結束」，`script:scripts/weapons/scope_view.gd` 譯「偏上」；`FIRE` 全域譯「開火」，戰壕列 `script:scripts/ui/trench_bar.gd` 譯「射擊壕」），在 `scripts/extract.py` 的 `SPLIT_CTX` 登記後重新抽取。只在那個檔自己畫字時生效（`verify.py` 會檢查檔案在 `data/sinks.json` 的 `files` 裡）；那個檔透過遊戲的包裝函式（例：`Dossier.words`）畫字時，要在 `file_calls` 登記包裝函式與文字引數位置。登記的檔裡所有同名呼叫都會被包（只比函式名，不看是誰的方法），登記前確認每個同名呼叫的那個位置都是文字；量寬和畫字的包裝要一起登記（`width` 與 `words`），只登記一個會量一種字、畫另一種字。同一個翻譯點畫出的兩種意思分不開，只能選中性譯法。
 
 ---
 
