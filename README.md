@@ -5,7 +5,7 @@
 - **免前置依賴**：只需要安裝這一個 MOD，不需要先安裝其他腳本擴充器或前置載入器，並與既有社群模組保持和平共存。
 - **零改遊戲原檔（Windows）**：不動 `Defilade.exe`、`Defilade.pck` 或任何 Steam 原檔；Steam 更新與「驗證遊戲檔案完整性」不會覆蓋載入器。
 - **繁簡獨立翻譯與專屬字型**：繁體採用台灣軍事與介面用語配 **Noto Sans TC**，簡體採用中國軍事與介面用語配 **Noto Sans SC**，絕不做機械簡繁互轉。
-- **雙語合一、自動偵測**：依作業系統語系自動切換台灣繁中或中國簡中，也可在 `defilade_zh/config.cfg` 手動指定語言或暫時切回英文。
+- **雙語合一、自動偵測**：依作業系統語系自動切換台灣繁中或中國簡中，也可以用安裝指令的選單手動指定語言或暫時切回英文。
 
 ---
 
@@ -19,13 +19,18 @@
 irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1 | iex
 ```
 
-指令會自動尋找 Steam 裡的 Defilade（Demo 或正式版）、從 GitHub Releases 下載最新版並驗證 SHA-256 雜湊，完成後直接從 Steam 啟動遊戲即可。
+指令會自動尋找 Steam 裡的 Defilade（試玩版與正式版），顯示安裝狀態與選單：
 
-指定語言安裝（選擇性）：
+- **安裝／更新**：從 GitHub Releases 下載最新版並驗證 SHA-256 雜湊。之後要更新，再執行同一個指令即可，原本的語言設定會保留。
+- **切換遊戲語言**：跟著系統語言自動選、繁體中文、簡體中文，或英文（暫時關閉中文化）。
+- **移除中文化**：刪除 `hid.dll` 與 `defilade_zh/`，遊戲恢復原版。
+- **選單語言**：預設跟著系統語言（繁中、簡中或英文），可以在選單裡切換。
+
+不顯示選單、直接安裝或更新（選擇性）：
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1))) -Lang zh_TW
-# 或指定簡體中文：-Lang zh_CN
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1))) -NoMenu -Lang zh_TW
+# -Lang 可填 auto、zh_TW、zh_CN、en；省略 -Lang 時保留原本的設定；改成 -Uninstall 則是移除
 ```
 
 ### 方式二：Nexus Mods / 手動解壓（支援 Vortex）
@@ -38,17 +43,13 @@ irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1 |
 
 ### 解除安裝
 
-執行一行指令移除，或直接刪除遊戲目錄中的 `hid.dll` 與 `defilade_zh/` 資料夾即可恢復原版：
-
-```powershell
-irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/uninstall.ps1 | iex
-```
+執行上面的同一個指令，選「移除中文化」；或直接刪除遊戲目錄中的 `hid.dll` 與 `defilade_zh/` 資料夾即可恢復原版。
 
 ---
 
 ## 語言切換與設定
 
-編輯遊戲目錄內的 `defilade_zh/config.cfg`（UTF-8 純文字）：
+建議用安裝指令的選單切換語言。也可以直接編輯遊戲目錄內的 `defilade_zh/config.cfg`（UTF-8 純文字）：
 
 ```ini
 [defilade_zh]
@@ -57,7 +58,7 @@ log_missing = false     ; 除錯用：記錄未翻譯字串到 user://defilade_z
 disable_sentry = true   ; 啟用中文化時停用錯誤回報，避免將模組相關紀錄送給開發者
 ```
 
-修改後重新啟動遊戲即生效。
+修改後重新啟動遊戲即生效；更新中文化時這些設定會保留。
 
 ---
 

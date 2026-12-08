@@ -7,6 +7,7 @@
 4. build.py 執行期查表編譯；verify.py 品質閘門：每一項違規植入後皆必須 FAIL
 5. translate_batch.py 三模型歧異比對
 6. dist/hid.dll PE 依賴（僅 KERNEL32.dll）與版本標記匯出
+7. install.ps1 照 irm | iex 的方式載入後：安裝、更新保留語言、改語言、拒絕覆蓋他人 hid.dll、移除
 """
 from __future__ import annotations
 
@@ -650,3 +651,44 @@ def test_hid_dll_deps_and_marker_export() -> None:
     assert [d.upper() for d in deps] == ["KERNEL32.DLL"]
     loaded = ctypes.CDLL(str(dll_path))
     assert loaded.defilade_zh_loader_version() == 100
+
+
+@pytest.mark.skipif(shutil.which("powershell") is None, reason="需要 Windows PowerShell")
+def test_install_ps1_update_keeps_lang_and_uninstall_cleans(tmp_path: Path) -> None:
+    import zipfile
+
+    pkg = tmp_path / "pkg.zip"
+    with zipfile.ZipFile(pkg, "w") as zf:
+        zf.writestr("hid.dll", b"MZ defilade_zh_loader_version")
+        zf.writestr("defilade_zh/bootstrap.gd", "")
+        zf.writestr("defilade_zh/VERSION", "v9.9.9\n")
+        zf.writestr("defilade_zh/config.cfg", (ROOT / "mod" / "defilade_zh" / "config.cfg").read_text(encoding="utf-8"))
+    game = tmp_path / "game"
+    game.mkdir()
+    (game / "Defilade.exe").write_bytes(b"")
+    cache = tmp_path / "appdata" / "Godot" / "app_userdata" / "Defilade" / "defilade_zh"
+    cache.mkdir(parents=True)
+    # 照 irm 的方式取文字：UTF-8 解碼但不去掉 BOM（檔頭有 BOM 時 param 區塊會解析失敗）
+    driver = tmp_path / "drive.ps1"
+    driver.write_text(
+        f"""$ErrorActionPreference = "Stop"
+$code = [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes('{ROOT / "install.ps1"}'))
+$env:APPDATA = '{tmp_path / "appdata"}'
+$a = @{{ GameDir = '{game}'; ZipPath = '{pkg}' }}
+function Lang {{ (Select-String -Path '{game / "defilade_zh" / "config.cfg"}' -Pattern '^lang').Line }}
+& ([scriptblock]::Create($code)) @a -Lang zh_CN | Out-Null; "1=" + (Lang)
+& ([scriptblock]::Create($code)) @a -NoMenu | Out-Null; "2=" + (Lang)
+Set-Content -Path '{game / "hid.dll"}' -Value other
+try {{ & ([scriptblock]::Create($code)) @a -NoMenu | Out-Null; "3=installed" }} catch {{ "3=refused" }}
+Set-Content -Path '{game / "hid.dll"}' -Value defilade_zh_loader_version
+& ([scriptblock]::Create($code)) -GameDir '{game}' -Uninstall | Out-Null; "4=" + ((Get-ChildItem '{game}').Name -join ",")
+""",
+        encoding="utf-8-sig",
+    )
+    out = subprocess.run(
+        ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(driver)],
+        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120,
+    )
+    lines = [ln for ln in out.stdout.splitlines() if ln[:2] in ("1=", "2=", "3=", "4=")]
+    assert lines == ['1=lang = "zh_CN"', '2=lang = "zh_CN"', "3=refused", "4=Defilade.exe"], out.stdout + out.stderr
+    assert not cache.exists()

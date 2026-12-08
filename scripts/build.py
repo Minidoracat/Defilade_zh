@@ -231,6 +231,7 @@ def main() -> int:
     for rel, src in downloads.items():
         (mod_dst / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, mod_dst / rel)
+    (mod_dst / "VERSION").write_text(args.version + "\n", encoding="utf-8", newline="\n")  # 安裝工具讀它判斷要不要更新
 
     zip_name = f"Defilade_zh-win64-{args.version}.zip"
     zip_path = ROOT / "dist" / zip_name
