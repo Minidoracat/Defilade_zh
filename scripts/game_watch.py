@@ -41,6 +41,8 @@ TEXT_APIS = (
     "draw_multiline_string", "draw_multiline_string_outline", "draw_char", "draw_char_outline",
     "get_multiline_string_size", "add_string", "shaped_text_add_string",
 )
+# font_patch.gd 每次繪製前讀的遊戲變數：改名或刪掉時不會報錯，介面退回系統字型、macOS 的 FPV OSD 中文變方框
+FONT_VARS = {"scripts/ui/menu_style.gdc": ("_fonts",), "scripts/weapons/fpv_pilot.gdc": ("current", "_font")}
 MAX_TRIES = 3
 KEEP_LATEST = 2
 
@@ -139,12 +141,13 @@ def run_selfcheck(game_dir: Path, work: Path) -> dict:
 
 
 def gdc_facts(dump_dir: Path, hooks: dict[str, list], others: list[Path] = ()) -> dict:
-    """整包 .gdc 的雜湊、讀不懂的檔、含 split(" ") 的函式、用到的其他文字繪製 API、切字掛鉤的檔不見與對不上。
+    """整包 .gdc 的雜湊、讀不懂的檔、含 split(" ") 的函式、用到的其他文字繪製 API、切字掛鉤的檔不見與對不上、字型同步用的遊戲變數不見。
     others 是另一版的傾印：sinks.json 兩版共用，只在另一版才有的檔不算不見。"""
     hashes: dict[str, str] = {}
     parse_fail: list[str] = []
     split_funcs: list[str] = []
     text_apis: list[str] = []
+    font_vars: list[str] = []
     for p in sorted(dump_dir.rglob("*.gdc")):
         rel = p.relative_to(dump_dir).as_posix()
         raw = p.read_bytes()
@@ -156,6 +159,11 @@ def gdc_facts(dump_dir: Path, hooks: dict[str, list], others: list[Path] = ()) -
             continue
         split_funcs += [f"{rel}:{fn}" for fn in gdc_const.split_space_funcs(g)]
         text_apis += [f"{rel}:{n}" for n in TEXT_APIS if n in g.ids]
+        font_vars += [f"{rel}: 找不到 {n}" for n in FONT_VARS.get(rel, ()) if n not in g.ids]
+    font_vars += [
+        f"{rel}: 檔案不見了" for rel in FONT_VARS
+        if rel not in hashes and not any((o / rel).exists() for o in others)
+    ]
     hook_missing: list[str] = []
     hook_skips: list[str] = []
     for rel, hs in hooks.items():
@@ -171,7 +179,7 @@ def gdc_facts(dump_dir: Path, hooks: dict[str, list], others: list[Path] = ()) -
         hook_skips += [f"{rel}: {s}" for s in skipped]
     return {
         "hashes": hashes, "parse_fail": parse_fail, "split_funcs": split_funcs,
-        "text_apis": text_apis, "hook_missing": hook_missing, "hook_skips": hook_skips,
+        "text_apis": text_apis, "hook_missing": hook_missing, "hook_skips": hook_skips, "font_vars": font_vars,
     }
 
 
@@ -269,6 +277,8 @@ def code_checks(
               f"{len(new_facts['parse_fail'])}／{len(new_facts['hashes'])} 個讀不懂（位元組碼格式可能變了）",
               new_facts["parse_fail"]),
         Check("切字函式掛鉤", not hooks_bad, f"{len(hooks_bad)} 個對不上", hooks_bad),
+        Check("字型同步用的遊戲變數", not new_facts["font_vars"],
+              f"{len(new_facts['font_vars'])} 個對不上（介面中文退回系統字型，macOS 的 FPV 中文變方框）", new_facts["font_vars"]),
     ]
     repo_files, new_files = set(repo_sinks["files"]), set(new_sinks["files"])
     gone = sorted(repo_files - new_files) if complete else []
@@ -356,6 +366,7 @@ def render(
             "`mod/defilade_zh/patcher.gd` 要同步，並把 `PATCH_FORMAT` 加一。",
             "- 文字繪製 API：修補器只包 `draw_string`／`draw_string_outline`／`get_string_size`，新的 API 要評估加進 `SINK_CALLS`。",
             "- 抽不到原文的來源檔：資料檔（電台、教學、書、名單）或腳本的格式變了，改 `scripts/extract.py` 對應的解析，否則玩家會看到英文。",
+            "- 字型同步用的遊戲變數：在新版反編譯碼找出改名後的變數，改 `mod/defilade_zh/font_patch.gd` 與 `scripts/game_watch.py` 的 `FONT_VARS`。",
             "- 自檢失敗：玩家端這些檔已自動退回原版（顯示英文），修好後發新版。",
             "- 發版的 commit 一併把 `data/game_builds.json` 的 buildid 改成這一版。",
         ]))

@@ -19,7 +19,7 @@
 - 以 `clang -arch arm64 -arch x86_64 -mmacosx-version-min=11.0 -fvisibility=hidden` 編譯、ad-hoc 簽章；`build_mac.sh` 檢查架構、只相依 `libSystem`、只匯出 `godotsteam_init` 與 `defilade_zh_loader_version`、簽章有效。
 - 實機驗證過：新增的 dylib 從 Steam 啟動會被載入、Steam 驗證檔案完整性不會刪除它、帶 `com.apple.quarantine` 也照樣載入；在 App 套件裡加檔案不需要重新簽章遊戲。`install.sh` 換新檔時寫到暫存檔再 `mv`（新的 inode），因為 Apple Silicon 會記住載入過的檔案簽章，原地覆寫內容會讓下次啟動被系統結束。
 - 遊戲若改用 Hardened Runtime 的程式庫驗證（沒有 `disable-library-validation`），ad-hoc 簽章的載入器載不進去，連 Steam 元件都會跟著失敗；改用 Developer ID 簽章或公證時，加檔後系統會不會拒絕開啟還沒實測。`install.sh` 安裝前先用 `codesign` 檢查，只裝在 ad-hoc 簽章、沒有程式庫驗證的遊戲上；`Contents/Frameworks/` 找不到原版時也不裝，但仍能移除。
-- 字型：macOS 版遊戲的系統字型回退找到 `PingFangUI.ttc` 卻載不進來，沒掛字型的中文都是方框。`font_patch.gd` 在 macOS 另外把思源黑體掛到介面字型 Inter 本體（見下方「字型完全分流」）；FPV 無人機 OSD 用 `SystemFont`（Menlo）畫字、掛不上，所以 macOS 發布包不修補 `fpv_pilot.gdc`，OSD 維持英文。
+- 字型：macOS 版遊戲的系統字型回退找到 `PingFangUI.ttc` 卻載不進來，沒掛字型的中文都是方框。`font_patch.gd` 在 macOS 另外把思源黑體掛到介面字型 Inter 本體（見下方「字型完全分流」）。
 
 ---
 
@@ -48,7 +48,7 @@
 1. **單一 `Translation` 封裝**：Godot 4 `TranslationDomain` 以無序 `HashSet` 儲存多個 `Translation`，因此只註冊一個 `translator.gd` 實例，確保「精確查表 → 樣板」順序固定。
 2. **語系鎖定**：遊戲開機會將 `TranslationServer` 設回 `en`；`bootstrap.gd` 透過 `NOTIFICATION_TRANSLATION_CHANGED` 偵測並切回目標語系（`zh_TW` 或 `zh_CN`），確保 HarfBuzz 套用正確區域字形與中文斷行。
 3. **退出前註銷防崩潰**：Godot 關閉時會先銷毀 GDScript 執行環境再釋放 `TranslationServer`；`bootstrap.gd` 在 `_exit_tree()` 與 `NOTIFICATION_PREDELETE` 主動呼叫 `TranslationServer.remove_translation()` 避免關閉崩潰。
-4. **字型完全分流**：繁體載入 `NotoSansTC[wght].ttf`（台灣字形）、簡體載入 `NotoSansSC[wght].ttf`（中國字形），用 `FontVariation` 掛到 `ThemeDB.fallback_font`，以及遊戲介面 `MenuStyle` 每種粗細的 `FontVariation`（讀它的 `_fonts` 快取，每次繪製前同步）。粗細照系統字型回退的挑法：拉丁字超過 500 配 700，其餘配 400。`variation_opentype` 的鍵要寫 int tag，寫成 `"wght"` 字串引擎不認，字會停在預設的 Thin 100。macOS 另外掛到 Inter 本體（用原始路徑 `res://Assets/UI/fonts/Inter.woff2` 載入才是介面用的同一份），補同步之前的空檔。遊戲改版讀不到 `_fonts` 時，Windows 介面退回系統字型（微軟正黑體／雅黑），macOS 退回 Inter 本體那一份，不會變方框。
+4. **字型完全分流**：繁體載入 `NotoSansTC[wght].ttf`（台灣字形）、簡體載入 `NotoSansSC[wght].ttf`（中國字形），用 `FontVariation` 掛到 `ThemeDB.fallback_font`、遊戲介面 `MenuStyle` 每種粗細的 `FontVariation`（讀它的 `_fonts` 快取），以及 FPV 無人機 OSD 執行期建立的 `SystemFont` 字型（讀 `FpvPilot.current._font`）；後兩者在每次繪製前同步。粗細照系統字型回退的挑法：拉丁字超過 500 配 700，其餘配 400。`variation_opentype` 的鍵要寫 int tag，寫成 `"wght"` 字串引擎不認，字會停在預設的 Thin 100。macOS 另外掛到 Inter 本體（用原始路徑 `res://Assets/UI/fonts/Inter.woff2` 載入才是介面用的同一份），補同步之前的空檔。遊戲改版讀不到這些變數時，Windows 退回系統字型（微軟正黑體／雅黑），macOS 介面退回 Inter 本體那一份，FPV OSD 的中文會變方框。
 5. **ICU 斷行資料**：發布包附上 Godot 4.7.1-stable 的 `thirdparty/icu4c/icudt_godot.dat`（版本與遊戲引擎相同，建置時核對 SHA-256）。中文模式下，`bootstrap.gd` 在 `_init` 讀完設定後、掛疊加包之前呼叫 `TextServer.load_support_data()`。必須在任何文字排版之前載入：實測先排過一次版再載入，之後的排版仍只在空白斷行。載入後 `Label`／`RichTextLabel` 的中文依 Unicode 斷行規則逐字斷行，「，」「。」不會落到行首。
 6. **自繪介面 CJK 避頭尾換行**：`ui_guide.gd`（`_wrap`）、`coach.gd`（`lines_of`）、`report_guide.gd`（`_wrap`）與 `command_wheel.gd`（`_two_lines`）用 `split(" ")` 手動斷行。`patcher.gd` 只在這 4 個函式的本體裡（以縮排界定）把 `split(" ")` 改成 `split("\u200b")`、串接用的 `" "` 改成 `""`，並在函式開頭以 `<gdc 路徑>#w` 掛鉤；掛鉤找不到時整個函式不改。`translator.gd` 翻譯後在合法斷行點（英文單字、數字與佔位符不拆、遵守中文避頭尾）插入 U+200B，英文原文也在空白後斷，所以沒翻到的字串排版和原版相近。
 7. **Sentry 阻斷實證**：反編譯 `scripts/core/sentry_report.gdc` 確認 `SentryReport._begin()` 於 `ProjectSettings` 的 `sentry/options/dsn` 為空字串時直接返回，不會啟動 SDK 或建立 `SentryReport` 節點；實機 `--headless` 注入後確認無 `[report] on: anonymous` 輸出且未產生新的本機工作階段檔。

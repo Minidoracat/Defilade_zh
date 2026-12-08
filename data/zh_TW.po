@@ -15139,7 +15139,7 @@ msgstr "雨燕"
 #: scripts/weapons/fpv_pilot.gd:947
 msgctxt "script"
 msgid "BLINK 1"
-msgstr "瞬閃 1"
+msgstr "閃光 1"
 
 #: scripts/weapons/scope_view.gd:1041
 msgctxt "script"

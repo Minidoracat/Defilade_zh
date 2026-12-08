@@ -1,6 +1,6 @@
 extends RefCounted
 ## 依語系掛載思源黑體（zh_TW -> NotoSansTC，zh_CN -> NotoSansSC），粗細跟著那段文字的拉丁字型（_cjk_for）：
-## 掛到 ThemeDB.fallback_font 與遊戲介面 MenuStyle 每個粗細的 fallbacks；macOS 另外掛到介面字型 Inter 本體。
+## 掛到 ThemeDB.fallback_font、遊戲介面 MenuStyle 每個粗細與 FPV 無人機 OSD 字型的 fallbacks；macOS 另外掛到介面字型 Inter 本體。
 
 # 用原始路徑載入才會拿到介面用的那一份（ResourceCache 以原始路徑為鍵）；
 # 直接載 res://.godot/imported/ 的 .fontdata 會得到另一份，掛上去也沒用。
@@ -16,6 +16,9 @@ static var _noto: FontFile = null
 static var _menu_style: Script = null
 static var _by_weight := {}  # 粗細 -> 該粗細的思源黑體
 static var _seen := -1
+# FPV 無人機 OSD 用 _build_view() 執行期建的 SystemFont（Menlo／Consolas…）畫字，FpvPilot.current 是正在顯示的那一個
+const _FPV := "res://scripts/weapons/fpv_pilot.gd"
+static var _fpv: Script = null
 
 
 static func apply(base_dir: String, lang: String) -> void:
@@ -33,6 +36,8 @@ static func apply(base_dir: String, lang: String) -> void:
 	_noto = ff
 	if ResourceLoader.exists(_MENU_STYLE):
 		_menu_style = load(_MENU_STYLE)
+	if ResourceLoader.exists(_FPV):
+		_fpv = load(_FPV)
 
 	# Inter 缺中文字。macOS 版遊戲的系統字型回退找到的是 PingFangUI.ttc，引擎載不進來（實機整排方框），
 	# MenuStyle 的粗細還沒同步前（第一幀、Dossier 複製的數字字型）靠 Inter 本體這一份補字。
@@ -59,11 +64,24 @@ static func apply(base_dir: String, lang: String) -> void:
 		fb_file.fallbacks = fb_list
 
 
-## 替 MenuStyle 的每個 FontVariation 掛上對應粗細的思源黑體（掛在 Inter 本體只能有一種粗細）。
-## 每次繪製前呼叫；只在快取數量變了才處理。遊戲改版找不到 _fonts 時什麼都不做：Windows 回到系統字型，macOS 用 Inter 本體那一份。
-static func sync_menu_fonts() -> void:
-	if _menu_style == null or _noto == null:
+## 每次繪製前呼叫，替遊戲執行期建立的字型掛上對應粗細的思源黑體（掛在 Inter 本體只能有一種粗細）。
+## 遊戲改版找不到這些變數時什麼都不做：Windows 回到系統字型；macOS 介面用 Inter 本體那一份，FPV OSD 的中文會是方框。
+static func sync_fonts() -> void:
+	if _noto == null:
 		return
+	if _fpv != null:
+		var pilot: Variant = _fpv.get("current")
+		if is_instance_valid(pilot):
+			var osd: Variant = (pilot as Object).get("_font")
+			if osd is FontVariation and (osd as FontVariation).fallbacks.is_empty():
+				var sys: Font = (osd as FontVariation).base_font
+				# 系統字型回退會沿用 OSD 的字距（spacing_glyph 6），掛上的思源黑體也照用，中文才和英數一樣疏
+				var cjk: FontVariation = _cjk_for((sys as SystemFont).font_weight if sys is SystemFont else 400).duplicate()
+				cjk.spacing_glyph = (osd as FontVariation).spacing_glyph
+				(osd as FontVariation).fallbacks = [cjk]
+	if _menu_style == null:
+		return
+	# MenuStyle.font(粗細, …) 的 FontVariation 快取；只在數量變了才處理
 	var fonts: Variant = _menu_style.get("_fonts")
 	if not (fonts is Dictionary) or (fonts as Dictionary).size() == _seen:
 		return

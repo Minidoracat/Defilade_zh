@@ -831,11 +831,16 @@ def test_game_watch_code_checks_flag_breaking_changes(tmp_path: Path) -> None:
     other.mkdir(parents=True)
     (other / "coach.gdc").write_bytes(wrap)
     assert game_watch.gdc_facts(dump_dir, sinks["hooks"], [tmp_path / "other"])["hook_missing"] == []  # 另一版才有的檔
+    assert facts["font_vars"] == [f"{r}: 檔案不見了" for r in game_watch.FONT_VARS]
+    (dump_dir / "scripts" / "weapons").mkdir()
+    (dump_dir / "scripts" / "weapons" / "fpv_pilot.gdc").write_bytes(_mk_gdc(["current"], [], [(I, 0, 1)], {0: (1, 1)}))
+    (dump_dir / "scripts" / "ui" / "menu_style.gdc").write_bytes(_mk_gdc(["_fonts"], [], [(I, 0, 1)], {0: (1, 1)}))
+    assert game_watch.gdc_facts(dump_dir, sinks["hooks"])["font_vars"] == ["scripts/weapons/fpv_pilot.gdc: 找不到 _font"]
     sc = {"target": "已安裝的 v0.1.0", "result": (40, 0, [])}
 
     fresh = {c.name: c.ok for c in game_watch.code_checks(sinks, sinks, facts, None, build_mod.GODOT_TAG, sc, [], True)}
     assert fresh == {
-        "遊戲引擎版本": True, ".gdc 格式": False, "切字函式掛鉤": False, "要修補的檔案清單": True,
+        "遊戲引擎版本": True, ".gdc 格式": False, "切字函式掛鉤": False, "字型同步用的遊戲變數": False, "要修補的檔案清單": True,
         "抽不到原文的來源檔": True, "新的自繪換行函式": None, "修補器沒處理的文字繪製 API": False, "掛上中文化後的自檢": True,
     }
     base = dict(facts, split_funcs=[])
