@@ -9515,7 +9515,7 @@ msgstr "还击"
 #: Assets/Audio/radio/lines/lines.json scripts/ui/direct_strip.gd:353
 msgctxt "script"
 msgid "GO"
-msgstr "执行"
+msgstr "行动"
 
 #: scripts/ui/direct_strip.gd:356 scripts/ui/key_tips.gd:29
 #: scripts/ui/key_tips.gd:61 scripts/ui/stance_menu.gd:53
