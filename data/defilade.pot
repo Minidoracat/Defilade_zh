@@ -4386,11 +4386,13 @@ msgstr ""
 
 #: scripts/ai/interrogation.gd:309 scripts/ui/campaign_page.gd:105
 #: scripts/ui/outpost_place.gd:352 scripts/ui/team_roster.gd:286
+#: scripts/world/conquest_sites.gd:45
 msgctxt "script"
 msgid "EAST"
 msgstr ""
 
 #: scripts/ai/interrogation.gd:309 scripts/ui/outpost_place.gd:352
+#: scripts/world/conquest_sites.gd:44
 msgctxt "script"
 msgid "NORTH"
 msgstr ""
@@ -4412,11 +4414,13 @@ msgstr ""
 
 #: scripts/ai/interrogation.gd:309 scripts/ui/campaign_page.gd:105
 #: scripts/ui/outpost_place.gd:352 scripts/ui/team_roster.gd:286
+#: scripts/world/conquest_sites.gd:45
 msgctxt "script"
 msgid "WEST"
 msgstr ""
 
 #: scripts/ai/interrogation.gd:310 scripts/ui/outpost_place.gd:352
+#: scripts/world/conquest_sites.gd:44
 msgctxt "script"
 msgid "SOUTH"
 msgstr ""
@@ -24875,6 +24879,59 @@ msgstr ""
 #: scripts/weapons/scope_view.gd:856
 msgctxt "script"
 msgid "WIND %d M/S FROM THE %s  ·  HOLD %.1f %s"
+msgstr ""
+
+#: scripts/world/conquest_sites.gd:200
+msgctxt "script"
+msgid " %s(%d,%d)%.2f"
+msgstr ""
+
+#: scripts/world/conquest_sites.gd:233
+msgctxt "script"
+msgid " BRIDGE"
+msgstr ""
+
+#: scripts/world/conquest_sites.gd:248
+msgctxt "script"
+msgid " PASS"
+msgstr ""
+
+#: scripts/world/conquest_sites.gd:260
+msgctxt "script"
+msgid " HILL"
+msgstr ""
+
+#: scripts/world/conquest_sites.gd:267
+msgctxt "script"
+msgid " HAMLET"
+msgstr ""
+
+#: scripts/world/conquest_sites.gd:413 scripts/world/conquest_sites.gd:464
+msgctxt "script"
+msgid "THE TRENCHES"
+msgstr ""
+
+#: scripts/world/conquest_sites.gd:415 scripts/world/conquest_sites.gd:466
+msgctxt "script"
+msgid "THE FARM"
+msgstr ""
+
+#: scripts/world/conquest_sites.gd:417 scripts/world/conquest_sites.gd:468
+msgctxt "script"
+msgid "THE VILLAGE"
+msgstr ""
+
+#: scripts/world/conquest_sites.gd:389 scripts/world/conquest_sites.gd:391
+#: scripts/world/conquest_sites.gd:75 scripts/world/conquest_sites.gd:84
+msgctxt "script"
+msgid "CITY "
+msgstr ""
+
+#: scripts/world/conquest_sites.gd:389 scripts/world/conquest_sites.gd:391
+#: scripts/world/conquest_sites.gd:75 scripts/world/conquest_sites.gd:78
+#: scripts/world/conquest_sites.gd:84
+msgctxt "script"
+msgid "CITY SQUARE"
 msgstr ""
 
 #: scripts/weapons/scope_view.gd:1046

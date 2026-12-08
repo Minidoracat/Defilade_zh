@@ -70,6 +70,7 @@ NON_UI_PLAYER_FILES: dict[str, str] = {
     "scripts/weapons/ied_looks.gd": "script",  # WORD：擺放 IED 時 tab 上的外觀名稱（"IED  ·  TYRES"）
     "scripts/weapons/scope_view.gd": "script",
     "scripts/world/capture_post.gd": "script",
+    "scripts/world/conquest_sites.gd": "script",  # 據點名 THE FARM 等，畫成 "A  THE FARM"，也組進戰報
     "scripts/world/campaign_front.gd": "ui",
     "scripts/world/capital.gd": "ui",
     "scripts/world/desert_map.gd": "ui",

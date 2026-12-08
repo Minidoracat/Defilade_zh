@@ -474,5 +474,30 @@
         "YOU"
       ]
     }
+  },
+  {
+    "id": "conquest_site_label",
+    "key": "THE",
+    "regex": "^([A-Z])  (THE (?:TRENCHES|FARM|VILLAGE))$",
+    "replace_zh_TW": "$1  $T2",
+    "replace_zh_CN": "$1  $T2",
+    "tests": {
+      "match": [
+        {
+          "in": "A  THE FARM",
+          "zh_TW": "A  農場",
+          "zh_CN": "A  农场"
+        },
+        {
+          "in": "C  THE TRENCHES",
+          "zh_TW": "C  戰壕",
+          "zh_CN": "C  战壕"
+        }
+      ],
+      "no_match": [
+        "A  THE FARMS",
+        "AB  THE FARM"
+      ]
+    }
   }
 ]
