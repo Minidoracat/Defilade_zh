@@ -1,0 +1,47 @@
+name: 翻譯問題 / 翻译问题
+description: 翻譯錯誤或不通順、還是英文（漏翻）、中文被截斷或重疊
+title: "[翻譯] "
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感謝回報！只要上傳**遊戲畫面截圖**就能送出，看得出是哪段文字就好。
+        感谢反馈！简体中文用户可以直接用简体填写。
+        遊戲本身的問題（用安裝指令切回英文後還會發生的）請回報給開發者 RBGames；切回英文時遊戲內建的回報功能也會恢復。
+  - type: upload
+    id: screenshots
+    attributes:
+      label: 截圖 / 截图
+      description: 把圖片拖到這裡，或點一下選檔，可以多張。Windows 按 Win + PrtSc，圖會存到「圖片\螢幕擷取畫面」；macOS 按 Command + Shift + 4，圖會存到桌面。
+    validations:
+      required: true
+      accept: ".png,.jpg,.jpeg,.gif,.webp"
+  - type: textarea
+    id: detail
+    attributes:
+      label: 哪裡有問題 / 问题说明
+      description: 選填。哪個畫面、哪段文字不對；有建議的譯法也可以寫。
+      placeholder: 例：暫停選單的「認輸」改成「投降」比較好
+  - type: dropdown
+    id: lang
+    attributes:
+      label: 遊戲語言 / 游戏语言
+      description: 選填。
+      options:
+        - 繁體中文
+        - 简体中文
+  - type: dropdown
+    id: game
+    attributes:
+      label: 遊戲版本 / 游戏版本
+      description: 選填。
+      options:
+        - 正式版（Defilade）
+        - 試玩版（Defilade Demo）
+  - type: input
+    id: version
+    attributes:
+      label: 中文化版本 / 汉化版本
+      description: 選填。主選單左下角顯示的中文化版本號。
+      placeholder: 例：v0.2.1

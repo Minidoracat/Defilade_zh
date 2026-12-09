@@ -2,12 +2,13 @@ extends Node
 ## Defilade_zh Autoload 主入口：
 ## 1. 若 DEFILADE_ZH_MODE=dump，執行傾印模式並退出（供本機抽字串與環境探測）
 ## 2. 否則偵測語言（config.cfg / OS.get_locale()）、掛載語系專屬疊加包、註冊單一 Translation 與字型
-## 3. 監聽語系變更並於退出前註銷 Translation 防止崩潰
+## 3. 監聽語系變更並於退出前註銷 Translation 防止崩潰；主選單首頁頁腳加中文化版本、作者與回報連結（credit.gd）
 ## 4. 若 DEFILADE_ZH_MODE=probe（開發用），載入 DEFILADE_ZH_PROBE 指定的腳本並呼叫 run(self) 後退出
 
 const _TRANSLATOR_SCRIPT := preload("translator.gd")
 const _PATCHER_SCRIPT := preload("patcher.gd")
 const _FONT_SCRIPT := preload("font_patch.gd")
+const _CREDIT_SCRIPT := preload("credit.gd")
 
 var _base_dir: String = ""
 var _lang: String = "zh_TW"
@@ -97,6 +98,8 @@ func _ready() -> void:
 
 	_FONT_SCRIPT.apply(_base_dir, _lang)
 	RenderingServer.frame_pre_draw.connect(_FONT_SCRIPT.sync_fonts)
+	var ver := FileAccess.get_file_as_string(_base_dir.path_join("VERSION")).strip_edges()  # build.py 打包時寫入
+	get_tree().node_added.connect(_CREDIT_SCRIPT.watch.bind(_lang, ver))
 
 	var tr: Translation = _TRANSLATOR_SCRIPT.new()
 	tr.locale = _lang

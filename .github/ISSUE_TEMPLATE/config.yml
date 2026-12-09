@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discord 社群（Minidoracat遊戲交流群）
+    url: https://discord.gg/Gur2V67
+    about: 想先問問看，或不確定是不是中文化的問題，可以到 Discord 聊。
+  - name: 遊戲本身的問題請回報給開發者 RBGames
+    url: https://steamcommunity.com/app/5246700/discussions/
+    about: 用安裝指令切回英文後還會發生的問題是遊戲本身的問題，請到 Steam 討論區回報給開發者。

@@ -1,0 +1,55 @@
+name: 安裝或執行問題 / 安装或运行问题
+description: 安裝指令出錯、遊戲打不開或閃退、跳出錯誤提示、中文變成方框
+title: "[安裝] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感謝回報！只要上傳**截圖**就能送出：安裝指令的視窗、錯誤提示或遊戲畫面都可以。
+        感谢反馈！简体中文用户可以直接用简体填写。
+        遊戲打不開或閃退時，可以先用安裝指令把語言切回英文再試：切回英文就正常，才是中文化的問題；切回英文還是一樣，請回報給開發者 RBGames。
+  - type: upload
+    id: screenshots
+    attributes:
+      label: 截圖 / 截图
+      description: 把圖片拖到這裡，或點一下選檔，可以多張。Windows 按 Win + PrtSc，圖會存到「圖片\螢幕擷取畫面」；macOS 按 Command + Shift + 4，圖會存到桌面。
+    validations:
+      required: true
+      accept: ".png,.jpg,.jpeg,.gif,.webp"
+  - type: upload
+    id: logs
+    attributes:
+      label: 紀錄檔 / 日志文件
+      description: 選填。遊戲的紀錄檔在 Windows 的 `%APPDATA%\Godot\app_userdata\Defilade\logs\godot.log`，macOS 的 `~/Library/Application Support/Godot/app_userdata/Defilade/logs/godot.log`。其他檔案（例如 `defilade_zh/config.cfg`）請先壓成 .zip 再上傳。
+    validations:
+      required: false
+      accept: ".log,.txt,.zip"
+  - type: textarea
+    id: detail
+    attributes:
+      label: 發生了什麼 / 发生了什么
+      description: 選填。做了什麼、看到什麼。
+      placeholder: 例：執行安裝指令後選 1，下載到一半停住
+  - type: dropdown
+    id: os
+    attributes:
+      label: 作業系統 / 操作系统
+      description: 選填。
+      options:
+        - Windows
+        - macOS
+  - type: dropdown
+    id: game
+    attributes:
+      label: 遊戲版本 / 游戏版本
+      description: 選填。
+      options:
+        - 正式版（Defilade）
+        - 試玩版（Defilade Demo）
+  - type: input
+    id: version
+    attributes:
+      label: 中文化版本 / 汉化版本
+      description: 選填。執行安裝指令時會顯示已安裝的版本，也可以打開遊戲資料夾裡的 defilade_zh/VERSION 檔查看。
+      placeholder: 例：v0.2.1

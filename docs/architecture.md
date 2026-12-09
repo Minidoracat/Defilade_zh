@@ -56,6 +56,7 @@
    - 修補時：掛鉤只套在沒標型別或標 `String`／`StringName` 的參數上，型別不合就略過該掛鉤（`patcher.gd` 與 `gdc_const.py` 同一套判斷）。
    - 掛上疊加包後：`patcher.gd` 立刻用遊戲自己的路徑（`res://…/x.gd`）逐一載入修補過的腳本。主場景緊接著也會載入它們，所以只是提前，進主選單的時間不變。
    - 有檔編不過時，引用它的其他腳本雖然編譯成功，static 初值卻都沒跑，引擎也不會補跑，這次開機已經不能用。所以把這些檔記進 `overlay_<lang>.json` 的 `excluded`，跳出提示後結束遊戲；下次開機重建疊加包時不修補它們，其他檔照常翻譯。修補規則或遊戲檔一變，`excluded` 就清空重驗。
+9. **主選單署名**：`credit.gd` 在主選單首頁頁腳第 3 行顯示「中文化 <VERSION> · Minidoracat」與「翻譯回報」（GitHub 選模板頁）、「Discord 社群」兩個連結。它掛成遊戲版本列 `TesterMenu._mark` 的子節點，位置、開機淡入、被「更新說明」蓋住、進對局釋放都跟著版本列；只在 `_main_page` 可見、而且第 3 行放得進畫面時顯示。偵測用 `SceneTree.node_added` 比對腳本的 `get_global_name()`，不寫遊戲的 class_name（bootstrap 的 preload 鏈在疊加包掛上前編譯，引用 class_name 會讓遊戲腳本以原版進快取）。連結設 `FOCUS_NONE`，不搶選單的方向鍵與 Enter；左鍵用 `OS.shell_open` 開瀏覽器，開不起來或按右鍵就複製網址。讀不到 `_mark`／`_main_page` 時不顯示，`scripts/game_watch.py` 的 `GAME_VARS` 會報。
 
 ## 3. 遊戲更新監測
 

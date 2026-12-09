@@ -6,7 +6,8 @@ extends RefCounted
 ##   DEFILADE_ZH_TOUR_OUT  截圖與 tour_<lang>_<步驟清單檔名>.json 的輸出資料夾
 ## 步驟：["wait", 秒]、["until", 按鈕英文原文, 最多等幾秒]、["shot", 名稱]、["press", 按鈕英文原文]、["key", "Escape"]、
 ##       ["click", x 比例, y 比例]、["buttons"]、["fpv"]（讓我方無人機操作員起飛、進 FPV 畫面）、["fpvinfo"]（記錄 OSD 字型的 fallbacks）、
-##       ["trench"]（照建造轉盤選「戰壕」，進挖壕模式、顯示戰壕列）、["tr", 原文, ctx]（記錄執行期查到的譯文）
+##       ["trench"]（照建造轉盤選「戰壕」，進挖壕模式、顯示戰壕列）、["tr", 原文, ctx]（記錄執行期查到的譯文）、
+##       ["credit", "info"|"hover"|"rclick"|"click", 連結序號]（主選單署名列：記錄狀態，或把滑鼠移到連結上、按右鍵、按左鍵）
 
 var _host: Node
 var _out := ""
@@ -84,6 +85,8 @@ func run(host: Node) -> void:
 				entry["ok"] = cmd != null and bool(cmd.call("brush_active"))
 			"tr":
 				entry["out"] = TranslationServer.translate(StringName(String(st[1])), StringName(String(st[2])))
+			"credit":
+				entry.merge(await _credit(String(st[1]), int(st[2]) if st.size() > 2 else 0))
 		_log.append(entry)
 	var f := FileAccess.open(_out.path_join("tour_%s_%s.json" % [TranslationServer.get_locale(), tour_path.get_file().get_basename()]), FileAccess.WRITE)
 	f.store_string(JSON.stringify(_log, " "))
@@ -159,3 +162,40 @@ func _operators(g: Node) -> Array:
 				if op != null and is_instance_valid(op):
 					ops.append(op)
 	return ops
+
+
+## 主選單署名列（mod/defilade_zh/credit.gd）。滑鼠事件照視窗像素送，和真的滑鼠一樣經過 GUI 命中測試。
+func _credit(action: String, i: int) -> Dictionary:
+	var row := _host.get_tree().root.find_child("DefiladeZhCredit", true, false) as Control
+	var r := {"ok": row != null}
+	if row == null:
+		return r
+	var vp := _host.get_viewport()
+	var links := row.get_children().filter(func(c: Node) -> bool: return c is LinkButton)
+	r["visible"] = row.is_visible_in_tree()
+	r["texts"] = row.get_children().map(func(c: Node) -> String: return String(c.get("text")))
+	r["rect"] = [row.get_global_rect().position.x, row.get_global_rect().position.y, row.size.x, row.size.y]
+	if action == "info" or i >= links.size():
+		return r
+	var b: LinkButton = links[i]
+	var pos := b.get_global_rect().get_center() / vp.get_visible_rect().size * Vector2(DisplayServer.window_get_size())
+	var move := InputEventMouseMotion.new()
+	move.position = pos
+	move.global_position = pos
+	Input.parse_input_event(move)
+	await _host.get_tree().process_frame
+	if action == "hover":
+		return r
+	var focus_before := vp.gui_get_focus_owner()
+	for down in [true, false]:
+		var ev := InputEventMouseButton.new()
+		ev.button_index = MOUSE_BUTTON_RIGHT if action == "rclick" else MOUSE_BUTTON_LEFT
+		ev.position = pos
+		ev.global_position = pos
+		ev.pressed = down
+		Input.parse_input_event(ev)
+		await _host.get_tree().process_frame
+	r["focus_same"] = vp.gui_get_focus_owner() == focus_before
+	r["text_after"] = b.text
+	r["clipboard"] = DisplayServer.clipboard_get()
+	return r

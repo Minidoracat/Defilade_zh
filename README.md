@@ -101,6 +101,15 @@ disable_sentry = true   ; 啟用中文化時停用錯誤回報，避免將模組
 
 ---
 
+## 回報問題與社群
+
+- 翻譯錯誤、漏翻（還是英文）、文字被截斷：到 [GitHub Issues](https://github.com/Minidoracat/Defilade_zh/issues/new/choose) 選「翻譯問題」，附上遊戲畫面截圖就能送出。
+- 安裝指令出錯、遊戲打不開或閃退：選「安裝或執行問題」，附上錯誤畫面截圖。
+- 想先問問看或聊天：作者 Minidoracat 的 [Discord 社群](https://discord.gg/Gur2V67)。
+- 用安裝指令把語言切回英文後還會發生的問題，是遊戲本身的問題，請到 [Steam 討論區](https://steamcommunity.com/app/5246700/discussions/) 回報給開發者 RBGames。切回英文時中文化完全不載入，遊戲內建的回報功能也會恢復。
+
+---
+
 ## 開發與驗證
 
 本專案使用 Python（`uv`）、MSVC（編譯 Windows `hid.dll`）與 Xcode 指令列工具（編譯 macOS 載入器）：
