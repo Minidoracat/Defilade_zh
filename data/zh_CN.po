@@ -15295,7 +15295,7 @@ msgstr "红军 II"
 #: scripts/core/faction.gd:76
 msgctxt "ui"
 msgid "Regulars in MultiCam with the Leopard 2, APC and Bradley."
-msgstr "身穿 MultiCam 迷彩服的正规军，装备 Leopard 2 坦克、装甲运兵车和布雷德利步兵战车。"
+msgstr "MultiCam 迷彩正规军，装备 Leopard 2、装甲运兵车和布雷德利。"
 
 #: scripts/core/faction.gd:77
 msgctxt "ui"

@@ -29,10 +29,12 @@ static func apply(base_dir: String, lang: String) -> void:
 		push_warning("[Defilade_zh] 找不到字型檔，改用系統字型回退: " + font_path)
 		return
 
-	var ff := FontFile.new()
-	if ff.load_dynamic_font(font_path) != OK:
+	var data := FileAccess.get_file_as_bytes(font_path)
+	if data.is_empty():
 		push_warning("[Defilade_zh] 載入字型失敗: " + font_path)
 		return
+	var ff := FontFile.new()
+	ff.data = _match_line_height(data)
 	_noto = ff
 	if ResourceLoader.exists(_MENU_STYLE):
 		_menu_style = load(_MENU_STYLE)
@@ -101,3 +103,38 @@ static func _cjk_for(latin_weight: int) -> FontVariation:
 		v.variation_opentype = { _WGHT: w }
 		_by_weight[w] = v
 	return _by_weight[w]
+
+
+## 思源黑體的 hhea 上下緣是 1.16／0.288 em，介面字型 Inter 約 0.97／0.24 em：含中文的每一行都比英文高約兩成，
+## 遭遇戰選邊頁這種不能捲動的頁面，底部的「開始對戰」會被擠到提示列底下。載入前把 hhea 改成 Inter 的比例
+## （中文字身在 -0.12～0.88 em，不會被切；檔案本身不改）。不是單一 TrueType／OpenType 檔或找不到 Inter 就原樣用。
+static func _match_line_height(data: PackedByteArray) -> PackedByteArray:
+	var inter: Resource = load(_INTER) if ResourceLoader.exists(_INTER) else null
+	var magic := _u16(data, 0) << 16 | _u16(data, 2)
+	if not (inter is Font) or not (magic == 0x00010000 or magic == 0x4F54544F):  # 'OTTO'
+		return data
+	var hhea := -1
+	var upm := 0
+	for i in _u16(data, 4):
+		var rec := 12 + 16 * i
+		if rec + 16 > data.size():
+			return data
+		var tag := data.slice(rec, rec + 4).get_string_from_ascii()
+		var off := _u16(data, rec + 8) << 16 | _u16(data, rec + 10)
+		if tag == "hhea":
+			hhea = off
+		elif tag == "head" and off + 20 <= data.size():
+			upm = _u16(data, off + 18)
+	if hhea < 0 or hhea + 8 > data.size() or upm == 0:
+		return data
+	var asc := roundi((inter as Font).get_ascent(1000) * upm / 1000.0)
+	var desc := -roundi((inter as Font).get_descent(1000) * upm / 1000.0)
+	data[hhea + 4] = (asc >> 8) & 0xFF
+	data[hhea + 5] = asc & 0xFF
+	data[hhea + 6] = (desc >> 8) & 0xFF
+	data[hhea + 7] = desc & 0xFF
+	return data
+
+
+static func _u16(d: PackedByteArray, at: int) -> int:
+	return d[at] << 8 | d[at + 1] if at + 2 <= d.size() else 0
