@@ -11,51 +11,46 @@ const _TEXT := {
 	"zh_CN": ["汉化", "翻译反馈", "Discord 社区", "已复制链接"],
 }
 const _URLS := ["https://github.com/Minidoracat/Defilade_zh/issues/new/choose", "https://discord.gg/Gur2V67"]
-# 遊戲 MenuStyle 的 ACCENT／INK；連結平常是金色加底線，滑鼠移上去變白
-const _LINK := Color(0.87, 0.73, 0.44)
-const _HOVER := Color(0.94, 0.95, 0.96)
+# 遊戲 MenuStyle 的 ACCENT／INK；連結平常是金色加底線，滑鼠移上去變白（update.gd 的更新卡也用）
+const LINK := Color(0.87, 0.73, 0.44)
+const INK := Color(0.94, 0.95, 0.96)
 
 var _mark: Label
 var _page: Control
-var _copied: String
 
 
 ## 接在 SceneTree.node_added：那時 TesterMenu 的 _ready 還沒跑（_mark 還沒建），等它 ready 再掛。
-static func watch(n: Node, lang: String, ver: String) -> void:
+## upd 是 update.gd 的節點（沒開版本檢查或 Nexus 包時是 null），主選單建好後交給它掛更新卡。
+static func watch(n: Node, lang: String, ver: String, upd: Node) -> void:
 	if n is CanvasLayer and n.get_script() != null and (n.get_script() as Script).get_global_name() == &"TesterMenu":
-		n.ready.connect(_attach.bind(n, lang, ver), CONNECT_ONE_SHOT)
+		n.ready.connect(_attach.bind(n, lang, ver, upd), CONNECT_ONE_SHOT)
 
 
-static func _attach(menu: Node, lang: String, ver: String) -> void:
+static func _attach(menu: Node, lang: String, ver: String, upd: Node) -> void:
 	var mark := menu.get("_mark") as Label
 	var page := menu.get("_main_page") as Control
 	if mark != null and page != null:
 		mark.add_child(new(mark, page, lang, ver))
+		if upd != null:
+			upd.on_menu(mark, page)
 
 
 func _init(mark: Label, page: Control, lang: String, ver: String) -> void:
 	_mark = mark
 	_page = page
-	_copied = _TEXT[lang][3]
 	name = "DefiladeZhCredit"
 	auto_translate_mode = AUTO_TRANSLATE_MODE_DISABLED  # 已是中文：不查翻譯，也不進漏翻記錄
 	mouse_filter = MOUSE_FILTER_IGNORE
 	position.y = _LINE
 	add_theme_constant_override(&"separation", 10)
 	var by := Label.new()
+	by.auto_translate_mode = AUTO_TRANSLATE_MODE_DISABLED  # 要在設 text 前：還沒進樹時沒有父節點可繼承，設 text 就會查翻譯
 	by.text = "%s %s · Minidoracat  ·" % [_TEXT[lang][0], ver] if ver != "" else "%s Minidoracat  ·" % _TEXT[lang][0]
 	by.add_theme_color_override(&"font_color", mark.get_theme_color(&"font_color"))
 	add_child(by)
 	for i in _URLS.size():
-		var b := LinkButton.new()
-		b.text = _TEXT[lang][i + 1]
-		b.focus_mode = FOCUS_NONE  # 預設 FOCUS_ACCESSIBILITY：拿到焦點時 Enter 會開瀏覽器，也會搶走選單的方向鍵
-		b.add_theme_color_override(&"font_color", _LINK)
-		b.add_theme_color_override(&"font_hover_color", _HOVER)
-		b.add_theme_color_override(&"font_pressed_color", _LINK)
-		b.add_theme_color_override(&"font_hover_pressed_color", _LINK)
-		b.pressed.connect(_open.bind(b, _URLS[i], b.text))
-		b.gui_input.connect(_on_link_input.bind(b, _URLS[i], b.text))
+		var b := link(_TEXT[lang][i + 1])
+		wire(b, _URLS[i], _TEXT[lang][3])
 		add_child(b)
 	for c: Control in get_children():
 		c.add_theme_font_override(&"font", mark.get_theme_font(&"font"))
@@ -73,21 +68,37 @@ func _sync() -> void:
 	visible = _page.visible and _mark.global_position.y + _LINE + _mark.size.y + 8.0 <= get_viewport_rect().size.y
 
 
-## 左鍵開系統瀏覽器；開不起來就改複製網址。
-func _open(b: LinkButton, url: String, label: String) -> void:
+## 遊戲風格的文字連結；字型與字級由呼叫端設定。
+static func link(text: String, colour: Color = LINK) -> LinkButton:
+	var b := LinkButton.new()
+	b.auto_translate_mode = AUTO_TRANSLATE_MODE_DISABLED  # 要在設 text 前，理由見 _init 的 by
+	b.text = text
+	b.focus_mode = FOCUS_NONE  # 預設 FOCUS_ACCESSIBILITY：拿到焦點時 Enter 會觸發連結，也會搶走選單的方向鍵
+	for c in [&"font_color", &"font_pressed_color", &"font_hover_pressed_color"]:
+		b.add_theme_color_override(c, colour)
+	b.add_theme_color_override(&"font_hover_color", INK)
+	return b
+
+
+## 網址連結：左鍵開系統瀏覽器（開不起來就改複製網址），右鍵直接複製網址；done 是複製後暫時顯示的字。
+static func wire(b: LinkButton, url: String, done: String) -> void:
+	b.pressed.connect(_open.bind(b, url, b.text, done))
+	b.gui_input.connect(_on_link_input.bind(b, url, b.text, done))
+
+
+static func _open(b: LinkButton, url: String, label: String, done: String) -> void:
 	if OS.shell_open(url) != OK:
-		_copy(b, url, label)
+		copy(b, url, label, done)
 
 
-## 右鍵直接複製網址。
-func _on_link_input(e: InputEvent, b: LinkButton, url: String, label: String) -> void:
+static func _on_link_input(e: InputEvent, b: LinkButton, url: String, label: String, done: String) -> void:
 	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT:
-		_copy(b, url, label)
+		copy(b, url, label, done)
 		b.accept_event()
 
 
-## 複製後連結字暫時改成「已複製網址」，2 秒後換回。
-func _copy(b: LinkButton, url: String, label: String) -> void:
-	DisplayServer.clipboard_set(url)
-	b.text = _copied
-	create_tween().tween_callback(b.set.bind(&"text", label)).set_delay(2.0)
+## 複製 text，連結字暫時改成 done，2 秒後換回 label。
+static func copy(b: LinkButton, text: String, label: String, done: String) -> void:
+	DisplayServer.clipboard_set(text)
+	b.text = done
+	b.create_tween().tween_callback(b.set.bind(&"text", label)).set_delay(2.0)

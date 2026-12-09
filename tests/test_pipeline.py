@@ -849,6 +849,45 @@ def test_hid_dll_deps_and_marker_export() -> None:
     assert loaded.defilade_zh_loader_version() == 100
 
 
+@pytest.mark.skipif(not GDRE_EXE.exists(), reason="需要 gdre_tools（內建 Godot）執行 update.gd")
+def test_update_check_reads_tag_from_redirect_and_compares_numerically(tmp_path: Path) -> None:
+    rel = "https://github.com/Minidoracat/Defilade_zh/releases"
+    parse_cases = [
+        ["Content-Type: text/html", f"Location: {rel}/tag/v0.2.2"],
+        [f"location: {rel}/tag/v0.2.2  "],
+        [f"Location: {rel}"],  # 還沒有任何 Release：轉去列表頁
+        ["Content-Length: 0"],
+    ]
+    newer_cases = [
+        ["v0.2.4", "v0.2.3"], ["v0.2.3", "v0.2.3"], ["v0.2.2", "v0.2.3"], ["v0.10.0", "v0.9.9"], ["v1.0.0", "v0.99.99"],
+        ["v0.2.4", "v0.2.3-dev"], ["v0.2.4-beta", "v0.2.3"], ["v0.2.4/x", "v0.2.3"], ["V0.2.4", "v0.2.3"],
+        ["v12345.0.0", "v0.2.3"], ["", "v0.2.3"], ["v0.2.4", ""],
+    ]
+    (tmp_path / "cases.json").write_text(json.dumps([parse_cases, newer_cases]), encoding="utf-8")
+    _run_gd_script(
+        tmp_path,
+        """extends SceneTree
+func _init():
+	var d := OS.get_environment("DZH_DIR")
+	var U = load(OS.get_environment("DZH_ROOT") + "/mod/defilade_zh/update.gd")
+	var cases = JSON.parse_string(FileAccess.get_file_as_string(d + "/cases.json"))
+	var out := [[], []]
+	for h in cases[0]:
+		out[0].append(U.parse(PackedStringArray(h)))
+	for c in cases[1]:
+		out[1].append(U.newer(c[0], c[1]))
+	var f := FileAccess.open(d + "/out.json", FileAccess.WRITE)
+	f.store_string(JSON.stringify(out))
+	f.close()
+	quit()
+""",
+        {"DZH_ROOT": ROOT.as_posix(), "DZH_DIR": tmp_path.as_posix()},
+    )
+    parsed, newer = json.loads((tmp_path / "out.json").read_text(encoding="utf-8"))
+    assert parsed == ["v0.2.2", "v0.2.2", "", ""]
+    assert newer == [True, False, False, True, True, True, False, False, False, False, False, False]
+
+
 @pytest.mark.skipif(shutil.which("powershell") is None, reason="需要 Windows PowerShell")
 def test_install_ps1_update_keeps_lang_and_uninstall_cleans(tmp_path: Path) -> None:
     import zipfile
@@ -871,9 +910,12 @@ def test_install_ps1_update_keeps_lang_and_uninstall_cleans(tmp_path: Path) -> N
 $code = [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes('{ROOT / "install.ps1"}'))
 $env:APPDATA = '{tmp_path / "appdata"}'
 $a = @{{ GameDir = '{game}'; ZipPath = '{pkg}' }}
-function Lang {{ (Select-String -Path '{game / "defilade_zh" / "config.cfg"}' -Pattern '^lang').Line }}
+$cfg = '{game / "defilade_zh" / "config.cfg"}'
+function Lang {{ (Select-String -Path $cfg -Pattern '^lang').Line }}
 & ([scriptblock]::Create($code)) @a -Lang zh_CN | Out-Null; "1=" + (Lang)
-& ([scriptblock]::Create($code)) @a -NoMenu | Out-Null; "2=" + (Lang)
+# 玩家關掉版本檢查：更新後也要保留
+(Get-Content $cfg -Encoding UTF8) -replace '^check_update = true', 'check_update = false' | Set-Content $cfg -Encoding UTF8
+& ([scriptblock]::Create($code)) @a -NoMenu | Out-Null; "2=" + (Lang) + "|" + (Select-String -Path $cfg -Pattern '^check_update').Line
 Set-Content -Path '{game / "hid.dll"}' -Value other
 try {{ & ([scriptblock]::Create($code)) @a -NoMenu | Out-Null; "3=installed" }} catch {{ "3=refused" }}
 Set-Content -Path '{game / "hid.dll"}' -Value defilade_zh_loader_version
@@ -886,7 +928,7 @@ Set-Content -Path '{game / "hid.dll"}' -Value defilade_zh_loader_version
         capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120,
     )
     lines = [ln for ln in out.stdout.splitlines() if ln[:2] in ("1=", "2=", "3=", "4=")]
-    assert lines == ['1=lang = "zh_CN"', '2=lang = "zh_CN"', "3=refused", "4=Defilade.exe"], out.stdout + out.stderr
+    assert lines == ['1=lang = "zh_CN"', '2=lang = "zh_CN"|check_update = false', "3=refused", "4=Defilade.exe"], out.stdout + out.stderr
     assert not cache.exists()
 
 

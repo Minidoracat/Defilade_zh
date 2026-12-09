@@ -173,13 +173,14 @@ def sha256_file(path: Path) -> str:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="建置並打包 Defilade_zh（Nexus Mods / Release 共用 ZIP）")
+    ap = argparse.ArgumentParser(description="建置並打包 Defilade_zh（GitHub Release 的 ZIP；加 --nexus 出上傳 Nexus Mods 的版本）")
     ap.add_argument("--platform", choices=sorted(LOADERS), default="win64")
     ap.add_argument("--version", default="v0.1.0-dev")
     ap.add_argument("--download", action="store_true", help="快取缺少字型、ICU 斷行資料或授權檔時先下載")
     ap.add_argument("--allow-missing", action="store_true", help="離線測試允許略過缺少的下載檔")
     ap.add_argument("--allow-fuzzy", action="store_true")
     ap.add_argument("--skip-verify", action="store_true")
+    ap.add_argument("--nexus", action="store_true", help="上傳 Nexus Mods 用：不含版本檢查 update.gd（Nexus 規定不得自動檢查更新），輸出到 dist/nexus/")
     args = ap.parse_args()
 
     if not args.skip_verify:
@@ -215,11 +216,17 @@ def main() -> int:
         )
         return 1
 
-    stage = ROOT / "dist" / f"{args.platform}_stage"
+    stage = ROOT / "dist" / f"{args.platform}_{'nexus_' if args.nexus else ''}stage"
     if stage.exists():
         shutil.rmtree(stage)
     mod_dst = stage / "defilade_zh"
     shutil.copytree(ROOT / "mod" / "defilade_zh", mod_dst)
+    if args.nexus:
+        (mod_dst / "update.gd").unlink()
+        net = [p.name for p in mod_dst.glob("*.gd") if any(k in p.read_text(encoding="utf-8") for k in ("HTTPRequest", "HTTPClient", "StreamPeer", "WebSocket", "PacketPeer"))]
+        if net:  # Nexus 規定不得有非必要的連網
+            print(f"[ERROR] Nexus 版不能連網，這些檔用到網路類別：{', '.join(net)}", file=sys.stderr)
+            return 1
     shutil.copy2(loader_path, stage / loader_name)
     if args.platform == "macos":
         shutil.copy2(ROOT / "loader" / "mac" / "INSTALL.txt", stage / "INSTALL.txt")
@@ -244,15 +251,17 @@ def main() -> int:
         shutil.copy2(src, mod_dst / rel)
     (mod_dst / "VERSION").write_text(args.version + "\n", encoding="utf-8", newline="\n")  # 安裝工具讀它判斷要不要更新
 
-    zip_name = f"Defilade_zh-{args.platform}-{args.version}.zip"
-    zip_path = ROOT / "dist" / zip_name
+    out_dir = ROOT / "dist" / "nexus" if args.nexus else ROOT / "dist"
+    out_dir.mkdir(exist_ok=True)
+    zip_name = f"Defilade_zh-{args.platform}-{args.version}{'-nexus' if args.nexus else ''}.zip"
+    zip_path = out_dir / zip_name
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
         for p in sorted(stage.rglob("*")):
             if p.is_file():
                 zf.write(p, p.relative_to(stage).as_posix())
 
     digest = sha256_file(zip_path)
-    sha_path = ROOT / "dist" / "SHA256SUMS.txt"
+    sha_path = out_dir / "SHA256SUMS.txt"
     sha_path.write_text(f"{digest}  {zip_name}\n", encoding="utf-8", newline="\n")
     print(f"[✓] 已產出 {zip_path}（{zip_path.stat().st_size / 1024:.1f} KB）")
     print(f"    SHA-256: {digest}")

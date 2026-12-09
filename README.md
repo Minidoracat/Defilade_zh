@@ -54,11 +54,14 @@ irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1 |
 ```ini
 [defilade_zh]
 lang = "auto"           ; auto（依系統語系）| zh_TW（繁體台灣）| zh_CN（簡體中國）| en（停用）
+check_update = true     ; 進主選單時查一次有沒有新版中文化
 log_missing = false     ; 除錯用：記錄未翻譯字串到 user://defilade_zh/misses_<語系>.tsv
 disable_sentry = true   ; 啟用中文化時停用錯誤回報，避免將模組相關紀錄送給開發者
 ```
 
-修改後重新啟動遊戲即生效；更新中文化時這些設定會保留。
+修改後重新啟動遊戲即生效；用安裝指令更新中文化時這些設定會保留，手動解壓會換回預設值。
+
+**新版提示**：有新版中文化時，主選單右上角會出現提示卡，可以複製更新指令，或打開 GitHub、Nexus Mods 的下載頁；「這版不再提醒」會略過這一版，到下一版才再出現。檢查方式是每次開遊戲、進主選單時向 `github.com` 送一次請求，讀最新的版本號，不送出遊戲或個人資料，也不會自動下載。不想連線就把 `check_update` 改成 `false`，或刪掉 `defilade_zh/update.gd`。從 Nexus Mods 下載的版本不含這個功能（解壓蓋在 GitHub 版上時，舊的 `update.gd` 會留著，要自己刪）。
 
 ---
 
@@ -127,7 +130,8 @@ loader\win\build_win.bat
 # 編譯 macOS 載入器（在 Mac 上執行，Universal 2）
 sh loader/mac/build_mac.sh
 
-# 打包發布壓縮檔與 SHA256SUMS.txt（--platform win64|macos；--download：快取缺少字型、ICU 斷行資料或授權檔時先下載到 fonts_cache/）
+# 打包發布壓縮檔與 SHA256SUMS.txt（--platform win64|macos；--download：快取缺少字型、ICU 斷行資料或授權檔時先下載到 fonts_cache/；
+# --nexus：上傳 Nexus Mods 的版本，不含版本檢查，輸出到 dist/nexus/）
 uv run scripts/build.py --download
 ```
 

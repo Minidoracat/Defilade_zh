@@ -200,7 +200,7 @@ function Get-LatestRelease {
 function Get-Package($release, [string]$tmpDir) {
     if ($ZipPath -ne "") { return (Resolve-Path $ZipPath).Path }
     $headers = @{ "User-Agent" = "Defilade_zh-Installer" }
-    $zipAsset = $release.assets | Where-Object { $_.name -like "Defilade_zh-win64-*.zip" } | Select-Object -First 1
+    $zipAsset = $release.assets | Where-Object { $_.name -eq "Defilade_zh-win64-$($release.tag_name).zip" } | Select-Object -First 1
     $shaAsset = $release.assets | Where-Object { $_.name -eq "SHA256SUMS.txt" } | Select-Object -First 1
     if (-not $zipAsset -or -not $shaAsset) { throw (T "bad_release" $release.tag_name) }
     $archive = Join-Path $tmpDir $zipAsset.name

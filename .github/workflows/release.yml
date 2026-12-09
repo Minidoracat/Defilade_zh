@@ -40,17 +40,24 @@ jobs:
           if ($deps.Count -ne 1 -or $deps[0] -ne "KERNEL32.DLL") {
             throw "Unexpected DLL dependencies: $($deps -join ', ')"
           }
-      - name: Package Windows / Nexus Mods ZIP
+      - name: Package Windows ZIP (GitHub Release / Nexus Mods)
         shell: pwsh
         run: |
           $ver = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME } else { "v0.0.0-dev" }
           uv run scripts/build.py --version $ver --download
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }  # pwsh 步驟只看最後一個指令的結束碼
+          uv run scripts/build.py --version $ver --skip-verify --nexus
       - uses: actions/upload-artifact@v7
         with:
           name: defilade-zh-win64
           path: |
             dist/Defilade_zh-win64-*.zip
             dist/SHA256SUMS.txt
+      # Nexus 版（不含版本檢查）另放一個 artifact，不附到 GitHub Release：安裝指令只認 Release 上的檔
+      - uses: actions/upload-artifact@v7
+        with:
+          name: defilade-zh-win64-nexus
+          path: dist/nexus/
 
   build-mac:
     needs: verify
@@ -61,17 +68,22 @@ jobs:
       - run: uv sync
       - run: sh loader/mac/build_mac.sh
       - run: uv run pytest tests/test_macos.py
-      - name: Package macOS ZIP
+      - name: Package macOS ZIP (GitHub Release / Nexus Mods)
         run: |
           ver="v0.0.0-dev"
           if [ "$GITHUB_REF_TYPE" = tag ]; then ver="$GITHUB_REF_NAME"; fi
           uv run scripts/build.py --platform macos --version "$ver" --download
+          uv run scripts/build.py --platform macos --version "$ver" --skip-verify --nexus
       - uses: actions/upload-artifact@v7
         with:
           name: defilade-zh-macos
           path: |
             dist/Defilade_zh-macos-*.zip
             dist/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: defilade-zh-macos-nexus
+          path: dist/nexus/
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')

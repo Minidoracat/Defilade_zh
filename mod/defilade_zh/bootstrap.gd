@@ -2,7 +2,7 @@ extends Node
 ## Defilade_zh Autoload 主入口：
 ## 1. 若 DEFILADE_ZH_MODE=dump，執行傾印模式並退出（供本機抽字串與環境探測）
 ## 2. 否則偵測語言（config.cfg / OS.get_locale()）、掛載語系專屬疊加包、註冊單一 Translation 與字型
-## 3. 監聽語系變更並於退出前註銷 Translation 防止崩潰；主選單首頁頁腳加中文化版本、作者與回報連結（credit.gd）
+## 3. 監聽語系變更並於退出前註銷 Translation 防止崩潰；主選單首頁頁腳加中文化版本、作者與回報連結（credit.gd），有新版時右上角出現更新卡（update.gd）
 ## 4. 若 DEFILADE_ZH_MODE=probe（開發用），載入 DEFILADE_ZH_PROBE 指定的腳本並呼叫 run(self) 後退出
 
 const _TRANSLATOR_SCRIPT := preload("translator.gd")
@@ -13,6 +13,7 @@ const _CREDIT_SCRIPT := preload("credit.gd")
 var _base_dir: String = ""
 var _lang: String = "zh_TW"
 var _log_missing: bool = false
+var _check_update: bool = true
 var _translator: Translation = null
 var _miss_timer: float = 0.0
 var _released: bool = false
@@ -38,6 +39,9 @@ func _load_config() -> void:
 	if cfg.load(cfg_path) == OK:
 		raw_lang = String(cfg.get_value("defilade_zh", "lang", "auto")).strip_edges()
 		_log_missing = bool(cfg.get_value("defilade_zh", "log_missing", false))
+		_check_update = bool(cfg.get_value("defilade_zh", "check_update", true))
+	else:
+		_check_update = false  # 檔案不在或寫錯（例 check_update = False）時讀不到玩家的選擇，不連線
 
 	var env_lang := OS.get_environment("DEFILADE_ZH_LANG").strip_edges()
 	if env_lang != "":
@@ -99,7 +103,12 @@ func _ready() -> void:
 	_FONT_SCRIPT.apply(_base_dir, _lang)
 	RenderingServer.frame_pre_draw.connect(_FONT_SCRIPT.sync_fonts)
 	var ver := FileAccess.get_file_as_string(_base_dir.path_join("VERSION")).strip_edges()  # build.py 打包時寫入
-	get_tree().node_added.connect(_CREDIT_SCRIPT.watch.bind(_lang, ver))
+	var upd: Node = null
+	var upd_path := _base_dir.path_join("update.gd")
+	if _check_update and FileAccess.file_exists(upd_path):  # Nexus 包沒有這個檔，所以不用 preload
+		upd = load(upd_path).new(_lang, ver)
+		add_child(upd)
+	get_tree().node_added.connect(_CREDIT_SCRIPT.watch.bind(_lang, ver, upd))
 
 	var tr: Translation = _TRANSLATOR_SCRIPT.new()
 	tr.locale = _lang

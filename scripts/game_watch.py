@@ -41,7 +41,7 @@ TEXT_APIS = (
     "draw_multiline_string", "draw_multiline_string_outline", "draw_char", "draw_char_outline",
     "get_multiline_string_size", "add_string", "shaped_text_add_string",
 )
-# 模組讀的遊戲變數：改名或刪掉時不會報錯。font_patch.gd 讀不到時介面退回系統字型、macOS 的 FPV OSD 中文變方框；credit.gd 讀不到時主選單不顯示中文化署名
+# 模組讀的遊戲變數：改名或刪掉時不會報錯。font_patch.gd 讀不到時介面退回系統字型、macOS 的 FPV OSD 中文變方框；credit.gd 讀不到時主選單不顯示中文化署名與新版提示（update.gd 跟著 credit.gd 掛）
 GAME_VARS = {
     "scripts/ui/menu_style.gdc": ("_fonts",),
     "scripts/weapons/fpv_pilot.gdc": ("current", "_font"),
@@ -374,7 +374,7 @@ def render(
             "`mod/defilade_zh/patcher.gd` 要同步，並把 `PATCH_FORMAT` 加一。",
             "- 文字繪製 API：修補器只包 `draw_string`／`draw_string_outline`／`get_string_size`，新的 API 要評估加進 `SINK_CALLS`。",
             "- 抽不到原文的來源檔：資料檔（電台、教學、書、名單）或腳本的格式變了，改 `scripts/extract.py` 對應的解析，否則玩家會看到英文。",
-            "- 模組讀的遊戲變數：在新版反編譯碼找出改名後的變數，改 `mod/defilade_zh/font_patch.gd`（字型）或 `mod/defilade_zh/credit.gd`（主選單署名）與 `scripts/game_watch.py` 的 `GAME_VARS`。",
+            "- 模組讀的遊戲變數：在新版反編譯碼找出改名後的變數，改 `mod/defilade_zh/font_patch.gd`（字型）或 `mod/defilade_zh/credit.gd`（主選單署名與新版提示）與 `scripts/game_watch.py` 的 `GAME_VARS`。",
             "- 自檢失敗：玩家端這些檔已自動退回原版（顯示英文），修好後發新版。",
             "- 發版的 commit 一併把 `data/game_builds.json` 的 buildid 改成這一版。",
         ]))
