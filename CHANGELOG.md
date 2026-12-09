@@ -2,7 +2,7 @@
 
 本專案使用 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 格式。
 
-## [Unreleased]
+## [0.2.3] - 2026-12-09
 
 ### 新增
 - 主選單首頁左下角多一行「中文化 v版本號 · Minidoracat」，附「翻譯回報」（開 GitHub 回報頁）與「Discord 社群」兩個連結；左鍵用瀏覽器打開，開不起來或按右鍵就複製網址。進子選單、對局時不顯示。
