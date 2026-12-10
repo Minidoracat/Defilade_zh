@@ -2,11 +2,11 @@
 
 本專案使用 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 格式。
 
-## [Unreleased]
+## [0.2.5] - 2026-12-10
 
 ### 新增
 - 鏡像 `defilade.minidoracat.com`（備用 `defilade-zh.pages.dev`），給連不上 GitHub 的玩家（例如中國大陸）：安裝指令改成 `irm https://defilade.minidoracat.com/install.ps1 | iex`（macOS 是 `/bin/bash -c "$(curl -fsSL https://defilade.minidoracat.com/install.sh)"`）就能安裝、更新、切換語言與移除，從鏡像下載、失敗才連 GitHub，都會驗證 SHA-256。原本的 GitHub 指令不變。
-- 簡體中文的新版提示改成先問鏡像、查不到再問 GitHub；提示卡上複製的指令與「镜像下载」也改用鏡像。繁體中文不變。
+- 簡體中文的新版提示改成先問鏡像、查不到再問 GitHub；提示卡上複製的指令與下載頁用查到新版的那個網址（「镜像下载」或「GitHub 下载」）。繁體中文不變。
 
 ## [0.2.4] - 2026-12-09
 

@@ -22,3 +22,12 @@ jobs:
       - run: uv sync
       - run: uv run scripts/verify.py
       - run: uv run pytest
+
+  # install.sh 推上 main 就上線（一行指令抓 main 的檔）：Mac 的測試也要在這裡跑，不能等發版
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync
+      - run: uv run pytest tests/test_macos.py
