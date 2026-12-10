@@ -8,14 +8,16 @@ const worker = (await import("data:text/javascript," + encodeURIComponent(src)))
 
 const GH = "https://github.com/Minidoracat/Defilade_zh", RAW = "https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main";
 let calls = [];
-let upstream = () => new Response("body");
+// 上游的安裝腳本有空的鏡像那一行（install.ps1 是 CRLF）
+const SCRIPTS = { [`${RAW}/install.ps1`]: 'a\r\n$Mirror = ""\r\nb', [`${RAW}/install.sh`]: 'a\nMIRROR=""\nb' };
+let upstream = (u) => new Response(SCRIPTS[u] ?? "body");
 const store = new Map();
 const pending = [];
 globalThis.fetch = async (url, init) => { calls.push([String(url), init]); return upstream(String(url)); };
 globalThis.caches = { default: { match: async (k) => store.get(k.url)?.clone(), put: async (k, r) => { store.set(k.url, r); } } };
-const ask = async (path, method = "GET") => {
+const ask = async (path, method = "GET", host = "m.example") => {
   calls = [];
-  const r = await worker.fetch(new Request("https://m.example" + path, { method }), {}, { waitUntil: (p) => pending.push(p) });
+  const r = await worker.fetch(new Request(`https://${host}${path}`, { method }), {}, { waitUntil: (p) => pending.push(p) });
   await Promise.all(pending.splice(0));
   return r;
 };
@@ -32,22 +34,31 @@ for (const p of ["/x", "/install.ps1/", "/install.bat", "/README.md", "/Minidora
 assert.equal((await ask("/install.ps1", "POST")).status, 405);
 assert.equal(calls.length, 0);
 
-// 白名單內的網址對到固定的上游；查詢字串與請求標頭不轉發
-for (const [p, url] of [["/install.ps1?x=1", `${RAW}/install.ps1`], ["/install.sh", `${RAW}/install.sh`],
-  ["/releases/download/v0.2.4/Defilade_zh-win64-v0.2.4.zip", `${GH}/releases/download/v0.2.4/Defilade_zh-win64-v0.2.4.zip`],
-  ["/releases/download/v0.2.4/Defilade_zh-macos-v0.2.4.zip", `${GH}/releases/download/v0.2.4/Defilade_zh-macos-v0.2.4.zip`],
-  ["/releases/download/v0.2.4/SHA256SUMS.txt", `${GH}/releases/download/v0.2.4/SHA256SUMS.txt`]]) {
+// 白名單內的網址對到固定的上游；查詢字串與請求標頭不轉發。安裝腳本的鏡像那一行換成請求的網域
+for (const [p, url, body] of [["/install.ps1?x=1", `${RAW}/install.ps1`, 'a\r\n$Mirror = "https://m.example"\r\nb'],
+  ["/install.sh", `${RAW}/install.sh`, 'a\nMIRROR="https://m.example"\nb'],
+  ["/releases/download/v0.2.4/Defilade_zh-win64-v0.2.4.zip", `${GH}/releases/download/v0.2.4/Defilade_zh-win64-v0.2.4.zip`, "body"],
+  ["/releases/download/v0.2.4/Defilade_zh-macos-v0.2.4.zip", `${GH}/releases/download/v0.2.4/Defilade_zh-macos-v0.2.4.zip`, "body"],
+  ["/releases/download/v0.2.4/SHA256SUMS.txt", `${GH}/releases/download/v0.2.4/SHA256SUMS.txt`, "body"]]) {
   const r = await ask(p);
   assert.equal(r.status, 200, p);
-  assert.equal(await r.text(), "body");
+  assert.equal(await r.text(), body);
   assert.deepEqual(calls.map((c) => c[0]), [url]);
   assert.deepEqual(Object.keys(calls[0][1].headers), ["User-Agent"]);
 }
-// 安裝腳本有快取：第二次不連上游，帶查詢字串也是同一份；安裝檔不快取，HEAD 照樣用 HEAD 問上游
-assert.equal(await (await ask("/install.ps1?y=2", "HEAD")).text(), "body");
+// 安裝腳本有快取：第二次不連上游，帶查詢字串也是同一份；另一個網域各有一份、填自己的網域
+assert.equal(await (await ask("/install.ps1?y=2", "HEAD")).text(), 'a\r\n$Mirror = "https://m.example"\r\nb');
 assert.equal(calls.length, 0);
+assert.equal(await (await ask("/install.sh", "GET", "b.example")).text(), 'a\nMIRROR="https://b.example"\nb');
+assert.equal(calls.length, 1);
+// 安裝檔不快取，HEAD 照樣用 HEAD 問上游
 await ask("/releases/download/v0.2.4/SHA256SUMS.txt", "HEAD");
 assert.equal(calls[0][1].method, "HEAD");
+// 上游腳本沒有鏡像那一行（例：main 改壞了）就不送，也不快取
+store.clear();
+upstream = () => new Response('a\n$Mirror = "x"\nb');
+assert.equal((await ask("/install.ps1")).status, 502);
+assert.equal(store.size, 0);
 
 // 上游 404 照回 404，其他錯誤回 502，都不快取，也不把上游的內容與 cookie 帶出來
 store.clear();
@@ -79,4 +90,14 @@ assert.equal(r.status, 200);
 assert.equal(calls.length, 0);
 const html = await r.text();
 for (const f of ["Defilade_zh-win64-v0.2.4.zip", "Defilade_zh-macos-v0.2.4.zip", "SHA256SUMS.txt"]) assert.ok(html.includes(`href="/releases/download/v0.2.4/${f}"`), f);
+
+// repo 裡真正的安裝腳本：鏡像那一行換得到，而且只換那一行
+store.clear();
+for (const [name, line] of [["install.ps1", '$Mirror = "https://m.example"'], ["install.sh", 'MIRROR="https://m.example"']]) {
+  const real = await readFile(new URL(`../${name}`, import.meta.url), "utf8");
+  upstream = () => new Response(real);
+  const body = await (await ask("/" + name)).text();
+  assert.ok(body.split(/\r?\n/).includes(line), name);
+  assert.equal(body.length, real.length + "https://m.example".length, name);
+}
 console.log("ok");

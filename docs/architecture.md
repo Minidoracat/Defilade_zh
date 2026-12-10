@@ -79,14 +79,14 @@
 
 | 路徑 | 行為 |
 |---|---|
-| `/install.ps1`、`/install.sh` | 轉發 raw 的 main 分支，Cache API 快取 5 分鐘 |
+| `/install.ps1`、`/install.sh` | 轉發 raw 的 main 分支，把空的 `$Mirror = ""`／`MIRROR=""` 那一行換成請求的網域（找不到那一行回 502），Cache API 依網域各快取 5 分鐘 |
 | `/releases/latest` | 問 GitHub，回 302 到相對的 `/releases/tag/<tag>`，快取 5 分鐘 |
 | `/releases/tag/<tag>` | 小下載頁，不連上游（`install.sh` 跟轉址到這裡要回 200） |
 | `/releases/download/<tag>/<檔名>` | 只收同一個 tag 的 `Defilade_zh-(win64\|macos)-<tag>.zip` 與 `SHA256SUMS.txt`，串流轉發、不快取 |
 | 其他 | 404，不連上游；GET／HEAD 以外 405 |
 
 - 只轉發、不另存：GitHub Releases 仍是唯一來源，發版不用多做事；推到 main 的安裝腳本最慢約 10 分鐘（raw 5 分鐘加鏡像 5 分鐘）出現在鏡像上。
-- 用戶端順序：`install.ps1`、`install.sh` 不分語言都先試兩個鏡像，失敗（含 SHA-256 不符）再回 GitHub；`install.ps1` 回 GitHub 時走 `api.github.com` 的 asset 網址（`Accept: application/octet-stream`），不經過 `github.com`。`--repo`／`-Repo` 改成別的 repo 時不用鏡像。`update.gd` 只有簡中問鏡像（見第 2 節第 10 點）。
+- 用戶端順序：從 GitHub 下載的 `install.ps1`、`install.sh` 鏡像那一行是空的，只連 GitHub，和沒有鏡像時相同。從鏡像下載的那份先用送出它的網域（玩家連得到的那個），失敗（含 SHA-256 不符）再回 GitHub。`--repo`／`-Repo` 改成別的 repo 時不用鏡像。`update.gd` 只有簡中問鏡像（見第 2 節第 10 點）。
 - 信任範圍：鏡像和 SHA256SUMS.txt 同一個來源，SHA-256 只防傳輸損壞，不防鏡像被換掉；能部署 Pages 專案的 Cloudflare token 等於能改所有走鏡像的人收到的腳本，不放進 GitHub Secrets，改 `_worker.js` 由維護者手動部署。
 - 額度：Workers 免費方案每天 10 萬次請求（整個 Cloudflare 帳號共用），超過回 Error 1027，用戶端會退回 GitHub。一次安裝約 4 次請求，簡中每次開遊戲 1 次。
-- 換網域要改：`install.ps1` 的 `$Mirrors`、`install.sh` 的 `sources()` 與 `cn.no_tty`、`update.gd` 的 `_MIRRORS`、`loader/mac/INSTALL.txt`、`README.md`、`.github/workflows/release.yml` 的發布說明、`tests/test_pipeline.py` 的替換字串。已發出去的 `update.gd` 與 `INSTALL.txt` 要等下一版才換掉。
+- 換網域要改：`update.gd` 的 `_MIRRORS`、`loader/mac/INSTALL.txt`、`README.md`、`.github/workflows/release.yml` 的發布說明（安裝腳本由 Worker 填網域，不用改）。已發出去的 `update.gd` 與 `INSTALL.txt` 要等下一版才換掉。改安裝腳本時保留鏡像那一行，鏡像才送得出去（`tests/mirror_test.mjs` 測 Worker 的替換）。

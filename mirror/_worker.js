@@ -1,6 +1,7 @@
 // Defilade_zh 鏡像：給連不上 GitHub 的地區（中國大陸）。只轉發 Minidoracat/Defilade_zh 的兩個安裝腳本與 Releases 的安裝檔，
 // 網址形狀和 github.com 相同（/releases/latest 轉址到 /releases/tag/<tag>、/releases/download/<tag>/<檔名>），
 // install.ps1、install.sh、update.gd 讀 GitHub 的寫法可以直接用。白名單以外一律 404、不連上游：不能被當成通用代理。
+// 安裝腳本送出前把裡面空的鏡像那一行換成這個網域：用鏡像指令裝的人才走鏡像，GitHub 的一行指令照舊只連 GitHub。
 const GH = "https://github.com/Minidoracat/Defilade_zh";
 const RAW = "https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main";
 const UA = { "User-Agent": "Defilade_zh-Mirror" };
@@ -22,6 +23,17 @@ async function relay(url, method) {
   return res;
 }
 
+// 安裝腳本裡空的鏡像那一行（CRLF 也認）；換成送出這份腳本的網域，玩家連得到哪個網域就用哪個
+const MIRROR_LINE = { "install.ps1": [/^\$Mirror = ""(?=\r?$)/m, (o) => `$Mirror = "${o}"`], "install.sh": [/^MIRROR=""(?=\r?$)/m, (o) => `MIRROR="${o}"`] };
+async function script(name, origin) {
+  const up = await fetch(`${RAW}/${name}`, { headers: UA });
+  if (!up.ok) return text(up.status === 404 ? 404 : 502, "upstream " + up.status);
+  const body = await up.text();
+  const [re, line] = MIRROR_LINE[name];
+  // 找不到那一行時不送：那份腳本只會連 GitHub，在連不上的地方一定失敗
+  if (!re.test(body)) return text(502, "mirror line missing");
+  return new Response(body.replace(re, () => line(origin)), { headers: { "Content-Type": "text/plain; charset=utf-8", "X-Content-Type-Options": "nosniff" } });
+}
 // GitHub 的 /releases/latest 轉址到 …/releases/tag/<tag>：照樣轉到自己的 /releases/tag/<tag>（相對網址，換網域不必改）
 async function latest() {
   const up = await fetch(GH + "/releases/latest", { method: "HEAD", redirect: "manual", headers: UA });
@@ -59,7 +71,7 @@ export default {
     const path = new URL(request.url).pathname;
     let m;
     if (path === "/") return new Response(null, { status: 302, headers: { Location: "/releases/latest" } });
-    if ((m = SCRIPT.exec(path))) return cached(request, ctx, () => relay(`${RAW}/${m[1]}`, "GET"));
+    if ((m = SCRIPT.exec(path))) return cached(request, ctx, () => script(m[1], new URL(request.url).origin));
     if (path === "/releases/latest") return cached(request, ctx, latest);
     if ((m = PAGE.exec(path))) return page(m[1]);
     if ((m = ASSET.exec(path))) return relay(`${GH}/releases/download/${m[1]}/${m[2]}`, request.method);

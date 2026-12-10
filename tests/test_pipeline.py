@@ -895,8 +895,8 @@ def test_mirror_worker_whitelist_and_upstreams() -> None:
 
 
 @pytest.mark.skipif(shutil.which("powershell") is None, reason="需要 Windows PowerShell")
-@pytest.mark.parametrize("mirror", ["ok", "tampered", "down"])
-def test_install_ps1_prefers_mirror_and_falls_back_to_github(tmp_path: Path, mirror: str) -> None:
+@pytest.mark.parametrize("mirror", ["github", "ok", "tampered", "down"])
+def test_install_ps1_mirror_line_and_github_fallback(tmp_path: Path, mirror: str) -> None:
     import hashlib
     import http.server
     import io
@@ -927,10 +927,10 @@ def test_install_ps1_prefers_mirror_and_falls_back_to_github(tmp_path: Path, mir
                 f"/m/releases/download/v9.9.9/{name}": data if mirror == "ok" else data[:-1] + b"x",
                 "/m/releases/download/v9.9.9/SHA256SUMS.txt": sums,
                 "/api/repos/Minidoracat/Defilade_zh/releases/latest": json.dumps({"tag_name": "v9.9.9", "assets": [
-                    {"name": name, "url": f"http://127.0.0.1:{port}/api/asset/1"},
-                    {"name": "SHA256SUMS.txt", "url": f"http://127.0.0.1:{port}/api/asset/2"}]}).encode(),
-                "/api/asset/1": data,
-                "/api/asset/2": sums,
+                    {"name": name, "browser_download_url": f"http://127.0.0.1:{port}/gh/{name}"},
+                    {"name": "SHA256SUMS.txt", "browser_download_url": f"http://127.0.0.1:{port}/gh/SHA256SUMS.txt"}]}).encode(),
+                f"/gh/{name}": data,
+                "/gh/SHA256SUMS.txt": sums,
             }
             if self.path == "/m/releases/latest":
                 self.send_response(302)
@@ -950,10 +950,9 @@ def test_install_ps1_prefers_mirror_and_falls_back_to_github(tmp_path: Path, mir
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{server.server_port}"
-    # 第一個鏡像指到假伺服器（down：連不上的埠），第二個鏡像一律連不上，GitHub API 指到假伺服器
-    first = f"{base}/m" if mirror != "down" else "http://127.0.0.1:9"
+    # github：照 repo 裡的腳本（鏡像那一行是空的）；其他：模擬 Worker 把那一行換成鏡像網址（down：連不上的埠）。GitHub API 指到假伺服器
     code = (ROOT / "install.ps1").read_text(encoding="utf-8")
-    for old, new in [("https://defilade.minidoracat.com", first), ("https://defilade-zh.pages.dev", "http://127.0.0.1:9"),
+    for old, new in [('$Mirror = ""', '$Mirror = ""' if mirror == "github" else f'$Mirror = "{base}/m"' if mirror != "down" else '$Mirror = "http://127.0.0.1:9"'),
                      ("https://api.github.com", f"{base}/api")]:
         assert old in code
         code = code.replace(old, new)
@@ -981,6 +980,7 @@ $code = [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes('{script}'))
     assert (game / "defilade_zh" / "VERSION").read_text(encoding="utf-8").strip() == "v9.9.9", out.stdout + out.stderr
     used_api = any(p.startswith("/api/") for p in hits)
     assert used_api == (mirror != "ok"), hits
+    assert any(p.startswith("/m/") for p in hits) == (mirror in ("ok", "tampered")), hits
 
 
 @pytest.mark.skipif(shutil.which("powershell") is None, reason="需要 Windows PowerShell")

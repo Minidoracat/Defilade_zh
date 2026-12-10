@@ -19,6 +19,9 @@ STEAM="$HOME/Library/Application Support/Steam"
 CACHE="$HOME/Library/Application Support/Godot/app_userdata/Defilade/defilade_zh"
 
 REPO="Minidoracat/Defilade_zh"
+# 鏡像（mirror/_worker.js）送出這份腳本時，把下一行換成它自己的網址：只有用鏡像指令的人（中國大陸連不上 GitHub）先走鏡像，
+# 鏡像失敗再退回 GitHub。從 GitHub 下載的這份是空的，只連 GitHub
+MIRROR=""
 LANG_ARG=""
 NO_MENU=0
 UNINSTALL=0
@@ -172,7 +175,7 @@ t() {
         cn.error) s="发生错误：%s" ;;
         en.error) s="Error: %s" ;;
         tw.no_tty) s='選單需要從鍵盤輸入，請改用：/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"' ;;
-        cn.no_tty) s='菜单需要从键盘输入，请改用：/bin/bash -c "$(curl -fsSL https://defilade.minidoracat.com/install.sh)"' ;;
+        cn.no_tty) s='菜单需要从键盘输入，请改用：/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"' ;;
         en.no_tty) s='The menu needs keyboard input. Run: /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"' ;;
         tw.bad_arg) s="無法識別的參數：%s" ;;
         cn.bad_arg) s="无法识别的参数：%s" ;;
@@ -322,12 +325,11 @@ installable() {
     return 0
 }
 
-# 下載來源：先用鏡像（作者的 Cloudflare 上只轉發這個 repo 的 Releases，網址形狀和 github.com 相同；mirror/_worker.js），
-# 失敗再連 GitHub：GitHub 在中國大陸常連不上。自訂網域在部分省份被擋（2026-12-10 福州聯通），所以 pages.dev 也列上
+# 下載來源：有鏡像時先用鏡像（網址形狀和 github.com 相同），失敗再連 GitHub
 # DEFILADE_ZH_RELEASES_URL 只給測試指到本機的假伺服器，可用空白隔開多個
 sources() {
     local gh="https://github.com/$REPO/releases"
-    [ "$REPO" = Minidoracat/Defilade_zh ] && gh="https://defilade.minidoracat.com/releases https://defilade-zh.pages.dev/releases $gh"
+    [ -n "$MIRROR" ] && [ "$REPO" = Minidoracat/Defilade_zh ] && gh="$MIRROR/releases $gh"
     printf '%s' "${DEFILADE_ZH_RELEASES_URL:-$gh}"
 }
 # 最新版本的 tag：跟著 /releases/latest 的轉址走，不必解析 API 的 JSON；結果放 TAG
