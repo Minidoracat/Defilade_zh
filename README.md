@@ -23,9 +23,15 @@
 irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1 | iex
 ```
 
+連不上 GitHub（例如中國大陸）時改用鏡像，效果相同：
+
+```powershell
+irm https://defilade.minidoracat.com/install.ps1 | iex
+```
+
 指令會自動尋找 Steam 裡的 Defilade（試玩版與正式版），顯示安裝狀態與選單：
 
-- **安裝／更新**：從 GitHub Releases 下載最新版並驗證 SHA-256 雜湊。之後要更新，再執行同一個指令即可，原本的語言設定會保留。
+- **安裝／更新**：下載最新版並驗證 SHA-256 雜湊（先從鏡像下載，失敗再改從 GitHub Releases）。之後要更新，再執行同一個指令即可，原本的語言設定會保留。
 - **切換遊戲語言**：跟著系統語言自動選、繁體中文、簡體中文，或英文（暫時關閉中文化）。
 - **移除中文化**：刪除 `hid.dll` 與 `defilade_zh/`，遊戲恢復原版。
 - **選單語言**：預設跟著系統語言（繁中、簡中或英文），可以在選單裡切換。
@@ -39,7 +45,7 @@ irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1 |
 
 ### 方式二：手動解壓
 
-1. 從 [GitHub Releases](https://github.com/Minidoracat/Defilade_zh/releases/latest) 或 [Nexus Mods](https://www.nexusmods.com/defilade/mods/36) 下載 Windows 版 zip（`Defilade_zh-win64-vX.Y.Z.zip`）。
+1. 從 [GitHub Releases](https://github.com/Minidoracat/Defilade_zh/releases/latest)、[鏡像下載頁](https://defilade.minidoracat.com/releases/latest) 或 [Nexus Mods](https://www.nexusmods.com/defilade/mods/36) 下載 Windows 版 zip（`Defilade_zh-win64-vX.Y.Z.zip`）。
 2. 解壓到遊戲根目錄（與 `Defilade.exe` 同一層），確保目錄內出現：
    - `hid.dll`
    - `defilade_zh/` 資料夾
@@ -65,7 +71,9 @@ disable_sentry = true   ; 啟用中文化時停用錯誤回報，避免將模組
 
 修改後重新啟動遊戲即生效；用安裝指令更新中文化時這些設定會保留，手動解壓會換回預設值。
 
-**新版提示**：有新版中文化時，主選單右上角會出現提示卡，可以複製更新指令，或打開 GitHub、Nexus Mods 的下載頁；「這版不再提醒」會略過這一版，到下一版才再出現。檢查方式是每次開遊戲、進主選單時向 `github.com` 送一次請求，讀最新的版本號，不送出遊戲或個人資料，也不會自動下載。不想連線就把 `check_update` 改成 `false`，或刪掉 `defilade_zh/update.gd`。從 Nexus Mods 下載的版本不含這個功能（解壓蓋在 GitHub 版上時，舊的 `update.gd` 會留著，要自己刪）。
+**新版提示**：有新版中文化時，主選單右上角會出現提示卡，可以複製更新指令，或打開下載頁（繁中是 GitHub、簡中是鏡像）與 Nexus Mods；「這版不再提醒」會略過這一版，到下一版才再出現。檢查方式是每次開遊戲、進主選單時查一次最新的版本號：繁體中文向 `github.com` 送一次請求；簡體中文先問鏡像 `defilade.minidoracat.com`、`defilade-zh.pages.dev`，查不到再問 `github.com`。不送出遊戲或個人資料，也不會自動下載。不想連線就把 `check_update` 改成 `false`，或刪掉 `defilade_zh/update.gd`。從 Nexus Mods 下載的版本不含這個功能（解壓蓋在 GitHub 版上時，舊的 `update.gd` 會留著，要自己刪）。
+
+**鏡像**：`defilade.minidoracat.com`（備用網址 `defilade-zh.pages.dev`，內容相同）是作者在 Cloudflare 上架的轉發站，只轉發本 repo 的安裝腳本與 Releases 的安裝檔，不另存檔案，程式在 [`mirror/_worker.js`](mirror/_worker.js)。安裝指令一律先試鏡像、失敗才連 GitHub，下載的檔案都會驗證 SHA-256。
 
 ---
 
@@ -75,6 +83,12 @@ disable_sentry = true   ; 啟用中文化時停用錯誤回報，避免將模組
 
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"
+```
+
+連不上 GitHub 時改用鏡像：
+
+```bash
+/bin/bash -c "$(curl -fsSL https://defilade.minidoracat.com/install.sh)"
 ```
 
 選單和 Windows 版相同：安裝／更新（驗證 SHA-256）、切換遊戲語言、移除中文化、切換選單語言。不顯示選單、直接安裝或更新：

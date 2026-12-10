@@ -105,7 +105,8 @@ def test_menu_without_input_explains_usage(tmp_path: Path) -> None:
     assert sorted(p.name for p in game.iterdir()) == ["Defilade.app"]
 
 
-@pytest.mark.parametrize("case", ["ok", "tampered", "missing"])
+# down_then_ok／tampered_then_ok：第一個來源（鏡像）連不上或給錯的檔，要換下一個來源裝好
+@pytest.mark.parametrize("case", ["ok", "tampered", "missing", "down_then_ok", "tampered_then_ok"])
 def test_download_latest_release_checks_sha256(tmp_path: Path, case: str) -> None:
     game, app = _game(tmp_path)
     zip_name = "Defilade_zh-macos-v9.9.9.zip"
@@ -115,6 +116,9 @@ def test_download_latest_release_checks_sha256(tmp_path: Path, case: str) -> Non
         "/r/tag/v9.9.9": b"release page",
         # 發布時兩個平台合成一份 SHA256SUMS.txt
         "/r/download/v9.9.9/SHA256SUMS.txt": f"{'0' * 64}  Defilade_zh-win64-v9.9.9.zip\n{digest}  {zip_name}\n".encode(),
+        "/b/tag/v9.9.9": b"release page",
+        "/b/download/v9.9.9/SHA256SUMS.txt": f"{'0' * 64}  {zip_name}\n".encode(),
+        f"/b/download/v9.9.9/{zip_name}": data,
     }
     if case != "missing":
         files[f"/r/download/v9.9.9/{zip_name}"] = data
@@ -127,9 +131,9 @@ def test_download_latest_release_checks_sha256(tmp_path: Path, case: str) -> Non
             self._reply(head=False)
 
         def _reply(self, head: bool) -> None:
-            if self.path == "/r/latest":
+            if self.path in ("/r/latest", "/b/latest"):
                 self.send_response(302)
-                self.send_header("Location", "/r/tag/v9.9.9")
+                self.send_header("Location", self.path[:2] + "/tag/v9.9.9")
                 self.end_headers()
                 return
             body = files.get(self.path)
@@ -144,13 +148,14 @@ def test_download_latest_release_checks_sha256(tmp_path: Path, case: str) -> Non
 
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
+    good = f"http://127.0.0.1:{server.server_port}/r"
+    first = {"down_then_ok": "http://127.0.0.1:9/b ", "tampered_then_ok": f"http://127.0.0.1:{server.server_port}/b "}.get(case, "")
     try:
-        r = _run(tmp_path, "--game-dir", str(game), "--no-menu",
-                 env={"DEFILADE_ZH_RELEASES_URL": f"http://127.0.0.1:{server.server_port}/r"})
+        r = _run(tmp_path, "--game-dir", str(game), "--no-menu", env={"DEFILADE_ZH_RELEASES_URL": first + good})
     finally:
         server.shutdown()
     installed = (app / "Contents" / "MacOS" / DYLIB).exists() or (game / "defilade_zh").exists()
-    if case == "ok":
+    if case in ("ok", "down_then_ok", "tampered_then_ok"):
         assert r.returncode == 0, r.stdout + r.stderr
         assert (game / "defilade_zh" / "VERSION").read_text(encoding="utf-8").strip() == "v9.9.9"
     else:

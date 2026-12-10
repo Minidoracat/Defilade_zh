@@ -192,22 +192,58 @@ function Assert-GameClosed {
     if (Get-Process -Name "Defilade" -ErrorAction SilentlyContinue) { throw (T "running") }
 }
 
+# 鏡像：作者的 Cloudflare 上只轉發這個 repo 的安裝腳本與 Releases（mirror/_worker.js），網址形狀和 github.com 相同。
+# 先用鏡像、失敗再連 GitHub：GitHub 在中國大陸常連不上，而且多半要等到逾時才失敗。自訂網域在部分省份被擋（2026-12-10 福州聯通），所以 pages.dev 也列上
+$Mirrors = "https://defilade.minidoracat.com", "https://defilade-zh.pages.dev"
+$Agent = "Defilade_zh-Installer"
+
+function Get-GitHubRelease {
+    return Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases/latest" -Headers @{ "User-Agent" = $Agent } -TimeoutSec 30
+}
+
 function Get-LatestRelease {
-    $headers = @{ "User-Agent" = "Defilade_zh-Installer" }
-    return Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases/latest" -Headers $headers
+    if ($Repo -eq "Minidoracat/Defilade_zh") {
+        foreach ($m in $Mirrors) {
+            try {
+                # /releases/latest 轉址到 /releases/tag/<tag>：不跟轉址，從 Location 讀 tag
+                $req = [Net.HttpWebRequest]::Create("$m/releases/latest")
+                $req.Method = "HEAD"; $req.AllowAutoRedirect = $false; $req.Timeout = 15000; $req.UserAgent = $Agent
+                $resp = $req.GetResponse()
+                $loc = $resp.Headers["Location"]
+                $resp.Close()
+                if ($loc -match '/releases/tag/(v\d+\.\d+\.\d+)$') {
+                    $tag = $Matches[1]
+                    # 和 GitHub API 的 release 同一個形狀，Save-Package 不必分來源
+                    $assets = "Defilade_zh-win64-$tag.zip", "SHA256SUMS.txt" | ForEach-Object { @{ name = $_; url = "$m/releases/download/$tag/$_" } }
+                    return @{ tag_name = $tag; assets = @($assets); mirror = $true }
+                }
+            } catch { }
+        }
+    }
+    return Get-GitHubRelease
 }
 
 function Get-Package($release, [string]$tmpDir) {
     if ($ZipPath -ne "") { return (Resolve-Path $ZipPath).Path }
-    $headers = @{ "User-Agent" = "Defilade_zh-Installer" }
+    try { return Save-Package $release $tmpDir }
+    catch {
+        if (-not $release.mirror) { throw }
+        # 鏡像下載或驗證失敗：改從 GitHub 再來一次
+        return Save-Package (Get-GitHubRelease) $tmpDir
+    }
+}
+
+function Save-Package($release, [string]$tmpDir) {
+    # GitHub 來的 asset url 是 api.github.com 的網址，要這個 Accept 才給檔案（轉到 release-assets）：不經過在中國大陸常連不上的 github.com
+    $headers = @{ "User-Agent" = $Agent; "Accept" = "application/octet-stream" }
     $zipAsset = $release.assets | Where-Object { $_.name -eq "Defilade_zh-win64-$($release.tag_name).zip" } | Select-Object -First 1
     $shaAsset = $release.assets | Where-Object { $_.name -eq "SHA256SUMS.txt" } | Select-Object -First 1
     if (-not $zipAsset -or -not $shaAsset) { throw (T "bad_release" $release.tag_name) }
     $archive = Join-Path $tmpDir $zipAsset.name
     $shaFile = Join-Path $tmpDir "SHA256SUMS.txt"
     Write-Host ("[…] " + (T "downloading" $zipAsset.name)) -ForegroundColor Cyan
-    Invoke-WebRequest -UseBasicParsing -Uri $zipAsset.browser_download_url -OutFile $archive -Headers $headers
-    Invoke-WebRequest -UseBasicParsing -Uri $shaAsset.browser_download_url -OutFile $shaFile -Headers $headers
+    Invoke-WebRequest -UseBasicParsing -Uri $zipAsset.url -OutFile $archive -Headers $headers -TimeoutSec 30
+    Invoke-WebRequest -UseBasicParsing -Uri $shaAsset.url -OutFile $shaFile -Headers $headers -TimeoutSec 30
     $expected = $null
     foreach ($line in (Get-Content -Path $shaFile -Encoding UTF8)) {
         if ($line -match '^\s*([0-9a-fA-F]{64})\s+\*?(.+)$' -and $Matches[2].Trim() -eq $zipAsset.name) {

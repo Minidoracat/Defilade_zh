@@ -125,6 +125,16 @@ jobs:
           /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"
           ```
 
+          连不上 GitHub（例如中国大陆）时，把指令里的 `https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main` 换成 `https://defilade.minidoracat.com`：
+
+          ```powershell
+          irm https://defilade.minidoracat.com/install.ps1 | iex
+          ```
+
+          ```bash
+          /bin/bash -c "$(curl -fsSL https://defilade.minidoracat.com/install.sh)"
+          ```
+
           '@
           ($install + "`n" + $m.Groups[1].Value.Trim()) | Set-Content -Path notes.md -Encoding utf8
           # 兩個平台各自算的 SHA-256 合成一份；安裝工具依檔名找自己那一行

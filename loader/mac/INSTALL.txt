@@ -20,11 +20,11 @@ Defilade 繁簡中文化（Defilade_zh）macOS 安裝說明
 【简体中文】
 建议用一行命令安装（之后更新、切换语言、移除也用同一个命令）。先关闭游戏，打开“终端”粘贴：
 
-  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"
+  /bin/bash -c "$(curl -fsSL https://defilade.minidoracat.com/install.sh)"
 
 用下载好的这个安装包安装：把下面命令最后的路径换成这个 zip 的位置（Safari 自动解压成文件夹时，改填那个文件夹）。
 
-  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)" _ --zip ~/Downloads/Defilade_zh-macos-vX.Y.Z.zip
+  /bin/bash -c "$(curl -fsSL https://defilade.minidoracat.com/install.sh)" _ --zip ~/Downloads/Defilade_zh-macos-vX.Y.Z.zip
 
 手动安装：
 1. 在 Steam 库中右键 Defilade →“管理”→“浏览本地文件”，打开有 Defilade.app 的文件夹。

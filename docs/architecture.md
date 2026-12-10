@@ -57,7 +57,7 @@
    - 掛上疊加包後：`patcher.gd` 立刻用遊戲自己的路徑（`res://…/x.gd`）逐一載入修補過的腳本。主場景緊接著也會載入它們，所以只是提前，進主選單的時間不變。
    - 有檔編不過時，引用它的其他腳本雖然編譯成功，static 初值卻都沒跑，引擎也不會補跑，這次開機已經不能用。所以把這些檔記進 `overlay_<lang>.json` 的 `excluded`，跳出提示後結束遊戲；下次開機重建疊加包時不修補它們，其他檔照常翻譯。修補規則或遊戲檔一變，`excluded` 就清空重驗。
 9. **主選單署名**：`credit.gd` 在主選單首頁頁腳第 3 行顯示「中文化 <VERSION> · Minidoracat」與「翻譯回報」（GitHub 選模板頁）、「Discord 社群」兩個連結。它掛成遊戲版本列 `TesterMenu._mark` 的子節點，位置、開機淡入、被「更新說明」蓋住、進對局釋放都跟著版本列；只在 `_main_page` 可見、而且第 3 行放得進畫面時顯示。偵測用 `SceneTree.node_added` 比對腳本的 `get_global_name()`，不寫遊戲的 class_name（bootstrap 的 preload 鏈在疊加包掛上前編譯，引用 class_name 會讓遊戲腳本以原版進快取）。連結設 `FOCUS_NONE`，不搶選單的方向鍵與 Enter；左鍵用 `OS.shell_open` 開瀏覽器，開不起來或按右鍵就複製網址。讀不到 `_mark`／`_main_page` 時不顯示，`scripts/game_watch.py` 的 `GAME_VARS` 會報。
-10. **新版提示**：`update.gd`（`HTTPRequest`）在第一次進主選單 2 秒後送一次 `GET https://github.com/Minidoracat/Defilade_zh/releases/latest`，不跟轉址（`max_redirects = 0`）、不讀內文，從 `Location` 的 `/releases/tag/` 後面取 tag。不用 GitHub API，因為每個 IP 每小時 60 次的額度和安裝指令共用。tag 要整串符合 `vX.Y.Z` 才採用，只拿來比較和顯示；複製的指令和開的網址都是程式常數。不能一進主選單就送：`HTTPRequest` 的逾時計時器不受時間倍率影響，開機那幾幀的 process step 超過 10 秒，請求會立刻逾時。查不到就什麼都不顯示、不重試；`-dev` 版與 headless 不查（探針用 `DEFILADE_ZH_UPDATE_URL` 指定網址）。比目前新、而且不是 `user://defilade_zh/update_skip` 記的 tag 時，在選單根節點（`_mark` 的父節點）右上角加一張卡，只在 `_main_page` 可見時顯示；位置避開左側選單與右下的「更新說明」面板，不必讀其他遊戲變數。「關閉」只關這次開遊戲，「這版不再提醒」寫入 `update_skip`。`config.cfg` 的 `check_update = false`、或 config 讀不到（不在或寫錯）時，bootstrap 不建這個節點。`build.py --nexus` 出的 Nexus Mods 版不含 `update.gd`（Nexus 的 File Submission Guidelines 不允許自動檢查更新這類連網），其他 `.gd` 出現網路類別就中止打包；bootstrap 用 `FileAccess.file_exists` 判斷，不 preload。
+10. **新版提示**：`update.gd`（`HTTPRequest`）在第一次進主選單 2 秒後送 `GET …/releases/latest`，不跟轉址（`max_redirects = 0`）、不讀內文，從 `Location` 的 `/releases/tag/` 後面取 tag（鏡像回的是相對網址，同一個寫法讀得出來）。繁中只問 `https://github.com/Minidoracat/Defilade_zh/releases/latest`；簡中依序問第 4 節的兩個鏡像再問 GitHub，查不到 tag 才在 `request_completed` 裡接著問下一個。不用 GitHub API，因為每個 IP 每小時 60 次的額度和安裝指令共用。tag 要整串符合 `vX.Y.Z` 才採用，只拿來比較和顯示；複製的指令和開的網址都是程式常數（簡中用第一個鏡像，繁中用 GitHub）。不能一進主選單就送：`HTTPRequest` 的逾時計時器不受時間倍率影響，開機那幾幀的 process step 超過 10 秒，請求會立刻逾時。都查不到就什麼都不顯示；`-dev` 版與 headless 不查（探針用 `DEFILADE_ZH_UPDATE_URL` 指定第一個要問的網址）。比目前新、而且不是 `user://defilade_zh/update_skip` 記的 tag 時，在選單根節點（`_mark` 的父節點）右上角加一張卡，只在 `_main_page` 可見時顯示；位置避開左側選單與右下的「更新說明」面板，不必讀其他遊戲變數。「關閉」只關這次開遊戲，「這版不再提醒」寫入 `update_skip`。`config.cfg` 的 `check_update = false`、或 config 讀不到（不在或寫錯）時，bootstrap 不建這個節點。`build.py --nexus` 出的 Nexus Mods 版不含 `update.gd`（Nexus 的 File Submission Guidelines 不允許自動檢查更新這類連網），其他 `.gd` 出現網路類別就中止打包；bootstrap 用 `FileAccess.file_exists` 判斷，不 preload。
 
 ## 3. 遊戲更新監測
 
@@ -72,3 +72,21 @@
 | 程式 | 遊戲引擎版本（ICU 斷行資料要同版）、`.gdc` 格式、切字函式掛鉤、要修補的檔案清單、抽不到原文的來源檔（資料檔格式變了時 extract 會靜默回空）、新的 `split(" ")` 自繪換行函式、修補器沒處理的文字繪製 API、掛上中文化後的腳本自檢 |
 
 公開的 issue 只列檔名、函式名與數量，不放原文全文與反編譯內容；完整報告留在維護者本機。發版時把 `data/game_builds.json` 的 buildid 更新成這次支援的版本。
+
+## 4. 鏡像（給連不上 GitHub 的地區）
+
+中國大陸常連不上 `raw.githubusercontent.com` 與 `github.com`（2026-12-10 三家寬頻 11 個節點：raw 5/11、中國移動 0/4；github.com 6/11；`api.github.com` 11/11）。`mirror/_worker.js` 部署成 Cloudflare Pages 專案 `defilade-zh`，同一份程式有兩個網址：`https://defilade.minidoracat.com`（自訂網域，對外公布）與 `https://defilade-zh.pages.dev`（自訂網域在福州聯通被重置連線，pages.dev 可以，所以用戶端兩個都列）。
+
+| 路徑 | 行為 |
+|---|---|
+| `/install.ps1`、`/install.sh` | 轉發 raw 的 main 分支，Cache API 快取 5 分鐘 |
+| `/releases/latest` | 問 GitHub，回 302 到相對的 `/releases/tag/<tag>`，快取 5 分鐘 |
+| `/releases/tag/<tag>` | 小下載頁，不連上游（`install.sh` 跟轉址到這裡要回 200） |
+| `/releases/download/<tag>/<檔名>` | 只收同一個 tag 的 `Defilade_zh-(win64\|macos)-<tag>.zip` 與 `SHA256SUMS.txt`，串流轉發、不快取 |
+| 其他 | 404，不連上游；GET／HEAD 以外 405 |
+
+- 只轉發、不另存：GitHub Releases 仍是唯一來源，發版不用多做事；推到 main 的安裝腳本最慢約 10 分鐘（raw 5 分鐘加鏡像 5 分鐘）出現在鏡像上。
+- 用戶端順序：`install.ps1`、`install.sh` 不分語言都先試兩個鏡像，失敗（含 SHA-256 不符）再回 GitHub；`install.ps1` 回 GitHub 時走 `api.github.com` 的 asset 網址（`Accept: application/octet-stream`），不經過 `github.com`。`--repo`／`-Repo` 改成別的 repo 時不用鏡像。`update.gd` 只有簡中問鏡像（見第 2 節第 10 點）。
+- 信任範圍：鏡像和 SHA256SUMS.txt 同一個來源，SHA-256 只防傳輸損壞，不防鏡像被換掉；能部署 Pages 專案的 Cloudflare token 等於能改所有走鏡像的人收到的腳本，不放進 GitHub Secrets，改 `_worker.js` 由維護者手動部署。
+- 額度：Workers 免費方案每天 10 萬次請求（整個 Cloudflare 帳號共用），超過回 Error 1027，用戶端會退回 GitHub。一次安裝約 4 次請求，簡中每次開遊戲 1 次。
+- 換網域要改：`install.ps1` 的 `$Mirrors`、`install.sh` 的 `sources()` 與 `cn.no_tty`、`update.gd` 的 `_MIRRORS`、`loader/mac/INSTALL.txt`、`README.md`、`.github/workflows/release.yml` 的發布說明、`tests/test_pipeline.py` 的替換字串。已發出去的 `update.gd` 與 `INSTALL.txt` 要等下一版才換掉。

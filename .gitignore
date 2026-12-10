@@ -4,6 +4,7 @@ dist/
 notes/
 tools/
 fonts_cache/
+.wrangler/
 
 # 編譯中間檔與本機編譯產物
 *.obj

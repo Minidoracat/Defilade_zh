@@ -1,20 +1,24 @@
 extends HTTPRequest
-## 版本檢查：第一次進主選單 2 秒後問 GitHub 一次最新的中文化版本；比目前新、玩家沒按「這版不再提醒」時，主選單首頁右上角出現更新卡。
-## 只送一個 GET 到 github.com（不送遊戲或個人資料、不跟轉址、不讀內文），從 /releases/latest 轉址的 Location 讀出 tag；
-## tag 不是 vX.Y.Z 就當沒查到，只拿來比較和顯示，複製的指令與開的網址都是下面的常數。查不到（逾時、被擋、格式不對）什麼都不顯示。
+## 版本檢查：第一次進主選單 2 秒後問一次最新的中文化版本；比目前新、玩家沒按「這版不再提醒」時，主選單首頁右上角出現更新卡。
+## 繁中只送一個 GET 到 github.com；簡中先問鏡像（作者的 Cloudflare 上只轉發這個 repo，網址形狀和 github.com 相同；mirror/_worker.js），
+## 查不到再依序問下一個，最後是 github.com（不送遊戲或個人資料、不跟轉址、不讀內文），從 /releases/latest 轉址的 Location 讀出 tag；
+## tag 不是 vX.Y.Z 就當沒查到，只拿來比較和顯示，複製的指令與開的網址都是下面的常數。都查不到（逾時、被擋、格式不對）什麼都不顯示。
 ## config.cfg 的 check_update = false 時 bootstrap 不建這個節點；上傳 Nexus Mods 的包不含這個檔（Nexus 規定不得自動檢查更新）。
 
 const URL := "https://github.com/Minidoracat/Defilade_zh/releases/latest"
+# 簡中玩家多在中國大陸，常連不上 GitHub。自訂網域在部分省份被擋（2026-12-10 福州聯通），pages.dev 也列上
+const _MIRRORS := ["https://defilade.minidoracat.com", "https://defilade-zh.pages.dev"]
+const _RAW := "https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main"
+const _NEXUS := "https://www.nexusmods.com/defilade/mods/36?tab=files"
 const _CREDIT := preload("credit.gd")
 const _SKIP := "user://defilade_zh/update_skip"  # 內容是不再提醒的 tag
-const _PAGES := [URL, "https://www.nexusmods.com/defilade/mods/36?tab=files"]
-const _CMD_WIN := "irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1 | iex"
-const _CMD_MAC := "/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)\""
+const _CMD_WIN := "irm %s/install.ps1 | iex"
+const _CMD_MAC := "/bin/bash -c \"$(curl -fsSL %s/install.sh)\""
 const _TEXT := {
 	"zh_TW": {"title": "中文化有新版 %s", "how": "目前是 %s。\n關閉遊戲後，在 %s 貼上這行指令：", "term": "終端機", "copy": "複製指令", "copied": "已複製指令",
 		"pages": ["GitHub 下載", "Nexus 下載"], "copied_url": "已複製網址", "skip": "這版不再提醒", "close": "關閉"},
 	"zh_CN": {"title": "汉化有新版 %s", "how": "当前是 %s。\n关闭游戏后，在 %s 粘贴这行命令：", "term": "终端", "copy": "复制命令", "copied": "已复制命令",
-		"pages": ["GitHub 下载", "Nexus 下载"], "copied_url": "已复制链接", "skip": "此版本不再提醒", "close": "关闭"},
+		"pages": ["镜像下载", "Nexus 下载"], "copied_url": "已复制链接", "skip": "此版本不再提醒", "close": "关闭"},
 }
 const _W := 340.0  # 1600×900 的邏輯座標；右上角這塊不碰選單與「更新說明」面板
 const _EDGE := 28
@@ -22,7 +26,8 @@ const _EDGE := 28
 var latest := ""  # 比目前新的 tag；"" = 還沒查到或沒有新版
 var _ver: String
 var _t: Dictionary
-var _url := OS.get_environment("DEFILADE_ZH_UPDATE_URL")  # 只給探針指定網址；"" = 用 URL
+var _mirror: bool  # 簡中：先問鏡像，指令與下載頁也用鏡像
+var _ask: Array  # 還沒問的網址，依序問到查出 tag 為止
 var _asked := false
 var _closed := false  # 按了「關閉」：這次開遊戲不再顯示
 var _mark: Label
@@ -33,6 +38,14 @@ var _card: Control
 func _init(lang: String, ver: String) -> void:
 	_t = _TEXT[lang]
 	_ver = ver
+	_mirror = lang == "zh_CN"
+	_ask = [URL]
+	if _mirror:
+		for i in _MIRRORS.size():
+			_ask.insert(i, _MIRRORS[i] + "/releases/latest")
+	var env := OS.get_environment("DEFILADE_ZH_UPDATE_URL")  # 只給探針指定第一個要問的網址
+	if env != "":
+		_ask[0] = env
 	name = "DefiladeZhUpdateCheck"
 	process_mode = PROCESS_MODE_ALWAYS  # 遊戲暫停時也要收完回應
 	timeout = 10.0
@@ -51,15 +64,18 @@ func on_menu(mark: Label, page: Control) -> void:
 		return
 	_asked = true
 	# 開發版（-dev）與 headless 不查，探針指定網址時照查
-	if _url == "" and (DisplayServer.get_name() == "headless" or nums(_ver, true).is_empty()):
+	if OS.get_environment("DEFILADE_ZH_UPDATE_URL") == "" and (DisplayServer.get_name() == "headless" or nums(_ver, true).is_empty()):
 		return
 	# 不能一進主選單就送：HTTPRequest 的逾時計時器不受時間倍率影響，開機那幾幀的 process step 超過 10 秒，會立刻判逾時
 	await get_tree().create_timer(2.0).timeout
-	request(_url if _url != "" else URL, ["User-Agent: Defilade_zh"])
+	request(_ask.pop_front(), ["User-Agent: Defilade_zh"])
 
 
 func _done(_result: int, _code: int, headers: PackedStringArray, _body: PackedByteArray) -> void:
 	var tag := parse(headers)
+	if tag == "" and not _ask.is_empty():
+		request(_ask.pop_front(), ["User-Agent: Defilade_zh"])
+		return
 	if newer(tag, _ver) and tag != FileAccess.get_file_as_string(_SKIP).strip_edges():
 		latest = tag
 		_show()
@@ -122,7 +138,8 @@ func _dismiss(skip: bool) -> void:
 
 func _make_card() -> PanelContainer:
 	var mac := OS.get_name() == "macOS"
-	var cmd := _CMD_MAC if mac else _CMD_WIN
+	var cmd: String = (_CMD_MAC if mac else _CMD_WIN) % (_MIRRORS[0] if _mirror else _RAW)
+	var pages := [_MIRRORS[0] + "/releases/latest" if _mirror else URL, _NEXUS]
 	var font := _mark.get_theme_font(&"font")
 	var mute := _mark.get_theme_color(&"font_color")
 	var card := PanelContainer.new()
@@ -163,9 +180,9 @@ func _make_card() -> PanelContainer:
 	var cb := _CREDIT.link(_t.copy)
 	cb.pressed.connect(func() -> void: _CREDIT.copy(cb, cmd, _t.copy, _t.copied))
 	row.add_child(cb)
-	for i in _PAGES.size():
+	for i in pages.size():
 		var b := _CREDIT.link(_t.pages[i])
-		_CREDIT.wire(b, _PAGES[i], _t.copied_url)
+		_CREDIT.wire(b, pages[i], _t.copied_url)
 		row.add_child(b)
 	var skip := _CREDIT.link(_t.skip, mute)
 	skip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN

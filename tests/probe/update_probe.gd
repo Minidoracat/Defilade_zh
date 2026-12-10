@@ -1,7 +1,8 @@
 extends RefCounted
 ## 新版提示（mod/defilade_zh/update.gd）的 headless 探針：查詢節點、更新卡的位置與文字、換頁時隱藏、「這版不再提醒」寫檔。
 ## 用法：uv run scripts/dev_game.py probe --lang zh_TW --probe tests/probe/update_probe.gd --out temp/update_probe.json
-## headless 預設不查，要設 DEFILADE_ZH_UPDATE_URL（例 https://github.com/Minidoracat/Defilade_zh/releases/latest）；
+## headless 預設不查，要設 DEFILADE_ZH_UPDATE_URL（例 https://github.com/Minidoracat/Defilade_zh/releases/latest）當第一個要問的網址；
+## 它取代簡中的第一個鏡像；查不到時依序接著問 update.gd 的 _ask 剩下的網址（第二個鏡像、GitHub）。
 ## 部署的 VERSION 要比最新版舊才會出卡。DEFILADE_ZH_PROBE_SKIP=1 時按「這版不再提醒」。
 
 

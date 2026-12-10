@@ -172,7 +172,7 @@ t() {
         cn.error) s="发生错误：%s" ;;
         en.error) s="Error: %s" ;;
         tw.no_tty) s='選單需要從鍵盤輸入，請改用：/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"' ;;
-        cn.no_tty) s='菜单需要从键盘输入，请改用：/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"' ;;
+        cn.no_tty) s='菜单需要从键盘输入，请改用：/bin/bash -c "$(curl -fsSL https://defilade.minidoracat.com/install.sh)"' ;;
         en.no_tty) s='The menu needs keyboard input. Run: /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"' ;;
         tw.bad_arg) s="無法識別的參數：%s" ;;
         cn.bad_arg) s="无法识别的参数：%s" ;;
@@ -322,14 +322,23 @@ installable() {
     return 0
 }
 
+# 下載來源：先用鏡像（作者的 Cloudflare 上只轉發這個 repo 的 Releases，網址形狀和 github.com 相同；mirror/_worker.js），
+# 失敗再連 GitHub：GitHub 在中國大陸常連不上。自訂網域在部分省份被擋（2026-12-10 福州聯通），所以 pages.dev 也列上
+# DEFILADE_ZH_RELEASES_URL 只給測試指到本機的假伺服器，可用空白隔開多個
+sources() {
+    local gh="https://github.com/$REPO/releases"
+    [ "$REPO" = Minidoracat/Defilade_zh ] && gh="https://defilade.minidoracat.com/releases https://defilade-zh.pages.dev/releases $gh"
+    printf '%s' "${DEFILADE_ZH_RELEASES_URL:-$gh}"
+}
 # 最新版本的 tag：跟著 /releases/latest 的轉址走，不必解析 API 的 JSON；結果放 TAG
-# DEFILADE_ZH_RELEASES_URL 只給測試指到本機的假伺服器
-RELEASES_URL() { printf '%s' "${DEFILADE_ZH_RELEASES_URL:-https://github.com/$REPO/releases}"; }
 latest_tag() {
-    local url
+    local src url
     TAG=""
-    url=$(curl -fsSLI --connect-timeout 10 -m 30 -o /dev/null -w '%{url_effective}' "$(RELEASES_URL)/latest" 2>/dev/null) || return 1
-    case "$url" in */tag/*) TAG=${url##*/tag/} ;; *) return 1 ;; esac
+    for src in $(sources); do
+        url=$(curl -fsSLI --connect-timeout 10 -m 30 -o /dev/null -w '%{url_effective}' "$src/latest" 2>/dev/null) || continue
+        case "$url" in */tag/*) TAG=${url##*/tag/}; return 0 ;; esac
+    done
+    return 1
 }
 
 # 下載 $1 存成 $2；HTTP 錯誤（例如 404）時用 $3 當訊息結束，斷線或逾時說下載失敗
@@ -338,17 +347,27 @@ fetch() {
     case $? in 0) ;; 22) die "$3" ;; *) die "$(t download_fail)" ;; esac
 }
 
-# 下載並驗證安裝檔；結果放 PKG
-get_package() {
-    if [ -n "$ZIP_PATH" ]; then PKG=$ZIP_PATH; return; fi
+# 從 $1 下載並驗證安裝檔；失敗時印出原因並結束（在子 shell 裡跑，由 get_package 換下一個來源）
+download() {
     local zip="Defilade_zh-macos-$TAG.zip" expected actual
-    printf '%s[…] %s%s\n' "$C_HEAD" "$(t downloading "$zip")" "$C_END"
-    fetch "$(RELEASES_URL)/download/$TAG/$zip" "$WORK/$zip" "$(t no_mac_pkg "$TAG")"
-    fetch "$(RELEASES_URL)/download/$TAG/SHA256SUMS.txt" "$WORK/SHA256SUMS.txt" "$(t sha_missing "$zip")"
+    fetch "$1/download/$TAG/$zip" "$WORK/$zip" "$(t no_mac_pkg "$TAG")"
+    fetch "$1/download/$TAG/SHA256SUMS.txt" "$WORK/SHA256SUMS.txt" "$(t sha_missing "$zip")"
     expected=$(tr -d '\r' < "$WORK/SHA256SUMS.txt" | awk -v f="$zip" '{ n = $2; sub(/^\*/, "", n) } n == f && $1 ~ /^[0-9a-fA-F]+$/ && length($1) == 64 { print tolower($1); exit }')
     [ -n "$expected" ] || die "$(t sha_missing "$zip")"
     actual=$(shasum -a 256 "$WORK/$zip" | awk '{ print $1 }')
     [ "$actual" = "$expected" ] || die "$(t sha_bad "$expected" "$actual")"
+}
+
+# 下載並驗證安裝檔，來源逐一試；結果放 PKG
+# shortcut: 鏡像不回應時下載會再等一次逾時才換下一個來源；有人回報再讓 latest_tag 記住可用的來源
+get_package() {
+    if [ -n "$ZIP_PATH" ]; then PKG=$ZIP_PATH; return; fi
+    local zip="Defilade_zh-macos-$TAG.zip" src err rc=1
+    printf '%s[…] %s%s\n' "$C_HEAD" "$(t downloading "$zip")" "$C_END"
+    for src in $(sources); do
+        err=$(download "$src" 2>&1) && { rc=0; break; }
+    done
+    [ "$rc" = 0 ] || { printf '%s\n' "$err" >&2; exit 1; }
     ok "$(t sha_ok "$TAG")"
     PKG="$WORK/$zip"
 }

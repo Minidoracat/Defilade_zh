@@ -857,6 +857,7 @@ def test_update_check_reads_tag_from_redirect_and_compares_numerically(tmp_path:
         [f"location: {rel}/tag/v0.2.2  "],
         [f"Location: {rel}"],  # 還沒有任何 Release：轉去列表頁
         ["Content-Length: 0"],
+        ["Location: /releases/tag/v0.2.5"],  # 鏡像回相對網址
     ]
     newer_cases = [
         ["v0.2.4", "v0.2.3"], ["v0.2.3", "v0.2.3"], ["v0.2.2", "v0.2.3"], ["v0.10.0", "v0.9.9"], ["v1.0.0", "v0.99.99"],
@@ -884,8 +885,102 @@ func _init():
         {"DZH_ROOT": ROOT.as_posix(), "DZH_DIR": tmp_path.as_posix()},
     )
     parsed, newer = json.loads((tmp_path / "out.json").read_text(encoding="utf-8"))
-    assert parsed == ["v0.2.2", "v0.2.2", "", ""]
+    assert parsed == ["v0.2.2", "v0.2.2", "", "", "v0.2.5"]
     assert newer == [True, False, False, True, True, True, False, False, False, False, False, False]
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="需要 Node.js")
+def test_mirror_worker_whitelist_and_upstreams() -> None:
+    subprocess.run(["node", str(ROOT / "tests" / "mirror_test.mjs")], check=True, timeout=60)
+
+
+@pytest.mark.skipif(shutil.which("powershell") is None, reason="需要 Windows PowerShell")
+@pytest.mark.parametrize("mirror", ["ok", "tampered", "down"])
+def test_install_ps1_prefers_mirror_and_falls_back_to_github(tmp_path: Path, mirror: str) -> None:
+    import hashlib
+    import http.server
+    import io
+    import threading
+    import zipfile
+
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as zf:
+        zf.writestr("hid.dll", b"MZ defilade_zh_loader_version")
+        zf.writestr("defilade_zh/bootstrap.gd", "")
+        zf.writestr("defilade_zh/VERSION", "v9.9.9\n")
+    data = buf.getvalue()
+    name = "Defilade_zh-win64-v9.9.9.zip"
+    sums = f"{hashlib.sha256(data).hexdigest()}  {name}\n".encode()
+    hits: list[str] = []
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_HEAD(self) -> None:
+            self._reply(head=True)
+
+        def do_GET(self) -> None:
+            self._reply(head=False)
+
+        def _reply(self, head: bool) -> None:
+            hits.append(self.path)
+            port = self.server.server_port
+            files = {
+                f"/m/releases/download/v9.9.9/{name}": data if mirror == "ok" else data[:-1] + b"x",
+                "/m/releases/download/v9.9.9/SHA256SUMS.txt": sums,
+                "/api/repos/Minidoracat/Defilade_zh/releases/latest": json.dumps({"tag_name": "v9.9.9", "assets": [
+                    {"name": name, "url": f"http://127.0.0.1:{port}/api/asset/1"},
+                    {"name": "SHA256SUMS.txt", "url": f"http://127.0.0.1:{port}/api/asset/2"}]}).encode(),
+                "/api/asset/1": data,
+                "/api/asset/2": sums,
+            }
+            if self.path == "/m/releases/latest":
+                self.send_response(302)
+                self.send_header("Location", "/releases/tag/v9.9.9")
+                self.end_headers()
+                return
+            body = files.get(self.path)
+            self.send_response(200 if body is not None else 404)
+            self.send_header("Content-Length", str(len(body or b"")))
+            self.end_headers()
+            if body and not head:
+                self.wfile.write(body)
+
+        def log_message(self, *args: object) -> None:
+            pass
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{server.server_port}"
+    # 第一個鏡像指到假伺服器（down：連不上的埠），第二個鏡像一律連不上，GitHub API 指到假伺服器
+    first = f"{base}/m" if mirror != "down" else "http://127.0.0.1:9"
+    code = (ROOT / "install.ps1").read_text(encoding="utf-8")
+    for old, new in [("https://defilade.minidoracat.com", first), ("https://defilade-zh.pages.dev", "http://127.0.0.1:9"),
+                     ("https://api.github.com", f"{base}/api")]:
+        assert old in code
+        code = code.replace(old, new)
+    script = tmp_path / "install.ps1"
+    script.write_text(code, encoding="utf-8")
+    game = tmp_path / "game"
+    game.mkdir()
+    (game / "Defilade.exe").write_bytes(b"")
+    driver = tmp_path / "drive.ps1"
+    driver.write_text(
+        f"""$ErrorActionPreference = "Stop"
+$env:APPDATA = '{tmp_path / "appdata"}'
+$code = [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes('{script}'))
+& ([scriptblock]::Create($code)) -GameDir '{game}' -NoMenu -Lang zh_CN | Out-Null
+""",
+        encoding="utf-8-sig",
+    )
+    try:
+        out = subprocess.run(
+            ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(driver)],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120,
+        )
+    finally:
+        server.shutdown()
+    assert (game / "defilade_zh" / "VERSION").read_text(encoding="utf-8").strip() == "v9.9.9", out.stdout + out.stderr
+    used_api = any(p.startswith("/api/") for p in hits)
+    assert used_api == (mirror != "ok"), hits
 
 
 @pytest.mark.skipif(shutil.which("powershell") is None, reason="需要 Windows PowerShell")
