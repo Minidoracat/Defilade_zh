@@ -71,7 +71,11 @@ export default {
     const path = new URL(request.url).pathname;
     let m;
     if (path === "/") return new Response(null, { status: 302, headers: { Location: "/releases/latest" } });
-    if ((m = SCRIPT.exec(path))) return cached(request, ctx, () => script(m[1], new URL(request.url).origin));
+    // 網域會寫進被執行的腳本：只收一般主機名，固定 https、不帶埠號
+    if ((m = SCRIPT.exec(path))) {
+      const { hostname } = new URL(request.url);
+      return /^[a-z0-9.-]+$/.test(hostname) ? cached(request, ctx, () => script(m[1], "https://" + hostname)) : text(400, "Bad Host");
+    }
     if (path === "/releases/latest") return cached(request, ctx, latest);
     if ((m = PAGE.exec(path))) return page(m[1]);
     if ((m = ASSET.exec(path))) return relay(`${GH}/releases/download/${m[1]}/${m[2]}`, request.method);

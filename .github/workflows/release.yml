@@ -134,6 +134,7 @@ jobs:
           ```bash
           /bin/bash -c "$(curl -fsSL https://defilade.minidoracat.com/install.sh)"
           ```
+          打不开时把域名换成 `defilade-zh.pages.dev`。
 
           '@
           ($install + "`n" + $m.Groups[1].Value.Trim()) | Set-Content -Path notes.md -Encoding utf8

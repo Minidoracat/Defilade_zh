@@ -57,7 +57,7 @@
    - 掛上疊加包後：`patcher.gd` 立刻用遊戲自己的路徑（`res://…/x.gd`）逐一載入修補過的腳本。主場景緊接著也會載入它們，所以只是提前，進主選單的時間不變。
    - 有檔編不過時，引用它的其他腳本雖然編譯成功，static 初值卻都沒跑，引擎也不會補跑，這次開機已經不能用。所以把這些檔記進 `overlay_<lang>.json` 的 `excluded`，跳出提示後結束遊戲；下次開機重建疊加包時不修補它們，其他檔照常翻譯。修補規則或遊戲檔一變，`excluded` 就清空重驗。
 9. **主選單署名**：`credit.gd` 在主選單首頁頁腳第 3 行顯示「中文化 <VERSION> · Minidoracat」與「翻譯回報」（GitHub 選模板頁）、「Discord 社群」兩個連結。它掛成遊戲版本列 `TesterMenu._mark` 的子節點，位置、開機淡入、被「更新說明」蓋住、進對局釋放都跟著版本列；只在 `_main_page` 可見、而且第 3 行放得進畫面時顯示。偵測用 `SceneTree.node_added` 比對腳本的 `get_global_name()`，不寫遊戲的 class_name（bootstrap 的 preload 鏈在疊加包掛上前編譯，引用 class_name 會讓遊戲腳本以原版進快取）。連結設 `FOCUS_NONE`，不搶選單的方向鍵與 Enter；左鍵用 `OS.shell_open` 開瀏覽器，開不起來或按右鍵就複製網址。讀不到 `_mark`／`_main_page` 時不顯示，`scripts/game_watch.py` 的 `GAME_VARS` 會報。
-10. **新版提示**：`update.gd`（`HTTPRequest`）在第一次進主選單 2 秒後送 `GET …/releases/latest`，不跟轉址（`max_redirects = 0`）、不讀內文，從 `Location` 的 `/releases/tag/` 後面取 tag（鏡像回的是相對網址，同一個寫法讀得出來）。繁中只問 `https://github.com/Minidoracat/Defilade_zh/releases/latest`；簡中依序問第 4 節的兩個鏡像再問 GitHub，查不到 tag 才在 `request_completed` 裡接著問下一個。不用 GitHub API，因為每個 IP 每小時 60 次的額度和安裝指令共用。tag 要整串符合 `vX.Y.Z` 才採用，只拿來比較和顯示；複製的指令和開的網址都是程式常數（簡中用第一個鏡像，繁中用 GitHub）。不能一進主選單就送：`HTTPRequest` 的逾時計時器不受時間倍率影響，開機那幾幀的 process step 超過 10 秒，請求會立刻逾時。都查不到就什麼都不顯示；`-dev` 版與 headless 不查（探針用 `DEFILADE_ZH_UPDATE_URL` 指定第一個要問的網址）。比目前新、而且不是 `user://defilade_zh/update_skip` 記的 tag 時，在選單根節點（`_mark` 的父節點）右上角加一張卡，只在 `_main_page` 可見時顯示；位置避開左側選單與右下的「更新說明」面板，不必讀其他遊戲變數。「關閉」只關這次開遊戲，「這版不再提醒」寫入 `update_skip`。`config.cfg` 的 `check_update = false`、或 config 讀不到（不在或寫錯）時，bootstrap 不建這個節點。`build.py --nexus` 出的 Nexus Mods 版不含 `update.gd`（Nexus 的 File Submission Guidelines 不允許自動檢查更新這類連網），其他 `.gd` 出現網路類別就中止打包；bootstrap 用 `FileAccess.file_exists` 判斷，不 preload。
+10. **新版提示**：`update.gd`（`HTTPRequest`）在第一次進主選單 2 秒後送 `GET …/releases/latest`，不跟轉址（`max_redirects = 0`）、不讀內文，從 `Location` 的 `/releases/tag/` 後面取 tag（鏡像回的是相對網址，同一個寫法讀得出來）。繁中只問 `https://github.com/Minidoracat/Defilade_zh/releases/latest`；簡中依序問第 4 節的兩個鏡像再問 GitHub，查不到 tag 才在 `request_completed` 裡接著問下一個。不用 GitHub API，因為每個 IP 每小時 60 次的額度和安裝指令共用。tag 要整串符合 `vX.Y.Z` 才採用，只拿來比較和顯示；複製的指令和開的網址用回應 tag 的那個來源（玩家連得到的），但只從程式常數裡取：鏡像回的用那個鏡像，GitHub 回的用 GitHub。不能一進主選單就送：`HTTPRequest` 的逾時計時器不受時間倍率影響，開機那幾幀的 process step 超過 10 秒，請求會立刻逾時。都查不到就什麼都不顯示；`-dev` 版與 headless 不查（探針用 `DEFILADE_ZH_UPDATE_URL` 指定第一個要問的網址）。比目前新、而且不是 `user://defilade_zh/update_skip` 記的 tag 時，在選單根節點（`_mark` 的父節點）右上角加一張卡，只在 `_main_page` 可見時顯示；位置避開左側選單與右下的「更新說明」面板，不必讀其他遊戲變數。「關閉」只關這次開遊戲，「這版不再提醒」寫入 `update_skip`。`config.cfg` 的 `check_update = false`、或 config 讀不到（不在或寫錯）時，bootstrap 不建這個節點。`build.py --nexus` 出的 Nexus Mods 版不含 `update.gd`（Nexus 的 File Submission Guidelines 不允許自動檢查更新這類連網），其他 `.gd` 出現網路類別就中止打包；bootstrap 用 `FileAccess.file_exists` 判斷，不 preload。
 
 ## 3. 遊戲更新監測
 
@@ -75,7 +75,7 @@
 
 ## 4. 鏡像（給連不上 GitHub 的地區）
 
-中國大陸常連不上 `raw.githubusercontent.com` 與 `github.com`（2026-12-10 三家寬頻 11 個節點：raw 5/11、中國移動 0/4；github.com 6/11；`api.github.com` 11/11）。`mirror/_worker.js` 部署成 Cloudflare Pages 專案 `defilade-zh`，同一份程式有兩個網址：`https://defilade.minidoracat.com`（自訂網域，對外公布）與 `https://defilade-zh.pages.dev`（自訂網域在福州聯通被重置連線，pages.dev 可以，所以用戶端兩個都列）。
+中國大陸常連不上 `raw.githubusercontent.com` 與 `github.com`（2026-12-10 三家寬頻 11 個節點：raw 5/11、中國移動 0/4；github.com 6/11；`api.github.com` 11/11）。`mirror/_worker.js` 部署成 Cloudflare Pages 專案 `defilade-zh`，同一份程式有兩個網址：`https://defilade.minidoracat.com`（自訂網域，對外公布）與 `https://defilade-zh.pages.dev`（備用：自訂網域在福州聯通被重置連線，pages.dev 可以）。
 
 | 路徑 | 行為 |
 |---|---|
@@ -90,3 +90,9 @@
 - 信任範圍：鏡像和 SHA256SUMS.txt 同一個來源，SHA-256 只防傳輸損壞，不防鏡像被換掉；能部署 Pages 專案的 Cloudflare token 等於能改所有走鏡像的人收到的腳本，不放進 GitHub Secrets，改 `_worker.js` 由維護者手動部署。
 - 額度：Workers 免費方案每天 10 萬次請求（整個 Cloudflare 帳號共用），超過回 Error 1027，用戶端會退回 GitHub。一次安裝約 4 次請求，簡中每次開遊戲 1 次。
 - 換網域要改：`update.gd` 的 `_MIRRORS`、`loader/mac/INSTALL.txt`、`README.md`、`.github/workflows/release.yml` 的發布說明（安裝腳本由 Worker 填網域，不用改）。已發出去的 `update.gd` 與 `INSTALL.txt` 要等下一版才換掉。改安裝腳本時保留鏡像那一行，鏡像才送得出去（`tests/mirror_test.mjs` 測 Worker 的替換）。
+- 部署（維護者手動，token 只有 Pages 編輯權限）：`npx wrangler pages deploy mirror --project-name defilade-zh --branch main`。Worker 找不到鏡像那一行會回 502，所以順序是：
+  1. 先推 main，等 raw 更新（`curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1 | grep -c '^\$Mirror = ""'` 回 1）。
+  2. 再部署 Worker。
+  3. 驗證 `diff <(git show origin/main:install.ps1) <(curl -fsSL https://defilade.minidoracat.com:8443/install.ps1)` 只差鏡像那一行（`:8443` 是另一份快取，不必等 5 分鐘），`install.sh` 同樣驗。
+  日後要改那一行的寫法時反過來：先部署新舊兩種都認得的 Worker，再推 main。
+- 不要刪 Pages 專案 `defilade-zh`、不要讓 `minidoracat.com` 過期：已發出去的 `update.gd` 與 `INSTALL.txt` 會一直指向這兩個名字，別人拿到名字就能對舊版玩家送安裝指令。zone 開 Bot Fight Mode 或 Under Attack 會擋 `curl`、`irm` 與遊戲內的請求。

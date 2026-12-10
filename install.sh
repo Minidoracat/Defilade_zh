@@ -174,9 +174,9 @@ t() {
         tw.error) s="發生錯誤：%s" ;;
         cn.error) s="发生错误：%s" ;;
         en.error) s="Error: %s" ;;
-        tw.no_tty) s='選單需要從鍵盤輸入，請改用：/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"' ;;
-        cn.no_tty) s='菜单需要从键盘输入，请改用：/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"' ;;
-        en.no_tty) s='The menu needs keyboard input. Run: /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"' ;;
+        tw.no_tty) s='選單需要從鍵盤輸入，請改用：/bin/bash -c "$(curl -fsSL %s/install.sh)"' ;;
+        cn.no_tty) s='菜单需要从键盘输入，请改用：/bin/bash -c "$(curl -fsSL %s/install.sh)"' ;;
+        en.no_tty) s='The menu needs keyboard input. Run: /bin/bash -c "$(curl -fsSL %s/install.sh)"' ;;
         tw.bad_arg) s="無法識別的參數：%s" ;;
         cn.bad_arg) s="无法识别的参数：%s" ;;
         en.bad_arg) s="Unknown argument: %s" ;;
@@ -468,7 +468,7 @@ ask() {
     printf '%s: ' "$1"
     if ! IFS= read -r ANSWER; then
         say ""
-        die "$(t no_tty)"
+        die "$(t no_tty "${MIRROR:-https://raw.githubusercontent.com/$REPO/main}")"
     fi
     ANSWER=$(printf '%s' "$ANSWER" | tr -d '[:space:]')
 }

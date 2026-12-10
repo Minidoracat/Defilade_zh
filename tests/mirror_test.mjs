@@ -51,6 +51,12 @@ assert.equal(await (await ask("/install.ps1?y=2", "HEAD")).text(), 'a\r\n$Mirror
 assert.equal(calls.length, 0);
 assert.equal(await (await ask("/install.sh", "GET", "b.example")).text(), 'a\nMIRROR="https://b.example"\nb');
 assert.equal(calls.length, 1);
+// 腳本要標 charset（Windows PowerShell 5.1 的 irm 靠它解碼中文）；網域不是一般主機名就不送（它會寫進被執行的腳本）
+assert.equal((await ask("/install.ps1")).headers.get("Content-Type"), "text/plain; charset=utf-8");
+for (const host of ["$(x).example", "a`id`b.example"]) {
+  assert.equal((await ask("/install.ps1", "GET", host)).status, 400, host);
+  assert.equal(calls.length, 0, host);
+}
 // 安裝檔不快取，HEAD 照樣用 HEAD 問上游
 await ask("/releases/download/v0.2.4/SHA256SUMS.txt", "HEAD");
 assert.equal(calls[0][1].method, "HEAD");

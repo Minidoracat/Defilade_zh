@@ -2,7 +2,8 @@ extends HTTPRequest
 ## 版本檢查：第一次進主選單 2 秒後問一次最新的中文化版本；比目前新、玩家沒按「這版不再提醒」時，主選單首頁右上角出現更新卡。
 ## 繁中只送一個 GET 到 github.com；簡中先問鏡像（作者的 Cloudflare 上只轉發這個 repo，網址形狀和 github.com 相同；mirror/_worker.js），
 ## 查不到再依序問下一個，最後是 github.com（不送遊戲或個人資料、不跟轉址、不讀內文），從 /releases/latest 轉址的 Location 讀出 tag；
-## tag 不是 vX.Y.Z 就當沒查到，只拿來比較和顯示，複製的指令與開的網址都是下面的常數。都查不到（逾時、被擋、格式不對）什麼都不顯示。
+## tag 不是 vX.Y.Z 就當沒查到，只拿來比較和顯示。複製的指令與開的網址用回應的那個來源（玩家連得到的），但只從下面的常數裡取。
+## 都查不到（逾時、被擋、格式不對）什麼都不顯示。
 ## config.cfg 的 check_update = false 時 bootstrap 不建這個節點；上傳 Nexus Mods 的包不含這個檔（Nexus 規定不得自動檢查更新）。
 
 const URL := "https://github.com/Minidoracat/Defilade_zh/releases/latest"
@@ -16,9 +17,9 @@ const _CMD_WIN := "irm %s/install.ps1 | iex"
 const _CMD_MAC := "/bin/bash -c \"$(curl -fsSL %s/install.sh)\""
 const _TEXT := {
 	"zh_TW": {"title": "中文化有新版 %s", "how": "目前是 %s。\n關閉遊戲後，在 %s 貼上這行指令：", "term": "終端機", "copy": "複製指令", "copied": "已複製指令",
-		"pages": ["GitHub 下載", "Nexus 下載"], "copied_url": "已複製網址", "skip": "這版不再提醒", "close": "關閉"},
+		"hub": "GitHub 下載", "mirror": "鏡像下載", "nexus": "Nexus 下載", "copied_url": "已複製網址", "skip": "這版不再提醒", "close": "關閉"},
 	"zh_CN": {"title": "汉化有新版 %s", "how": "当前是 %s。\n关闭游戏后，在 %s 粘贴这行命令：", "term": "终端", "copy": "复制命令", "copied": "已复制命令",
-		"pages": ["镜像下载", "Nexus 下载"], "copied_url": "已复制链接", "skip": "此版本不再提醒", "close": "关闭"},
+		"hub": "GitHub 下载", "mirror": "镜像下载", "nexus": "Nexus 下载", "copied_url": "已复制链接", "skip": "此版本不再提醒", "close": "关闭"},
 }
 const _W := 340.0  # 1600×900 的邏輯座標；右上角這塊不碰選單與「更新說明」面板
 const _EDGE := 28
@@ -26,8 +27,9 @@ const _EDGE := 28
 var latest := ""  # 比目前新的 tag；"" = 還沒查到或沒有新版
 var _ver: String
 var _t: Dictionary
-var _mirror: bool  # 簡中：先問鏡像，指令與下載頁也用鏡像
 var _ask: Array  # 還沒問的網址，依序問到查出 tag 為止
+var _url := ""  # 正在問的網址
+var _src := ""  # 查到新版的鏡像（_MIRRORS 之一）；"" = GitHub 回的
 var _asked := false
 var _closed := false  # 按了「關閉」：這次開遊戲不再顯示
 var _mark: Label
@@ -38,9 +40,8 @@ var _card: Control
 func _init(lang: String, ver: String) -> void:
 	_t = _TEXT[lang]
 	_ver = ver
-	_mirror = lang == "zh_CN"
 	_ask = [URL]
-	if _mirror:
+	if lang == "zh_CN":  # 簡中先問鏡像
 		for i in _MIRRORS.size():
 			_ask.insert(i, _MIRRORS[i] + "/releases/latest")
 	var env := OS.get_environment("DEFILADE_ZH_UPDATE_URL")  # 只給探針指定第一個要問的網址
@@ -68,15 +69,23 @@ func on_menu(mark: Label, page: Control) -> void:
 		return
 	# 不能一進主選單就送：HTTPRequest 的逾時計時器不受時間倍率影響，開機那幾幀的 process step 超過 10 秒，會立刻判逾時
 	await get_tree().create_timer(2.0).timeout
-	request(_ask.pop_front(), ["User-Agent: Defilade_zh"])
+	_next()
+
+
+func _next() -> void:
+	_url = _ask.pop_front()
+	request(_url, ["User-Agent: Defilade_zh"])
 
 
 func _done(_result: int, _code: int, headers: PackedStringArray, _body: PackedByteArray) -> void:
 	var tag := parse(headers)
 	if tag == "" and not _ask.is_empty():
-		request(_ask.pop_front(), ["User-Agent: Defilade_zh"])
+		_next()
 		return
 	if newer(tag, _ver) and tag != FileAccess.get_file_as_string(_SKIP).strip_edges():
+		for m: String in _MIRRORS:
+			if _url.begins_with(m + "/"):
+				_src = m
 		latest = tag
 		_show()
 
@@ -138,8 +147,9 @@ func _dismiss(skip: bool) -> void:
 
 func _make_card() -> PanelContainer:
 	var mac := OS.get_name() == "macOS"
-	var cmd: String = (_CMD_MAC if mac else _CMD_WIN) % (_MIRRORS[0] if _mirror else _RAW)
-	var pages := [_MIRRORS[0] + "/releases/latest" if _mirror else URL, _NEXUS]
+	var cmd: String = (_CMD_MAC if mac else _CMD_WIN) % (_src if _src != "" else _RAW)
+	var pages := [_src + "/releases/latest" if _src != "" else URL, _NEXUS]
+	var names := [_t.mirror if _src != "" else _t.hub, _t.nexus]
 	var font := _mark.get_theme_font(&"font")
 	var mute := _mark.get_theme_color(&"font_color")
 	var card := PanelContainer.new()
@@ -181,7 +191,7 @@ func _make_card() -> PanelContainer:
 	cb.pressed.connect(func() -> void: _CREDIT.copy(cb, cmd, _t.copy, _t.copied))
 	row.add_child(cb)
 	for i in pages.size():
-		var b := _CREDIT.link(_t.pages[i])
+		var b := _CREDIT.link(names[i])
 		_CREDIT.wire(b, pages[i], _t.copied_url)
 		row.add_child(b)
 	var skip := _CREDIT.link(_t.skip, mute)
