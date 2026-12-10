@@ -1,5 +1,5 @@
 extends HBoxContainer
-## 主選單首頁頁腳第 3 行：「中文化 v0.2.2 · Minidoracat  ·  翻譯回報  Discord 社群」。
+## 主選單首頁頁腳第 3 行：「中文化 v0.2.2 · Minidoracat  ·  翻譯回報  Discord 社群」（簡中多一個「B站反馈」）。
 ## 掛成遊戲版本列（TesterMenu._mark，Label）的子節點：位置、開機淡入、被「更新說明」蓋住、進對局釋放都跟著它，只讀遊戲變數。
 ## 遊戲改版拿不到 _mark／_main_page 就不顯示（scripts/game_watch.py 的 GAME_VARS 會報）。
 ## 不能寫遊戲的 class_name：bootstrap.gd preload 這個檔時疊加包還沒掛，引用會讓遊戲腳本以原版進快取。
@@ -7,10 +7,16 @@ extends HBoxContainer
 const _LINE := 22.0  # 遊戲兩行頁腳的行距（tester_menu.gd 的 _place_hint）
 # 每一段都要含中文字：純英文的段行高只算 Inter，基線會比含中文的段高約 2px
 const _TEXT := {
-	"zh_TW": ["中文化", "翻譯回報", "Discord 社群", "已複製網址"],
-	"zh_CN": ["汉化", "翻译反馈", "Discord 社区", "已复制链接"],
+	"zh_TW": ["中文化", "已複製網址"],
+	"zh_CN": ["汉化", "已复制链接"],
 }
-const _URLS := ["https://github.com/Minidoracat/Defilade_zh/issues/new/choose", "https://discord.gg/Gur2V67"]
+const _ISSUES := "https://github.com/Minidoracat/Defilade_zh/issues/new/choose"
+const _DISCORD := "https://discord.gg/Gur2V67"
+# 簡中多一個 B站影片（中國大陸連不上 GitHub 與 Discord，留言回報）
+const _LINKS := {
+	"zh_TW": [["翻譯回報", _ISSUES], ["Discord 社群", _DISCORD]],
+	"zh_CN": [["翻译反馈", _ISSUES], ["B站反馈", "https://www.bilibili.com/video/BV1YHCBz9EYq"], ["Discord 社区", _DISCORD]],
+}
 # 遊戲 MenuStyle 的 ACCENT／INK；連結平常是金色加底線，滑鼠移上去變白（update.gd 的更新卡也用）
 const LINK := Color(0.87, 0.73, 0.44)
 const INK := Color(0.94, 0.95, 0.96)
@@ -48,9 +54,9 @@ func _init(mark: Label, page: Control, lang: String, ver: String) -> void:
 	by.text = "%s %s · Minidoracat  ·" % [_TEXT[lang][0], ver] if ver != "" else "%s Minidoracat  ·" % _TEXT[lang][0]
 	by.add_theme_color_override(&"font_color", mark.get_theme_color(&"font_color"))
 	add_child(by)
-	for i in _URLS.size():
-		var b := link(_TEXT[lang][i + 1])
-		wire(b, _URLS[i], _TEXT[lang][3])
+	for l: Array in _LINKS[lang]:
+		var b := link(l[0])
+		wire(b, l[1], _TEXT[lang][1])
 		add_child(b)
 	for c: Control in get_children():
 		c.add_theme_font_override(&"font", mark.get_theme_font(&"font"))

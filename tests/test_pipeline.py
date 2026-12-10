@@ -32,6 +32,7 @@ import dump as dump_mod  # noqa: E402
 import extract as extract_mod  # noqa: E402
 import game_watch  # noqa: E402
 import gdc_const  # noqa: E402
+import mirror_watch  # noqa: E402
 import patterns as patterns_mod  # noqa: E402
 import steam_watch  # noqa: E402
 import translate_batch  # noqa: E402
@@ -1395,3 +1396,28 @@ def test_game_watch_process_retries_and_resends(tmp_path: Path, monkeypatch: pyt
     steam("100")  # 已支援的 build：分析但不送
     monkeypatch.setattr(game_watch, "analyze", ok)
     assert game_watch.process(inst, builds)["post"] is False and len(sent) == 2
+
+
+def test_mirror_watch_flags_broken_mirror() -> None:
+    def site(broken: str = ""):
+        def get(url: str) -> tuple[int, str, str]:
+            host, path = url.rsplit("/", 1)[0], url.rsplit("/", 1)[1]
+            if url == broken:
+                return 502, "", ""
+            if path == "latest":
+                return 302, "/releases/tag/v0.2.5", ""
+            line = f'$Mirror = "{host}"' if path == "install.ps1" else f'MIRROR="{host}"'
+            return 200, "", f"#!x\n{line}\nrest\n"
+        return get
+
+    assert mirror_watch.problems(site()) == []
+    bad = f"{mirror_watch.MIRRORS[1]}/install.sh"
+    assert mirror_watch.problems(site(bad)) == [f"{bad}：HTTP 502"]
+
+    def no_line(url: str) -> tuple[int, str, str]:  # Worker 沒換到網域（例如送出原樣的空行）
+        return (200, "", 'MIRROR=""\n') if url.endswith(".sh") else site()(url)
+    assert len(mirror_watch.problems(no_line)) == 2
+
+    def no_tag(url: str) -> tuple[int, str, str]:  # GitHub 那邊沒有 release 時 Location 不是 tag
+        return (302, "/releases", "") if url.endswith("latest") else site()(url)
+    assert len(mirror_watch.problems(no_tag)) == 2

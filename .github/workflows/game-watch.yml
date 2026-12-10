@@ -1,6 +1,6 @@
 name: game-watch
 
-# 每 30 分鐘查一次 Steam 公開分支的 buildid，有新版本就開「遊戲更新」issue。
+# 每 30 分鐘查一次 Steam 公開分支的 buildid，有新版本就開「遊戲更新」issue；同時檢查中國鏡像，壞了開 mirror-down issue。
 # 維護者電腦的本機分析（scripts/game_watch.py）分析完會帶 report 觸發這裡，由這裡開「補譯」「程式」issue。
 on:
   schedule:
@@ -55,3 +55,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/steamcmd"
           curl -fsSL https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz | tar -xz -C "$RUNNER_TEMP/steamcmd"
           python3 scripts/steam_watch.py detect --source steamcmd --steamcmd "$RUNNER_TEMP/steamcmd/steamcmd.sh"
+
+      - name: 檢查中國鏡像（Steam 那步失敗也照查）
+        if: ${{ !inputs.report && !cancelled() }}
+        run: python3 scripts/mirror_watch.py

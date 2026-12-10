@@ -2,6 +2,11 @@
 
 本專案使用 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/) 格式。
 
+## [Unreleased]
+
+### 新增
+- 簡體中文主選單底部多一個「B站反馈」連結（教學影片頁），給連不上 GitHub 與 Discord 的玩家留言回報。
+
 ## [0.2.5] - 2026-12-10
 
 ### 新增
