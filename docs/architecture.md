@@ -9,6 +9,7 @@
   - `GDEXTENSION_INITIALIZATION_CORE`：依 `config.cfg`（預設開啟）清空 `sentry/options/dsn` 並將 `sentry/options/sample_rate` 設為 `0.0`，避免將模組期間的錯誤送給開發者。
   - `GDEXTENSION_INITIALIZATION_SCENE`：註冊 `autoload/DefiladeZh = "*<UTF-8 絕對路徑>/defilade_zh/bootstrap.gd"`。
 - 以 MSVC `/LD /O2 /MT /W4 /WX` 編譯，CI 與 `scripts/build.py` 強制斷言 DLL 僅相依 `KERNEL32.dll` 並匯出 `defilade_zh_loader_version` 識別標記。
+- 發版時（`release.yml` 跑 `scripts/release_hid.py`）若 `loader/win`、`loader/include` 和最新一版 Release 相同，就沿用那一版 zip 裡的 `hid.dll`（先核對該版 `SHA256SUMS.txt`），不重新編譯：重編會改 PE 時間戳記，雜湊跟著變，防毒軟體可能把沒有信譽的新檔擋下（v0.2.5 有玩家遇到）。改了 loader 那一版才重編，之後各版再沿用它。
 - **優點**：完全不動任何遊戲原檔（不改名、不修改 `Defilade.exe` 或 `Defilade.pck`），下載的 zip 解壓到遊戲資料夾即可部署，Steam 更新與驗證完整性不會覆蓋載入器，並與其他載入點（如 `libsentry`、`avrt.dll`、`dwmapi.dll`）和平共存。
 
 ### macOS（`libgodotsteam` 同名 dylib，只新增檔案）
