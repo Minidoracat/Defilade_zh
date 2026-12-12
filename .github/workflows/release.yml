@@ -9,6 +9,11 @@ on:
 permissions:
   contents: write
 
+# 各次發版排隊依序跑：兩個 tag 都在前一版發布前查 latest，loader 只改一次也會重編兩次，雜湊又不同
+concurrency:
+  group: release
+  queue: max
+
 # Windows runner 主控台是 cp1252，腳本印中文會 UnicodeEncodeError
 env:
   PYTHONUTF8: "1"

@@ -45,8 +45,8 @@ def hid_from_release(zip_bytes: bytes, sums: str, zip_name: str) -> bytes:
 
 def main() -> int:
     tag = json.loads(fetch(f"https://api.github.com/repos/{REPO}/releases/latest"))["tag_name"]
-    # 和工作目錄比，本機有沒 commit 的 loader 修改也算改過；tag 不在（淺層 checkout）時 git 回 128，直接失敗
-    rc = subprocess.run(["git", "diff", "--quiet", tag, "--", *SOURCES], cwd=ROOT).returncode
+    # 和工作目錄比，本機有沒 commit 的 loader 修改也算改過；寫明 refs/tags/，tag 不在時 git 回 128 直接失敗，不會改比同名分支
+    rc = subprocess.run(["git", "diff", "--quiet", f"refs/tags/{tag}", "--", *SOURCES], cwd=ROOT).returncode
     if rc == 1:
         print(f"[i] loader 原始碼自 {tag} 後改過，重新編譯 hid.dll")
         return subprocess.run(["cmd", "/c", str(ROOT / "loader" / "win" / "build_win.bat")]).returncode
