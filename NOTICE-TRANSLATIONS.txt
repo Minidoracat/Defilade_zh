@@ -1,0 +1,18 @@
+Defilade_zh 繁簡中文譯文與術語表
+
+作者：Minidoracat
+來源：https://github.com/Minidoracat/Defilade_zh
+授權：CC BY-NC 4.0（姓名標示－非商業性 4.0 國際）
+全文：LICENSE-CC-BY-NC-4.0.txt
+
+這份授權只適用於本專案的繁體與簡體中文譯文（data/*.po、data/patterns.json）
+及術語表（glossary/*.tsv）。在安裝包中，適用的是 messages_*.json 和
+patterns_*.json 裡的中文譯文，不是整份檔案或整個安裝包。
+
+可為非商業目的分享、改作。分享時請標示作者 Minidoracat 和上列來源，
+附上授權全文或連結（https://creativecommons.org/licenses/by-nc/4.0/）。
+如有修改，須註明並保留先前的修改標示。商業使用須事先另取得 Minidoracat
+的書面許可。先前依 CC BY 4.0 授出的權利不受這次變更影響。
+
+程式碼仍採 MIT 授權（見 LICENSE）。字型、ICU 斷行資料、遊戲原文及素材
+與其他第三方內容均沿用各自的授權條款。

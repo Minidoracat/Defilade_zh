@@ -164,7 +164,10 @@ uv run scripts/build.py --download
 本專案為非官方社群在地化作品，與遊戲開發者 RBGames 無關；本倉庫不包含任何遊戲原版執行檔、封包、反編譯原始碼或音畫資源。若未來官方推出內建中文或導入反作弊系統，請先移除本模組。
 
 - **程式碼（C 載入器、GDScript、Python 腳本、安裝腳本）**：[MIT License](LICENSE)
-- **繁體與簡體中文譯文（`data/*.po`、`data/patterns.json`、`glossary/*.tsv`）**：[CC BY 4.0](LICENSE-CC-BY-4.0.txt)
+- **本專案的繁體與簡體中文譯文（`data/*.po`、`data/patterns.json`）與術語表（`glossary/*.tsv`）**：[CC BY-NC 4.0](LICENSE-CC-BY-NC-4.0.txt)（姓名標示－非商業性 4.0 國際）
+  - 可為非商業目的分享、改作。分享時須標示作者 Minidoracat、[專案來源](https://github.com/Minidoracat/Defilade_zh)及授權（附上全文或[授權連結](https://creativecommons.org/licenses/by-nc/4.0/)）。如有修改，須註明並保留先前的修改標示。
+  - 商業使用須事先另取得 Minidoracat 的書面許可。這次變更不撤回先前依 CC BY 4.0 授出的權利。
+  - 授權不涵蓋遊戲原文、素材或其他第三方內容。發布包的 `defilade_zh/licenses/` 附有[適用範圍與署名說明](NOTICE-TRANSLATIONS.txt)及授權全文。
 - **字型（Noto Sans TC / Noto Sans SC）**：SIL Open Font License 1.1（由建置腳本自 Google Fonts 下載打包，授權全文附在發布包的 `defilade_zh/licenses/`）
 - **ICU 斷行資料（`defilade_zh/icudt_godot.dat`，取自 Godot 4.7.1-stable）**：Unicode License V3（授權全文附在發布包的 `defilade_zh/licenses/ICU-LICENSE.txt`）
 

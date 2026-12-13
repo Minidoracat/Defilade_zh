@@ -246,6 +246,11 @@ def main() -> int:
         n_script = sum(1 for k in bundle["ui"] if "\u0004" in k)
         print(f"[✓] 編譯 {lang}：ui={len(bundle['ui']) - n_script} 條，script={n_script} 條，patterns={len(pats)} 條")
 
+    licenses = mod_dst / "licenses"
+    licenses.mkdir(exist_ok=True)
+    for name in ("LICENSE", "LICENSE-CC-BY-NC-4.0.txt", "NOTICE-TRANSLATIONS.txt"):
+        shutil.copy2(ROOT / name, licenses / name)
+
     for rel, src in downloads.items():
         (mod_dst / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, mod_dst / rel)
