@@ -14,13 +14,13 @@
 
 ### macOS（`libgodotsteam` 同名 dylib，只新增檔案）
 
-v0.3.0 只發布 Windows。`install.sh` 的 `MAC_TAG` 固定為 v0.2.5，從該版下載試玩版補丁與校驗檔；鏡像的 v0.3.0 下載頁也分開連到兩個平台的版本。Mac 正式版通過實機驗證後，下一次雙平台發版才清空 `MAC_TAG` 並同步移除試玩版限制。
+v0.3.1 起兩個平台共用同一個 Release。`install.sh` 讀取套件內的 `VERSION`，避免把舊的試玩版套件安裝到正式版。鏡像僅在歷史版本 v0.3.0 的下載頁連到 macOS v0.2.5。
 - 遊戲是 Godot `4.7.1` 自編版，`Defilade.app` 與內附的 `Contents/Frameworks/libgodotsteam.macos.template_release.universal.dylib` 都是 ad-hoc 簽章，沒有 Hardened Runtime，也沒有 entitlements（Demo buildid 27136715 實機檢查）。
 - Godot 的 `OS_MacOS::open_dynamic_library` 找 GDExtension 函式庫的順序是：相對路徑 → `Contents/MacOS/<檔名>` → `Contents/Frameworks/<檔名>`，找到檔案就用它，載入失敗也不會再往下找。因此載入器以同一個檔名放在 `Contents/MacOS/`，先被找到；原版留在 `Contents/Frameworks/` 不動。
-- `loader/mac/proxy_mac.c` 的 `godotsteam_init` 用 `dladdr` 取得自己的位置，`dlopen` 同一個資料夾上一層 `Frameworks/` 裡的原版並轉呼叫它；之後包裝初始化回呼的做法和 Windows 相同（CORE 清空 Sentry DSN、SCENE 註冊 `autoload/DefiladeZh`）。macOS 只有 godotsteam 這一個攔截點，Sentry 清得到是因為 `extension_list.cfg` 裡 godotsteam 排在 sentry 前面。原版一定要載得到：載不到就回報初始化失敗（設了 `DEFILADE_ZH_LOADER_LOG` 時另寫日誌），避免遊戲靜默少了 Steam 功能。
+- `loader/mac/proxy_mac.c` 的 `godotsteam_init` 用 `dladdr` 取得自己的位置，`dlopen` 同一個資料夾上一層 `Frameworks/` 裡的原版並轉呼叫它；之後包裝初始化回呼的做法和 Windows 相同（CORE 清空 Sentry DSN、SCENE 註冊 `autoload_prepend/DefiladeZh`）。macOS 只有 godotsteam 這一個攔截點，Sentry 清得到是因為 `extension_list.cfg` 裡 godotsteam 排在 sentry 前面。原版一定要載得到：載不到就回報初始化失敗（設了 `DEFILADE_ZH_LOADER_LOG` 時另寫日誌），避免遊戲靜默少了 Steam 功能。
 - 模組資料放在 `Defilade.app` 旁邊的 `defilade_zh/`（載入器用 `<dylib 資料夾>/../../../defilade_zh` 找）。缺少 `bootstrap.gd` 或 `config.cfg` 設成 `lang = "en"` 時，載入器只轉呼叫原版，不做任何注入。
 - 以 `clang -arch arm64 -arch x86_64 -mmacosx-version-min=11.0 -fvisibility=hidden` 編譯、ad-hoc 簽章；`build_mac.sh` 檢查架構、只相依 `libSystem`、只匯出 `godotsteam_init` 與 `defilade_zh_loader_version`、簽章有效。
-- 實機驗證過：新增的 dylib 從 Steam 啟動會被載入、Steam 驗證檔案完整性不會刪除它、帶 `com.apple.quarantine` 也照樣載入；在 App 套件裡加檔案不需要重新簽章遊戲。`install.sh` 換新檔時寫到暫存檔再 `mv`（新的 inode），因為 Apple Silicon 會記住載入過的檔案簽章，原地覆寫內容會讓下次啟動被系統結束。
+- 試玩版實機驗證過：新增的 dylib 從 Steam 啟動會被載入、Steam 驗證檔案完整性不會刪除它、帶 `com.apple.quarantine` 也照樣載入；在 App 套件裡加檔案不需要重新簽章遊戲。`install.sh` 換新檔時寫到暫存檔再 `mv`（新的 inode），因為 Apple Silicon 會記住載入過的檔案簽章，原地覆寫內容會讓下次啟動被系統結束。
 - 遊戲若改用 Hardened Runtime 的程式庫驗證（沒有 `disable-library-validation`），ad-hoc 簽章的載入器載不進去，連 Steam 元件都會跟著失敗；改用 Developer ID 簽章或公證時，加檔後系統會不會拒絕開啟還沒實測。`install.sh` 安裝前先用 `codesign` 檢查，只裝在 ad-hoc 簽章、沒有程式庫驗證的遊戲上；`Contents/Frameworks/` 找不到原版時也不裝，但仍能移除。
 - 字型：macOS 版遊戲的系統字型回退找到 `PingFangUI.ttc` 卻載不進來，沒掛字型的中文都是方框。`font_patch.gd` 在 macOS 另外把思源黑體掛到介面字型 Inter 本體（見下方「字型完全分流」）。
 

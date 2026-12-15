@@ -11694,7 +11694,7 @@ msgstr ""
 #: scripts/ai/squad_talk.gd:1024 scripts/ai/squad_talk.gd:1085
 #: scripts/ai/squad_talk.gd:1099 scripts/ui/hotkey_board.gd:28
 #: scripts/ui/royale_hud.gd:990 scripts/weapons/scope_view.gd:857
-#: scripts/weapons/scope_view.gd:887
+#: scripts/weapons/scope_view.gd:889
 msgctxt "script"
 msgid "LEFT"
 msgstr ""
@@ -11702,7 +11702,7 @@ msgstr ""
 #: scripts/ai/assault_play.gd:4248 scripts/ai/squad_talk.gd:1010
 #: scripts/ai/squad_talk.gd:1024 scripts/ai/squad_talk.gd:1085
 #: scripts/ai/squad_talk.gd:1099 scripts/ui/hotkey_board.gd:28
-#: scripts/weapons/scope_view.gd:857 scripts/weapons/scope_view.gd:887
+#: scripts/weapons/scope_view.gd:857 scripts/weapons/scope_view.gd:889
 msgctxt "script"
 msgid "RIGHT"
 msgstr ""
@@ -17514,6 +17514,11 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "script"
+msgid "fixes"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "script"
 msgid "frontlines, frontlines and skirmish, fixed"
 msgstr ""
 
@@ -17561,11 +17566,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "script"
 msgid "new, sound"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "script"
-msgid "new, the ai, fixes"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -24572,7 +24572,7 @@ msgstr ""
 #: scripts/ui/sandbox_mind.gd:1285 scripts/ui/sandbox_mind.gd:997
 #: scripts/ui/sandbox_view.gd:310 scripts/ui/sandbox_view.gd:345
 #: scripts/ui/sandbox_view.gd:394 scripts/ui/war_table.gd:1261
-#: scripts/weapons/scope_view.gd:1043 scripts/weapons/scope_view.gd:1075
+#: scripts/weapons/scope_view.gd:1043 scripts/weapons/scope_view.gd:1077
 msgctxt "script"
 msgid "%d M"
 msgstr ""
@@ -28957,7 +28957,7 @@ msgid "IN MELEE"
 msgstr ""
 
 #: scripts/ui/dossier.gd:1974 scripts/ui/dossier.gd:2078
-#: scripts/weapons/scope_view.gd:1138 scripts/weapons/scope_view.gd:1170
+#: scripts/weapons/scope_view.gd:1138 scripts/weapons/scope_view.gd:1172
 msgctxt "script"
 msgid "NO AMMO"
 msgstr ""
@@ -30386,7 +30386,7 @@ msgstr ""
 
 #: Assets/Audio/radio/lines/lines.json scripts/ui/hull_card.gd:392
 #: scripts/ui/hull_card.gd:398 scripts/weapons/scope_view.gd:1135
-#: scripts/weapons/scope_view.gd:1167
+#: scripts/weapons/scope_view.gd:1169
 msgctxt "script"
 msgid "RELOADING"
 msgstr ""
@@ -41413,42 +41413,42 @@ msgctxt "script"
 msgid "BLINK 1"
 msgstr ""
 
-#: scripts/weapons/fpv_pilot.gd:1305 scripts/weapons/fpv_pilot.gd:1391
+#: scripts/weapons/fpv_pilot.gd:1305 scripts/weapons/fpv_pilot.gd:1393
 msgctxt "script"
 msgid "500MW"
 msgstr ""
 
-#: scripts/weapons/fpv_pilot.gd:1310 scripts/weapons/fpv_pilot.gd:1396
+#: scripts/weapons/fpv_pilot.gd:1310 scripts/weapons/fpv_pilot.gd:1398
 msgctxt "script"
 msgid "LQ %2d"
 msgstr ""
 
-#: scripts/weapons/fpv_pilot.gd:1313 scripts/weapons/fpv_pilot.gd:1399
+#: scripts/weapons/fpv_pilot.gd:1313 scripts/weapons/fpv_pilot.gd:1401
 msgctxt "script"
 msgid "ACTIVE"
 msgstr ""
 
-#: scripts/weapons/fpv_pilot.gd:1314 scripts/weapons/fpv_pilot.gd:1400
+#: scripts/weapons/fpv_pilot.gd:1314 scripts/weapons/fpv_pilot.gd:1402
 msgctxt "script"
 msgid "%.2fV"
 msgstr ""
 
-#: scripts/weapons/fpv_pilot.gd:1318 scripts/weapons/fpv_pilot.gd:1404
+#: scripts/weapons/fpv_pilot.gd:1318 scripts/weapons/fpv_pilot.gd:1406
 msgctxt "script"
 msgid "ALT %dM"
 msgstr ""
 
-#: scripts/weapons/fpv_pilot.gd:1331 scripts/weapons/fpv_pilot.gd:1417
+#: scripts/weapons/fpv_pilot.gd:1331 scripts/weapons/fpv_pilot.gd:1419
 msgctxt "script"
 msgid "FAILSAFE"
 msgstr ""
 
-#: scripts/weapons/fpv_pilot.gd:1333 scripts/weapons/fpv_pilot.gd:1419
+#: scripts/weapons/fpv_pilot.gd:1333 scripts/weapons/fpv_pilot.gd:1421
 msgctxt "script"
 msgid "LOW BATTERY"
 msgstr ""
 
-#: scripts/weapons/fpv_pilot.gd:1335 scripts/weapons/fpv_pilot.gd:1421
+#: scripts/weapons/fpv_pilot.gd:1335 scripts/weapons/fpv_pilot.gd:1423
 msgctxt "script"
 msgid "RSSI LOW"
 msgstr ""
@@ -41513,75 +41513,75 @@ msgctxt "script"
 msgid "TYRES"
 msgstr ""
 
-#: scripts/weapons/scope_view.gd:1041 scripts/weapons/scope_view.gd:1073
+#: scripts/weapons/scope_view.gd:1041 scripts/weapons/scope_view.gd:1075
 msgctxt "script"
 msgid "ZERO %d"
 msgstr ""
 
-#: scripts/weapons/scope_view.gd:1046 scripts/weapons/scope_view.gd:1078
+#: scripts/weapons/scope_view.gd:1046 scripts/weapons/scope_view.gd:1080
 msgctxt "script"
 msgid "HOLD %.1f %s"
 msgstr ""
 
 #: Assets/Audio/radio/lines/lines.json scripts/ui/skirmish_lab_page.gd:28
-#: scripts/weapons/scope_view.gd:1046 scripts/weapons/scope_view.gd:1078
+#: scripts/weapons/scope_view.gd:1046 scripts/weapons/scope_view.gd:1080
 msgctxt "script"
 msgid "OVER"
 msgstr ""
 
-#: scripts/weapons/scope_view.gd:1046 scripts/weapons/scope_view.gd:1078
+#: scripts/weapons/scope_view.gd:1046 scripts/weapons/scope_view.gd:1080
 msgctxt "script"
 msgid "UNDER"
 msgstr ""
 
-#: scripts/weapons/scope_view.gd:1048 scripts/weapons/scope_view.gd:1080
+#: scripts/weapons/scope_view.gd:1048 scripts/weapons/scope_view.gd:1082
 msgctxt "script"
 msgid "R  LASE"
 msgstr ""
 
-#: scripts/weapons/scope_view.gd:1035 scripts/weapons/scope_view.gd:1067
-#: scripts/weapons/scope_view.gd:813 scripts/weapons/scope_view.gd:843
+#: scripts/weapons/scope_view.gd:1035 scripts/weapons/scope_view.gd:1069
+#: scripts/weapons/scope_view.gd:813 scripts/weapons/scope_view.gd:845
 msgctxt "script"
 msgid "HIT"
 msgstr ""
 
 #: scripts/weapons/scope_view.gd:818 scripts/weapons/scope_view.gd:826
-#: scripts/weapons/scope_view.gd:848 scripts/weapons/scope_view.gd:856
+#: scripts/weapons/scope_view.gd:850 scripts/weapons/scope_view.gd:858
 msgctxt "script"
 msgid "MISS"
 msgstr ""
 
-#: scripts/weapons/scope_view.gd:830 scripts/weapons/scope_view.gd:860
+#: scripts/weapons/scope_view.gd:830 scripts/weapons/scope_view.gd:862
 msgctxt "script"
 msgid "STRUCK SHORT"
 msgstr ""
 
-#: scripts/weapons/scope_view.gd:834 scripts/weapons/scope_view.gd:864
+#: scripts/weapons/scope_view.gd:834 scripts/weapons/scope_view.gd:866
 msgctxt "script"
 msgid "LOW %.1f"
 msgstr ""
 
-#: scripts/weapons/scope_view.gd:836 scripts/weapons/scope_view.gd:866
+#: scripts/weapons/scope_view.gd:836 scripts/weapons/scope_view.gd:868
 msgctxt "script"
 msgid "HIGH %.1f"
 msgstr ""
 
-#: scripts/weapons/scope_view.gd:838 scripts/weapons/scope_view.gd:868
+#: scripts/weapons/scope_view.gd:838 scripts/weapons/scope_view.gd:870
 msgctxt "script"
 msgid "LEFT %.1f"
 msgstr ""
 
-#: scripts/weapons/scope_view.gd:840 scripts/weapons/scope_view.gd:870
+#: scripts/weapons/scope_view.gd:840 scripts/weapons/scope_view.gd:872
 msgctxt "script"
 msgid "RIGHT %.1f"
 msgstr ""
 
-#: scripts/weapons/scope_view.gd:852 scripts/weapons/scope_view.gd:882
+#: scripts/weapons/scope_view.gd:852 scripts/weapons/scope_view.gd:884
 msgctxt "script"
 msgid "NO WIND ACROSS"
 msgstr ""
 
-#: scripts/weapons/scope_view.gd:856 scripts/weapons/scope_view.gd:886
+#: scripts/weapons/scope_view.gd:856 scripts/weapons/scope_view.gd:888
 msgctxt "script"
 msgid "WIND %d M/S FROM THE %s  ·  HOLD %.1f %s"
 msgstr ""
@@ -41644,7 +41644,7 @@ msgctxt "script:scripts/ui/trench_bar.gd"
 msgid "FIRE"
 msgstr ""
 
-#: scripts/weapons/scope_view.gd:1046 scripts/weapons/scope_view.gd:1078
+#: scripts/weapons/scope_view.gd:1046 scripts/weapons/scope_view.gd:1080
 msgctxt "script:scripts/weapons/scope_view.gd"
 msgid "OVER"
 msgstr ""
@@ -42159,13 +42159,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid ""
-"100% is the same as you get and is where it starts. lower it for an easier "
-"match, raise it for a harder one"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "11 DEC"
 msgstr ""
 
@@ -42187,11 +42180,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "15 DEC"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "2 DEC"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
@@ -42232,14 +42220,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "AFTER ACTION REPORT"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"AI SUPPLY. on the skirmish page there is now SUPPLY at the end of the AI "
-"row. it sets how much supply the ai gets from every delivery, 50% 75% 100% "
-"150% or 200%"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -43038,6 +43018,16 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
+"a fix for the long freeze as a match starts. the picture stood still for "
+"many seconds under the loading card and windows could say the game was not "
+"responding, on amd cards most of all. the thermal scope and the drone "
+"goggles were building their shaders one at a time in a single frame there. "
+"they are built ahead with the rest now"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
 "a fob in a zone still holds that zone and gets your side its supply and men."
 " a fob outside every zone holds no zone and pays nothing, but it is still a "
 "base for ammo, men and the ground around it"
@@ -43334,13 +43324,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"a tank told to shoot no longer backs up with its rear to the enemy. it turns"
-" to face what it attacks"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "a town circle no longer says +0. your supply comes from your lorries, so the"
 " circle shows the town letter and name only"
 msgstr ""
@@ -43458,13 +43441,6 @@ msgctxt "ui"
 msgid ""
 "against another player theres no general to read, so that page reads both "
 "sides big pushes and fall backs instead and what each one cost"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"ai squads held up in a firefight close to a free flag now storm it instead "
-"of standing there"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -44023,13 +43999,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"fixed the game stopping at steam could not confirm this copy on some older "
-"steam installs, it now starts"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "flying a drone yourself for the first time in a match no longer freezes the "
 "game, the goggles now get ready while the match loads like the scope does"
 msgstr ""
@@ -44412,13 +44381,6 @@ msgctxt "ui"
 msgid ""
 "in a FRONTLINES lobby the bots go in by hand the same way, so put the enemy "
 "sides bots in before you start"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"in a multiplayer lobby the host sets it with the AI SUPPLY row, for the side"
-" the ai plays"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -44886,11 +44848,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "no more ring road around every town and city"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "no more rows of light armoured cars driving at your hq on their own"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -45760,26 +45717,12 @@ msgid ""
 "tanks and guys"
 msgstr ""
 
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the ai general now builds tanks and bmps and brings them into its attacks. "
-"after its first grad comes a bmp, then a t-90, then more of both in turn"
-msgstr ""
-
 #: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
 "the ai gets nothing out of a pause either. its plans and timers stop with "
 "the game, so a long pause no longer makes it give up an attack or surrender "
 "early"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the ai keeps the same men, the same prices and the same starting supply. "
-"only what its lorries and its supply crate bring changes"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -46094,13 +46037,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "the east and hq sound the same as before"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the east general now gets its tos launcher out in a normal match, at a "
-"different time every game"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -46996,13 +46932,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid ""
-"the tutorial now says that holding the middle mouse button and dragging "
-"moves the camera a lot faster"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "the two computers on the desk in the HQ command tent are gone too"
 msgstr ""
 
@@ -47048,13 +46977,6 @@ msgid ""
 "west calls in an A-10 warthog. same card under VEHICLES, same price, built "
 "on the helipad after the research centre, same ring, two missiles on "
 "vehicles and the cannon on men, and it drops the JDAM too"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the west general does the same with bradleys and leopards behind its "
-"howitzer"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -47504,13 +47426,6 @@ msgid ""
 "when you share a side with friends what you stake is yours, only your own "
 "guys and diggers build it, you cant buy at or select a friends base and an "
 "outpost hangs off your own FOB or post. you still see what they see"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"when you take the first flag the ai still sends men to every flag nobody "
-"holds. before it sent nobody and threw everything at your base"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -49665,8 +49580,8 @@ msgid "FPV SECTION"
 msgstr ""
 
 #: scripts/ui/drone_panel.gd:132 scripts/weapons/fpv_pilot.gd:1454
-#: scripts/weapons/fpv_pilot.gd:1475 scripts/weapons/fpv_pilot.gd:1696
-#: scripts/weapons/fpv_pilot.gd:1717
+#: scripts/weapons/fpv_pilot.gd:1475 scripts/weapons/fpv_pilot.gd:1698
+#: scripts/weapons/fpv_pilot.gd:1719
 msgctxt "ui"
 msgid "FLY IT YOURSELF"
 msgstr ""

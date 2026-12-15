@@ -17,7 +17,6 @@ concurrency:
 # Windows runner 主控台是 cp1252，腳本印中文會 UnicodeEncodeError
 env:
   PYTHONUTF8: "1"
-  WINDOWS_ONLY: ${{ github.ref == 'refs/tags/v0.3.0' }}
 
 jobs:
   verify:
@@ -81,28 +80,24 @@ jobs:
       - run: sh loader/mac/build_mac.sh
       - run: uv run pytest tests/test_macos.py
       - name: Package macOS ZIP (GitHub Release / Nexus Mods)
-        if: env.WINDOWS_ONLY != 'true'
         run: |
           ver="v0.0.0-dev"
           if [ "$GITHUB_REF_TYPE" = tag ]; then ver="$GITHUB_REF_NAME"; fi
           uv run scripts/build.py --platform macos --version "$ver" --download
           uv run scripts/build.py --platform macos --version "$ver" --skip-verify --nexus
       - uses: actions/upload-artifact@v7
-        if: env.WINDOWS_ONLY != 'true'
         with:
           name: defilade-zh-macos
           path: |
             dist/Defilade_zh-macos-*.zip
             dist/SHA256SUMS.txt
       - uses: actions/upload-artifact@v7
-        if: env.WINDOWS_ONLY != 'true'
         with:
           name: defilade-zh-macos-nexus
           path: dist/nexus/
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    # 即使只發 Windows，也要先通過 macOS 安裝測試；安裝工具從 main 直接提供給玩家。
     needs: [build-win, build-mac]
     runs-on: windows-latest
     steps:
@@ -112,7 +107,6 @@ jobs:
           name: defilade-zh-win64
           path: dist/win
       - uses: actions/download-artifact@v8
-        if: env.WINDOWS_ONLY != 'true'
         with:
           name: defilade-zh-macos
           path: dist/mac
@@ -153,15 +147,9 @@ jobs:
           打不开时把域名换成 `defilade-zh.pages.dev`。
 
           '@
-          $winOnly = $env:WINDOWS_ONLY -eq "true"
-          $pinned = Select-String -Path install.sh -Pattern '^MAC_TAG="v0\.2\.5"$' -Quiet
-          if ($winOnly -ne $pinned) { throw "macOS 安裝版本與發布平台不一致" }
-          if ($winOnly) {
-            $install = $install.Replace('macOS：', 'macOS（僅試玩版，仍為 v0.2.5）：')
-          }
           ($m.Groups[1].Value.Trim() + "`n`n" + $install) | Set-Content -Path notes.md -Encoding utf8
           $assets = @()
-          $sums = foreach ($platform in $(if ($winOnly) { 'win64' } else { 'win64', 'macos' })) {
+          $sums = foreach ($platform in 'win64', 'macos') {
             $dir = if ($platform -eq 'win64') { 'dist\win' } else { 'dist\mac' }
             $zip = "Defilade_zh-$platform-$env:GITHUB_REF_NAME.zip"
             $path = Join-Path $dir $zip
@@ -172,8 +160,7 @@ jobs:
             $line
           }
           [IO.File]::WriteAllText("$PWD\dist\SHA256SUMS.txt", ($sums -join "`n") + "`n")
-          # 先驗收最終的 Windows 包，確認後才將草稿發布為 latest。
-          if ($winOnly) { $assets += '--draft' }
-          gh release create $env:GITHUB_REF_NAME @assets dist\SHA256SUMS.txt `
+          # 先核對兩個平台的成品，再把草稿發布為 latest。
+          gh release create $env:GITHUB_REF_NAME @assets dist\SHA256SUMS.txt --draft `
             --verify-tag --title "Defilade_zh $env:GITHUB_REF_NAME" `
             --notes-file notes.md

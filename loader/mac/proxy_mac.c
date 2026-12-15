@@ -6,7 +6,7 @@
  * Defilade.app/Contents/MacOS/libgodotsteam.macos.template_release.universal.dylib, this
  * library forwards godotsteam_init to the untouched original in ../Frameworks/ and, when
  * defilade_zh/ sits next to Defilade.app, clears the Sentry DSN at CORE level and
- * registers autoload/DefiladeZh at SCENE level. No game file is modified or renamed.
+ * registers autoload_prepend/DefiladeZh at SCENE level. No game file is modified or renamed.
  *
  * The GDExtension glue mirrors loader/win/hid_proxy.c; keep the two in step.
  * Build: loader/mac/build_mac.sh (Universal 2, macOS 11+).
@@ -205,8 +205,9 @@ static void wrap_init(void *ud, GDExtensionInitializationLevel level) {
     }
     if (!g_scene_done && level == GDEXTENSION_INITIALIZATION_SCENE) {
         g_scene_done = 1;
-        call_project_set_setting("autoload/DefiladeZh", g_boot_autoload, 0.0, 0);
-        log_line("scene: registered autoload/DefiladeZh");
+        /* Run before TiltShift caches the full game's UI scripts, as on Windows. */
+        call_project_set_setting("autoload_prepend/DefiladeZh", g_boot_autoload, 0.0, 0);
+        log_line("scene: registered autoload_prepend/DefiladeZh");
     }
     if (g_real_init) g_real_init(g_real_ud, level);
 }

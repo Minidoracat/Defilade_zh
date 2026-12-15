@@ -22,8 +22,6 @@ REPO="Minidoracat/Defilade_zh"
 # 鏡像（mirror/_worker.js）送出這份腳本時，把下一行換成它自己的網址：只有用鏡像指令的人（中國大陸連不上 GitHub）先走鏡像，
 # 鏡像失敗再退回 GitHub。從 GitHub 下載的這份是空的，只連 GitHub
 MIRROR=""
-# Mac 正式版驗證前只提供原有的 Demo 包；恢復雙平台發版時清空。
-MAC_TAG="v0.2.5"
 LANG_ARG=""
 NO_MENU=0
 UNINSTALL=0
@@ -59,9 +57,9 @@ t() {
         tw.native_cn) s="正式版內建簡中，免裝補丁。請在遊戲的 Options → Language 選「简体中文」。" ;;
         cn.native_cn) s="正式版自带简体中文，无需安装补丁。请在游戏的 Options → Language 选择“简体中文”。" ;;
         en.native_cn) s="For official Simplified Chinese in the full game, select 简体中文 in Options > Language. No patch needed." ;;
-        tw.demo_only) s="macOS %s 僅支援試玩版。正式版暫不安裝。v0.3.0 是 Windows 更新，可選「這版不再提醒」。" ;;
-        cn.demo_only) s="macOS %s 仅支持试玩版。正式版暂不安装。v0.3.0 是 Windows 更新，可选“此版本不再提醒”。" ;;
-        en.demo_only) s="macOS %s supports the demo only. No installation for the full game. You can skip the Windows-only v0.3.0 update notice." ;;
+        tw.demo_only) s="macOS %s 僅支援試玩版。正式版請下載 v0.3.1 或更新版。" ;;
+        cn.demo_only) s="macOS %s 仅支持试玩版。正式版请下载 v0.3.1 或更新版本。" ;;
+        en.demo_only) s="macOS %s supports the demo only. For the full game, download v0.3.1 or later." ;;
         tw.not_installed) s="尚未安裝中文化" ;;
         cn.not_installed) s="尚未安装汉化" ;;
         en.not_installed) s="Not installed" ;;
@@ -362,8 +360,7 @@ sources() {
 # 最新版本的 tag：跟著 /releases/latest 的轉址走，不必解析 API 的 JSON；結果放 TAG
 latest_tag() {
     local src url
-    TAG=$MAC_TAG
-    [ -z "$TAG" ] || return 0
+    TAG=""
     for src in $(sources); do
         url=$(curl -fsSLI --connect-timeout 10 -m 30 -o /dev/null -w '%{url_effective}' "$src/latest" 2>/dev/null) || continue
         case "$url" in */tag/*) TAG=${url##*/tag/}; return 0 ;; esac
@@ -404,18 +401,10 @@ get_package() {
 
 # 安裝或更新：保留原本 config.cfg 的設定；$1 不是空字串時語言改成它
 do_install() {
-    local new_lang=$1 name dir app lib mod new tmp stage="$WORK/stage" games=""
+    local new_lang=$1 name dir app lib mod new tmp stage="$WORK/stage" games="" version installed=0
     assert_game_closed
-    # 不能裝的遊戲印出原因後略過（例：正式版的簽章還沒驗證時，試玩版照裝）
     while IFS=$'\t' read -r name dir app <&3; do
         [ -n "$dir" ] || continue
-        # 自訂路徑沒有 Steam 版本標籤，只接受可辨識的試玩版目錄。
-        if [ -n "$MAC_TAG" ] && [ "$name" != demo ]; then
-            if [ "$name" = full ] || [ "$TARGET" = full ] || [ "${dir##*/}" != "Defilade Demo" ]; then
-                warn "$(t demo_only "$MAC_TAG")"
-                continue
-            fi
-        fi
         installable "$app" && games="$games$name	$dir	$app
 "
     done 3<<EOF
@@ -430,8 +419,19 @@ EOF
         mkdir -p "$stage" && unzip -q -o "$PKG" -d "$stage" || die "$(t bad_zip)"
     fi
     [ -f "$stage/$DYLIB" ] && [ -f "$stage/defilade_zh/bootstrap.gd" ] || die "$(t bad_zip)"
+    version=$(tr -d ' \r\n' < "$stage/defilade_zh/VERSION") || die "$(t bad_zip)"
+    [ -n "$version" ] || die "$(t bad_zip)"
     while IFS=$'\t' read -r name dir app <&3; do
         [ -n "$dir" ] || continue
+        # 舊版離線包沒有正式版載入器；自訂路徑只接受可辨識的試玩版目錄。
+        case "$version" in
+            *-dev) ;;  # 開發包沿用建置工具的預設版號，不代表舊版。
+            v0.[012].*|v0.3.0)
+                if [ "$name" != demo ] && { [ "$name" = full ] || [ "$TARGET" = full ] || [ "${dir##*/}" != "Defilade Demo" ]; }; then
+                    warn "$(t demo_only "$version")"
+                    continue
+                fi ;;
+        esac
         lib="$app/Contents/MacOS/$DYLIB"
         mod="$dir/defilade_zh"
         new="$dir/.defilade_zh.new"
@@ -453,9 +453,11 @@ EOF
         xattr -dr com.apple.quarantine "$lib" "$mod" 2>/dev/null
         state "$dir" "$app"
         ok "$(t installed_to "$dir" "$(lang_name "$ST_LANG")")"
+        installed=1
     done 3<<EOF
 $games
 EOF
+    [ "$installed" = 1 ] || exit 1
     say ""
     printf '%s%s%s\n' "$C_WARN" "$(t done_install)" "$C_END"
 }
@@ -567,7 +569,6 @@ show_menu() {
         if [ "$selected" != 0 ]; then
             GAMES=${choices[selected]}
             [ "$name" = demo ] || say "$(t native_cn)"
-            [ -z "$MAC_TAG" ] || say "$(t demo_only "$MAC_TAG")"
             [ -n "$ZIP_PATH" ] || [ -n "$TAG" ] || latest_tag
             if [ -n "$ZIP_PATH" ]; then say "  $(t local_zip "$ZIP_PATH")"
             elif [ -n "$TAG" ]; then say "  $(t latest "$TAG")"
@@ -651,7 +652,6 @@ main() {
     done
     case "$LANG_ARG" in "" | auto | zh_TW | zh_CN | en) ;; *) die "$(t bad_arg "--lang $LANG_ARG")" ;; esac
     case "$TARGET" in all | demo | full) ;; *) die "$(t bad_arg "--target $TARGET")" ;; esac
-    [ "$REPO" = Minidoracat/Defilade_zh ] || MAC_TAG=""
     if [ -d "$ZIP_PATH" ]; then
         ZIP_PATH=$(cd "$ZIP_PATH" && pwd)
     elif [ -n "$ZIP_PATH" ]; then

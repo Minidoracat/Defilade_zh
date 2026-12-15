@@ -106,10 +106,10 @@ def test_menu_without_input_explains_usage(tmp_path: Path) -> None:
 
 
 # down_then_ok／tampered_then_ok：第一個來源（鏡像）連不上或給錯的檔，要換下一個來源裝好
-@pytest.mark.parametrize("case", ["ok", "tampered", "missing", "down_then_ok", "tampered_then_ok", "demo_release"])
+@pytest.mark.parametrize("case", ["ok", "tampered", "missing", "down_then_ok", "tampered_then_ok"])
 def test_download_latest_release_checks_sha256(tmp_path: Path, case: str) -> None:
-    game, app = _game(tmp_path)
-    version = "v0.2.5" if case == "demo_release" else "v9.9.9"
+    game, app = _game(tmp_path, "Defilade")
+    version = "v9.9.9"
     zip_name = f"Defilade_zh-macos-{version}.zip"
     data = _pkg(tmp_path / zip_name, version).read_bytes()
     digest = hashlib.sha256(data + (b"x" if case == "tampered" else b"")).hexdigest()
@@ -152,12 +152,11 @@ def test_download_latest_release_checks_sha256(tmp_path: Path, case: str) -> Non
     good = f"http://127.0.0.1:{server.server_port}/r"
     first = {"down_then_ok": "http://127.0.0.1:9/b ", "tampered_then_ok": f"http://127.0.0.1:{server.server_port}/b "}.get(case, "")
     try:
-        repo = [] if case == "demo_release" else ["--repo", "example/fork"]
-        r = _run(tmp_path, "--game-dir", str(game), "--no-menu", *repo, env={"DEFILADE_ZH_RELEASES_URL": first + good})
+        r = _run(tmp_path, "--game-dir", str(game), "--no-menu", env={"DEFILADE_ZH_RELEASES_URL": first + good})
     finally:
         server.shutdown()
     installed = (app / "Contents" / "MacOS" / DYLIB).exists() or (game / "defilade_zh").exists()
-    if case in ("ok", "down_then_ok", "tampered_then_ok", "demo_release"):
+    if case in ("ok", "down_then_ok", "tampered_then_ok"):
         assert r.returncode == 0, r.stdout + r.stderr
         assert (game / "defilade_zh" / "VERSION").read_text(encoding="utf-8").strip() == version
     else:
@@ -267,16 +266,16 @@ def test_demo_release_skips_full_game_but_allows_removal(tmp_path: Path) -> None
     assert r.returncode == 0 and not mod.exists() and (demo / "defilade_zh").exists()
 
 
-def test_menu_selects_one_game_across_libraries(tmp_path: Path) -> None:
+@pytest.mark.parametrize("version", ["v0.3.1", "v0.1.0-dev"])
+def test_menu_selects_one_game_across_libraries(tmp_path: Path, version: str) -> None:
     demo, demo_app, full, full_app = _steam_games(tmp_path)
-    pkg = str(_pkg(tmp_path / "pkg.zip"))
+    pkg = str(_pkg(tmp_path / "pkg.zip", version))
     cache = tmp_path / "home/Library/Application Support/Godot/app_userdata/Defilade/defilade_zh"
     cache.mkdir(parents=True)
     (cache / "update_skip").write_bytes(b"v1")
     r = _run(tmp_path, "--zip", pkg, "--target", "demo", "--lang", "zh_CN")
     assert r.returncode == 0 and _lang(demo) == 'lang = "zh_CN"' and not (full / "defilade_zh").exists()
-    # 未固定版號的來源仍可管理兩版，覆蓋完整的選單操作。
-    r = _run(tmp_path, "--repo", "example/fork", "--zip", pkg, stdin="L\n3\n2\nT\n1\n1\n0\n1\n2\n\n1\n\n3\n\n\nT\n2\n2\n4\n\nQ\n")
+    r = _run(tmp_path, "--zip", pkg, stdin="L\n3\n2\nT\n1\n1\n0\n1\n2\n\n1\n\n3\n\n\nT\n2\n2\n4\n\nQ\n")
     assert r.returncode == 0, r.stdout + r.stderr
     assert "[1] Full game" in r.stdout and "[2] Defilade Demo" in r.stdout and "No patch needed" in r.stdout
     assert "Remove the patch and its settings from Full game" in r.stdout

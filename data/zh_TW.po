@@ -3048,7 +3048,7 @@ msgstr "下士"
 #: scripts/ai/squad_talk.gd:1024 scripts/ai/squad_talk.gd:1085
 #: scripts/ai/squad_talk.gd:1099 scripts/ui/hotkey_board.gd:28
 #: scripts/ui/royale_hud.gd:990 scripts/weapons/scope_view.gd:857
-#: scripts/weapons/scope_view.gd:887
+#: scripts/weapons/scope_view.gd:889
 msgctxt "script"
 msgid "LEFT"
 msgstr "左側"
@@ -3056,7 +3056,7 @@ msgstr "左側"
 #: scripts/ai/assault_play.gd:4248 scripts/ai/squad_talk.gd:1010
 #: scripts/ai/squad_talk.gd:1024 scripts/ai/squad_talk.gd:1085
 #: scripts/ai/squad_talk.gd:1099 scripts/ui/hotkey_board.gd:28
-#: scripts/weapons/scope_view.gd:857 scripts/weapons/scope_view.gd:887
+#: scripts/weapons/scope_view.gd:857 scripts/weapons/scope_view.gd:889
 msgctxt "script"
 msgid "RIGHT"
 msgstr "右側"
@@ -10236,7 +10236,7 @@ msgstr "已裝填"
 
 #: Assets/Audio/radio/lines/lines.json scripts/ui/hull_card.gd:392
 #: scripts/ui/hull_card.gd:398 scripts/weapons/scope_view.gd:1135
-#: scripts/weapons/scope_view.gd:1167
+#: scripts/weapons/scope_view.gd:1169
 msgctxt "script"
 msgid "RELOADING"
 msgstr "裝填中"
@@ -10782,7 +10782,7 @@ msgstr "連接至此  %d 公尺"
 #: scripts/ui/sandbox_mind.gd:1285 scripts/ui/sandbox_mind.gd:997
 #: scripts/ui/sandbox_view.gd:310 scripts/ui/sandbox_view.gd:345
 #: scripts/ui/sandbox_view.gd:394 scripts/ui/war_table.gd:1261
-#: scripts/weapons/scope_view.gd:1043 scripts/weapons/scope_view.gd:1075
+#: scripts/weapons/scope_view.gd:1043 scripts/weapons/scope_view.gd:1077
 msgctxt "script"
 msgid "%d M"
 msgstr "%d 公尺"
@@ -11976,7 +11976,7 @@ msgid "GETTING READY"
 msgstr "準備中"
 
 #: Assets/Audio/radio/lines/lines.json scripts/ui/skirmish_lab_page.gd:28
-#: scripts/weapons/scope_view.gd:1046 scripts/weapons/scope_view.gd:1078
+#: scripts/weapons/scope_view.gd:1046 scripts/weapons/scope_view.gd:1080
 msgctxt "script"
 msgid "OVER"
 msgstr "已結束"
@@ -15864,42 +15864,42 @@ msgctxt "script"
 msgid "Put down a %s at %d m"
 msgstr "擊倒 %s，距離 %d 公尺"
 
-#: scripts/weapons/fpv_pilot.gd:1305 scripts/weapons/fpv_pilot.gd:1391
+#: scripts/weapons/fpv_pilot.gd:1305 scripts/weapons/fpv_pilot.gd:1393
 msgctxt "script"
 msgid "500MW"
 msgstr "500MW"
 
-#: scripts/weapons/fpv_pilot.gd:1310 scripts/weapons/fpv_pilot.gd:1396
+#: scripts/weapons/fpv_pilot.gd:1310 scripts/weapons/fpv_pilot.gd:1398
 msgctxt "script"
 msgid "LQ %2d"
 msgstr "鏈路 %2d"
 
-#: scripts/weapons/fpv_pilot.gd:1313 scripts/weapons/fpv_pilot.gd:1399
+#: scripts/weapons/fpv_pilot.gd:1313 scripts/weapons/fpv_pilot.gd:1401
 msgctxt "script"
 msgid "ACTIVE"
 msgstr "運作中"
 
-#: scripts/weapons/fpv_pilot.gd:1314 scripts/weapons/fpv_pilot.gd:1400
+#: scripts/weapons/fpv_pilot.gd:1314 scripts/weapons/fpv_pilot.gd:1402
 msgctxt "script"
 msgid "%.2fV"
 msgstr "%.2fV"
 
-#: scripts/weapons/fpv_pilot.gd:1318 scripts/weapons/fpv_pilot.gd:1404
+#: scripts/weapons/fpv_pilot.gd:1318 scripts/weapons/fpv_pilot.gd:1406
 msgctxt "script"
 msgid "ALT %dM"
 msgstr "高度 %dm"
 
-#: scripts/weapons/fpv_pilot.gd:1331 scripts/weapons/fpv_pilot.gd:1417
+#: scripts/weapons/fpv_pilot.gd:1331 scripts/weapons/fpv_pilot.gd:1419
 msgctxt "script"
 msgid "FAILSAFE"
 msgstr "失控保護"
 
-#: scripts/weapons/fpv_pilot.gd:1333 scripts/weapons/fpv_pilot.gd:1419
+#: scripts/weapons/fpv_pilot.gd:1333 scripts/weapons/fpv_pilot.gd:1421
 msgctxt "script"
 msgid "LOW BATTERY"
 msgstr "低電量"
 
-#: scripts/weapons/fpv_pilot.gd:1335 scripts/weapons/fpv_pilot.gd:1421
+#: scripts/weapons/fpv_pilot.gd:1335 scripts/weapons/fpv_pilot.gd:1423
 msgctxt "script"
 msgid "RSSI LOW"
 msgstr "訊號弱"
@@ -15944,69 +15944,69 @@ msgctxt "script"
 msgid "BLINK 1"
 msgstr "閃光 1"
 
-#: scripts/weapons/scope_view.gd:1041 scripts/weapons/scope_view.gd:1073
+#: scripts/weapons/scope_view.gd:1041 scripts/weapons/scope_view.gd:1075
 msgctxt "script"
 msgid "ZERO %d"
 msgstr "歸零 %d"
 
-#: scripts/weapons/scope_view.gd:1046 scripts/weapons/scope_view.gd:1078
+#: scripts/weapons/scope_view.gd:1046 scripts/weapons/scope_view.gd:1080
 msgctxt "script"
 msgid "HOLD %.1f %s"
 msgstr "修正 %.1f %s"
 
-#: scripts/weapons/scope_view.gd:1046 scripts/weapons/scope_view.gd:1078
+#: scripts/weapons/scope_view.gd:1046 scripts/weapons/scope_view.gd:1080
 msgctxt "script"
 msgid "UNDER"
 msgstr "偏下"
 
-#: scripts/weapons/scope_view.gd:1048 scripts/weapons/scope_view.gd:1080
+#: scripts/weapons/scope_view.gd:1048 scripts/weapons/scope_view.gd:1082
 msgctxt "script"
 msgid "R  LASE"
 msgstr "R  雷射測距"
 
 #: scripts/ui/dossier.gd:1974 scripts/ui/dossier.gd:2078
-#: scripts/weapons/scope_view.gd:1138 scripts/weapons/scope_view.gd:1170
+#: scripts/weapons/scope_view.gd:1138 scripts/weapons/scope_view.gd:1172
 msgctxt "script"
 msgid "NO AMMO"
 msgstr "無彈藥"
 
 #: scripts/weapons/scope_view.gd:818 scripts/weapons/scope_view.gd:826
-#: scripts/weapons/scope_view.gd:848 scripts/weapons/scope_view.gd:856
+#: scripts/weapons/scope_view.gd:850 scripts/weapons/scope_view.gd:858
 msgctxt "script"
 msgid "MISS"
 msgstr "未命中"
 
-#: scripts/weapons/scope_view.gd:830 scripts/weapons/scope_view.gd:860
+#: scripts/weapons/scope_view.gd:830 scripts/weapons/scope_view.gd:862
 msgctxt "script"
 msgid "STRUCK SHORT"
 msgstr "彈著過近"
 
-#: scripts/weapons/scope_view.gd:834 scripts/weapons/scope_view.gd:864
+#: scripts/weapons/scope_view.gd:834 scripts/weapons/scope_view.gd:866
 msgctxt "script"
 msgid "LOW %.1f"
 msgstr "偏低 %.1f"
 
-#: scripts/weapons/scope_view.gd:836 scripts/weapons/scope_view.gd:866
+#: scripts/weapons/scope_view.gd:836 scripts/weapons/scope_view.gd:868
 msgctxt "script"
 msgid "HIGH %.1f"
 msgstr "偏高 %.1f"
 
-#: scripts/weapons/scope_view.gd:838 scripts/weapons/scope_view.gd:868
+#: scripts/weapons/scope_view.gd:838 scripts/weapons/scope_view.gd:870
 msgctxt "script"
 msgid "LEFT %.1f"
 msgstr "偏左 %.1f"
 
-#: scripts/weapons/scope_view.gd:840 scripts/weapons/scope_view.gd:870
+#: scripts/weapons/scope_view.gd:840 scripts/weapons/scope_view.gd:872
 msgctxt "script"
 msgid "RIGHT %.1f"
 msgstr "偏右 %.1f"
 
-#: scripts/weapons/scope_view.gd:852 scripts/weapons/scope_view.gd:882
+#: scripts/weapons/scope_view.gd:852 scripts/weapons/scope_view.gd:884
 msgctxt "script"
 msgid "NO WIND ACROSS"
 msgstr "無側風"
 
-#: scripts/weapons/scope_view.gd:856 scripts/weapons/scope_view.gd:886
+#: scripts/weapons/scope_view.gd:856 scripts/weapons/scope_view.gd:888
 msgctxt "script"
 msgid "WIND %d M/S FROM THE %s  ·  HOLD %.1f %s"
 msgstr "側風 %d m/s，來自%s  ·  修正 %.1f %s"
@@ -17166,8 +17166,8 @@ msgid "FPV SECTION"
 msgstr "FPV 無人機班"
 
 #: scripts/ui/drone_panel.gd:132 scripts/weapons/fpv_pilot.gd:1454
-#: scripts/weapons/fpv_pilot.gd:1475 scripts/weapons/fpv_pilot.gd:1696
-#: scripts/weapons/fpv_pilot.gd:1717
+#: scripts/weapons/fpv_pilot.gd:1475 scripts/weapons/fpv_pilot.gd:1698
+#: scripts/weapons/fpv_pilot.gd:1719
 msgctxt "ui"
 msgid "FLY IT YOURSELF"
 msgstr "親自操控"
@@ -31289,13 +31289,13 @@ msgctxt "script"
 msgid "BMP-3"
 msgstr "BMP-3"
 
-#: scripts/weapons/scope_view.gd:1035 scripts/weapons/scope_view.gd:1067
-#: scripts/weapons/scope_view.gd:813 scripts/weapons/scope_view.gd:843
+#: scripts/weapons/scope_view.gd:1035 scripts/weapons/scope_view.gd:1069
+#: scripts/weapons/scope_view.gd:813 scripts/weapons/scope_view.gd:845
 msgctxt "script"
 msgid "HIT"
 msgstr "命中"
 
-#: scripts/weapons/scope_view.gd:1046 scripts/weapons/scope_view.gd:1078
+#: scripts/weapons/scope_view.gd:1046 scripts/weapons/scope_view.gd:1080
 msgctxt "script:scripts/weapons/scope_view.gd"
 msgid "OVER"
 msgstr "偏上"
@@ -52515,11 +52515,6 @@ msgstr "新增內容、音效"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "script"
-msgid "new, the ai, fixes"
-msgstr "新增內容、AI、問題修正"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "script"
 msgid "outposts, pathfinding fixes, crash fixes"
 msgstr "前哨站、尋路問題修正、崩潰修正"
 
@@ -52608,13 +52603,6 @@ msgstr "修正了對戰途中最常見的兩種崩潰問題，以及關閉 VSync
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid ""
-"100% is the same as you get and is where it starts. lower it for an easier "
-"match, raise it for a harder one"
-msgstr "預設為 100%，與你獲得的量相同。調低可讓對戰更輕鬆，調高則會增加難度。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "11 DEC"
 msgstr "12月11日"
 
@@ -52637,11 +52625,6 @@ msgstr "12月14日"
 msgctxt "ui"
 msgid "15 DEC"
 msgstr "12月15日"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "2 DEC"
-msgstr "12月2日"
 
 #: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -52682,15 +52665,6 @@ msgstr "12月9日"
 msgctxt "ui"
 msgid "AFTER ACTION REPORT"
 msgstr "戰後報告"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"AI SUPPLY. on the skirmish page there is now SUPPLY at the end of the AI "
-"row. it sets how much supply the ai gets from every delivery, 50% 75% 100% "
-"150% or 200%"
-msgstr ""
-"AI 補給。在遭遇戰頁面的 AI 列末尾新增了「補給」選項，可設定 AI 每次運送獲得的補給倍率：50%、75%、100%、150% 或 200%。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -53796,13 +53770,6 @@ msgstr "戰車行進時遇到停放的補給卡車，會繞過卡車，不再反
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"a tank told to shoot no longer backs up with its rear to the enemy. it turns"
-" to face what it attacks"
-msgstr "戰車接獲射擊命令後，不再車尾朝敵倒車，而會轉向面對攻擊目標。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "a town circle no longer says +0. your supply comes from your lorries, so the"
 " circle shows the town letter and name only"
 msgstr "城鎮標示圈不再顯示 +0。補給來自你的卡車，因此圈內只顯示城鎮代號字母和名稱。"
@@ -53922,13 +53889,6 @@ msgid ""
 "against another player theres no general to read, so that page reads both "
 "sides big pushes and fall backs instead and what each one cost"
 msgstr "對戰其他玩家時沒有將軍的盤算可讀，因此該頁改為顯示雙方的大規模推進與撤退，以及每一次的代價"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"ai squads held up in a firefight close to a free flag now storm it instead "
-"of standing there"
-msgstr "在無人占領的旗點附近因交火而受阻的 AI 小隊，現在會衝上去搶占旗點，不再原地不動。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -54500,13 +54460,6 @@ msgstr "修正了部分電腦在啟動遊戲時發生錯誤，導致部分遊戲
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"fixed the game stopping at steam could not confirm this copy on some older "
-"steam installs, it now starts"
-msgstr "修正部分較舊版 Steam 安裝環境中，遊戲會卡在「Steam 無法驗證此副本」而停止的問題，現已可正常啟動"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "flying a drone yourself for the first time in a match no longer freezes the "
 "game, the goggles now get ready while the match loads like the scope does"
 msgstr "在對戰中首次親自操控無人機時，遊戲不再卡住；飛行眼鏡現在會像瞄準鏡一樣，在對戰載入時就準備好"
@@ -54900,13 +54853,6 @@ msgid ""
 "in a FRONTLINES lobby the bots go in by hand the same way, so put the enemy "
 "sides bots in before you start"
 msgstr "「前線」大廳也一樣要手動加入電腦玩家，記得在開戰前先替敵方加入電腦玩家。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"in a multiplayer lobby the host sets it with the AI SUPPLY row, for the side"
-" the ai plays"
-msgstr "在多人遊戲大廳中，由房主透過「AI 補給」一列設定，套用於 AI 操控的陣營"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -55383,11 +55329,6 @@ msgstr "自動產生的地圖上不再有房屋矗立在河中，沿河城鎮的
 msgctxt "ui"
 msgid "no more ring road around every town and city"
 msgstr "不再於每座城鎮與城市周圍都生成環城道路。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "no more rows of light armoured cars driving at your hq on their own"
-msgstr "不再有成排的輕型裝甲車自行朝你的指揮部開過來"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -56282,14 +56223,6 @@ msgid ""
 "tanks and guys"
 msgstr "AI 現在也會準備地毯式轟炸，並在你的戰車和士兵大批集結時呼叫轟炸。"
 
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the ai general now builds tanks and bmps and brings them into its attacks. "
-"after its first grad comes a bmp, then a t-90, then more of both in turn"
-msgstr ""
-"AI 將軍現在會生產戰車和 BMP，並派它們參與進攻。生產第一輛 Grad 後，會先造一輛 BMP，再造一輛 T-90，之後交替生產這兩種載具。"
-
 #: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
@@ -56297,13 +56230,6 @@ msgid ""
 "the game, so a long pause no longer makes it give up an attack or surrender "
 "early"
 msgstr "AI 也無法從暫停中獲益了。遊戲暫停時，AI 的計畫和計時器也會一併暫停，因此長時間暫停不再導致 AI 放棄進攻或提早投降。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the ai keeps the same men, the same prices and the same starting supply. "
-"only what its lorries and its supply crate bring changes"
-msgstr "AI 的兵力、價格與初始補給維持不變，只有其卡車與補給箱帶來的物資有所變動"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -56626,13 +56552,6 @@ msgstr "犁溝裡的泥土從近乎黑色改為柔和的棕色，在一般遊玩
 msgctxt "ui"
 msgid "the east and hq sound the same as before"
 msgstr "東方陣營與指揮部的聲音維持不變"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the east general now gets its tos launcher out in a normal match, at a "
-"different time every game"
-msgstr "東方將軍現在會在一般對戰中派出 TOS 發射車，每場出動的時間都不同"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -57544,13 +57463,6 @@ msgstr "通往前哨站的壕溝現在會繞過院子圍籬、牆壁和樹幹，
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid ""
-"the tutorial now says that holding the middle mouse button and dragging "
-"moves the camera a lot faster"
-msgstr "教學現在會說明，按住滑鼠中鍵拖曳，就能大幅加快鏡頭移動速度"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "the two computers on the desk in the HQ command tent are gone too"
 msgstr "指揮部指揮帳篷內桌上的兩台電腦也已移除"
 
@@ -57600,13 +57512,6 @@ msgstr ""
 "西方陣營現在有自己的噴射機了。凡是東方能呼叫 SU-35 的場合，西方都能呼叫 A-10 "
 "疣豬。使用「載具」分頁下的同一張卡片，價格相同，蓋好研究中心後就能在直升機起降坪建造。範圍圈也一樣，會用兩枚飛彈攻擊載具、用機砲攻擊步兵，也能投放 "
 "JDAM"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the west general does the same with bradleys and leopards behind its "
-"howitzer"
-msgstr "西方將軍也會對榴彈砲後方的布萊德雷步兵戰鬥車和豹式戰車採取相同做法"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -58073,13 +57978,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"when you take the first flag the ai still sends men to every flag nobody "
-"holds. before it sent nobody and threw everything at your base"
-msgstr "你奪下第一面旗後，AI 仍會派兵前往每個無人占領的旗點。以前它不會派人去，反而會傾巢攻打你的基地。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "when you zoom out most of the way the game now draws the battle at a little "
 "less resolution than up close, so the frame rate holds up better when you "
 "can see the whole fight. it only does this on HIGH and below, the buttons "
@@ -58427,6 +58325,110 @@ msgstr "搶先體驗預告片"
 msgctxt "ui"
 msgid "LOGO DESIGN"
 msgstr "標誌設計"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "script"
+msgid "fixes"
+msgstr "問題修正"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"a fix for the long freeze as a match starts. the picture stood still for "
+"many seconds under the loading card and windows could say the game was not "
+"responding, on amd cards most of all. the thermal scope and the drone "
+"goggles were building their shaders one at a time in a single frame there. "
+"they are built ahead with the rest now"
+msgstr ""
+"修正對戰開始時畫面卡住好一陣子的問題。被載入畫面蓋住的遊戲畫面會停住好幾秒，Windows 還可能顯示遊戲沒有回應，AMD "
+"顯示卡上尤其明顯。原因是熱像儀瞄準鏡和無人機護目鏡會在同一個畫格裡逐一編譯著色器，現在改成和其他著色器一起預先編譯。"
+
+#~ msgctxt "script"
+#~ msgid "new, the ai, fixes"
+#~ msgstr "新增內容、AI、問題修正"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "100% is the same as you get and is where it starts. lower it for an easier "
+#~ "match, raise it for a harder one"
+#~ msgstr "預設為 100%，與你獲得的量相同。調低可讓對戰更輕鬆，調高則會增加難度。"
+
+#~ msgctxt "ui"
+#~ msgid "2 DEC"
+#~ msgstr "12月2日"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "AI SUPPLY. on the skirmish page there is now SUPPLY at the end of the AI "
+#~ "row. it sets how much supply the ai gets from every delivery, 50% 75% 100% "
+#~ "150% or 200%"
+#~ msgstr ""
+#~ "AI 補給。在遭遇戰頁面的 AI 列末尾新增了「補給」選項，可設定 AI 每次運送獲得的補給倍率：50%、75%、100%、150% 或 200%。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "a tank told to shoot no longer backs up with its rear to the enemy. it turns"
+#~ " to face what it attacks"
+#~ msgstr "戰車接獲射擊命令後，不再車尾朝敵倒車，而會轉向面對攻擊目標。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "ai squads held up in a firefight close to a free flag now storm it instead "
+#~ "of standing there"
+#~ msgstr "在無人占領的旗點附近因交火而受阻的 AI 小隊，現在會衝上去搶占旗點，不再原地不動。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "fixed the game stopping at steam could not confirm this copy on some older "
+#~ "steam installs, it now starts"
+#~ msgstr "修正部分較舊版 Steam 安裝環境中，遊戲會卡在「Steam 無法驗證此副本」而停止的問題，現已可正常啟動"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "in a multiplayer lobby the host sets it with the AI SUPPLY row, for the side"
+#~ " the ai plays"
+#~ msgstr "在多人遊戲大廳中，由房主透過「AI 補給」一列設定，套用於 AI 操控的陣營"
+
+#~ msgctxt "ui"
+#~ msgid "no more rows of light armoured cars driving at your hq on their own"
+#~ msgstr "不再有成排的輕型裝甲車自行朝你的指揮部開過來"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the ai general now builds tanks and bmps and brings them into its attacks. "
+#~ "after its first grad comes a bmp, then a t-90, then more of both in turn"
+#~ msgstr ""
+#~ "AI 將軍現在會生產戰車和 BMP，並派它們參與進攻。生產第一輛 Grad 後，會先造一輛 BMP，再造一輛 T-90，之後交替生產這兩種載具。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the ai keeps the same men, the same prices and the same starting supply. "
+#~ "only what its lorries and its supply crate bring changes"
+#~ msgstr "AI 的兵力、價格與初始補給維持不變，只有其卡車與補給箱帶來的物資有所變動"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the east general now gets its tos launcher out in a normal match, at a "
+#~ "different time every game"
+#~ msgstr "東方將軍現在會在一般對戰中派出 TOS 發射車，每場出動的時間都不同"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the tutorial now says that holding the middle mouse button and dragging "
+#~ "moves the camera a lot faster"
+#~ msgstr "教學現在會說明，按住滑鼠中鍵拖曳，就能大幅加快鏡頭移動速度"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the west general does the same with bradleys and leopards behind its "
+#~ "howitzer"
+#~ msgstr "西方將軍也會對榴彈砲後方的布萊德雷步兵戰鬥車和豹式戰車採取相同做法"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "when you take the first flag the ai still sends men to every flag nobody "
+#~ "holds. before it sent nobody and threw everything at your base"
+#~ msgstr "你奪下第一面旗後，AI 仍會派兵前往每個無人占領的旗點。以前它不會派人去，反而會傾巢攻打你的基地。"
 
 #~ msgctxt "script"
 #~ msgid "EFFECTS"

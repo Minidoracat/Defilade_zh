@@ -6,7 +6,7 @@
 
 為 Steam 戰術即時戰略遊戲 **Defilade** 打造的**獨立繁體中文（台灣用語）與簡體中文（中國用語）**雙語在地化模組。
 
-**Windows v0.3.0 已支援正式版與試玩版**，實測版本為搶先體驗 v0.1.238（Build 27412137）與 Demo v0.1.212（Build 27136715）。[macOS 目前僅支援試玩版](#安裝方式macos)，維持 v0.2.5。
+**v0.3.1 支援 Windows 與 [macOS（Apple Silicon）](#安裝方式macos)**，可選 Steam 正式版（搶先體驗 v0.1.239，Build 27417096）或試玩版（v0.1.212，Build 27136715）。繁中、簡中各 10,262 條。
 
 **只需要官方簡中？** 正式版在 Options → Language 選「简体中文」即可，不必安裝補丁。補丁提供台灣繁中，以及另一份獨立翻譯的簡中。
 
@@ -14,6 +14,14 @@
 - **零改遊戲原檔**：Windows 不動 `Defilade.exe`、`Defilade.pck` 或任何 Steam 原檔；macOS 只在 `Defilade.app` 裡新增一個檔案，不修改、不改名任何原檔。Steam 更新與「驗證遊戲檔案完整性」不會覆蓋載入器。
 - **繁簡獨立翻譯與專屬字型**：繁體採用台灣軍事與介面用語配 **Noto Sans TC**，簡體採用中國軍事與介面用語配 **Noto Sans SC**。兩種語言都由三個 AI 模型從英文逐行翻譯，絕不做機械簡繁互轉（見[翻譯方式](#翻譯方式)）。
 - **雙語合一、自動偵測**：可跟著作業系統選擇繁中或簡中，也可以手動指定語言或停用補丁，改用遊戲原本的語言。
+
+### 官方簡中與補丁簡中：字型比較
+
+如果覺得官方簡中的小字偏細，可以試試補丁的 **Noto Sans SC**。下圖是 Windows 正式版「選項 → 快捷鍵」的同一段說明，上方為官方簡中，下方為補丁簡中。兩者用詞也略有不同。
+
+![官方簡中與 Defilade_zh 簡中的快捷鍵說明實拍，補丁的標題和內文字畫較粗](docs/zh-cn-fonts.png)
+
+兩張原圖皆為 1512 × 850，同一台電腦、同一位置等比例裁切，未調整亮度、對比或銳利度。
 
 ---
 
@@ -85,7 +93,7 @@ disable_sentry = true   ; 啟用中文化時停用錯誤回報，避免將模組
 
 ## 安裝方式（macOS）
 
-**僅限 Steam 試玩版（Apple Silicon）。** 安裝指令會取得 [macOS v0.2.5](https://github.com/Minidoracat/Defilade_zh/releases/tag/v0.2.5)。v0.3.0 是 Windows 更新，舊版 Mac 若顯示更新提示，可選「這版不再提醒」。Mac 正式版尚未驗證，請勿手動套用試玩版補丁。
+**Steam 正式版與試玩版（Apple Silicon）。** 正式版請用 v0.3.1 以上，並一起更新載入器和譯文。先前已在 Mac 從 Steam 啟動正式版並看到繁中主選單；v0.3.1 調整載入順序後做了 macOS 建置、簽章和安裝測試，未在 Mac 重跑遊戲。
 
 先關閉遊戲，開啟「終端機」貼上並執行：
 
@@ -99,11 +107,11 @@ disable_sentry = true   ; 啟用中文化時停用錯誤回報，避免將模組
 /bin/bash -c "$(curl -fsSL https://defilade.minidoracat.com/install.sh)"
 ```
 
-兩版都在時選「試玩版」，按 `T` 可重選。安裝與更新會略過正式版，既有安裝仍可停用或移除。不顯示選單時，用 `--target demo` 指定試玩版。**移除時若省略目標或指定 `--target all`，會處理所有找到的版本。**
+兩版都在時，先選要管理的版本，按 `T` 可重選。每次只操作選中的版本。不顯示選單時，用 `--target full` 指定正式版、`--target demo` 指定試玩版。**非互動安裝或移除時若省略目標或指定 `--target all`，會處理所有找到的版本。**
 
 ```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)" _ --target demo --no-menu --lang zh_TW
-# --lang 可填 auto、zh_TW、zh_CN、en（停用）；省略時保留原設定。移除試玩版用 --target demo --uninstall
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)" _ --target full --no-menu --lang zh_TW
+# --lang 可填 auto、zh_TW、zh_CN、en（停用）；省略時保留原設定。移除正式版用 --target full --uninstall
 # 用下載好的安裝檔：加上 --zip ~/Downloads/Defilade_zh-macos-vX.Y.Z.zip（Safari 自動解開成資料夾時，改填那個資料夾）
 ```
 
