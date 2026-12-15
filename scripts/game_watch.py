@@ -36,11 +36,8 @@ WATCH = ROOT / "temp" / "watch"
 GDRE = Path(os.environ.get("GDRE_TOOLS", str(ROOT / "tools" / "gdre" / "gdre_tools.exe")))
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 GDC_ERRORS = (ValueError, struct.error, zstandard.ZstdError)  # 壞掉或格式變了的 .gdc 會丟的例外
-# 修補器目前只包 draw_string／draw_string_outline／get_string_size；遊戲改用這些 API 畫字就會漏翻
-TEXT_APIS = (
-    "draw_multiline_string", "draw_multiline_string_outline", "draw_char", "draw_char_outline",
-    "get_multiline_string_size", "add_string", "shaped_text_add_string",
-)
+# 改用這些 API 畫字時，要另找切字前的顯示點。
+TEXT_APIS = ("draw_char", "draw_char_outline", "add_string", "shaped_text_add_string")
 # 模組讀的遊戲變數：改名或刪掉時不會報錯。font_patch.gd 讀不到時介面退回系統字型、macOS 的 FPV OSD 中文變方框；credit.gd 讀不到時主選單不顯示中文化署名與新版提示（update.gd 跟著 credit.gd 掛）
 GAME_VARS = {
     "scripts/ui/menu_style.gdc": ("_fonts",),
@@ -124,6 +121,7 @@ def run_selfcheck(game_dir: Path, work: Path) -> dict:
     with dump.mod_in_game(game_dir) as installed:
         mod = game_dir / "defilade_zh"
         if installed:
+            bundle = json.loads((mod / "messages_zh_TW.json").read_text(encoding="utf-8"))
             ver = mod / "VERSION"
             target = f"已安裝的 {ver.read_text(encoding='utf-8').strip()}" if ver.exists() else "已安裝的版本"
         else:
@@ -141,7 +139,7 @@ def run_selfcheck(game_dir: Path, work: Path) -> dict:
         finally:
             shutil.rmtree(appdata, ignore_errors=True)  # 只有疊加包快取，用完就刪
     text = log_file.read_text(encoding="utf-8", errors="replace") if log_file.exists() else ""
-    return {"target": target, "result": parse_selfcheck(text)}
+    return {"target": target, "files": bundle["sinks"]["files"], "result": parse_selfcheck(text)}
 
 
 def gdc_facts(dump_dir: Path, hooks: dict[str, list], others: list[Path] = (), file_calls: dict[str, dict] | None = None) -> dict:
@@ -152,6 +150,7 @@ def gdc_facts(dump_dir: Path, hooks: dict[str, list], others: list[Path] = (), f
     split_funcs: list[str] = []
     text_apis: list[str] = []
     game_vars: list[str] = []
+    patchable: list[str] = []
     for p in sorted(dump_dir.rglob("*.gdc")):
         rel = p.relative_to(dump_dir).as_posix()
         raw = p.read_bytes()
@@ -163,7 +162,13 @@ def gdc_facts(dump_dir: Path, hooks: dict[str, list], others: list[Path] = (), f
             continue
         split_funcs += [f"{rel}:{fn}" for fn in gdc_const.split_space_funcs(g)]
         text_apis += [f"{rel}:{n}" for n in TEXT_APIS if n in g.ids]
-        game_vars += [f"{rel}: 找不到 {n}" for n in GAME_VARS.get(rel, ()) if n not in g.ids]
+        required = GAME_VARS.get(rel, ())
+        if rel == "scripts/ui/language.gdc":  # 試玩版沒有原生語言選單
+            required = ("current", "use")
+        game_vars += [f"{rel}: 找不到 {n}" for n in required if n not in g.ids]
+        calls = gdc_const.SINK_CALLS
+        if rel in hooks or rel in (file_calls or {}) or (any(n in g.ids for n in calls) and gdc_const.find_call_spans(g, calls)):
+            patchable.append(rel)
     game_vars += [
         f"{rel}: 檔案不見了" for rel in GAME_VARS
         if rel not in hashes and not any((o / rel).exists() for o in others)
@@ -186,6 +191,7 @@ def gdc_facts(dump_dir: Path, hooks: dict[str, list], others: list[Path] = (), f
         hook_skips += [f"{rel}: 找不到 {n}() 的文字引數" for n, k in file_calls.get(rel, {}).items() if not gdc_const.find_call_spans(g, {n: k})]
     return {
         "hashes": hashes, "parse_fail": parse_fail, "split_funcs": split_funcs,
+        "patchable": patchable,
         "text_apis": text_apis, "hook_missing": hook_missing, "hook_skips": hook_skips, "game_vars": game_vars,
     }
 
@@ -310,7 +316,9 @@ def code_checks(
         checks.append(Check("掛上中文化後的自檢", False, f"{selfcheck['target']}：log 沒有自檢結果（掛載或開機出錯）"))
     else:
         n, m, bad = res
-        checks.append(Check("掛上中文化後的自檢", m == 0, f"{selfcheck['target']}：{n} 檔，失敗 {m}", bad))
+        expected = len(set(selfcheck["files"]).intersection(new_facts["patchable"]))
+        checks.append(Check("掛上中文化後的自檢", m == 0 and n >= expected,
+                            f"{selfcheck['target']}：檢查 {n} 檔，預期至少 {expected} 檔，失敗 {m}", bad))
     return checks
 
 
@@ -372,7 +380,7 @@ def render(
             "- 遊戲引擎版本：改 `scripts/build.py` 的 `GODOT_TAG` 與 ICU 資料雜湊、`scripts/extract.py` 的 `BYTECODE`，確認 gdre_tools 支援新版。",
             "- .gdc 格式、切字函式掛鉤、逐檔呼叫（`file_calls`）、修補清單、自繪換行函式：改 `data/sinks.json`；動到修補演算法時 `scripts/gdc_const.py` 與 "
             "`mod/defilade_zh/patcher.gd` 要同步，並把 `PATCH_FORMAT` 加一。",
-            "- 文字繪製 API：修補器只包 `draw_string`／`draw_string_outline`／`get_string_size`，新的 API 要評估加進 `SINK_CALLS`。",
+            "- 文字繪製 API：單行及多行的繪製、量測見 `data/sinks.json` 的 `calls`；新增時同步 `SINK_CALLS`。",
             "- 抽不到原文的來源檔：資料檔（電台、教學、書、名單）或腳本的格式變了，改 `scripts/extract.py` 對應的解析，否則玩家會看到英文。",
             "- 模組讀的遊戲變數：在新版反編譯碼找出改名後的變數，改 `mod/defilade_zh/font_patch.gd`（字型）或 `mod/defilade_zh/credit.gd`（主選單署名與新版提示）與 `scripts/game_watch.py` 的 `GAME_VARS`。",
             "- 自檢失敗：玩家端這些檔已自動退回原版（顯示英文），修好後發新版。",

@@ -4,12 +4,16 @@
 [![YouTube 安裝教學](https://img.shields.io/badge/YouTube-%E5%AE%89%E8%A3%9D%E6%95%99%E5%AD%B8%EF%BC%88%E7%B9%81%E4%B8%AD%EF%BC%89-red?logo=youtube)](https://www.youtube.com/watch?v=xfdFWiTt1wg)
 [![B站 安装教学](https://img.shields.io/badge/bilibili-%E5%AE%89%E8%A3%85%E6%95%99%E5%AD%A6%EF%BC%88%E7%AE%80%E4%B8%AD%EF%BC%89-00a1d6?logo=bilibili&logoColor=white)](https://www.bilibili.com/video/BV1YHCBz9EYq)
 
-為 Steam 戰術即時戰略遊戲 **Defilade**（支援 Demo `5592220` 與正式版 `5246700`）打造的**獨立繁體中文（台灣用語）與簡體中文（中國用語）**雙語在地化模組。
+為 Steam 戰術即時戰略遊戲 **Defilade** 打造的**獨立繁體中文（台灣用語）與簡體中文（中國用語）**雙語在地化模組。
+
+**Windows v0.3.0 已支援正式版與試玩版**，實測版本為搶先體驗 v0.1.238（Build 27412137）與 Demo v0.1.212（Build 27136715）。[macOS 目前僅支援試玩版](#安裝方式macos)，維持 v0.2.5。
+
+**只需要官方簡中？** 正式版在 Options → Language 選「简体中文」即可，不必安裝補丁。補丁提供台灣繁中，以及另一份獨立翻譯的簡中。
 
 - **免前置依賴**：只需要安裝這一個 MOD，不需要先安裝其他腳本擴充器或前置載入器，並與既有社群模組保持和平共存。
 - **零改遊戲原檔**：Windows 不動 `Defilade.exe`、`Defilade.pck` 或任何 Steam 原檔；macOS 只在 `Defilade.app` 裡新增一個檔案，不修改、不改名任何原檔。Steam 更新與「驗證遊戲檔案完整性」不會覆蓋載入器。
 - **繁簡獨立翻譯與專屬字型**：繁體採用台灣軍事與介面用語配 **Noto Sans TC**，簡體採用中國軍事與介面用語配 **Noto Sans SC**。兩種語言都由三個 AI 模型從英文逐行翻譯，絕不做機械簡繁互轉（見[翻譯方式](#翻譯方式)）。
-- **雙語合一、自動偵測**：依作業系統語系自動切換台灣繁中或中國簡中，也可以用安裝指令的選單手動指定語言或暫時切回英文。
+- **雙語合一、自動偵測**：可跟著作業系統選擇繁中或簡中，也可以手動指定語言或停用補丁，改用遊戲原本的語言。
 
 ---
 
@@ -29,23 +33,23 @@ irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1 |
 irm https://defilade.minidoracat.com/install.ps1 | iex
 ```
 
-指令會自動尋找 Steam 裡的 Defilade（試玩版與正式版），顯示安裝狀態與選單：
+若正式版和試玩版都已安裝，先選要管理的版本，按 `T` 可重選。只找到一版或已指定目標時，直接進入操作選單。安裝、更新、切換語言和移除都只影響選中的版本。兩版相容時共用同一份補丁，各自保留設定。
 
 - **安裝／更新**：從 GitHub Releases 下載最新版並驗證 SHA-256 雜湊（鏡像指令改從鏡像下載）。之後要更新，再執行同一個指令即可，原本的語言設定會保留。
-- **切換遊戲語言**：跟著系統語言自動選、繁體中文、簡體中文，或英文（暫時關閉中文化）。
-- **移除中文化**：刪除 `hid.dll` 與 `defilade_zh/`，遊戲恢復原版。
+- **切換補丁語言**：自動、繁體中文、簡體中文（補丁譯文），或停用補丁。停用不會改寫遊戲內的語言設定。
+- **移除中文化**：確認目標後輸入 `y`，刪除該版本的補丁與設定。另一版仍有補丁、手動指定目錄或無法檢查所有遊戲庫時，保留共用快取和略過更新的紀錄。
 - **選單語言**：預設跟著系統語言（繁中、簡中或英文），可以在選單裡切換。
 
-不顯示選單、直接安裝或更新（選擇性）：
+不顯示選單時，用 `-Target Full` 指定正式版，`-Target Demo` 指定試玩版。**省略目標或指定 `-Target All` 會處理所有找到的版本，移除也一樣。** 也可用 `-GameDir` 直接指定遊戲資料夾。
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1))) -NoMenu -Lang zh_TW
-# -Lang 可填 auto、zh_TW、zh_CN、en；省略 -Lang 時保留原本的設定；改成 -Uninstall 則是移除
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1))) -Target Demo -NoMenu -Lang zh_TW
+# -Lang 可填 auto、zh_TW、zh_CN、en（停用）；省略 -Lang 時保留原設定。移除試玩版用 -Target Demo -Uninstall
 ```
 
 ### 方式二：手動解壓
 
-1. 從 [GitHub Releases](https://github.com/Minidoracat/Defilade_zh/releases/latest)、[鏡像下載頁](https://defilade.minidoracat.com/releases/latest) 或 [Nexus Mods](https://www.nexusmods.com/defilade/mods/36) 下載 Windows 版 zip（`Defilade_zh-win64-vX.Y.Z.zip`）。
+1. 從 [GitHub Releases](https://github.com/Minidoracat/Defilade_zh/releases/latest)、[鏡像下載頁](https://defilade.minidoracat.com/releases/latest) 或 [Nexus Mods](https://www.nexusmods.com/defilade/mods/36) 下載 Windows 版 zip。正式版請確認補丁為 **v0.3.0 以上**，並一起更新下列兩項，不要沿用舊版 `hid.dll`。
 2. 解壓到遊戲根目錄（與 `Defilade.exe` 同一層），確保目錄內出現：
    - `hid.dll`
    - `defilade_zh/` 資料夾
@@ -58,6 +62,8 @@ irm https://defilade.minidoracat.com/install.ps1 | iex
 ---
 
 ## 語言切換與設定
+
+啟用補丁時，畫面以補丁選擇的語言為準。要改用官方簡中，請先在安裝工具停用補丁並重新啟動遊戲，再到 Options → Language 選「简体中文」。補丁不會清除遊戲原有的語言偏好。
 
 建議用安裝指令的選單切換語言。也可以直接編輯遊戲目錄內的 `defilade_zh/config.cfg`（UTF-8 純文字）：
 
@@ -79,7 +85,9 @@ disable_sentry = true   ; 啟用中文化時停用錯誤回報，避免將模組
 
 ## 安裝方式（macOS）
 
-適用 Steam 上的 Defilade macOS 版（Apple Silicon，macOS 11 以上）。先關閉遊戲，開啟「終端機」貼上並執行：
+**僅限 Steam 試玩版（Apple Silicon）。** 安裝指令會取得 [macOS v0.2.5](https://github.com/Minidoracat/Defilade_zh/releases/tag/v0.2.5)。v0.3.0 是 Windows 更新，舊版 Mac 若顯示更新提示，可選「這版不再提醒」。Mac 正式版尚未驗證，請勿手動套用試玩版補丁。
+
+先關閉遊戲，開啟「終端機」貼上並執行：
 
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"
@@ -91,11 +99,11 @@ disable_sentry = true   ; 啟用中文化時停用錯誤回報，避免將模組
 /bin/bash -c "$(curl -fsSL https://defilade.minidoracat.com/install.sh)"
 ```
 
-選單和 Windows 版相同：安裝／更新（驗證 SHA-256）、切換遊戲語言、移除中文化、切換選單語言。不顯示選單、直接安裝或更新：
+兩版都在時選「試玩版」，按 `T` 可重選。安裝與更新會略過正式版，既有安裝仍可停用或移除。不顯示選單時，用 `--target demo` 指定試玩版。**移除時若省略目標或指定 `--target all`，會處理所有找到的版本。**
 
 ```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)" _ --no-menu --lang zh_TW
-# --lang 可填 auto、zh_TW、zh_CN、en；省略時保留原本的設定；改成 --uninstall 則是移除
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)" _ --target demo --no-menu --lang zh_TW
+# --lang 可填 auto、zh_TW、zh_CN、en（停用）；省略時保留原設定。移除試玩版用 --target demo --uninstall
 # 用下載好的安裝檔：加上 --zip ~/Downloads/Defilade_zh-macos-vX.Y.Z.zip（Safari 自動解開成資料夾時，改填那個資料夾）
 ```
 
@@ -112,8 +120,8 @@ disable_sentry = true   ; 啟用中文化時停用錯誤回報，避免將模組
 
 每一條要翻譯的遊戲字串都由三個 AI 模型逐行翻譯。繁體和簡體各自從英文原文翻譯，不使用 OpenCC 或任何簡繁轉換工具，所以台灣和中國的用語各用各的（例：戰車／坦克、預設／默认、公尺／米）。
 
-1. **三個模型各自翻譯**：Claude Opus 5.5、Gemini Neon、GPT-6.2 Astra 拿到同一批英文原文、字串在遊戲腳本裡的出處和術語表，各自翻出繁中與簡中，互不參考。
-2. **比對與裁定**：三份相同就直接採用；不同時，由 Claude Opus 5.5 看不標模型名稱、順序打亂的候選，選一份或改寫。
+1. **三個模型各自翻譯**：Claude Opus 5.5、Gemini Neon、GPT Astra（依批次為 6.2 或 6.3）拿到同一批英文原文、字串在遊戲腳本裡的出處和術語表，各自翻出繁中與簡中，互不參考。
+2. **比對與裁定**：三份相同就直接採用；不同時，將候選去掉模型名稱、打亂順序，分別為繁簡選譯或改寫，並按遊戲情境校對。
 3. **自動檢查**：`scripts/verify.py` 檢查佔位符、BBCode、前後空白與換行、術語表和兩岸用語，再用實機截圖核對排版。
 4. **防止簡繁轉換**：`scripts/translate_batch.py merge` 不收少了任何一個模型譯文的新字串；`scripts/verify.py` 不讓轉換工具進到專案的程式與依賴，並檢查轉換常留下的痕跡（例如簡中出現「」引號或「公尺」，繁中出現“”引號或「爲」字）。
 5. **遊戲改版**：新字串照同一流程補譯（[翻譯指南](docs/translation-guide.md)第 4 節）。已經翻好的條目若要修正（例如統一譯名），直接改那一條，繁簡分開改。
@@ -127,7 +135,7 @@ disable_sentry = true   ; 啟用中文化時停用錯誤回報，避免將模組
 - 翻譯錯誤、漏翻（還是英文）、文字被截斷：到 [GitHub Issues](https://github.com/Minidoracat/Defilade_zh/issues/new/choose) 選「翻譯問題」，附上遊戲畫面截圖就能送出。
 - 安裝指令出錯、遊戲打不開或閃退：選「安裝或執行問題」，附上錯誤畫面截圖。
 - 想先問問看或聊天：作者 Minidoracat 的 [Discord 社群](https://discord.gg/Gur2V67)。
-- 用安裝指令把語言切回英文後還會發生的問題，是遊戲本身的問題，請到 [Steam 討論區](https://steamcommunity.com/app/5246700/discussions/) 回報給開發者 RBGames。切回英文時中文化完全不載入，遊戲內建的回報功能也會恢復。
+- 在安裝工具選「切換補丁語言」→「停用補丁」後重新啟動遊戲，補丁不會載入，遊戲內建回報功能也會恢復。原版仍會發生的問題，請到 [Steam 討論區](https://steamcommunity.com/app/5246700/discussions/) 回報給開發者 RBGames。
 
 ---
 
@@ -161,7 +169,7 @@ uv run scripts/build.py --download
 
 ## 免責聲明與授權
 
-本專案為非官方社群在地化作品，與遊戲開發者 RBGames 無關；本倉庫不包含任何遊戲原版執行檔、封包、反編譯原始碼或音畫資源。若未來官方推出內建中文或導入反作弊系統，請先移除本模組。
+本專案為非官方社群在地化作品，與遊戲開發者 RBGames 無關；本倉庫不包含任何遊戲原版執行檔、封包、反編譯原始碼或音畫資源。若遊戲更新後發生語言衝突或導入反作弊系統，請先移除本模組。
 
 - **程式碼（C 載入器、GDScript、Python 腳本、安裝腳本）**：[MIT License](LICENSE)
 - **本專案的繁體與簡體中文譯文（`data/*.po`、`data/patterns.json`）與術語表（`glossary/*.tsv`）**：[CC BY-NC 4.0](LICENSE-CC-BY-NC-4.0.txt)（姓名標示－非商業性 4.0 國際）

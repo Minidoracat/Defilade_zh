@@ -2,6 +2,7 @@ Defilade 繁簡中文化（Defilade_zh）macOS 安裝說明
 ==================================================
 
 【繁體中文】
+兩版都有時，先選正式版或試玩版，按 T 可重選。正式版內建簡中，免裝補丁；補丁的簡中是獨立譯文。
 建議用一行指令安裝（之後更新、切換語言、移除也用同一個指令）。先關閉遊戲，打開「終端機」貼上：
 
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"
@@ -18,6 +19,7 @@ Defilade 繁簡中文化（Defilade_zh）macOS 安裝說明
 
 
 【简体中文】
+两个版本都安装时，先选正式版或试玩版，按 T 可重新选择。正式版自带简体中文，无需补丁；补丁的简中是独立译文。
 建议用一行命令安装（之后更新、切换语言、移除也用同一个命令）。先关闭游戏，打开“终端”粘贴：
 
   /bin/bash -c "$(curl -fsSL https://defilade.minidoracat.com/install.sh)"
@@ -34,6 +36,7 @@ Defilade 繁簡中文化（Defilade_zh）macOS 安裝說明
 
 
 【English】
+If both games are installed, choose one first. Press T to switch. The full game includes Simplified Chinese without a patch. This patch offers a separate translation.
 Install with one command (run it again later to update, change the language or uninstall). Close the game, open Terminal and paste:
 
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"

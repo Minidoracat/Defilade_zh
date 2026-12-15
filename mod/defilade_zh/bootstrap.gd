@@ -17,6 +17,7 @@ var _check_update: bool = true
 var _translator: Translation = null
 var _miss_timer: float = 0.0
 var _released: bool = false
+var _locale_pending := false
 var _frames := 0
 var _calls_seen := 0
 var _resolve_seen := 0
@@ -120,6 +121,7 @@ func _ready() -> void:
 		TranslationServer.add_translation(_translator)
 		TranslationServer.set_locale(_lang)
 		get_tree().root.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_ALWAYS
+		_queue_locale_check()
 	set_process(_log_missing)
 
 
@@ -154,11 +156,33 @@ func _flush_dev() -> void:
 		f.close()
 
 
+func _queue_locale_check() -> void:
+	if _locale_pending or _released or _translator == null:
+		return
+	_locale_pending = true
+	_restore_locale.call_deferred()
+
+
+func _restore_locale() -> void:
+	if _released or _translator == null:
+		return
+	# 正式版另有自繪字典，即使同為 zh_CN 也要卸下。use 不像 choose 會寫回玩家偏好。
+	const NATIVE := "res://scripts/ui/language.gd"
+	if ResourceLoader.has_cached(NATIVE):
+		var native := load(NATIVE)
+		if native is Script:
+			var current: Variant = native.get("current")
+			if current is String and current != "en" and Callable(native, "use").is_valid():
+				Callable(native, "use").call("en")
+	if TranslationServer.get_locale() != _lang:
+		TranslationServer.set_locale(_lang)
+	_locale_pending = false
+
+
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_TRANSLATION_CHANGED and _translator != null and _lang != "en":
-		# 遊戲開機會主動設回 en，偵測到偏離時延遲切回目標語系
-		if TranslationServer.get_locale() != _lang:
-			TranslationServer.set_locale.call_deferred(_lang)
+	if what == NOTIFICATION_TRANSLATION_CHANGED:
+		# 合併原生切換期間的通知，也不讓自己發出的通知再次排程。
+		_queue_locale_check()
 	elif what == NOTIFICATION_WM_CLOSE_REQUEST:
 		if _log_missing and _translator != null:
 			_flush_dev()

@@ -57,7 +57,7 @@ def skip_patterns(src: str) -> bool:
     return "\u200b" in src or (CJK_RE.search(src) is not None and WORD_RE.search(src) is None)
 
 
-def expand(replace: str, m: re.Match, lookup) -> str | None:
+def expand(replace: str, m: re.Match, lookup, *, segment: bool = False) -> str | None:
     """套用 replace：$tN 查 lookup（dict 或函式；查不到用原文），$TN 查不到就整條不套（回傳 None），$N 原樣代入。
     組號由大到小避免 $1 吃掉 $12。"""
     get = lookup if callable(lookup) else (lambda s: lookup.get(s, ""))
@@ -65,7 +65,10 @@ def expand(replace: str, m: re.Match, lookup) -> str | None:
     for gi in range(m.re.groups, 0, -1):
         grp = m.group(gi) or ""
         if f"$t{gi}" in out:
-            out = out.replace(f"$t{gi}", get(grp) or grp)
+            translated = get(grp)
+            if segment and grp and not translated:
+                return None
+            out = out.replace(f"$t{gi}", translated or grp)
         if f"$T{gi}" in out:
             v = get(grp)
             if not v:
@@ -105,15 +108,16 @@ def _tokenize(msgid: str, frag: bool = False) -> tuple[list[_Tok], int] | None:
         pad = r"\s*" if width else ""
         prev = toks[-1].lit[-1:] if toks and not toks[-1].kind else ""
         if conv == "s":
-            if _LETTER.fullmatch(prev or "_"):
+            # 相鄰的 %s%s 是連續片段；把第一段當英文複數會吞掉第二段開頭的字母。
+            if _LETTER.fullmatch(prev or "_") and not msgid.startswith("%s", pos):
                 if frag:
                     toks.append(_Tok(kind=TEXT, rx=r"(\W.*?)", group=groups, sample=" QX"))
                 else:
                     # 「TYRE%s」「LORR%s」：%s 是英文複數字尾（S、IES、Y），譯文不需要
                     toks.append(_Tok(kind=DROP, rx="([A-Za-z]{0,3})", group=groups, sample="s"))
-            elif prev == "=":
-                # 「[color=%s]」：BBCode 屬性值原樣保留
-                toks.append(_Tok(kind=NUM, rx="(.+?)", group=groups, sample="#abc"))
+            elif prev == "=" or msgid.startswith("'S GAME", pos):
+                # BBCode 屬性值和房主名稱原樣保留，不當成遊戲詞彙再翻。
+                toks.append(_Tok(kind=NUM, rx="(.+?)", group=groups, sample="#abc" if prev == "=" else "Player"))
             else:
                 # 片段可能是空字串（「%s」接在句尾、狀態沒有附註時）
                 toks.append(_Tok(kind=TEXT, rx=f"{pad}(.*?){pad}", group=groups, sample="QX"))
@@ -222,7 +226,8 @@ def auto_patterns(po: polib.POFile) -> list[Pattern]:
     df = Counter(w for r in raw for w in set(_key_words(r[2])))
     out: list[Pattern] = []
     upper: list[tuple[str, list[_Tok], str]] = []
-    for _, rx, toks, repl, msgid in sorted(raw, key=lambda r: (-r[0], r[4])):
+    # 字面長度相同時，先匹配文字插槽較少的樣板；額外的 %s 可以吃空字串。
+    for _, rx, toks, repl, msgid in sorted(raw, key=lambda r: (-r[0], sum(t.kind == TEXT for t in r[2]), r[4])):
         words = _key_words(toks)
         key = min(words, key=lambda w: (df[w], -len(w))) if words else ""
         sample = "".join(t.sample if t.kind else t.lit for t in toks)
@@ -295,21 +300,22 @@ class PatternSet:
                 return i
         return None
 
-    def resolve(self, src: str, exact: dict[str, str], depth: int = 0) -> str:
-        """translator.gd _translate_text 的 Python 版（不分 ctx）：精確查表，沒中再依序套樣板，$tN／$TN 遞迴；
-        最外層的多行文字逐行查（_translate_lines），其他再在句尾切段查（_translate_sentences）。"""
+    def resolve(self, src: str, exact: dict[str, str], depth: int = 0, *, segment: bool = False) -> str:
+        """與 translator.gd 同步：精確查表、單行段落切句、樣板（$tN／$TN 遞迴）、多行逐行查。"""
         hit = exact.get(src, "")
         if hit or depth > 2 or not src or skip_patterns(src):
             return hit
+        if depth <= 1 and "\n" not in src and " " in src and (parts := self._sentences(src, exact)):
+            return parts
         for i, m in self._matches(src):
-            out = expand(self.pats[i].replace, m, lambda s: self.resolve(s, exact, depth + 1))
+            out = expand(self.pats[i].replace, m, lambda s: self.resolve(s, exact, depth + 1), segment=segment)
             if out:
                 return out
         if depth == 0 and "\n" in src:
             lines = src.split("\n")
             done = [self.resolve(ln + "\n", exact, 1).removesuffix("\n") or self.resolve(ln, exact, 1) if ln else "" for ln in lines]
             return "\n".join(d or ln for d, ln in zip(done, lines)) if any(done) else ""
-        return self._sentences(src, exact) if depth <= 1 else ""
+        return ""
 
     def _sentences(self, src: str, exact: dict[str, str]) -> str:
         cuts = [0] + [m.end() for m in SEG_RE.finditer(src)]
@@ -319,13 +325,13 @@ class PatternSet:
             return ""
         best = {0: ""}
         for j in range(1, len(cuts)):
-            for i in range(j):
-                if i not in best:
+            for i in range(j - 1, -1, -1):
+                if i not in best or (i == 0 and j == len(cuts) - 1):
                     continue
                 seg = src[cuts[i] : cuts[j]]
-                t = self.resolve(seg, exact, 2)
+                t = self.resolve(seg, exact, 2, segment=True)
                 core = seg.rstrip(" \t\n\r\f\v")
-                if not t and core != seg and (t := self.resolve(core, exact, 2)):
+                if not t and core != seg and (t := self.resolve(core, exact, 2, segment=True)):
                     t += seg[len(core) :]
                 if t:
                     best[j] = best[i] + t

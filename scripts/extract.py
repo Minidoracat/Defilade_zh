@@ -4,7 +4,7 @@
 「要不要翻」與「條目分類」，不再負責保護遊戲邏輯：
 1. 會進入 Godot Control（MenuStyle/Button/Label/RichTextLabel/OptionButton/tooltip）的字串歸 ui。
    （MenuStyle.heading / MenuStyle.section 與 credits 的 _section 會在執行期呼叫 .to_upper()，因此同步輸出大寫鍵；
-    名單本身不翻，只收 credits_roll.gd WORKS 的區段標題。）
+    名單本身不翻，只收 credits_roll.gd 的區段標題和說明。）
 2. 自繪文字（Dossier / WorldWords / GLASS / draw_string 與其資料腳本、Campaign/book 名稱、
    tutorial.json 旁白、radio lines.json 無線電字幕）歸 script；patcher 在繪製呼叫包
    TranslationServer.translate 時查得到。
@@ -43,6 +43,7 @@ EXCLUDED_FILES: set[str] = {
     "scripts/ui/ui_guide_spots.gd",
     "scripts/ui/credits_patrons.gd",
     "scripts/ui/credits_roll.gd",
+    "scripts/ui/language.gd",  # 原生語系識別碼、正規表示式與原語言自稱；可譯原文取自 messages 的鍵
     "scripts/ui/screen_fit.gd",
     "scripts/ui/ui_guide_map.gd",
     "scripts/ui/atgm_place.gd",
@@ -223,6 +224,8 @@ DISPLAY_FUNCS: dict[str, set[str]] = {
     "scripts/modes/first_battle.gd": {"_world"},
     "scripts/modes/first_battle_acts.gd": {"world"},
     "scripts/core/game.gd": {"rts_defeat_reason"},  # 勝負橫幅第二行（to_upper() 後畫出）
+    "scripts/core/early_access.gd": {"foot"},  # 正式版選單頁尾，版本由遊戲代入
+    "scripts/core/net_game.gd": {"_status_words"},  # 多人狀態列的長版、短版與等待提示
 }
 FUNC_DECL_RE = re.compile(r"^(?:static\s+)?func\s+([A-Za-z0-9_]+)")
 
@@ -605,6 +608,8 @@ def classify_gd_file(
         if raw_ln[:1] not in (" ", "\t", ""):
             m_func = FUNC_DECL_RE.match(masked)
             cur_func = m_func.group(1) if m_func else None
+        if rel_path == "scripts/ui/aar_general.gd" and cur_func == "compile":
+            continue  # 戰報日誌的解析樣式，不是顯示文字
         m_call = next((layer for rx, layer in FORCED_CALLS if rx.search(raw_ln)), None)
         if m_call:
             forced_open = masked.count("(") - masked.count(")")
@@ -653,8 +658,9 @@ def classify_gd_file(
             is_ui_ctx = bool(UI_CONTROL_RE.search(ctx_window))
             is_drawn_ctx = bool(EXPLICIT_DRAWN_RE.search(ctx_window) if default_layer == "ui" else DRAWN_TEXT_RE.search(ctx_window))
 
+            field_hint = "MenuStyle.field(" in masked
             for text, is_dict_key in lits:
-                if should_skip_literal(text, keep_lower=keep_lower):
+                if should_skip_literal(text, keep_lower=keep_lower or field_hint):
                     continue
                 # MenuStyle.heading("Display") -> 實際送到 TranslationServer 的是 "DISPLAY"
                 emit_text = text.upper() if text in upper_texts else text
@@ -730,6 +736,7 @@ def extract_credit_heads(rel_path: str, src: str) -> list[ExtractedItem]:
     WORKS 的 "head"（_section 轉大寫）、"foot" 與 CC_BY_FOOT（_foot），
     VOICES 每列的角色與 WORKS 每列小寫開頭的用途說明（_row 第二格；大寫開頭的是作品或套件名）。"""
     heads = [unescape_gd_string(h).upper() for h in CREDIT_HEAD_RE.findall(src)]
+    heads += [h.upper() for h in re.findall(r'const \w+_HEAD\s*:?\s*=\s*"([^"]+)"', src)]
     texts = re.findall(r"(?:\"foot\"\s*:|const CC_BY_FOOT\s*:?\s*=)\s*\"((?:\\.|[^\"\\])*)\"", src)
     m = re.search(r"const VOICES\s*:?\s*=\s*\[(.*?)\n\]", src, re.S)
     texts += CREDIT_ROLE_RE.findall(m.group(1)) if m else []
@@ -737,6 +744,44 @@ def extract_credit_heads(rel_path: str, src: str) -> list[ExtractedItem]:
     # 小寫開頭或「專名's」開頭（FRONTLINES' war table…）的是用途說明；其他大寫開頭的是作品或套件名
     texts += [r for r in CREDIT_ROLE_RE.findall(m.group(1)) if r[:1].islower() or re.match(r"[A-Z]+'s? [a-z]", r)] if m else []
     return [ExtractedItem(t, "ui", [(rel_path, "")]) for t in dict.fromkeys(heads + [unescape_gd_string(t) for t in texts])]
+
+
+def extract_patch_notes(rel: str, src: str) -> list[ExtractedItem]:
+    """只抽更新頁與首頁卡片顯示的文字，不收版本識別、標記和內嵌 JSON。"""
+    baked = re.search(r'^const BAKED\s*:?\s*=\s*(".*")\s*$', src, re.M)
+    if not baked:
+        return []
+    entries = json.loads(baked[1])
+    if not entries:
+        return []
+    months = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
+    marks = ("- ", "* ", "• ")
+    items = []
+    ref = [(rel, str(src.count("\n", 0, baked.start()) + 1))]
+    for entry in json.loads(entries):
+        _, month, day = map(int, entry["date"].split("-"))
+        items.append(ExtractedItem(f"{day} {months[month - 1]}", "ui", ref))
+        lines = []
+        for raw in entry["text"].splitlines():
+            line = re.sub(r":[a-z0-9_+-]+:", "", raw).strip()
+            lines.append("" if line.startswith("@") else re.sub(" +", " ", line))
+        labels = []
+        first = ""
+        for i, line in enumerate(lines):
+            if not line or line in (f"v{entry['version']}", entry["date"]):
+                continue
+            if line.startswith(marks):
+                line = line[2:].strip()
+            elif i + 1 < len(lines) and lines[i + 1].startswith(marks):
+                if not line.lower().startswith(("still ", "known issue")) and line.lower() != "not done yet":
+                    labels.append(line)
+                line = line.upper()
+            first = first or line
+            items.append(ExtractedItem(line, "ui", ref))
+        teaser = ", ".join(labels[:3]) or first
+        if teaser:
+            items.append(ExtractedItem(teaser, "script", ref))
+    return items
 
 
 RADIO_TAKE_NUM_RE = re.compile(r" [1-4]\?")
@@ -950,6 +995,8 @@ def main() -> int:
     sinks_path = ROOT / "data" / "sinks.json"
     sinks = json.loads(sinks_path.read_text(encoding="utf-8"))
     sink_files: set[str] = set()
+    lang_path = "Assets/lang/zh_CN.json"
+    lang_keys: set[str] = set()
 
     for dump_dir, decompiled_dir in zip(dumps, decomps):
         if not args.skip_decompile and dump_dir.exists():
@@ -973,6 +1020,14 @@ def main() -> int:
             continue
         # 要修補的 .gdc：含繪製／量測呼叫的檔，加上切字函式掛鉤檔（兩版取聯集；修補時遊戲裡沒有的檔會跳過）
         sink_files |= set(scan_sink_files(dump_dir, sinks["calls"]))
+
+        lang_file = dump_dir / lang_path
+        if lang_file.exists():
+            doc = json.loads(lang_file.read_text(encoding="utf-8-sig"))
+            messages = doc.get("messages") if isinstance(doc, dict) else None
+            if not isinstance(messages, dict) or not messages:
+                raise ValueError(f"{lang_file} 缺少非空的 messages 字典")
+            lang_keys.update(messages)  # 只取英文鍵；繁簡譯文各自翻譯
 
         book_dir = dump_dir / "Assets" / "Campaign" / "book"
         if book_dir.exists():
@@ -1003,9 +1058,23 @@ def main() -> int:
                 )
             )
 
+        notes_rel = "scripts/core/patch_notes.gd"
+        notes = decompiled_dir / notes_rel
+        if notes.exists():
+            all_items.extend(extract_patch_notes(notes_rel, notes.read_text(encoding="utf-8")))
         credits_roll = decompiled_dir / "scripts" / "ui" / "credits_roll.gd"
         if credits_roll.exists():
             all_items.extend(extract_credit_heads("scripts/ui/credits_roll.gd", credits_roll.read_text(encoding="utf-8", errors="replace")))
+
+    # 兩版掃完才補漏，避免蓋過原有的 ui／script 語境。{DIR}=... 只顯示等號後的文字。
+    if lang_keys:
+        seen = {it.msgid for it in all_items}
+        for key in sorted(lang_keys):
+            slot = re.fullmatch(r"\{(\w+)\}=(.*)", key, re.DOTALL)
+            text = slot[2] if slot else key
+            if text not in seen and re.search(r"[A-Za-z]", text):
+                all_items.append(ExtractedItem(text, "script", [(lang_path, slot[1] if slot else "")]))
+                seen.add(text)
 
     if any(d.exists() for d in dumps):
         files = sorted(sink_files | set(sinks["hooks"]) | set(sinks.get("file_calls", {})))

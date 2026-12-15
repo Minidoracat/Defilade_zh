@@ -41,7 +41,10 @@ _OPENERS = (TK_BRACKET_OPEN, TK_BRACE_OPEN, TK_PAREN_OPEN)
 _CLOSERS = (TK_BRACKET_CLOSE, TK_BRACE_CLOSE, TK_PAREN_CLOSE)
 
 # 文字引數位置：Font/CanvasItem 的 draw_string(…, pos, text, …) 與 Font.get_string_size(text, …)
-SINK_CALLS: dict[str, int] = {"draw_string": 2, "draw_string_outline": 2, "get_string_size": 0}
+SINK_CALLS: dict[str, int] = {
+    "draw_string": 2, "draw_string_outline": 2, "get_string_size": 0,
+    "draw_multiline_string": 2, "draw_multiline_string_outline": 2, "get_multiline_string_size": 0,
+}
 
 
 def _encode_string_variant(text: str) -> bytes:

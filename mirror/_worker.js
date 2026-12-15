@@ -58,10 +58,13 @@ async function cached(request, ctx, make) {
 
 // 下載頁：install.sh 跟著 /releases/latest 的轉址到這裡讀 tag（要回 200），也給人手動下載
 function page(tag) {
-  const file = (name) => `<a href="/releases/download/${tag}/${name}">${name}</a>`;
+  const file = (name, version = tag) => `<a href="/releases/download/${version}/${name}">${name}</a>`;
+  const mac = tag === "v0.3.0" ? "v0.2.5" : tag;
   const html = `<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Defilade_zh ${tag}</title>`
     + `<body style="font:16px/1.8 system-ui,sans-serif;margin:2em"><h1>Defilade_zh ${tag}</h1>`
-    + `<p>Windows：${file(`Defilade_zh-win64-${tag}.zip`)}<br>macOS：${file(`Defilade_zh-macos-${tag}.zip`)}<br>${file("SHA256SUMS.txt")}`;
+    + `<p>Windows：${file(`Defilade_zh-win64-${tag}.zip`)}`
+    + (mac === tag ? "" : ` · ${file("SHA256SUMS.txt")}`)
+    + `<br>macOS${mac === tag ? "" : "（僅試玩版）"}：${file(`Defilade_zh-macos-${mac}.zip`, mac)}<br>${file("SHA256SUMS.txt", mac)}`;
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "X-Content-Type-Options": "nosniff" } });
 }
 

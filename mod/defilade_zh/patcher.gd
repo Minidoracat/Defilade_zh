@@ -6,7 +6,7 @@ extends RefCounted
 ## 不散布任何改過的遊戲腳本或資源；每次開機比對原檔雜湊，遊戲或譯文更新時自動重建。
 ## 與 scripts/gdc_const.py 的 patch_gdc_bytes 逐位元一致（比對解壓後的主體）。
 
-const PATCH_FORMAT := 4  # 修補演算法版本；改了演算法就加一，強制重建快取（rules_hash 另含本檔雜湊，忘了加也會重建）
+const PATCH_FORMAT := 5  # 修補演算法版本；改了演算法就加一，強制重建快取（rules_hash 另含本檔雜湊，忘了加也會重建）
 const RESTART_MSG := {
 	"zh_TW": "遊戲更新後，中文化有 %d 個腳本修補失敗。請重新啟動遊戲：這幾個腳本會改用原版，其他部分照常顯示中文。",
 	"zh_CN": "游戏更新后，中文化有 %d 个脚本修补失败。请重新启动游戏：这几个脚本会改用原版，其他部分照常显示中文。",
@@ -670,31 +670,65 @@ static func _verify_mounted(rels: Array) -> Array:
 	return bad
 
 
+## 正式版教官台詞會連帶載入介面腳本，必須等腳本疊加包掛載後才讀。
+static func _mount_coach(path: String, ui: Dictionary) -> bool:
+	var data := _coach_json(ui).to_utf8_buffer()
+	if data.is_empty():
+		return true
+	var zr := ZIPReader.new()
+	if FileAccess.file_exists(path) and zr.open(path) == OK:
+		var same := zr.read_file(COACH_REL) == data
+		zr.close()
+		if same:
+			return ProjectSettings.load_resource_pack(path, true)
+	var tmp := ProjectSettings.globalize_path("%s.%d.tmp" % [path, OS.get_process_id()])
+	var zp := ZIPPacker.new()
+	if zp.open(tmp) != OK:
+		return false
+	var ok := zp.start_file(COACH_REL) == OK
+	if ok:
+		ok = zp.write_file(data) == OK
+		ok = zp.close_file() == OK and ok
+	ok = zp.close() == OK and ok
+	if not ok or DirAccess.rename_absolute(tmp, ProjectSettings.globalize_path(path)) != OK:
+		DirAccess.remove_absolute(tmp)
+		return false
+	return ProjectSettings.load_resource_pack(path, true)
+
+
 static func ensure_and_mount(lang: String, messages_path: String) -> bool:
 	if not FileAccess.file_exists(messages_path):
 		return false
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(messages_path))
 	if not (parsed is Dictionary):
 		return false
+	var cache_dir := "user://defilade_zh"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(cache_dir))
+	if not _mount_scripts(cache_dir, lang, messages_path, parsed):
+		return false
+	var ui: Dictionary = parsed.get("ui", {}) if parsed.get("ui", {}) is Dictionary else {}
+	if not _mount_coach("%s/coach_%s.zip" % [cache_dir, lang], ui):
+		push_warning("[Defilade_zh] 掛載教官字幕失敗")
+		return false
+	return true
+
+
+static func _mount_scripts(cache_dir: String, lang: String, messages_path: String, parsed: Dictionary) -> bool:
 	var sinks: Dictionary = parsed.get("sinks", {}) if parsed.get("sinks", {}) is Dictionary else {}
 	var calls: Dictionary = sinks.get("calls", {}) if sinks.get("calls", {}) is Dictionary else {}
 	var file_calls: Dictionary = sinks.get("file_calls", {}) if sinks.get("file_calls", {}) is Dictionary else {}
 	var hooks_map: Dictionary = sinks.get("hooks", {}) if sinks.get("hooks", {}) is Dictionary else {}
 	var files: Array = sinks.get("files", []) if sinks.get("files", []) is Array else []
 	var tut_clips: Dictionary = parsed.get("tutorial_clips", {}) if parsed.get("tutorial_clips", {}) is Dictionary else {}
-	var ui: Dictionary = parsed.get("ui", {}) if parsed.get("ui", {}) is Dictionary else {}
-	var coach_json := _coach_json(ui)
-	if files.is_empty() and tut_clips.is_empty() and coach_json == "":
+	if files.is_empty() and tut_clips.is_empty():
 		return true
 
-	var cache_dir := "user://defilade_zh"
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(cache_dir))
 	var zip_path := "%s/overlay_%s.zip" % [cache_dir, lang]
 	var manifest_path := "%s/overlay_%s.json" % [cache_dir, lang]
-	# 只有修補規則、教學字幕、教官台詞譯文或演算法（本檔）變了才重建；其他譯文更新不必重建
+	# 教官台詞另包，不必為了改譯文重建腳本。
 	var self_path := messages_path.get_base_dir().path_join("patcher.gd")
 	var self_hash := _sha256_bytes(FileAccess.get_file_as_bytes(self_path)) if FileAccess.file_exists(self_path) else ""
-	var rules_hash := _sha256_bytes(("%d\n%s\n%s\n%s\n%s" % [PATCH_FORMAT, self_hash, JSON.stringify(sinks), JSON.stringify(tut_clips), coach_json]).to_utf8_buffer())
+	var rules_hash := _sha256_bytes(("%d\n%s\n%s\n%s" % [PATCH_FORMAT, self_hash, JSON.stringify(sinks), JSON.stringify(tut_clips)]).to_utf8_buffer())
 
 	var current_hashes: Dictionary = {}
 	var orig: Dictionary = {}  # rel -> 原版位元組（重建與自檢退回用）
@@ -756,12 +790,6 @@ static func ensure_and_mount(lang: String, messages_path: String) -> bool:
 				zp.close_file()
 				in_zip.append(tut_rel)
 
-		if coach_json != "":
-			zp.start_file(COACH_REL)
-			zp.write_file(coach_json.to_utf8_buffer())
-			zp.close_file()
-			in_zip.append(COACH_REL)
-
 		zp.close()
 
 		if in_zip.is_empty():
@@ -788,9 +816,15 @@ static func ensure_and_mount(lang: String, messages_path: String) -> bool:
 		return true
 	# 掛載前已在快取裡的腳本是遊戲先用原版載入的，本來就沒修補，不必驗
 	var pending: Array = []
+	var cached: Array = []
 	for rel in in_zip:
-		if rel.ends_with(".gdc") and not ResourceLoader.has_cached(_gd_key(rel)):
-			pending.append(rel)
+		if rel.ends_with(".gdc"):
+			if ResourceLoader.has_cached(_gd_key(rel)):
+				cached.append(rel)
+			else:
+				pending.append(rel)
+	if not cached.is_empty():
+		push_warning("[Defilade_zh] 已先載入略過 %d 檔：%s" % [cached.size(), ", ".join(PackedStringArray(cached))])
 	if not ProjectSettings.load_resource_pack(zip_path, true):
 		push_warning("[Defilade_zh] 掛載疊加包失敗: " + zip_path)
 		return false

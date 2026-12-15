@@ -3,7 +3,7 @@
  *
  * Forwards all 47 System32\hid.dll exports untouched and patches the host
  * process IAT for KERNEL32.dll!GetProcAddress to wrap godotsteam_init
- * (and sentry_gdextension_init as fallback). Injects autoload/DefiladeZh
+ * (and sentry_gdextension_init as fallback). Registers autoload_prepend/DefiladeZh
  * at GDEXTENSION_INITIALIZATION_SCENE without modifying any game files.
  *
  * Build (MSVC x64, zero external CRT DLL dependencies):
@@ -282,8 +282,9 @@ static void wrap_init(void *ud, GDExtensionInitializationLevel level) {
     }
     if (!g_scene_done && level == GDEXTENSION_INITIALIZATION_SCENE) {
         g_scene_done = 1;
-        call_project_set_setting("autoload/DefiladeZh", g_boot_autoload, 0.0, 0);
-        log_line("scene: registered autoload/DefiladeZh");
+        /* TiltShift preloads the UI scripts; mount translations before it runs. */
+        call_project_set_setting("autoload_prepend/DefiladeZh", g_boot_autoload, 0.0, 0);
+        log_line("scene: registered autoload_prepend/DefiladeZh");
     }
     if (s->real_init) s->real_init(s->real_ud, level);
 }

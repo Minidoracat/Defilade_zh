@@ -2,7 +2,10 @@
   "calls": {
     "draw_string": 2,
     "draw_string_outline": 2,
-    "get_string_size": 0
+    "get_string_size": 0,
+    "draw_multiline_string": 2,
+    "draw_multiline_string_outline": 2,
+    "get_multiline_string_size": 0
   },
   "file_calls": {
     "scripts/ui/trench_bar.gdc": {
@@ -11,6 +14,13 @@
     }
   },
   "hooks": {
+    "scripts/ui/aar_board.gdc": [
+      [
+        "_fit",
+        "text",
+        "#w"
+      ]
+    ],
     "scripts/ui/bubble_glass.gdc": [
       [
         "sentence",
@@ -44,6 +54,53 @@
         ""
       ]
     ],
+    "scripts/ui/end_face.gdc": [
+      [
+        "set_words",
+        "verdict",
+        ""
+      ]
+    ],
+    "scripts/ui/hotkey_board.gdc": [
+      [
+        "two_lines",
+        "s",
+        "#w"
+      ]
+    ],
+    "scripts/ui/hotkeys_page.gdc": [
+      [
+        "_wrap",
+        "s",
+        "#w"
+      ]
+    ],
+    "scripts/ui/patch_notes_view.gdc": [
+      [
+        "wrap",
+        "text",
+        "#w"
+      ]
+    ],
+    "scripts/ui/perf_lab_panel.gdc": [
+      [
+        "_para",
+        "text",
+        "#w"
+      ]
+    ],
+    "scripts/ui/perf_loads_page.gdc": [
+      [
+        "_fit",
+        "s",
+        "#w"
+      ],
+      [
+        "_para",
+        "text",
+        "#w"
+      ]
+    ],
     "scripts/ui/report_guide.gdc": [
       [
         "_wrap",
@@ -69,41 +126,80 @@
   "files": [
     "scripts/core/demo_front.gdc",
     "scripts/core/showcase.gdc",
+    "scripts/logistics/campaign_reinforcements.gdc",
+    "scripts/mission/editor/mission_card_edit.gdc",
+    "scripts/mission/editor/mission_editor.gdc",
+    "scripts/mission/mission_card.gdc",
+    "scripts/mission/mission_ink.gdc",
+    "scripts/modes/first_battle_lines.gdc",
+    "scripts/ui/aar_board.gdc",
+    "scripts/ui/aar_ink.gdc",
+    "scripts/ui/aar_map.gdc",
+    "scripts/ui/after_action.gdc",
     "scripts/ui/army_bar.gdc",
     "scripts/ui/base_worth.gdc",
     "scripts/ui/bubble_glass.gdc",
     "scripts/ui/build_ring.gdc",
+    "scripts/ui/campaign_arrivals.gdc",
+    "scripts/ui/campaign_counters.gdc",
+    "scripts/ui/campaign_delivery.gdc",
+    "scripts/ui/campaign_descent.gdc",
     "scripts/ui/campaign_glass.gdc",
+    "scripts/ui/campaign_map.gdc",
+    "scripts/ui/campaign_map_eta.gdc",
+    "scripts/ui/campaign_map_fire.gdc",
+    "scripts/ui/campaign_map_fires.gdc",
+    "scripts/ui/campaign_map_rock.gdc",
+    "scripts/ui/campaign_map_staff.gdc",
+    "scripts/ui/campaign_map_supply.gdc",
+    "scripts/ui/campaign_map_words.gdc",
     "scripts/ui/campaign_note.gdc",
+    "scripts/ui/campaign_table.gdc",
     "scripts/ui/coach.gdc",
     "scripts/ui/command.gdc",
     "scripts/ui/command_wheel.gdc",
     "scripts/ui/console_look.gdc",
+    "scripts/ui/defend_front_arrows.gdc",
     "scripts/ui/delivery_tally.gdc",
     "scripts/ui/dossier.gdc",
+    "scripts/ui/end_face.gdc",
     "scripts/ui/floor_view.gdc",
+    "scripts/ui/hand_font.gdc",
     "scripts/ui/high_command_alerts.gdc",
+    "scripts/ui/hotkey_board.gdc",
+    "scripts/ui/hotkeys_page.gdc",
     "scripts/ui/hover_plate.gdc",
     "scripts/ui/hq_caption.gdc",
+    "scripts/ui/jdam_aim.gdc",
+    "scripts/ui/jet_aim.gdc",
     "scripts/ui/key_tips.gdc",
     "scripts/ui/lobby_parts.gdc",
+    "scripts/ui/map_pencil.gdc",
+    "scripts/ui/map_ping.gdc",
     "scripts/ui/menu.gdc",
     "scripts/ui/mount_top_tool.gdc",
     "scripts/ui/nuke_countdown.gdc",
     "scripts/ui/para_aim.gdc",
     "scripts/ui/patch_notes_view.gdc",
+    "scripts/ui/perf_lab_panel.gdc",
+    "scripts/ui/perf_loads_page.gdc",
+    "scripts/ui/perf_overlay.gdc",
     "scripts/ui/post_marks.gdc",
     "scripts/ui/prisoner_intel.gdc",
     "scripts/ui/report_guide.gdc",
     "scripts/ui/rts_radar.gdc",
+    "scripts/ui/shahed_aim.gdc",
     "scripts/ui/site_tags.gdc",
     "scripts/ui/speech_bubbles.gdc",
+    "scripts/ui/survival_hud.gdc",
     "scripts/ui/tos_fire_plan.gdc",
     "scripts/ui/trench_bar.gdc",
     "scripts/ui/tutorial.gdc",
     "scripts/ui/ui_guide.gdc",
     "scripts/ui/unit_badge.gdc",
     "scripts/ui/unit_marks.gdc",
+    "scripts/ui/war_table.gdc",
+    "scripts/ui/workshop_page.gdc",
     "scripts/ui/world_tags.gdc",
     "scripts/ui/world_words.gdc",
     "scripts/weapons/fpv_pilot.gdc",

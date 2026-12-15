@@ -5,7 +5,7 @@
 #
 # 不顯示選單，直接安裝或更新（省略 --lang 時保留原本的語言設定；改成 --uninstall 則是移除）：
 #
-#   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)" _ --no-menu --lang zh_TW
+#   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)" _ --target demo --no-menu --lang zh_TW
 #
 # 其他參數：--target all|demo|full、--game-dir <遊戲資料夾或 .app>、--zip <下載好的安裝檔，或 Safari 自動解開的資料夾>、--repo <owner/name>
 # 只用 macOS 內建的指令：python3、strings、otool 在沒裝 Xcode 指令列工具的 Mac 上會跳出安裝提示。
@@ -22,6 +22,8 @@ REPO="Minidoracat/Defilade_zh"
 # 鏡像（mirror/_worker.js）送出這份腳本時，把下一行換成它自己的網址：只有用鏡像指令的人（中國大陸連不上 GitHub）先走鏡像，
 # 鏡像失敗再退回 GitHub。從 GitHub 下載的這份是空的，只連 GitHub
 MIRROR=""
+# Mac 正式版驗證前只提供原有的 Demo 包；恢復雙平台發版時清空。
+MAC_TAG="v0.2.5"
 LANG_ARG=""
 NO_MENU=0
 UNINSTALL=0
@@ -40,6 +42,26 @@ t() {
         tw.title) s="Defilade 中文化（Defilade_zh）安裝工具" ;;
         cn.title) s="Defilade 汉化（Defilade_zh）安装工具" ;;
         en.title) s="Defilade Chinese localization (Defilade_zh) installer" ;;
+        tw.full | cn.full) s="正式版（Defilade）" ;;
+        en.full) s="Full game (Defilade)" ;;
+        tw.demo) s="試玩版（Defilade Demo）" ;;
+        cn.demo) s="试玩版（Defilade Demo）" ;;
+        en.demo) s="Defilade Demo" ;;
+        tw.custom) s="指定目錄" ;;
+        cn.custom) s="指定目录" ;;
+        en.custom) s="Selected folder" ;;
+        tw.pick_target) s="要管理哪個版本的中文化？" ;;
+        cn.pick_target) s="要管理哪个版本的汉化？" ;;
+        en.pick_target) s="Which game do you want to manage?" ;;
+        tw.m_target) s="重選遊戲版本" ;;
+        cn.m_target) s="重新选择游戏版本" ;;
+        en.m_target) s="Choose another game" ;;
+        tw.native_cn) s="正式版內建簡中，免裝補丁。請在遊戲的 Options → Language 選「简体中文」。" ;;
+        cn.native_cn) s="正式版自带简体中文，无需安装补丁。请在游戏的 Options → Language 选择“简体中文”。" ;;
+        en.native_cn) s="For official Simplified Chinese in the full game, select 简体中文 in Options > Language. No patch needed." ;;
+        tw.demo_only) s="macOS %s 僅支援試玩版。正式版暫不安裝。v0.3.0 是 Windows 更新，可選「這版不再提醒」。" ;;
+        cn.demo_only) s="macOS %s 仅支持试玩版。正式版暂不安装。v0.3.0 是 Windows 更新，可选“此版本不再提醒”。" ;;
+        en.demo_only) s="macOS %s supports the demo only. No installation for the full game. You can skip the Windows-only v0.3.0 update notice." ;;
         tw.not_installed) s="尚未安裝中文化" ;;
         cn.not_installed) s="尚未安装汉化" ;;
         en.not_installed) s="Not installed" ;;
@@ -64,9 +86,9 @@ t() {
         tw.m_reinstall) s="重新安裝（已是最新版）" ;;
         cn.m_reinstall) s="重新安装（已是最新版）" ;;
         en.m_reinstall) s="Reinstall (already up to date)" ;;
-        tw.m_lang) s="切換遊戲語言" ;;
-        cn.m_lang) s="切换游戏语言" ;;
-        en.m_lang) s="Change game language" ;;
+        tw.m_lang) s="切換補丁語言" ;;
+        cn.m_lang) s="切换补丁语言" ;;
+        en.m_lang) s="Change patch language" ;;
         tw.m_uninstall) s="移除中文化" ;;
         cn.m_uninstall) s="移除汉化" ;;
         en.m_uninstall) s="Uninstall" ;;
@@ -94,15 +116,15 @@ t() {
         tw.bad_dir) s="指定的資料夾裡找不到 Defilade 的 .app：%s" ;;
         cn.bad_dir) s="指定的文件夹里找不到 Defilade 的 .app：%s" ;;
         en.bad_dir) s="No Defilade .app found in %s" ;;
-        tw.pick_lang) s="遊戲要顯示哪種語言？" ;;
-        cn.pick_lang) s="游戏要显示哪种语言？" ;;
-        en.pick_lang) s="Which language should the game use?" ;;
+        tw.pick_lang) s="要使用哪種補丁語言？" ;;
+        cn.pick_lang) s="要使用哪种补丁语言？" ;;
+        en.pick_lang) s="Which patch language do you want?" ;;
         tw.lang_auto) s="跟著 macOS 系統語言自動選擇（目前是 %s）" ;;
         cn.lang_auto) s="跟随 macOS 系统语言自动选择（目前是 %s）" ;;
         en.lang_auto) s="Follow the macOS language (currently %s)" ;;
-        tw.lang_en) s="英文（暫時關閉中文化）" ;;
-        cn.lang_en) s="英文（暂时关闭汉化）" ;;
-        en.lang_en) s="English (turn the localization off for now)" ;;
+        tw.lang_en) s="停用補丁，使用遊戲原本的語言" ;;
+        cn.lang_en) s="停用补丁，使用游戏原本的语言" ;;
+        en.lang_en) s="Disable the patch and use the game's own language" ;;
         tw.enter_default) s="（直接按 Enter 選 [%s]）" ;;
         cn.enter_default) s="（直接按 Enter 选 [%s]）" ;;
         en.enter_default) s=" (press Enter for [%s])" ;;
@@ -156,12 +178,12 @@ t() {
         tw.need_install) s="還沒有安裝中文化，請先選 [1] 安裝。" ;;
         cn.need_install) s="还没有安装汉化，请先选 [1] 安装。" ;;
         en.need_install) s="The localization is not installed yet. Choose [1] to install it first." ;;
-        tw.lang_set) s="已把遊戲語言改成 %s，下次啟動遊戲生效。" ;;
-        cn.lang_set) s="已把游戏语言改成 %s，下次启动游戏生效。" ;;
-        en.lang_set) s="Game language set to %s. It takes effect the next time you start the game." ;;
-        tw.confirm_remove) s="確定要移除中文化嗎？輸入 y 確定" ;;
-        cn.confirm_remove) s="确定要移除汉化吗？输入 y 确定" ;;
-        en.confirm_remove) s="Remove the localization? Type y to confirm" ;;
+        tw.lang_set) s="下次啟動遊戲時生效：%s" ;;
+        cn.lang_set) s="下次启动游戏时生效：%s" ;;
+        en.lang_set) s="Next time you start the game: %s" ;;
+        tw.confirm_remove) s="只移除 %s 的中文化與補丁設定？輸入 y 移除，按 Enter 取消" ;;
+        cn.confirm_remove) s="仅移除 %s 的汉化和补丁设置？输入 y 移除，按 Enter 取消" ;;
+        en.confirm_remove) s="Remove the patch and its settings from %s only? Type y to remove or press Enter to cancel" ;;
         tw.removed) s="已從 %s 移除中文化，遊戲恢復原版。" ;;
         cn.removed) s="已从 %s 移除汉化，游戏恢复原版。" ;;
         en.removed) s="Removed from %s; the game is back to the original." ;;
@@ -181,8 +203,8 @@ t() {
         cn.bad_arg) s="无法识别的参数：%s" ;;
         en.bad_arg) s="Unknown argument: %s" ;;
         *.name_zh_TW) case "$UI" in tw) s="繁體中文" ;; cn) s="繁体中文" ;; *) s="Traditional Chinese" ;; esac ;;
-        *.name_zh_CN) case "$UI" in tw) s="簡體中文" ;; cn) s="简体中文" ;; *) s="Simplified Chinese" ;; esac ;;
-        *.name_en) case "$UI" in tw) s="英文（中文化關閉）" ;; cn) s="英文（汉化关闭）" ;; *) s="English (localization off)" ;; esac ;;
+        *.name_zh_CN) case "$UI" in tw) s="簡體中文（補丁譯文）" ;; cn) s="简体中文（补丁译文）" ;; *) s="Simplified Chinese (patch translation)" ;; esac ;;
+        *.name_en) case "$UI" in tw) s="補丁已停用，使用遊戲原本的語言" ;; cn) s="补丁已停用，使用游戏原本的语言" ;; *) s="Patch disabled, using the game's own language" ;; esac ;;
     esac
     # shellcheck disable=SC2059 # 文字本身就是格式字串
     printf "$s" "$@"
@@ -236,42 +258,47 @@ app_of() {
     return 1
 }
 
-# 找遊戲；結果放 GAMES，每行「名稱<TAB>遊戲資料夾<TAB>.app 路徑」
+# 每行「版本<TAB>遊戲資料夾<TAB>.app 路徑」。移除時還要知道未選中的版本是否使用快取。
 find_games() {
     GAMES=""
+    ALL_GAMES=""
+    COMPLETE=0
     if [ -n "$GAME_DIR" ]; then
         local d=${GAME_DIR%/}
         case "$d" in *.app) d=$(dirname "$d") ;; esac
         d=$(cd "$d" 2>/dev/null && pwd) || die "$(t bad_dir "$GAME_DIR")"
         app_of "$d" || die "$(t bad_dir "$GAME_DIR")"
-        GAMES="Defilade	$d	$APP"
+        GAMES="custom	$d	$APP"
         return
     fi
-    local ids lib id acf inst dir name seen="|"
-    case "$TARGET" in
-        demo) ids="5592220" ;;
-        full) ids="5246700" ;;
-        *) ids="5246700 5592220" ;;
-    esac
+    local libs lib other id acf inst dir name row
+    local -a libraries
+    libraries=("$STEAM")
+    libs=$(sed -n 's/^[[:space:]]*"path"[[:space:]]*"\(.*\)"[[:space:]]*$/\1/p' "$STEAM/steamapps/libraryfolders.vdf" 2>/dev/null)
+    [ -n "$libs" ] && COMPLETE=1
     while IFS= read -r lib; do
         [ -n "$lib" ] || continue
-        case "$seen" in *"|$lib|"*) continue ;; esac
-        seen="$seen$lib|"
-        for id in $ids; do
+        [ -d "$lib/steamapps" ] || { COMPLETE=0; continue; }
+        # HOME 和 Steam 記錄的路徑可能經過不同的符號連結。
+        for other in "${libraries[@]}"; do
+            [ "$lib" -ef "$other" ] && continue 2
+        done
+        libraries+=("$lib")
+    done <<< "$libs"
+    for id in 5246700 5592220; do
+        name=full
+        [ "$id" = 5592220 ] && name=demo
+        for lib in "${libraries[@]}"; do
             acf="$lib/steamapps/appmanifest_$id.acf"
             [ -f "$acf" ] || continue
             inst=$(sed -n 's/^[[:space:]]*"installdir"[[:space:]]*"\(.*\)"[[:space:]]*$/\1/p' "$acf" | head -n 1)
             dir="$lib/steamapps/common/$inst"
-            [ -n "$inst" ] && app_of "$dir" || continue
-            name="Defilade"
-            [ "$id" = 5592220 ] && name="Defilade Demo"
-            GAMES="$GAMES$name	$dir	$APP
-"
+            [ -n "$inst" ] && app_of "$dir" || { COMPLETE=0; continue; }
+            row="$name	$dir	$APP"$'\n'
+            ALL_GAMES+="$row"
+            if [ "$TARGET" = all ] || [ "$TARGET" = "$name" ]; then GAMES+="$row"; fi
         done
-    done <<EOF
-$STEAM
-$(sed -n 's/^[[:space:]]*"path"[[:space:]]*"\(.*\)"[[:space:]]*$/\1/p' "$STEAM/steamapps/libraryfolders.vdf" 2>/dev/null)
-EOF
+    done
     [ -n "$GAMES" ] || die "$(t not_found)"
 }
 
@@ -335,7 +362,8 @@ sources() {
 # 最新版本的 tag：跟著 /releases/latest 的轉址走，不必解析 API 的 JSON；結果放 TAG
 latest_tag() {
     local src url
-    TAG=""
+    TAG=$MAC_TAG
+    [ -z "$TAG" ] || return 0
     for src in $(sources); do
         url=$(curl -fsSLI --connect-timeout 10 -m 30 -o /dev/null -w '%{url_effective}' "$src/latest" 2>/dev/null) || continue
         case "$url" in */tag/*) TAG=${url##*/tag/}; return 0 ;; esac
@@ -381,6 +409,13 @@ do_install() {
     # 不能裝的遊戲印出原因後略過（例：正式版的簽章還沒驗證時，試玩版照裝）
     while IFS=$'\t' read -r name dir app <&3; do
         [ -n "$dir" ] || continue
+        # 自訂路徑沒有 Steam 版本標籤，只接受可辨識的試玩版目錄。
+        if [ -n "$MAC_TAG" ] && [ "$name" != demo ]; then
+            if [ "$name" = full ] || [ "$TARGET" = full ] || [ "${dir##*/}" != "Defilade Demo" ]; then
+                warn "$(t demo_only "$MAC_TAG")"
+                continue
+            fi
+        fi
         installable "$app" && games="$games$name	$dir	$app
 "
     done 3<<EOF
@@ -459,7 +494,10 @@ do_uninstall() {
     done 3<<EOF
 $GAMES
 EOF
-    # 中文化在遊戲使用者資料夾留下的修補快取（遊戲本身的設定與存檔不動）
+    [ "$COMPLETE" = 1 ] || return 0
+    while IFS=$'\t' read -r name dir app; do
+        [ -n "$dir" ] && [ -e "$dir/defilade_zh" ] && return 0
+    done <<< "$ALL_GAMES"
     rm -rf "$CACHE"
 }
 
@@ -481,7 +519,7 @@ select_game_lang() {
     say "  [2] $(t name_zh_TW)"
     say "  [3] $(t name_zh_CN)"
     say "  [4] $(t lang_en)"
-    [ "$1" = 1 ] && say "  [0] $(t cancel)"
+    say "  [0] $(t cancel)"
     while :; do
         ask "$(t prompt)$(t enter_default "$DEFAULT_PICK")"
         [ -n "$ANSWER" ] || ANSWER=$DEFAULT_PICK
@@ -490,49 +528,59 @@ select_game_lang() {
             2) PICKED=zh_TW; return ;;
             3) PICKED=zh_CN; return ;;
             4) PICKED=en; return ;;
-            0) if [ "$1" = 1 ]; then PICKED=""; return; fi ;;
+            0) PICKED=""; return ;;
         esac
         warn "$(t invalid)"
     done
 }
 
 show_menu() {
-    local name dir app any all_latest label choice
+    local name dir app label choice row prefix title i count=0 selected=0
+    local -a choices
+    while IFS= read -r row; do
+        [ -n "$row" ] || continue
+        count=$((count + 1))
+        choices[count]=$row
+    done <<< "$GAMES"
+    [ "$count" = 1 ] && selected=1
     TAG=""
     while :; do
-        # 最新版本只查一次；查不到時每次回到選單再查
-        [ -n "$ZIP_PATH" ] || [ -n "$TAG" ] || latest_tag
         [ -t 1 ] && printf '\033[H\033[2J'
         printf '%s============================================================%s\n' "$C_HEAD" "$C_END"
         printf '%s  %s%s\n' "$C_HEAD" "$(t title)" "$C_END"
         printf '%s============================================================%s\n' "$C_HEAD" "$C_END"
-        any=0; all_latest=1
-        while IFS=$'\t' read -r name dir app <&3; do
-            [ -n "$dir" ] || continue
+        [ "$selected" = 0 ] && say "$(t pick_target)"
+        for ((i=1; i<=count; i++)); do
+            [ "$selected" = 0 ] || [ "$selected" = "$i" ] || continue
+            IFS=$'\t' read -r name dir app <<< "${choices[i]}"
             state "$dir" "$app"
-            say "  $name  $dir"
+            prefix=""
+            [ "$selected" = 0 ] && prefix="[$i] "
+            title="$(t "$name")  $dir"
+            say "  $prefix$title"
             if [ "$ST_INSTALLED" = 1 ]; then
-                any=1
                 printf '    %s%s%s\n' "$C_OK" "$(t installed "${ST_VERSION:-$(t unknown_ver)}" "$(lang_name "$ST_LANG")")" "$C_END"
             else
                 printf '    %s%s%s\n' "$C_DIM" "$(t not_installed)" "$C_END"
             fi
-            [ "$ST_VERSION" = "$TAG" ] || all_latest=0
-        done 3<<EOF
-$GAMES
-EOF
-        if [ -n "$ZIP_PATH" ]; then say "  $(t local_zip "$ZIP_PATH")"
-        elif [ -n "$TAG" ]; then say "  $(t latest "$TAG")"
-        else warn "$(t latest_fail)"; fi
-        say ""
-        if [ "$any" = 0 ]; then label=$(t m_install)
-        elif [ -n "$TAG" ] && [ "$all_latest" = 1 ]; then label=$(t m_reinstall)
-        elif [ -n "$TAG" ]; then label=$(t m_update "$TAG")
-        else label=$(t m_install); fi
-        say "  [1] $label"
-        # 沒偵測到完整安裝時也列出：裝到一半或手動刪過檔的人，要能用 [3] 清掉殘留
-        say "  [2] $(t m_lang)"
-        say "  [3] $(t m_uninstall)"
+        done
+        if [ "$selected" != 0 ]; then
+            GAMES=${choices[selected]}
+            [ "$name" = demo ] || say "$(t native_cn)"
+            [ -z "$MAC_TAG" ] || say "$(t demo_only "$MAC_TAG")"
+            [ -n "$ZIP_PATH" ] || [ -n "$TAG" ] || latest_tag
+            if [ -n "$ZIP_PATH" ]; then say "  $(t local_zip "$ZIP_PATH")"
+            elif [ -n "$TAG" ]; then say "  $(t latest "$TAG")"
+            else warn "$(t latest_fail)"; fi
+            say ""
+            if [ "$ST_INSTALLED" = 0 ] || [ -z "$TAG" ]; then label=$(t m_install)
+            elif [ "$ST_VERSION" = "$TAG" ]; then label=$(t m_reinstall)
+            else label=$(t m_update "$TAG"); fi
+            say "  [1] $label"
+            say "  [2] $(t m_lang)"
+            say "  [3] $(t m_uninstall)"
+            [ "$count" = 1 ] || say "  [T] $(t m_target)"
+        fi
         say "  [L] $(t m_ui)"
         say "  [Q] $(t m_quit)"
         say ""
@@ -546,25 +594,39 @@ EOF
                 case "$ANSWER" in 1) UI=tw ;; 2) UI=cn ;; 3) UI=en ;; esac
                 continue
                 ;;
+        esac
+        if [ "$selected" = 0 ]; then
+            for ((i=1; i<=count; i++)); do
+                if [ "$choice" = "$i" ]; then selected=$i; continue 2; fi
+            done
+            warn "$(t invalid)"
+            ask "$(t press_enter)"
+            continue
+        fi
+        case "$choice" in
+            T) if [ "$count" -gt 1 ]; then selected=0; continue; else warn "$(t invalid)"; fi ;;
             1)
                 if [ -z "$ZIP_PATH" ] && [ -z "$TAG" ]; then warn "$(t no_release)"
                 else
                     PICKED=""
-                    [ "$any" = 0 ] && select_game_lang 0
+                    if [ "$ST_INSTALLED" = 0 ]; then
+                        select_game_lang
+                        [ -n "$PICKED" ] || continue
+                    fi
                     # 子行程裡執行：出錯時只結束這個動作，回到選單
                     ( do_install "$PICKED" )
                 fi
                 ;;
             2)
-                if [ "$any" = 0 ]; then warn "$(t need_install)"
+                if [ "$ST_INSTALLED" = 0 ]; then warn "$(t need_install)"
                 else
-                    select_game_lang 1
+                    select_game_lang
                     [ -n "$PICKED" ] && ( set_game_lang "$PICKED" )
                 fi
                 ;;
             3)
-                ask "$(t confirm_remove)"
-                case "$ANSWER" in y* | Y*) ( do_uninstall ) ;; esac
+                ask "$(t confirm_remove "$title")"
+                case "$ANSWER" in y | Y) ( do_uninstall ) ;; esac
                 ;;
             *) warn "$(t invalid)" ;;
         esac
@@ -589,6 +651,7 @@ main() {
     done
     case "$LANG_ARG" in "" | auto | zh_TW | zh_CN | en) ;; *) die "$(t bad_arg "--lang $LANG_ARG")" ;; esac
     case "$TARGET" in all | demo | full) ;; *) die "$(t bad_arg "--target $TARGET")" ;; esac
+    [ "$REPO" = Minidoracat/Defilade_zh ] || MAC_TAG=""
     if [ -d "$ZIP_PATH" ]; then
         ZIP_PATH=$(cd "$ZIP_PATH" && pwd)
     elif [ -n "$ZIP_PATH" ]; then

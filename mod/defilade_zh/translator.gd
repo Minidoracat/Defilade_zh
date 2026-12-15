@@ -169,12 +169,17 @@ func _exact(src: String, ctx: String) -> String:
 ## 回傳譯文；沒有譯文回傳 ""。樣板 replace 裡的 $tN 表示第 N 組再翻一次（翻不到就用原文），
 ## $TN 也是再翻一次，但翻不到就整條樣板不套、改試下一條（scripts/patterns.py expand 同步）。
 ## 含 U+200B，或含中文而沒有英文單字時不試樣板（scripts/patterns.py skip_patterns 同步）：中文玩家名＋英文模板照試。
-func _translate_text(src: String, ctx: String, depth: int) -> String:
+func _translate_text(src: String, ctx: String, depth: int, segment := false) -> String:
 	var hit := _exact(src, ctx)
 	if hit != "" or depth > 2 or patterns.is_empty():
 		return hit
 	if src.contains("\u200b") or (_cjk_rx.search(src) != null and _word_rx.search(src) == null):
 		return hit
+	# 先拼可完整翻譯的句子，避免「%s at %s. %s」等短樣板吞下整段教學。
+	if depth <= 1 and not src.contains("\n") and src.contains(" "):
+		var parts := _translate_sentences(src, ctx)
+		if parts != "":
+			return parts
 	# 候選＝字串裡英文單字索引到的樣板＋沒有 key 的樣板，依清單順序試（scripts/patterns.py PatternSet 同步）
 	var idx: Dictionary = {}
 	for k in _pat_rest:
@@ -187,18 +192,16 @@ func _translate_text(src: String, ctx: String, depth: int) -> String:
 	var order: Array = idx.keys()
 	order.sort()
 	for k in order:
-		var out := _apply_pattern(patterns[k], src, ctx, depth)
+		var out := _apply_pattern(patterns[k], src, ctx, depth, segment)
 		if out != "":
 			return out
 	if depth == 0 and src.contains("\n"):
 		return _translate_lines(src, ctx)
-	if depth <= 1:
-		return _translate_sentences(src, ctx)
 	return ""
 
 
 ## 長段落由幾段各自有譯文的句子拼成（字串串接中間夾三元運算、%s%s 接兩句）：在句尾標點後的空白切開，
-## 每段都查得到才回傳，段落盡量取長；段尾空白查不到時去掉再查、譯文後補回（scripts/patterns.py 同步）。
+## 優先接在已翻好的前段後，至少兩段都有譯文才回傳；段尾空白查不到時去掉再查、譯文後補回（scripts/patterns.py 同步）。
 func _translate_sentences(src: String, ctx: String) -> String:
 	var cuts: Array[int] = [0]
 	for m in _seg_rx.search_all(src):
@@ -209,14 +212,14 @@ func _translate_sentences(src: String, ctx: String) -> String:
 		return ""
 	var best: Dictionary = {0: ""}
 	for j in range(1, cuts.size()):
-		for i in j:
-			if not best.has(i):
+		for i in range(j - 1, -1, -1):
+			if not best.has(i) or (i == 0 and j == cuts.size() - 1):
 				continue
 			var seg := src.substr(cuts[i], cuts[j] - cuts[i])
-			var t := _translate_text(seg, ctx, 2)
+			var t := _translate_text(seg, ctx, 2, true)
 			var core := seg.rstrip(" \t\n\r\f\v")
 			if t == "" and core != seg:
-				t = _translate_text(core, ctx, 2)
+				t = _translate_text(core, ctx, 2, true)
 				if t != "":
 					t += seg.substr(core.length())
 			if t != "":
@@ -249,7 +252,7 @@ func _translate_lines(src: String, ctx: String) -> String:
 	return "\n".join(lines)
 
 
-func _apply_pattern(pat: Dictionary, src: String, ctx: String, depth: int) -> String:
+func _apply_pattern(pat: Dictionary, src: String, ctx: String, depth: int, segment: bool) -> String:
 	var pref: String = pat["prefix"]
 	if pref != "" and not src.begins_with(pref):
 		return ""
@@ -265,6 +268,9 @@ func _apply_pattern(pat: Dictionary, src: String, ctx: String, depth: int) -> St
 		var tk := "$t%d" % i
 		if out.contains(tk):
 			var t := _translate_text(grp, ctx, depth + 1)
+			# 試切段落時，不能把未譯片段當成成功的斷點。
+			if segment and grp != "" and t == "":
+				return ""
 			if t == "" and log_missing:
 				_record_miss(grp, ctx)
 			out = out.replace(tk, t if t != "" else grp)

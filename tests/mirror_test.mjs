@@ -97,6 +97,15 @@ assert.equal(calls.length, 0);
 const html = await r.text();
 for (const f of ["Defilade_zh-win64-v0.2.4.zip", "Defilade_zh-macos-v0.2.4.zip", "SHA256SUMS.txt"]) assert.ok(html.includes(`href="/releases/download/v0.2.4/${f}"`), f);
 
+// v0.3.0 只有 Windows，兩個平台各連回實際發布的安裝檔與雜湊。
+const split = await (await ask("/releases/tag/v0.3.0")).text();
+assert.deepEqual([...split.matchAll(/href="([^"]+)"/g)].map(m => m[1]), [
+  "/releases/download/v0.3.0/Defilade_zh-win64-v0.3.0.zip",
+  "/releases/download/v0.3.0/SHA256SUMS.txt",
+  "/releases/download/v0.2.5/Defilade_zh-macos-v0.2.5.zip",
+  "/releases/download/v0.2.5/SHA256SUMS.txt",
+]);
+
 // repo 裡真正的安裝腳本：鏡像那一行換得到，而且只換那一行
 store.clear();
 for (const [name, line] of [["install.ps1", '$Mirror = "https://m.example"'], ["install.sh", 'MIRROR="https://m.example"']]) {

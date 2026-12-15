@@ -84,7 +84,7 @@ def test_install_update_keeps_lang_refuses_foreign_and_uninstall_cleans(tmp_path
     assert sorted(p.name for p in game.iterdir()) == ["Defilade.app"]
     assert sorted(p.name for p in (app / "Contents" / "MacOS").iterdir()) == ["Defilade"]
     assert (app / "Contents" / "Frameworks" / DYLIB).read_bytes() == b"original"
-    assert not cache.exists()
+    assert cache.exists()  # --game-dir 看不到其他安裝，共用快取要保留
 
 
 def test_menu_removes_leftovers(tmp_path: Path) -> None:
@@ -106,22 +106,23 @@ def test_menu_without_input_explains_usage(tmp_path: Path) -> None:
 
 
 # down_then_ok／tampered_then_ok：第一個來源（鏡像）連不上或給錯的檔，要換下一個來源裝好
-@pytest.mark.parametrize("case", ["ok", "tampered", "missing", "down_then_ok", "tampered_then_ok"])
+@pytest.mark.parametrize("case", ["ok", "tampered", "missing", "down_then_ok", "tampered_then_ok", "demo_release"])
 def test_download_latest_release_checks_sha256(tmp_path: Path, case: str) -> None:
     game, app = _game(tmp_path)
-    zip_name = "Defilade_zh-macos-v9.9.9.zip"
-    data = _pkg(tmp_path / zip_name).read_bytes()
+    version = "v0.2.5" if case == "demo_release" else "v9.9.9"
+    zip_name = f"Defilade_zh-macos-{version}.zip"
+    data = _pkg(tmp_path / zip_name, version).read_bytes()
     digest = hashlib.sha256(data + (b"x" if case == "tampered" else b"")).hexdigest()
     files = {
         "/r/tag/v9.9.9": b"release page",
         # 發布時兩個平台合成一份 SHA256SUMS.txt
-        "/r/download/v9.9.9/SHA256SUMS.txt": f"{'0' * 64}  Defilade_zh-win64-v9.9.9.zip\n{digest}  {zip_name}\n".encode(),
+        f"/r/download/{version}/SHA256SUMS.txt": f"{'0' * 64}  Defilade_zh-win64-{version}.zip\n{digest}  {zip_name}\n".encode(),
         "/b/tag/v9.9.9": b"release page",
         "/b/download/v9.9.9/SHA256SUMS.txt": f"{'0' * 64}  {zip_name}\n".encode(),
         f"/b/download/v9.9.9/{zip_name}": data,
     }
     if case != "missing":
-        files[f"/r/download/v9.9.9/{zip_name}"] = data
+        files[f"/r/download/{version}/{zip_name}"] = data
 
     class Handler(http.server.BaseHTTPRequestHandler):
         def do_HEAD(self) -> None:
@@ -151,13 +152,14 @@ def test_download_latest_release_checks_sha256(tmp_path: Path, case: str) -> Non
     good = f"http://127.0.0.1:{server.server_port}/r"
     first = {"down_then_ok": "http://127.0.0.1:9/b ", "tampered_then_ok": f"http://127.0.0.1:{server.server_port}/b "}.get(case, "")
     try:
-        r = _run(tmp_path, "--game-dir", str(game), "--no-menu", env={"DEFILADE_ZH_RELEASES_URL": first + good})
+        repo = [] if case == "demo_release" else ["--repo", "example/fork"]
+        r = _run(tmp_path, "--game-dir", str(game), "--no-menu", *repo, env={"DEFILADE_ZH_RELEASES_URL": first + good})
     finally:
         server.shutdown()
     installed = (app / "Contents" / "MacOS" / DYLIB).exists() or (game / "defilade_zh").exists()
-    if case in ("ok", "down_then_ok", "tampered_then_ok"):
+    if case in ("ok", "down_then_ok", "tampered_then_ok", "demo_release"):
         assert r.returncode == 0, r.stdout + r.stderr
-        assert (game / "defilade_zh" / "VERSION").read_text(encoding="utf-8").strip() == "v9.9.9"
+        assert (game / "defilade_zh" / "VERSION").read_text(encoding="utf-8").strip() == version
     else:
         assert r.returncode != 0 and not installed, r.stdout + r.stderr
     if case == "missing":
@@ -224,7 +226,7 @@ def test_installs_from_unzipped_folder_and_uninstalls_after_game_layout_change(t
     assert sorted(p.name for p in (app / "Contents" / "MacOS").iterdir()) == ["Defilade"]
 
 
-def test_finds_games_in_every_steam_library_and_skips_ones_it_cannot_install(tmp_path: Path) -> None:
+def _steam_games(tmp_path: Path) -> tuple[Path, Path, Path, Path]:
     steam = tmp_path / "home" / "Library" / "Application Support" / "Steam"
     external = tmp_path / "External Drive" / "SteamLibrary"
     for lib, app_id, folder in ((steam, "5592220", "Defilade Demo"), (external, "5246700", "Defilade")):
@@ -236,8 +238,62 @@ def test_finds_games_in_every_steam_library_and_skips_ones_it_cannot_install(tmp
         f'\t"1"\n\t{{\n\t\t"path"\t\t"{external}"\n\t}}\n}}\n', encoding="utf-8")
     demo, demo_app = _game(steam / "steamapps" / "common")
     full, full_app = _game(external / "steamapps" / "common", "Defilade")
+    return demo, demo_app, full, full_app
+
+
+def test_demo_menu_skips_picker_when_home_is_a_symlink(tmp_path: Path) -> None:
+    demo, _, full, _ = _steam_games(tmp_path)
+    alias = tmp_path / "home alias"
+    alias.symlink_to(tmp_path / "home", target_is_directory=True)
+    r = _run(tmp_path, "--target", "demo", "--zip", str(_pkg(tmp_path / "pkg.zip")),
+             stdin="1\n2\n\nQ\n", env={"HOME": str(alias)})
+    assert r.returncode == 0 and "[T]" not in r.stdout, r.stdout + r.stderr
+    assert _lang(demo) == 'lang = "zh_TW"' and not (full / "defilade_zh").exists()
+
+
+def test_demo_release_skips_full_game_but_allows_removal(tmp_path: Path) -> None:
+    demo, _, full, full_app = _steam_games(tmp_path)
+    pkg = str(_pkg(tmp_path / "pkg.zip", "v0.2.5"))
+    for target in (["--target", "full"], ["--game-dir", str(full)], ["--game-dir", str(full_app), "--target", "demo"]):
+        r = _run(tmp_path, "--no-menu", "--zip", pkg, *target)
+        assert r.returncode != 0 and "v0.2.5" in r.stdout
+    r = _run(tmp_path, "--no-menu", "--zip", pkg)
+    assert r.returncode == 0 and _lang(demo) == 'lang = "auto"'
+    assert not (full / "defilade_zh").exists() and not (full_app / "Contents/MacOS" / DYLIB).exists()
+    mod = full / "defilade_zh"
+    mod.mkdir()
+    (mod / "VERSION").write_text("v0.2.5", encoding="utf-8")
+    r = _run(tmp_path, "--uninstall", "--target", "full")
+    assert r.returncode == 0 and not mod.exists() and (demo / "defilade_zh").exists()
+
+
+def test_menu_selects_one_game_across_libraries(tmp_path: Path) -> None:
+    demo, demo_app, full, full_app = _steam_games(tmp_path)
+    pkg = str(_pkg(tmp_path / "pkg.zip"))
+    cache = tmp_path / "home/Library/Application Support/Godot/app_userdata/Defilade/defilade_zh"
+    cache.mkdir(parents=True)
+    (cache / "update_skip").write_bytes(b"v1")
+    r = _run(tmp_path, "--zip", pkg, "--target", "demo", "--lang", "zh_CN")
+    assert r.returncode == 0 and _lang(demo) == 'lang = "zh_CN"' and not (full / "defilade_zh").exists()
+    # 未固定版號的來源仍可管理兩版，覆蓋完整的選單操作。
+    r = _run(tmp_path, "--repo", "example/fork", "--zip", pkg, stdin="L\n3\n2\nT\n1\n1\n0\n1\n2\n\n1\n\n3\n\n\nT\n2\n2\n4\n\nQ\n")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "[1] Full game" in r.stdout and "[2] Defilade Demo" in r.stdout and "No patch needed" in r.stdout
+    assert "Remove the patch and its settings from Full game" in r.stdout
+    assert _lang(full) == 'lang = "zh_TW"' and _lang(demo) == 'lang = "en"'
+    r = _run(tmp_path, "--zip", pkg, stdin="2\n3\ny\n\nQ\n")
+    assert r.returncode == 0 and not (demo / "defilade_zh").exists()
+    assert not (demo_app / "Contents/MacOS" / DYLIB).exists() and _lang(full) == 'lang = "zh_TW"'
+    assert (cache / "update_skip").read_bytes() == b"v1"
+    r = _run(tmp_path, "--target", "full", "--uninstall")
+    assert r.returncode == 0 and not (full_app / "Contents/MacOS" / DYLIB).exists()
+    assert not cache.exists()
+
+
+def test_finds_games_in_every_steam_library_and_skips_ones_it_cannot_install(tmp_path: Path) -> None:
+    demo, demo_app, full, full_app = _steam_games(tmp_path)
     (full_app / "Contents" / "MacOS" / DYLIB).write_bytes(b"other mod")
-    r = _run(tmp_path, "--zip", str(_pkg(tmp_path / "pkg.zip")), "--no-menu")
+    r = _run(tmp_path, "--repo", "example/fork", "--zip", str(_pkg(tmp_path / "pkg.zip")), "--no-menu")
     # 正式版那一份不能裝（其他模組的檔案），試玩版照裝
     assert r.returncode == 0, r.stdout + r.stderr
     assert (demo_app / "Contents" / "MacOS" / DYLIB).read_bytes() == LOADER and (demo / "defilade_zh").is_dir()

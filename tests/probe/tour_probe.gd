@@ -7,6 +7,8 @@ extends RefCounted
 ## 步驟：["wait", 秒]、["until", 按鈕英文原文, 最多等幾秒]、["shot", 名稱]、["press", 按鈕英文原文]、["key", "Escape"]、
 ##       ["click", x 比例, y 比例]、["buttons"]、["fpv"]（讓我方無人機操作員起飛、進 FPV 畫面）、["fpvinfo"]（記錄 OSD 字型的 fallbacks）、
 ##       ["trench"]（照建造轉盤選「戰壕」，進挖壕模式、顯示戰壕列）、["tr", 原文, ctx]（記錄執行期查到的譯文）、
+##       ["language"]（記錄正式版原生字典與補丁語系，可附第二個參數臨時切換原生語言，不存檔）、
+##       ["loaded", 最多等幾秒]（確認讀取遮罩出現又消失，避免把載入進度當成對戰畫面）、
 ##       ["credit", "info"|"hover"|"rclick"|"click", 連結序號]（主選單署名列：記錄狀態，或把滑鼠移到連結上、按右鍵、按左鍵）、
 ##       ["update", 同上]（新版提示卡，連結序號：0 關閉、1 複製指令、2 GitHub、3 Nexus、4 這版不再提醒）
 
@@ -35,6 +37,17 @@ func run(host: Node) -> void:
 				while _find_button(String(st[1])) == null and Time.get_ticks_msec() < limit:
 					await host.get_tree().create_timer(0.5).timeout
 				entry["ok"] = _find_button(String(st[1])) != null
+			"loaded":
+				var root := host.get_tree().root
+				var limit := Time.get_ticks_msec() + int(float(st[1]) * 1000.0)
+				var seen := false
+				while Time.get_ticks_msec() < limit:
+					if root.find_child("Loading", true, false) != null:
+						seen = true
+					elif seen:
+						break
+					await host.get_tree().create_timer(0.5).timeout
+				entry["ok"] = seen and root.find_child("Loading", true, false) == null
 			"shot":
 				await RenderingServer.frame_post_draw
 				var img := host.get_viewport().get_texture().get_image()
@@ -86,6 +99,18 @@ func run(host: Node) -> void:
 				entry["ok"] = cmd != null and bool(cmd.call("brush_active"))
 			"tr":
 				entry["out"] = TranslationServer.translate(StringName(String(st[1])), StringName(String(st[2])))
+			"language":
+				var native := load("res://scripts/ui/language.gd")
+				if st.size() > 1:
+					entry["ok"] = Callable(native, "use").call(st[1])
+					await host.get_tree().process_frame
+					await host.get_tree().process_frame
+				entry["index"] = host.get_index()
+				entry["tiltshift"] = host.get_tree().root.has_node("TiltShift")
+				entry["native"] = native.get("current")
+				entry["custom_draw"] = load("res://scripts/ui/dossier.gd").get("lang_on")
+				entry["locale"] = TranslationServer.get_locale()
+				entry["title"] = TranslationServer.translate("SINGLE PLAYER")
 			"credit", "update":
 				var node_name := "DefiladeZhCredit" if st[0] == "credit" else "DefiladeZhUpdate"
 				entry.merge(await _links(node_name, String(st[1]), int(st[2]) if st.size() > 2 else 0))

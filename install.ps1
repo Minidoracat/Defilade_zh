@@ -5,7 +5,7 @@
     irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1 | iex
 .EXAMPLE
     # 不顯示選單，直接安裝或更新（省略 -Lang 時保留原本的語言設定）
-    & ([scriptblock]::Create((irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1))) -NoMenu -Lang zh_TW
+    & ([scriptblock]::Create((irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1))) -Target Full -NoMenu -Lang zh_TW
 #>
 [CmdletBinding()]
 param(
@@ -26,6 +26,12 @@ $ProgressPreference = "SilentlyContinue"  # Windows PowerShell 5.1 顯示下載�
 
 $Texts = @{
     title            = @{ tw = "Defilade 中文化（Defilade_zh）安裝工具"; cn = "Defilade 汉化（Defilade_zh）安装工具"; en = "Defilade Chinese localization (Defilade_zh) installer" }
+    Full             = @{ tw = "正式版（Defilade）"; cn = "正式版（Defilade）"; en = "Full game (Defilade)" }
+    Demo             = @{ tw = "試玩版（Defilade Demo）"; cn = "试玩版（Defilade Demo）"; en = "Defilade Demo" }
+    Custom           = @{ tw = "指定目錄"; cn = "指定目录"; en = "Selected folder" }
+    pick_target      = @{ tw = "要管理哪個版本的中文化？"; cn = "要管理哪个版本的汉化？"; en = "Which game do you want to manage?" }
+    m_target         = @{ tw = "重選遊戲版本"; cn = "重新选择游戏版本"; en = "Choose another game" }
+    native_cn        = @{ tw = "正式版內建簡中，免裝補丁。請在遊戲的 Options → Language 選「简体中文」。"; cn = '正式版自带简体中文，无需安装补丁。请在游戏的 Options → Language 选择“简体中文”。'; en = "For official Simplified Chinese in the full game, select 简体中文 in Options > Language. No patch needed." }
     not_installed    = @{ tw = "尚未安裝中文化"; cn = "尚未安装汉化"; en = "Not installed" }
     installed        = @{ tw = "已安裝 {0}，遊戲語言：{1}"; cn = "已安装 {0}，游戏语言：{1}"; en = "Installed {0}, game language: {1}" }
     unknown_ver      = @{ tw = "（版本不明）"; cn = "（版本不明）"; en = "(unknown version)" }
@@ -35,7 +41,7 @@ $Texts = @{
     m_install        = @{ tw = "安裝中文化"; cn = "安装汉化"; en = "Install" }
     m_update         = @{ tw = "更新到 {0}"; cn = "更新到 {0}"; en = "Update to {0}" }
     m_reinstall      = @{ tw = "重新安裝（已是最新版）"; cn = "重新安装（已是最新版）"; en = "Reinstall (already up to date)" }
-    m_lang           = @{ tw = "切換遊戲語言"; cn = "切换游戏语言"; en = "Change game language" }
+    m_lang           = @{ tw = "切換補丁語言"; cn = "切换补丁语言"; en = "Change patch language" }
     m_uninstall      = @{ tw = "移除中文化"; cn = "移除汉化"; en = "Uninstall" }
     m_ui             = @{ tw = "選單語言 / Menu language"; cn = "菜单语言 / Menu language"; en = "Menu language / 選單語言" }
     m_quit           = @{ tw = "離開"; cn = "退出"; en = "Quit" }
@@ -45,9 +51,9 @@ $Texts = @{
     running          = @{ tw = "Defilade 正在執行，請先關閉遊戲。"; cn = "Defilade 正在运行，请先关闭游戏。"; en = "Defilade is running. Close the game first." }
     not_found        = @{ tw = "在 Steam 遊戲庫找不到 Defilade（試玩版或正式版）。請用 -GameDir 指定遊戲資料夾。"; cn = "在 Steam 游戏库找不到 Defilade（试玩版或正式版）。请用 -GameDir 指定游戏文件夹。"; en = "Defilade (demo or full game) was not found in your Steam libraries. Use -GameDir to point to the game folder." }
     bad_dir          = @{ tw = "指定的資料夾裡沒有 Defilade.exe：{0}"; cn = "指定的文件夹里没有 Defilade.exe：{0}"; en = "Defilade.exe not found in {0}" }
-    pick_lang        = @{ tw = "遊戲要顯示哪種語言？"; cn = "游戏要显示哪种语言？"; en = "Which language should the game use?" }
+    pick_lang        = @{ tw = "要使用哪種補丁語言？"; cn = "要使用哪种补丁语言？"; en = "Which patch language do you want?" }
     lang_auto        = @{ tw = "跟著 Windows 顯示語言自動選擇（目前是 {0}）"; cn = "跟随 Windows 显示语言自动选择（目前是 {0}）"; en = "Follow the Windows display language (currently {0})" }
-    lang_en          = @{ tw = "英文（暫時關閉中文化）"; cn = "英文（暂时关闭汉化）"; en = "English (turn the localization off for now)" }
+    lang_en          = @{ tw = "停用補丁，使用遊戲原本的語言"; cn = "停用补丁，使用游戏原本的语言"; en = "Disable the patch and use the game's own language" }
     enter_default    = @{ tw = "（直接按 Enter 選 [{0}]）"; cn = "（直接按 Enter 选 [{0}]）"; en = " (press Enter for [{0}])" }
     cancel           = @{ tw = "取消"; cn = "取消"; en = "Cancel" }
     downloading      = @{ tw = "下載 {0}..."; cn = "下载 {0}..."; en = "Downloading {0}..." }
@@ -61,8 +67,8 @@ $Texts = @{
     installed_to     = @{ tw = "已安裝到 {0}（遊戲語言：{1}；沒有修改任何遊戲原檔）"; cn = "已安装到 {0}（游戏语言：{1}；没有修改任何游戏原文件）"; en = "Installed to {0} (game language: {1}; no game files were modified)" }
     done_install     = @{ tw = "完成！直接從 Steam 啟動遊戲即可。之後要更新，再執行同一個指令。"; cn = "完成！直接从 Steam 启动游戏即可。之后要更新，再运行同一个命令。"; en = "Done! Start the game from Steam. Run the same command again to update." }
     need_install     = @{ tw = "還沒有安裝中文化，請先選 [1] 安裝。"; cn = "还没有安装汉化，请先选 [1] 安装。"; en = "The localization is not installed yet. Choose [1] to install it first." }
-    lang_set         = @{ tw = "已把遊戲語言改成 {0}，下次啟動遊戲生效。"; cn = "已把游戏语言改成 {0}，下次启动游戏生效。"; en = "Game language set to {0}. It takes effect the next time you start the game." }
-    confirm_remove   = @{ tw = "確定要移除中文化嗎？輸入 y 確定"; cn = "确定要移除汉化吗？输入 y 确定"; en = "Remove the localization? Type y to confirm" }
+    lang_set         = @{ tw = "下次啟動遊戲時生效：{0}"; cn = "下次启动游戏时生效：{0}"; en = "Next time you start the game: {0}" }
+    confirm_remove   = @{ tw = "只移除 {0} 的中文化與補丁設定？輸入 y 移除，按 Enter 取消"; cn = "仅移除 {0} 的汉化和补丁设置？输入 y 移除，按 Enter 取消"; en = "Remove the patch and its settings from {0} only? Type y to remove or press Enter to cancel" }
     removed          = @{ tw = "已從 {0} 移除中文化，遊戲恢復原版。"; cn = "已从 {0} 移除汉化，游戏恢复原版。"; en = "Removed from {0}; the game is back to the original." }
     nothing_removed  = @{ tw = "{0} 沒有中文化的檔案，不需要移除。"; cn = "{0} 没有汉化的文件，不需要移除。"; en = "No localization files in {0}; nothing to remove." }
     skip_foreign     = @{ tw = "略過 {0}（不是本模組的檔案）"; cn = "跳过 {0}（不是本模组的文件）"; en = "Skipped {0} (not ours)" }
@@ -71,8 +77,8 @@ $Texts = @{
 
 $LangNames = @{
     zh_TW = @{ tw = "繁體中文"; cn = "繁体中文"; en = "Traditional Chinese" }
-    zh_CN = @{ tw = "簡體中文"; cn = "简体中文"; en = "Simplified Chinese" }
-    en    = @{ tw = "英文（中文化關閉）"; cn = "英文（汉化关闭）"; en = "English (localization off)" }
+    zh_CN = @{ tw = "簡體中文（補丁譯文）"; cn = "简体中文（补丁译文）"; en = "Simplified Chinese (patch translation)" }
+    en    = @{ tw = "補丁已停用，使用遊戲原本的語言"; cn = "补丁已停用，使用游戏原本的语言"; en = "Patch disabled, using the game's own language" }
 }
 
 function Get-ZhKind([string]$culture) {
@@ -115,7 +121,8 @@ function Get-SteamLibraries {
     $libs.Add($steamRoot)
     $vdf = Join-Path $steamRoot "steamapps\libraryfolders.vdf"
     if (Test-Path $vdf) {
-        $text = Get-Content -Path $vdf -Raw -Encoding UTF8
+        $text = [string](Get-Content -LiteralPath $vdf -Raw -Encoding UTF8 -ErrorAction SilentlyContinue)
+        $inventory.Complete = $text -match '"path"\s+"[^"]+"'
         foreach ($m in [regex]::Matches($text, '"path"\s+"([^"]+)"')) {
             $p = $m.Groups[1].Value.Replace("\\", "\")
             if ($libs -notcontains $p) { $libs.Add($p) }
@@ -127,29 +134,23 @@ function Get-SteamLibraries {
 function Find-GameDirs {
     if ($GameDir -ne "") {
         if (-not (Test-Path (Join-Path $GameDir "Defilade.exe"))) { throw (T "bad_dir" $GameDir) }
-        return @(@{ Name = "Defilade"; Path = (Resolve-Path $GameDir).Path })
+        return @{ Edition = "Custom"; Path = (Resolve-Path -LiteralPath $GameDir).Path }
     }
-    $appIds = switch ($Target) {
-        "Demo" { @(5592220) }
-        "Full" { @(5246700) }
-        default { @(5246700, 5592220) }
-    }
-    $found = [System.Collections.Generic.List[hashtable]]::new()
-    foreach ($lib in (Get-SteamLibraries)) {
-        foreach ($id in $appIds) {
-            $acf = Join-Path $lib "steamapps\appmanifest_$id.acf"
-            if (-not (Test-Path $acf)) { continue }
-            $m = [regex]::Match((Get-Content -Path $acf -Raw -Encoding UTF8), '"installdir"\s+"([^"]+)"')
-            if (-not $m.Success) { continue }
-            $dir = Join-Path $lib ("steamapps\common\" + $m.Groups[1].Value)
-            if (Test-Path (Join-Path $dir "Defilade.exe")) {
-                $name = if ($id -eq 5592220) { "Defilade Demo" } else { "Defilade" }
-                $found.Add(@{ Name = $name; Path = $dir })
-            }
+    $libs = @(Get-SteamLibraries)
+    foreach ($id in 5246700, 5592220) {
+        $edition = if ($id -eq 5592220) { "Demo" } else { "Full" }
+        foreach ($lib in $libs) {
+            $steamApps = [IO.Path]::Combine($lib, "steamapps")
+            if (-not (Test-Path -LiteralPath $steamApps)) { $inventory.Complete = $false; continue }
+            $acf = Join-Path $steamApps "appmanifest_$id.acf"
+            if (-not (Test-Path -LiteralPath $acf)) { continue }
+            $text = Get-Content -LiteralPath $acf -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
+            if (-not $text -or $text -notmatch '"installdir"\s+"([^"]+)"') { $inventory.Complete = $false; continue }
+            $dir = Join-Path $steamApps ("common\" + $Matches[1])
+            if (-not (Test-Path -LiteralPath (Join-Path $dir "Defilade.exe"))) { $inventory.Complete = $false; continue }
+            @{ Edition = $edition; Path = $dir }
         }
     }
-    if ($found.Count -eq 0) { throw (T "not_found") }
-    return $found
 }
 
 function Test-OurHidDll([string]$dllPath) {
@@ -316,7 +317,11 @@ function Uninstall-Localization($games) {
         if ($found) { Write-Host ("[✓] " + (T "removed" $g.Path)) -ForegroundColor Green }
         else { Write-Host (T "nothing_removed" $g.Path) }
     }
-    # 中文化在遊戲使用者資料夾留下的修補快取（遊戲本身的設定與存檔不動）
+    # 快取與略過更新紀錄共用；指定目錄或有離線遊戲庫時，無法確認這是最後一份。
+    if (-not $inventory.Complete) { return }
+    foreach ($g in $inventory.Games) {
+        if (Test-Path -LiteralPath (Join-Path $g.Path "defilade_zh")) { return }
+    }
     $cache = Join-Path $env:APPDATA "Godot\app_userdata\Defilade\defilade_zh"
     if (Test-Path $cache) { Remove-Item -Path $cache -Recurse -Force }
 }
@@ -329,14 +334,14 @@ function Read-Choice([string]$text) {
 }
 
 ## 選遊戲語言；回傳 zh_TW／zh_CN／auto／en，取消時回傳空字串
-function Select-GameLang([bool]$allowCancel) {
+function Select-GameLang {
     Write-Host ""
     Write-Host (T "pick_lang") -ForegroundColor Cyan
     Write-Host ("  [1] " + (Get-LangName "auto"))
     Write-Host ("  [2] " + $LangNames["zh_TW"][$Menu.Ui])
     Write-Host ("  [3] " + $LangNames["zh_CN"][$Menu.Ui])
     Write-Host ("  [4] " + (T "lang_en"))
-    if ($allowCancel) { Write-Host ("  [0] " + (T "cancel")) }
+    Write-Host ("  [0] " + (T "cancel"))
     while ($true) {
         $c = Read-Choice ((T "prompt") + (T "enter_default" $DefaultPick))
         if ($c -eq "") { $c = $DefaultPick }
@@ -345,47 +350,53 @@ function Select-GameLang([bool]$allowCancel) {
             "2" { return "zh_TW" }
             "3" { return "zh_CN" }
             "4" { return "en" }
-            "0" { if ($allowCancel) { return "" } }
+            "0" { return "" }
         }
         Write-Host (T "invalid") -ForegroundColor Yellow
     }
 }
 
 function Show-Menu($games) {
-    while ($true) {
-        $release = $null
-        $releaseErr = ""
-        if ($ZipPath -eq "") {
-            try { $release = Get-LatestRelease } catch { $releaseErr = $_.Exception.Message }
-        }
-        $states = @($games | ForEach-Object { Get-InstallState $_ })
-        $anyInstalled = @($states | Where-Object { $_.Installed }).Count -gt 0
-        $allLatest = $release -and @($states | Where-Object { $_.Version -ne $release.tag_name }).Count -eq 0
-
+    $game = if ($games.Count -eq 1) { $games[0] }
+    $release = $null
+    :menu while ($true) {
         Clear-Host
         Write-Host "============================================================" -ForegroundColor DarkCyan
         Write-Host ("  " + (T "title")) -ForegroundColor Cyan
         Write-Host "============================================================" -ForegroundColor DarkCyan
-        for ($i = 0; $i -lt $games.Count; $i++) {
-            Write-Host ("  " + $games[$i].Name + "  " + $games[$i].Path)
-            $s = $states[$i]
-            if ($s.Installed) {
-                $ver = if ($s.Version) { $s.Version } else { T "unknown_ver" }
-                Write-Host ("    " + (T "installed" $ver (Get-LangName $s.Lang))) -ForegroundColor Green
+        if (-not $game) { Write-Host (T "pick_target") -ForegroundColor Cyan }
+        $i = 0
+        $visible = if ($game) { $game } else { $games }
+        foreach ($g in $visible) {
+            $i++
+            $prefix = if ($game) { "  " } else { "  [$i] " }
+            $name = (T $g.Edition) + "  " + $g.Path
+            Write-Host ($prefix + $name)
+            $state = Get-InstallState $g
+            if ($state.Installed) {
+                $ver = if ($state.Version) { $state.Version } else { T "unknown_ver" }
+                Write-Host ("    " + (T "installed" $ver (Get-LangName $state.Lang))) -ForegroundColor Green
             } else {
                 Write-Host ("    " + (T "not_installed")) -ForegroundColor Gray
             }
         }
-        if ($ZipPath -ne "") { Write-Host ("  " + (T "local_zip" $ZipPath)) }
-        elseif ($release) { Write-Host ("  " + (T "latest" $release.tag_name)) }
-        else { Write-Host ("  " + (T "latest_fail" $releaseErr)) -ForegroundColor Yellow }
-        Write-Host ""
+        if ($game) {
+            if ($game.Edition -ne "Demo") { Write-Host (T "native_cn") -ForegroundColor Cyan }
+            if (-not $release -and $ZipPath -eq "") {
+                try { $release = Get-LatestRelease } catch { $releaseErr = $_.Exception.Message }
+            }
+            if ($ZipPath -ne "") { Write-Host ("  " + (T "local_zip" $ZipPath)) }
+            elseif ($release) { Write-Host ("  " + (T "latest" $release.tag_name)) }
+            else { Write-Host ("  " + (T "latest_fail" $releaseErr)) -ForegroundColor Yellow }
+            Write-Host ""
 
-        $installLabel = if (-not $anyInstalled) { T "m_install" } elseif ($allLatest) { T "m_reinstall" } elseif ($release) { T "m_update" $release.tag_name } else { T "m_install" }
-        Write-Host ("  [1] " + $installLabel)
-        # 沒偵測到完整安裝時也列出：裝到一半或手動刪過檔的人，要能用 [3] 清掉殘留
-        Write-Host ("  [2] " + (T "m_lang"))
-        Write-Host ("  [3] " + (T "m_uninstall"))
+            $label = if (-not $state.Installed -or -not $release) { T "m_install" } elseif ($state.Version -eq $release.tag_name) { T "m_reinstall" } else { T "m_update" $release.tag_name }
+            Write-Host ("  [1] " + $label)
+            Write-Host ("  [2] " + (T "m_lang"))
+            # 不完整的安裝仍可用 [3] 清理。
+            Write-Host ("  [3] " + (T "m_uninstall"))
+            if ($games.Count -gt 1) { Write-Host ("  [T] " + (T "m_target")) }
+        }
         Write-Host ("  [L] " + (T "m_ui"))
         Write-Host ("  [Q] " + (T "m_quit"))
         Write-Host ""
@@ -397,23 +408,38 @@ function Show-Menu($games) {
             switch (Read-Choice ">") { "1" { $Menu.Ui = "tw" } "2" { $Menu.Ui = "cn" } "3" { $Menu.Ui = "en" } }
             continue
         }
+        if (-not $game) {
+            $index = 0
+            if ([int]::TryParse($choice, [ref]$index) -and $index -ge 1 -and $index -le $games.Count) {
+                $game = $games[$index - 1]
+                continue
+            }
+        } elseif ($choice -eq "T" -and $games.Count -gt 1) {
+            $game = $null
+            continue
+        }
         try {
+            if (-not $game) { throw (T "invalid") }
             switch ($choice) {
                 "1" {
                     if (-not $release -and $ZipPath -eq "") { throw (T "no_release" $releaseErr) }
                     $newLang = ""
-                    if (-not $anyInstalled) { $newLang = Select-GameLang $false }
-                    Install-Localization $games $release $newLang
+                    if (-not $state.Installed) {
+                        $newLang = Select-GameLang
+                        if (-not $newLang) { continue menu }
+                    }
+                    Install-Localization @($game) $release $newLang
                 }
                 "2" {
-                    if (-not $anyInstalled) { Write-Host (T "need_install") -ForegroundColor Yellow }
+                    if (-not $state.Installed) { Write-Host (T "need_install") -ForegroundColor Yellow }
                     else {
-                        $code = Select-GameLang $true
-                        if ($code -ne "") { Set-GameLang $games $code }
+                        $code = Select-GameLang
+                        if ($code -ne "") { Set-GameLang @($game) $code }
                     }
                 }
                 "3" {
-                    if ((Read-Choice (T "confirm_remove")) -match '^[yY]') { Uninstall-Localization $games }
+                    Write-Host (T "confirm_remove" $name) -ForegroundColor Yellow
+                    if ((Read-Choice ">") -eq "y") { Uninstall-Localization @($game) }
                 }
                 default { Write-Host (T "invalid") -ForegroundColor Yellow }
             }
@@ -425,7 +451,10 @@ function Show-Menu($games) {
     }
 }
 
-$games = @(Find-GameDirs)
+$inventory = @{ Complete = $false }
+$inventory.Games = @(Find-GameDirs)
+$games = @($inventory.Games | Where-Object { $GameDir -or $Target -eq "All" -or $_.Edition -eq $Target })
+if (-not $games.Count) { throw (T "not_found") }
 if ($Uninstall) {
     Uninstall-Localization $games
 } elseif ($NoMenu -or $Lang -ne "") {

@@ -38,7 +38,20 @@ import steam_watch  # noqa: E402
 import translate_batch  # noqa: E402
 import verify as verify_mod  # noqa: E402
 
-DUMP = ROOT / "temp" / "dump"
+def _sink_dumps() -> list[Path]:
+    dumps = []
+    for inst in game_watch.find_game_installs():
+        manifest = game_watch.manifest_of(inst)
+        if not manifest.exists():
+            continue
+        build, ready = game_watch.read_manifest(manifest.read_text(encoding="utf-8"))
+        dump = game_watch.work_dir(str(inst.app_id), build) / "dump"
+        if ready and (dump / "_meta.json").exists():
+            dumps.append(dump)
+    return dumps or [ROOT / "temp" / "dump"]
+
+
+DUMPS = _sink_dumps()
 GDRE_EXE = Path(os.environ.get("GDRE_TOOLS", str(ROOT / "tools" / "gdre" / "gdre_tools.exe")))
 SINKS = json.loads((ROOT / "data" / "sinks.json").read_text(encoding="utf-8"))
 
@@ -91,6 +104,42 @@ def _make_mini_repo(tmp_path: Path, tw_entries: list[polib.POEntry], cn_entries:
     return tmp_path
 
 
+def test_extract_language_keys_only_after_both_editions(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    lang = tmp_path / "full/Assets/lang/zh_CN.json"
+    lang.parent.mkdir(parents=True)
+    lang.write_text(json.dumps({"messages": dict.fromkeys(
+        ["OPTIONS", "Map %s", "{DIR}=FRONT LEFT", "{SIDE}=FRONT LEFT", "   "], "不可匯入"
+    )}), encoding="utf-8")
+    menu = tmp_path / "demo/scripts/ui/tester_menu.gd"
+    menu.parent.mkdir(parents=True)
+    menu.write_text('func open():\n\tbutton.text = "OPTIONS"\n', encoding="utf-8")
+    pot = tmp_path / "combined.pot"
+    monkeypatch.setattr(sys, "argv", [
+        "extract.py", "--skip-decompile", "--no-merge", "--pot", str(pot),
+        "--audit", str(tmp_path / "audit.tsv"), "--sinks-out", str(tmp_path / "sinks.json"),
+        "--dump-dir", str(tmp_path / "full"), "--decompiled-dir", str(tmp_path / "full"),
+        "--dump-dir", str(tmp_path / "demo"), "--decompiled-dir", str(tmp_path / "demo"),
+    ])
+    assert extract_mod.main() == 0
+    assert {(e.msgctxt, e.msgid) for e in polib.pofile(str(pot))} == {
+        ("ui", "OPTIONS"), ("script", "Map %s"), ("script", "FRONT LEFT"),
+    }
+    assert "不可匯入" not in pot.read_text(encoding="utf-8")
+    lang.write_text('{"messages":[]}', encoding="utf-8")
+    with pytest.raises(ValueError, match="messages"):
+        extract_mod.main()
+
+
+def test_extract_update_card_matches_visible_headings_and_teaser() -> None:
+    text = "v0.2\n2026-12-04\n@internal\nnew\n- :ok:  Labels now wrap.\nknown issues\n* A gap.\nfixes\n• A typo."
+    raw = json.dumps([{"version": "0.2", "date": "2026-12-04", "text": text}], ensure_ascii=False)
+    items = extract_mod.extract_patch_notes("notes.gd", "const BAKED: = " + json.dumps(raw, ensure_ascii=False))
+    assert {(i.msgctxt, i.msgid) for i in items} == {
+        ("ui", "4 DEC"), ("ui", "NEW"), ("ui", "Labels now wrap."), ("ui", "KNOWN ISSUES"),
+        ("ui", "A gap."), ("ui", "FIXES"), ("ui", "A typo."), ("script", "new, fixes"),
+    }
+
+
 def test_extract_classifies_logic_ui_script_and_skips_string_names() -> None:
     gd = """
 extends Node
@@ -123,6 +172,8 @@ const DATA := {
 }
 func build(cmd: String) -> String:
 \tadd_child(MenuStyle.section("Display"))
+\tadd_child(MenuStyle.field("password", 200))
+\tvar tag = "internal"
 \tmatch cmd:
 \t\t"/help", "/?":
 \t\t\treturn "OK"
@@ -134,6 +185,8 @@ func build(cmd: String) -> String:
     audit_by_msg = {msg: kind for _, kind, _, msg in audit}
 
     assert by_msg["DISPLAY"] == "ui"
+    assert by_msg["password"] == "ui"
+    assert "internal" not in by_msg
     assert by_msg["Visible Label"] == "ui"
     assert by_msg["First half of the sentence and the second half."] == "ui"
     assert "internal_key" not in by_msg
@@ -262,23 +315,47 @@ def test_gdc_hook_skipped_when_param_typed_other_than_string(ann: str) -> None:
     assert (count == 3) if hooked else ((out, count) == (raw, 0))
 
 
-@pytest.mark.skipif(not DUMP.exists(), reason="需要本機傾印 temp/dump")
-def test_sinks_files_match_dump_scan() -> None:
-    assert SINKS["files"] == sorted(set(gdc_const.scan_sink_files(DUMP, SINKS["calls"])) | set(SINKS["hooks"]) | set(SINKS["file_calls"]))
+@pytest.fixture(scope="module")
+def sink_files() -> dict[Path, list[str]]:
+    if not DUMPS[0].exists():
+        pytest.skip("需要本機傾印")
+    extra = set(SINKS["hooks"]) | set(SINKS["file_calls"])
+    return {
+        dump: sorted(set(gdc_const.scan_sink_files(dump, SINKS["calls"])) | {r for r in extra if (dump / r).exists()})
+        for dump in DUMPS
+    }
+
+
+def test_sinks_files_match_dump_scan(sink_files: dict[Path, list[str]]) -> None:
+    assert SINKS["calls"] == gdc_const.SINK_CALLS
+    found = set().union(*sink_files.values())
+    assert found <= set(SINKS["files"])
+    if len(sink_files) == 2:
+        assert sorted(found) == SINKS["files"]
     # 逐檔呼叫的函式名打錯時，同檔其他呼叫照包、兩份修補器同錯也一致，只有這裡抓得到（量一種字、畫另一種字）
-    for rel, own in SINKS["file_calls"].items():
-        g = gdc_const.parse_gdc((DUMP / rel).read_bytes())
-        assert [n for n, k in own.items() if not gdc_const.find_call_spans(g, {n: k})] == [], rel
+    for dump, files in sink_files.items():
+        for rel, hooks in SINKS["hooks"].items():
+            wrap = {fn for fn, _, ctx in hooks if ctx == "#w"}
+            if wrap and rel in files:
+                g = gdc_const.parse_gdc((dump / rel).read_bytes())
+                # Demo 有保留函式簽名、只回傳 _cut 且不繪字的佔位頁。
+                if "_cut" not in g.ids or gdc_const.find_call_spans(g, SINKS["calls"]):
+                    assert wrap <= set(gdc_const.split_space_funcs(g)), rel
+        for rel, own in SINKS["file_calls"].items():
+            if rel in files:
+                g = gdc_const.parse_gdc((dump / rel).read_bytes())
+                assert [n for n, k in own.items() if not gdc_const.find_call_spans(g, {n: k})] == [], rel
 
 
-@pytest.mark.skipif(not DUMP.exists() or not GDRE_EXE.exists(), reason="需要本機傾印 temp/dump 與 gdre_tools")
-def test_gdc_patch_all_sinks_decompile_roundtrip(tmp_path: Path) -> None:
+@pytest.mark.skipif(not GDRE_EXE.exists(), reason="需要 gdre_tools")
+@pytest.mark.parametrize("dump", DUMPS)
+def test_gdc_patch_all_sinks_decompile_roundtrip(tmp_path: Path, dump: Path, sink_files: dict[Path, list[str]]) -> None:
     """所有修補檔修補前後各反編譯一次：行數相同；不同的行只能是插入的翻譯呼叫或自繪換行的切字重導向。"""
     src_dir, dst_dir = tmp_path / "src", tmp_path / "dst"
     src_dir.mkdir()
     dst_dir.mkdir()
-    for rel in SINKS["files"]:
-        raw = (DUMP / rel).read_bytes()
+    for rel in sink_files[dump]:
+        raw = (dump / rel).read_bytes()
         calls, hooks, wrap = _patch_args(rel)
         patched, count = gdc_const.patch_gdc_bytes(raw, rel, calls, hooks, wrap)
         assert count > 0, rel
@@ -294,18 +371,24 @@ def test_gdc_patch_all_sinks_decompile_roundtrip(tmp_path: Path) -> None:
         )
         assert res.returncode == 0, res.stderr
         texts[d.name] = {p.name: p.read_text(encoding="utf-8").splitlines() for p in out_dir.rglob("*.gd")}
-        assert len(texts[d.name]) == len(SINKS["files"])
+        assert len(texts[d.name]) == len(sink_files[dump])
     for name, la in texts["src"].items():
         lb = texts["dst"][name]
         assert len(la) == len(lb), name
         for x, y in zip(la, lb):
             if x != y:
-                # 只能是插入的翻譯呼叫，或換行函式裡 split(" ") 改 "\u200b"、串接的 " " 改 ""
-                assert "TranslationServer.translate(" in y or y == x.replace('split(" "', 'split("\u200b"').replace('" "', '""'), (name, x, y)
+                # 跨行引數的末行只多出語境與右括號；移除後必須逐字相同。
+                suffix = f', "{name.replace("__", "/")}c")'
+                assert (
+                    "TranslationServer.translate(" in y
+                    or y.replace(suffix, "", 1) == x
+                    or y == x.replace('split(" "', 'split("\u200b"').replace('" "', '""')
+                ), (name, x, y)
 
 
-@pytest.mark.skipif(not DUMP.exists() or not GDRE_EXE.exists(), reason="需要本機傾印 temp/dump 與 gdre_tools")
-def test_patcher_gd_matches_python_bit_for_bit(tmp_path: Path) -> None:
+@pytest.mark.skipif(not GDRE_EXE.exists(), reason="需要 gdre_tools")
+@pytest.mark.parametrize("dump", DUMPS)
+def test_patcher_gd_matches_python_bit_for_bit(tmp_path: Path, dump: Path, sink_files: dict[Path, list[str]]) -> None:
     out_dir = tmp_path / "gdout"
     # 合成案例：掛鉤對得上（只改函式本體）、對不上或參數型別不合（整個不改，GDScript 版回傳空陣列）
     for name, ann in ({"plain": ()} | {n: a for n, (a, _) in WRAP_ANN.items()}).items():
@@ -313,6 +396,7 @@ def test_patcher_gd_matches_python_bit_for_bit(tmp_path: Path) -> None:
     extra = [{"dst": f"syn_{p}", "src": "wrap_plain.gdc", "hooks": [["w", p, "#w"]]} for p in ("s", "a")]
     extra += [{"dst": f"syn_{n}", "src": f"wrap_{n}.gdc", "hooks": [["w", "s", "#w"]]} for n in WRAP_ANN]
     (tmp_path / "extra.json").write_text(json.dumps(extra), encoding="utf-8")
+    (tmp_path / "files.json").write_text(json.dumps(sink_files[dump]), encoding="utf-8")
     _run_gd_script(
         tmp_path,
         """extends SceneTree
@@ -323,13 +407,13 @@ func _init():
 	var out_dir := OS.get_environment("DZH_OUT")
 	var d := OS.get_environment("DZH_DIR")
 	DirAccess.make_dir_recursive_absolute(out_dir)
-	for rel in sinks.files:
+	for rel in JSON.parse_string(FileAccess.get_file_as_string(d + "/files.json")):
 		var hooks: Array = sinks.hooks.get(rel, [])
 		var wf: Array = []
 		for h in hooks:
 			if h[2] == "#w":
 				wf.append(h[0])
-		var res: PackedByteArray = P.patch_gdc_bytes(FileAccess.get_file_as_bytes(root + "/temp/dump/" + rel), rel, sinks.calls.merged(sinks.file_calls.get(rel, {}), true), hooks, wf)
+		var res: PackedByteArray = P.patch_gdc_bytes(FileAccess.get_file_as_bytes(OS.get_environment("DZH_DUMP") + "/" + rel), rel, sinks.calls.merged(sinks.file_calls.get(rel, {}), true), hooks, wf)
 		var f := FileAccess.open(out_dir + "/" + rel.replace("/", "__"), FileAccess.WRITE)
 		f.store_buffer(res.slice(12).decompress(res.decode_u32(8), FileAccess.COMPRESSION_ZSTD))
 		f.close()
@@ -340,11 +424,11 @@ func _init():
 		f2.close()
 	quit()
 """,
-        {"DZH_ROOT": ROOT.as_posix(), "DZH_OUT": out_dir.as_posix(), "DZH_DIR": tmp_path.as_posix()},
+        {"DZH_ROOT": ROOT.as_posix(), "DZH_OUT": out_dir.as_posix(), "DZH_DIR": tmp_path.as_posix(), "DZH_DUMP": dump.as_posix()},
     )
-    for rel in SINKS["files"]:
+    for rel in sink_files[dump]:
         calls, hooks, wrap = _patch_args(rel)
-        patched, _ = gdc_const.patch_gdc_bytes((DUMP / rel).read_bytes(), rel, calls, hooks, wrap)
+        patched, _ = gdc_const.patch_gdc_bytes((dump / rel).read_bytes(), rel, calls, hooks, wrap)
         assert (out_dir / rel.replace("/", "__")).read_bytes() == gdc_const._decompress_gdc(patched)[1], rel
     for c in extra:
         patched, n = gdc_const.patch_gdc_bytes((tmp_path / c["src"]).read_bytes(), "scripts/ui/t.gdc", {}, [tuple(h) for h in c["hooks"]], ["w"])
@@ -360,10 +444,13 @@ FALLBACK_EXACT = {
     "[color=#666]LINE TWO[/color]\n": "[color=#666]第二行[/color]\n",
     "Alpha one. Beta two. ": "甲一。乙二。",
     "Gamma three.": "丙三。",
+    "Look at the top. ": "看上方。",
+    "Here at home. Still here. ": "還在家。",
 }
 FALLBACK_PATS = [
     {"regex": "^(\\d+) TYRES? BLOWN$", "replace": "爆胎 $1 個", "key": "BLOWN"},
     {"regex": "^([^,a-z]+), ([^a-z]+)$", "replace": "$T1，$T2", "contains": ", "},
+    {"regex": "^(.*?) at (.*?)\\. (.*?)$", "replace": "$t1在$t2。$t3", "key": "at"},
     {"regex": "^(.*?)(.*?)Delta four\\.$", "replace": "$t1$t2丁四。", "key": "Delta"},
 ]
 FALLBACK_CASES = {
@@ -371,7 +458,10 @@ FALLBACK_CASES = {
     "TANK, NOPE": "",  # 有一段翻不到就整條不套
     # 逐行查：帶結尾換行的原字串也查得到，翻不到的行保留原文、空行不動
     "[b]HEAD[/b]\n3 TYRES BLOWN\n[color=#666]LINE TWO[/color]\n\nNEEDS A MEDIC": "[b]HEAD[/b]\n爆胎 3 個\n[color=#666]第二行[/color]\n\n需要醫護兵",
-    "Alpha one. Beta two. Gamma three.": "甲一。乙二。丙三。",  # 切句：段落取最長的有譯文片段
+    "Alpha one. Beta two. Gamma three.": "甲一。乙二。丙三。",
+    "Alpha one. Beta two. Look at the top. Gamma three.": "甲一。乙二。看上方。丙三。",
+    "Here at home. Still here. Gamma three.": "還在家。丙三。",
+    "TANK at X. Y": "戰車在X。Y",
     "Alpha one. Beta two. Gamma three. Delta four.": "甲一。乙二。丙三。 丁四。",  # %s%s 的 $t 組也切句；段尾空白補回
     "Alpha one. Nope two.": "",  # 有一段翻不到就整段不翻
 }
@@ -401,7 +491,7 @@ def test_translator_lookup_chain_patterns_wrap_and_misses(tmp_path: Path) -> Non
         {"regex": "^(.+) joined$", "replace": "$t1 加入了", "key": "joined"},
         {"regex": "^([^,a-z]+), ([^a-z]+)$", "replace": "$T1，$T2", "contains": ", "},
         {"regex": "^(.+) (\\d+)$", "replace": "$t1 $2"},
-        FALLBACK_PATS[-1],
+        *FALLBACK_PATS[-2:],
     ]
     (tmp_path / "m.json").write_text(json.dumps(bundle, ensure_ascii=False), encoding="utf-8")
     (tmp_path / "p.json").write_text(json.dumps(pats, ensure_ascii=False), encoding="utf-8")
@@ -545,6 +635,11 @@ def test_auto_patterns_cover_plural_slots_numbers_and_skip_loose_templates() -> 
         ("%s has lost its last base", "%s 已失去最後一座基地"),
         ("%s JOINED THE SQUAD", "%s 歸隊"),
         ("%s joined the squad", "%s 加入小隊"),
+        ("Next%s%s.", "下一步%s%s。"),
+        ("%s · %s'S GAME · %d MS", "%s · %s 的遊戲 · %d 毫秒"),
+        ("%s'S GAME IS NOT RESPONDING · %d S", "%s 的遊戲沒有回應 · %d 秒"),
+        ("%s. Open %s", "%s。開啟%s"),
+        (". Open %s", "。打開%s"),
     ]:
         po.append(polib.POEntry(msgctxt="script", msgid=msgid, msgstr=msgstr))
     pats = patterns_mod.auto_patterns(po)
@@ -562,6 +657,12 @@ def test_auto_patterns_cover_plural_slots_numbers_and_skip_loose_templates() -> 
     assert run("1.5 M") == "1.5 公尺" and run("12 M") == "12 公尺"  # 有小數的先試，整數不被搶
     assert run("[color=#c33]JONES DOWN[/color]") == "[color=#c33]瓊斯 倒地[/color]"  # BBCode 屬性值不翻
     assert run("ANYTHING.") is None  # 「%s.」會吃掉任何句子，不產生樣板
+    assert run("RED · LEFT'S GAME · 35 MS") == "紅方 · LEFT 的遊戲 · 35 毫秒"
+    assert run("RED'S GAME IS NOT RESPONDING · 5 S") == "RED 的遊戲沒有回應 · 5 秒"
+    assert run("NextABC.") == "下一步ABC。"
+    assert run("Next.") == "下一步。"
+    assert run(". Open RED") == "。打開紅方"
+    assert run("JONES. Open RED") == "瓊斯。開啟紅方"
     # 字母緊接的 %s 也可能是以空白開頭的附註，不只是複數字尾
     assert run("30 IN   4 MAGS   2 NADES") == "30 發   4 個彈匣   2 枚手榴彈"
     assert run("30 IN   4 MAGS   2 NADES  SMOKE") == "30 發   4 個彈匣   2 枚手榴彈  煙霧彈"
@@ -1025,7 +1126,66 @@ Set-Content -Path '{game / "hid.dll"}' -Value defilade_zh_loader_version
     )
     lines = [ln for ln in out.stdout.splitlines() if ln[:2] in ("1=", "2=", "3=", "4=")]
     assert lines == ['1=lang = "zh_CN"', '2=lang = "zh_CN"|check_update = false', "3=refused", "4=Defilade.exe"], out.stdout + out.stderr
-    assert not cache.exists()
+    assert cache.exists()  # 手動指定目錄，無法排除另一版仍在使用
+
+
+@pytest.mark.skipif(shutil.which("powershell") is None, reason="需要 Windows PowerShell")
+def test_install_ps1_menu_selects_one_game_across_libraries(tmp_path: Path) -> None:
+    import zipfile
+
+    steam, external = tmp_path / "steam", tmp_path / "External Drive"
+    demo = steam / "steamapps" / "common" / "Defilade Demo"
+    full = external / "steamapps" / "common" / "Defilade"
+    for game, app_id in ((demo, 5592220), (full, 5246700)):
+        game.mkdir(parents=True)
+        (game / "Defilade.exe").touch()
+        (game.parents[1] / f"appmanifest_{app_id}.acf").write_text(f'"installdir" "{game.name}"', encoding="utf-8")
+    (steam / "steamapps" / "libraryfolders.vdf").write_text(
+        f'"path" "{steam}"\n"path" "{external}"\n', encoding="utf-8")
+    cache = tmp_path / "appdata" / "Godot" / "app_userdata" / "Defilade" / "defilade_zh"
+    cache.mkdir(parents=True)
+    (cache / "update_skip").write_bytes(b"v1")
+    pkg = tmp_path / "pkg.zip"
+    with zipfile.ZipFile(pkg, "w") as zf:
+        zf.writestr("hid.dll", b"MZ defilade_zh_loader_version")
+        zf.writestr("defilade_zh/bootstrap.gd", "")
+        zf.writestr("defilade_zh/config.cfg", 'lang = "auto"\n')
+        zf.writestr("defilade_zh/VERSION", "v2")
+
+    driver = tmp_path / "menu.ps1"
+    driver.write_text(f"""param([string]$Target = 'All', [string]$Lang = '', [switch]$Uninstall)
+$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+$env:APPDATA = '{tmp_path / "appdata"}'
+function Get-ItemProperty($Path) {{
+    if ($Path -like '*Valve\\Steam') {{ return @{{SteamPath = '{steam}'}} }}
+    return @{{PreferredUILanguages = @('en-US')}}
+}}
+$code = [IO.File]::ReadAllText('{ROOT / "install.ps1"}')
+& ([scriptblock]::Create($code)) -ZipPath '{pkg}' -Target $Target -Lang $Lang -Uninstall:$Uninstall
+""", encoding="utf-8-sig")
+
+    def menu(keys: str, *args: str) -> str:
+        cmd = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(driver), *args]
+        out = subprocess.run(cmd, input=keys, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
+        assert out.returncode == 0, out.stdout + out.stderr
+        return out.stdout
+
+    menu("", "-Target", "Demo", "-Lang", "zh_CN")
+    assert (demo / "defilade_zh/config.cfg").read_text().strip() == 'lang = "zh_CN"'
+    assert not (full / "defilade_zh").exists()
+    # 重選正式版，初裝後更新、取消移除，再切回 Demo 停用補丁。
+    out = menu("L\n3\n2\nT\n1\n1\n0\n1\n2\n\n1\n\n3\n\n\nT\n2\n2\n4\n\nQ\n")
+    assert "[1] Full game" in out and "[2] Defilade Demo" in out and "No patch needed" in out
+    assert "Remove the patch and its settings from Full game" in out
+    assert (full / "defilade_zh/config.cfg").read_text().strip() == 'lang = "zh_TW"', out
+    assert (demo / "defilade_zh/config.cfg").read_text().strip() == 'lang = "en"', out
+    menu("2\n3\ny\n\nQ\n")
+    assert not (demo / "hid.dll").exists() and not (demo / "defilade_zh").exists()
+    assert (full / "defilade_zh/config.cfg").read_text().strip() == 'lang = "zh_TW"'
+    assert (cache / "update_skip").read_bytes() == b"v1"
+    menu("", "-Target", "Full", "-Uninstall")
+    assert not (full / "hid.dll").exists() and not cache.exists()
 
 
 @pytest.mark.skipif(shutil.which("powershell") is None, reason="需要 Windows PowerShell")
@@ -1051,7 +1211,7 @@ $code = [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes('{ROOT / "instal
     )
     assert "[3]" in out.stdout, out.stdout + out.stderr
     assert sorted(p.name for p in game.iterdir()) == ["Defilade.exe"], out.stdout + out.stderr
-    assert not cache.exists()
+    assert cache.exists()
 
 
 def _fake_game(tmp_path: Path, dll: bytes | None, mod: bool) -> tuple[Path, Path, Path]:
@@ -1152,7 +1312,7 @@ def test_game_watch_code_checks_flag_breaking_changes(tmp_path: Path) -> None:
     (dump_dir / "scripts" / "ui" / "w.gdc").write_bytes(wrap)
     (dump_dir / "scripts" / "ui" / "v.gdc").write_bytes(wrap[:4] + struct.pack("<I", 100) + wrap[8:])
     (dump_dir / "scripts" / "ui" / "z.gdc").write_bytes(wrap[:8] + struct.pack("<I", 999) + b"\x28\xb5\x2f\xfdbroken")
-    (dump_dir / "scripts" / "ui" / "m.gdc").write_bytes(_mk_gdc(["draw_multiline_string"], [], [(I, 0, 1)], {0: (1, 1)}))
+    (dump_dir / "scripts" / "ui" / "m.gdc").write_bytes(_mk_gdc(["draw_char"], [], [(I, 0, 1)], {0: (1, 1)}))
     sinks = {"files": ["scripts/ui/w.gdc"], "hooks": {"scripts/ui/coach.gdc": [["lines_of", "s", "#w"]]}}
     facts = game_watch.gdc_facts(dump_dir, sinks["hooks"])
     assert facts["parse_fail"] == ["scripts/ui/v.gdc", "scripts/ui/z.gdc"]  # 版本不對、zstd 壞掉都不能讓分析整個失敗
@@ -1173,7 +1333,14 @@ def test_game_watch_code_checks_flag_breaking_changes(tmp_path: Path) -> None:
     fc = game_watch.gdc_facts(dump_dir, {}, file_calls={"scripts/ui/w.gdc": {"split": 0, "words": 3}, "scripts/ui/gone.gdc": {"words": 3}})
     assert fc["hook_missing"] == ["scripts/ui/gone.gdc"]
     assert fc["hook_skips"] == ["scripts/ui/w.gdc: 找不到 words() 的文字引數"]
-    sc = {"target": "已安裝的 v0.1.0", "result": (40, 0, [])}
+    sc = {"target": "已安裝的 v0.1.0", "files": sinks["files"], "result": (1, 0, [])}
+
+    both = dict(sinks, files=["scripts/ui/w.gdc", "scripts/ui/coach.gdc"])
+    # 應檢兩檔卻只載一檔是異常；安裝包本來就只有一檔時則不是。
+    for boot, ok in [(dict(sc, files=both["files"]), False), (sc, True)]:
+        checks = game_watch.code_checks(both, both, dict(facts, patchable=both["files"]),
+                                        None, build_mod.GODOT_TAG, boot, [], True)
+        assert next(c for c in checks if c.name == "掛上中文化後的自檢").ok is ok
 
     fresh = {c.name: c.ok for c in game_watch.code_checks(sinks, sinks, facts, None, build_mod.GODOT_TAG, sc, [], True)}
     assert fresh == {
@@ -1184,7 +1351,7 @@ def test_game_watch_code_checks_flag_breaking_changes(tmp_path: Path) -> None:
     moved = {"files": ["scripts/ui/w.gdc", "scripts/ui/new.gdc"], "hooks": sinks["hooks"]}
     lost = ["Assets/Audio/radio/lines/lines.json"]
     checks = {c.name: c for c in game_watch.code_checks(
-        sinks, moved, facts, base, "4.8-stable", {"target": "x", "result": (40, 2, ["a.gdc", "b.gdc"])}, lost, True
+        sinks, moved, facts, base, "4.8-stable", dict(sc, result=(40, 2, ["a.gdc", "b.gdc"])), lost, True
     )}
     assert checks["新的自繪換行函式"].items == ["scripts/ui/w.gdc:wrap"]
     assert checks["要修補的檔案清單"].items == ["+ scripts/ui/new.gdc"]

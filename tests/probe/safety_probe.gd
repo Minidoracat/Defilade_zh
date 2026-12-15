@@ -19,6 +19,8 @@ func run(host: Node) -> void:
 	var files: Array = bundle.get("sinks", {}).get("files", []) if bundle is Dictionary else []
 	var consts := {}
 	for rel in files + CONTROL_FILES:
+		if not FileAccess.file_exists("res://" + String(rel)) and not CONTROL_FILES.has(rel):
+			continue  # 共用清單包含只在另一版提供的腳本
 		var s: Variant = load("res://" + String(rel).trim_suffix("c"))
 		consts[rel] = _plain(s.get_script_constant_map()).sha256_text() if s is Script else "LOAD_FAIL"
 	r["consts"] = consts

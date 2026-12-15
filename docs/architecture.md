@@ -7,12 +7,14 @@
 - `loader/win/hid_proxy.c` 搭配 `hid_stubs.asm`（47 個零開銷跳板）原樣轉發 `System32\hid.dll` 的所有匯出，不改變任何輸入裝置行為；同時在 `DllMain` 修補主程式 `Defilade.exe` 自身的 IAT `KERNEL32.dll!GetProcAddress`。
 - 當引擎呼叫 `GetProcAddress(..., "godotsteam_init")`（或 `sentry_gdextension_init`）載入 GDExtension 時，載入器包裝其初始化回呼：
   - `GDEXTENSION_INITIALIZATION_CORE`：依 `config.cfg`（預設開啟）清空 `sentry/options/dsn` 並將 `sentry/options/sample_rate` 設為 `0.0`，避免將模組期間的錯誤送給開發者。
-  - `GDEXTENSION_INITIALIZATION_SCENE`：註冊 `autoload/DefiladeZh = "*<UTF-8 絕對路徑>/defilade_zh/bootstrap.gd"`。
+  - `GDEXTENSION_INITIALIZATION_SCENE`：註冊 `autoload_prepend/DefiladeZh = "*<UTF-8 絕對路徑>/defilade_zh/bootstrap.gd"`。Godot 先載入中文化，再照原順序執行遊戲的自動載入項目，避免正式版 `TiltShift` 先快取英文介面腳本。
 - 以 MSVC `/LD /O2 /MT /W4 /WX` 編譯，CI 與 `scripts/build.py` 強制斷言 DLL 僅相依 `KERNEL32.dll` 並匯出 `defilade_zh_loader_version` 識別標記。
 - 發版時（`release.yml` 跑 `scripts/release_hid.py`）若 `loader/win`、`loader/include` 和最新一版 Release 相同，就沿用那一版 zip 裡的 `hid.dll`（先核對該版 `SHA256SUMS.txt`），不重新編譯：重編會改 PE 時間戳記，雜湊跟著變，防毒軟體可能把沒有信譽的新檔擋下（v0.2.5 有玩家遇到）。改了 loader 那一版才重編，之後各版再沿用它。
 - **優點**：完全不動任何遊戲原檔（不改名、不修改 `Defilade.exe` 或 `Defilade.pck`），下載的 zip 解壓到遊戲資料夾即可部署，Steam 更新與驗證完整性不會覆蓋載入器，並與其他載入點（如 `libsentry`、`avrt.dll`、`dwmapi.dll`）和平共存。
 
 ### macOS（`libgodotsteam` 同名 dylib，只新增檔案）
+
+v0.3.0 只發布 Windows。`install.sh` 的 `MAC_TAG` 固定為 v0.2.5，從該版下載試玩版補丁與校驗檔；鏡像的 v0.3.0 下載頁也分開連到兩個平台的版本。Mac 正式版通過實機驗證後，下一次雙平台發版才清空 `MAC_TAG` 並同步移除試玩版限制。
 - 遊戲是 Godot `4.7.1` 自編版，`Defilade.app` 與內附的 `Contents/Frameworks/libgodotsteam.macos.template_release.universal.dylib` 都是 ad-hoc 簽章，沒有 Hardened Runtime，也沒有 entitlements（Demo buildid 27136715 實機檢查）。
 - Godot 的 `OS_MacOS::open_dynamic_library` 找 GDExtension 函式庫的順序是：相對路徑 → `Contents/MacOS/<檔名>` → `Contents/Frameworks/<檔名>`，找到檔案就用它，載入失敗也不會再往下找。因此載入器以同一個檔名放在 `Contents/MacOS/`，先被找到；原版留在 `Contents/Frameworks/` 不動。
 - `loader/mac/proxy_mac.c` 的 `godotsteam_init` 用 `dladdr` 取得自己的位置，`dlopen` 同一個資料夾上一層 `Frameworks/` 裡的原版並轉呼叫它；之後包裝初始化回呼的做法和 Windows 相同（CORE 清空 Sentry DSN、SCENE 註冊 `autoload/DefiladeZh`）。macOS 只有 godotsteam 這一個攔截點，Sentry 清得到是因為 `extension_list.cfg` 裡 godotsteam 排在 sentry 前面。原版一定要載得到：載不到就回報初始化失敗（設了 `DEFILADE_ZH_LOADER_LOG` 時另寫日誌），避免遊戲靜默少了 Steam 功能。
@@ -35,23 +37,25 @@
 | **控制項** | `ui` | `MenuStyle`、`Button`、`Label`、`RichTextLabel.text`、`OptionButton`、`CheckBox`、`tooltip_text` | 單一自訂 `Translation` 註冊至 `TranslationServer`，由 Godot 的 Control 自動翻譯在顯示時查表 | **不改變 `node.text` 原文**，試玩版鎖定與介面比對邏輯完全不受影響 |
 | **自繪文字** | `script`；一詞多義時 `script:<gd 檔>` | 不經 Control 的自繪文字（`Dossier.words`、`draw_string`、`hover_plate`、`ui_guide_*`、`squad_talk`、`speech_bubbles` 等） | 啟動時在玩家本機讀取引擎解密後的 `.gdc`，只處理 `data/sinks.json` 列的檔案：`draw_string`／`draw_string_outline`／`get_string_size` 的文字引數外包成 `TranslationServer.translate(<引數>, "<gdc 路徑>")`，切字與組句函式（`Dossier.fit`、`Dossier.typeset`、`BubbleGlass.sentence` 等，見 `hooks`）開頭插入 `<參數> = TranslationServer.translate(<參數>, "<gdc 路徑>")`。改好的 `.gdc` 打包成 `user://defilade_zh/overlay_<lang>.zip`，以 `load_resource_pack(..., true)` 疊加 | 字串常數、`STRING_NAME`、`NODE_PATH`、識別字一律不改；比較、查表、網路、錄影與語音拿到的仍是英文。原檔雜湊、`patcher.gd` 或 `PATCH_FORMAT` 變動時自動重建。遊戲更新後對不上的繪製呼叫或掛鉤點只跳過那一處（那段文字留英文）；換行函式的掛鉤對不上時，該函式的切字重導向也一起跳過 |
 
-`Assets/Audio/tutorial/tutorial.json` 的旁白字幕不經上述繪製點，仍以 JSON 疊加，改字幕欄位並依中文子句重算字幕分段；分段時間依英文原句的時間按字數比例分配。試玩版沒有教官語音的 `Assets/Audio/tutorial_mission/lines.json`，教官字幕原本會把英文逐字顯示；疊加包改用遊戲自己的教官台詞表（`FirstBattleLines`）產生這個檔，字幕照中文子句顯示。
+`Assets/Audio/tutorial/tutorial.json` 的旁白字幕不經上述繪製點，仍以 JSON 疊加，改字幕欄位並依中文子句重算字幕分段；分段時間依英文原句的時間按字數比例分配。教官的 `Assets/Audio/tutorial_mission/lines.json` 另以 `coach_<lang>.zip` 疊加，沒有錄音時沿用遊戲自己的時間估算。必須先掛載並自檢腳本，才讀 `FirstBattleLines`，否則正式版會連帶快取尚未翻譯的介面腳本。
+
+兩版原文取聯集，另以正式版 `Assets/lang/zh_CN.json` 的 `messages` 英文鍵補漏，不採用其中的譯文。`{DIR}=FRONT LEFT` 之類的內部鍵只抽出顯示值 `FRONT LEFT`。
 
 ### 查表順序
 - Control 自動翻譯（ctx 為空）：`ui` → `script`。
 - 自繪（ctx 為畫字的 `.gdc` 路徑）：該檔的逐檔譯文（`script:<gd 檔>`）→ `script` → `ui`。透過遊戲自己的包裝函式（`Dossier.words`、`Dossier.width`）畫的字，ctx 是包裝函式所在的檔；要讓呼叫端的逐檔譯文生效，在 `data/sinks.json` 的 `file_calls` 登記那個檔的包裝呼叫與文字引數位置，呼叫端會先用自己的 ctx 翻，包裝函式裡再查一次時中文查不到、原樣畫出（例：戰壕列的 `FIRE`）。
-- 精確查表沒中時試樣板，順序是：`data/patterns.json` 的手寫樣板、由 `.po` 裡含佔位符的條目自動產生的樣板（`scripts/patterns.py`，排序與 `translator.gd` 相同）、自動樣板的全大寫變體，最後是手寫樣板裡標了 `"last": true` 的通用樣板（例如無線電把兩三句用「, 」接起來的組句）。樣板的 `%s` 片段用同一個 ctx 再查一次；英文複數字尾（`TYRE%s`）在譯文裡直接拿掉。
+- 精確查表沒中時，單行長段落先在句尾切開，能完整翻譯才採用，避免短樣板吃掉前後整段教學。其餘再試樣板，順序是：`data/patterns.json` 的手寫樣板、由 `.po` 裡含佔位符的條目自動產生的樣板（`scripts/patterns.py`，排序與 `translator.gd` 相同）、自動樣板的全大寫變體，最後是手寫樣板裡標了 `"last": true` 的通用樣板（例如無線電把兩三句用「, 」接起來的組句）。樣板的 `%s` 片段用同一個 ctx 再查一次；英文複數字尾（`TYRE%s`）在譯文裡直接拿掉。
 - 遊戲常把字串 `to_upper()` 後才畫（勝負橫幅的理由、戰役單位名）：建置時每條譯文也登記一份全大寫原文的別名（已有同名大寫條目時不蓋過），自動樣板也產生全大寫變體。
 - 多行文字（HUD 逐行拼出的 RichText）整段都沒中時逐行查，翻到的行換成譯文，其他行保留原文。
-- 長段落整段沒中時，在句尾標點（`. ! ? ; :` 後接空白）切段，取每段都查得到的切法逐段換（說明面板把三元運算夾在串接中間、`%s%s` 接兩句的情況）。
+- 切段以句尾標點（`. ! ? ; :` 後接空白）為界。試切時樣板中的非空 `$tN` 必須有譯文；一般整句比對仍可保留未翻譯的玩家名等片段。
 
 ### 關鍵防護與排版機制
 1. **單一 `Translation` 封裝**：Godot 4 `TranslationDomain` 以無序 `HashSet` 儲存多個 `Translation`，因此只註冊一個 `translator.gd` 實例，確保「精確查表 → 樣板」順序固定。
-2. **語系鎖定**：遊戲開機會將 `TranslationServer` 設回 `en`；`bootstrap.gd` 透過 `NOTIFICATION_TRANSLATION_CHANGED` 偵測並切回目標語系（`zh_TW` 或 `zh_CN`），確保 HarfBuzz 套用正確區域字形與中文斷行。
+2. **語系鎖定**：`bootstrap.gd` 在啟動與 `NOTIFICATION_TRANSLATION_CHANGED` 後延遲恢復補丁語系。正式版若已載入原生簡中，先用 `Language.use("en")` 卸下原生翻譯、字型與自繪字典，再設定 `zh_TW` 或 `zh_CN`。不呼叫寫偏好的 `choose`，停用補丁就沿用遊戲設定。
 3. **退出前註銷防崩潰**：Godot 關閉時會先銷毀 GDScript 執行環境再釋放 `TranslationServer`；`bootstrap.gd` 在 `_exit_tree()` 與 `NOTIFICATION_PREDELETE` 主動呼叫 `TranslationServer.remove_translation()` 避免關閉崩潰。
 4. **字型完全分流**：繁體載入 `NotoSansTC[wght].ttf`（台灣字形）、簡體載入 `NotoSansSC[wght].ttf`（中國字形），用 `FontVariation` 掛到 `ThemeDB.fallback_font`、遊戲介面 `MenuStyle` 每種粗細的 `FontVariation`（讀它的 `_fonts` 快取），以及 FPV 無人機 OSD 執行期建立的 `SystemFont` 字型（讀 `FpvPilot.current._font`）；後兩者在每次繪製前同步。粗細照系統字型回退的挑法：拉丁字超過 500 配 700，其餘配 400。`variation_opentype` 的鍵要寫 int tag，寫成 `"wght"` 字串引擎不認，字會停在預設的 Thin 100。macOS 另外掛到 Inter 本體（用原始路徑 `res://Assets/UI/fonts/Inter.woff2` 載入才是介面用的同一份），補同步之前的空檔。遊戲改版讀不到這些變數時，Windows 退回系統字型（微軟正黑體／雅黑），macOS 介面退回 Inter 本體那一份，FPV OSD 的中文會變方框。
 5. **ICU 斷行資料**：發布包附上 Godot 4.7.1-stable 的 `thirdparty/icu4c/icudt_godot.dat`（版本與遊戲引擎相同，建置時核對 SHA-256）。中文模式下，`bootstrap.gd` 在 `_init` 讀完設定後、掛疊加包之前呼叫 `TextServer.load_support_data()`。必須在任何文字排版之前載入：實測先排過一次版再載入，之後的排版仍只在空白斷行。載入後 `Label`／`RichTextLabel` 的中文依 Unicode 斷行規則逐字斷行，「，」「。」不會落到行首。
-6. **自繪介面 CJK 避頭尾換行**：`ui_guide.gd`（`_wrap`）、`coach.gd`（`lines_of`）、`report_guide.gd`（`_wrap`）與 `command_wheel.gd`（`_two_lines`）用 `split(" ")` 手動斷行。`patcher.gd` 只在這 4 個函式的本體裡（以縮排界定）把 `split(" ")` 改成 `split("\u200b")`、串接用的 `" "` 改成 `""`，並在函式開頭以 `<gdc 路徑>#w` 掛鉤；掛鉤找不到時整個函式不改。`translator.gd` 翻譯後在合法斷行點（英文單字、數字與佔位符不拆、遵守中文避頭尾）插入 U+200B，英文原文也在空白後斷，所以沒翻到的字串排版和原版相近。
+6. **自繪介面 CJK 避頭尾換行**：單行與多行的繪製、量測呼叫見 `data/sinks.json` 的 `calls`。教學、戰報、熱鍵等介面另用 `split(" ")` 手動斷行。`patcher.gd` 只在 `hooks` 標為 `#w` 的函式本體裡把 `split(" ")` 改成 `split("\u200b")`、串接用的 `" "` 改成 `""`，並在函式開頭以 `<gdc 路徑>#w` 掛鉤；掛鉤找不到時整個函式不改。`translator.gd` 翻譯後在合法斷行點（英文單字、數字與佔位符不拆、遵守中文避頭尾）插入 U+200B，英文原文也在空白後斷，所以沒翻到的字串排版和原版相近。
 7. **Sentry 阻斷實證**：反編譯 `scripts/core/sentry_report.gdc` 確認 `SentryReport._begin()` 於 `ProjectSettings` 的 `sentry/options/dsn` 為空字串時直接返回，不會啟動 SDK 或建立 `SentryReport` 節點；實機 `--headless` 注入後確認無 `[report] on: anonymous` 輸出且未產生新的本機工作階段檔。
 8. **修補自檢**：遊戲更新後，修補過的腳本可能編不過。兩道防護：
    - 修補時：掛鉤只套在沒標型別或標 `String`／`StringName` 的參數上，型別不合就略過該掛鉤（`patcher.gd` 與 `gdc_const.py` 同一套判斷）。
