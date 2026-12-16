@@ -11669,7 +11669,7 @@ msgctxt "script"
 msgid "came on"
 msgstr ""
 
-#: scripts/ai/assault_play.gd:285 scripts/ui/command.gd:11136
+#: scripts/ai/assault_play.gd:285 scripts/ui/command.gd:11156
 #: scripts/ui/command.gd:9979
 msgctxt "script"
 msgid "squad %d"
@@ -17400,64 +17400,64 @@ msgctxt "script"
 msgid "%s has no infantry left and no base"
 msgstr ""
 
-#: scripts/core/net_game.gd:3381 scripts/core/net_game.gd:3760
+#: scripts/core/net_game.gd:3381 scripts/core/net_game.gd:3898
 msgctxt "script"
 msgid "WAITING FOR THE OTHERS TO LOAD IN · %d OF %d"
 msgstr ""
 
-#: scripts/core/net_game.gd:3384 scripts/core/net_game.gd:3763
+#: scripts/core/net_game.gd:3384 scripts/core/net_game.gd:3901
 msgctxt "script"
 msgid "VERSUS · %s"
 msgstr ""
 
 #: scripts/core/net_game.gd:3384 scripts/core/net_game.gd:3394
-#: scripts/core/net_game.gd:3763 scripts/core/net_game.gd:3773
+#: scripts/core/net_game.gd:3901 scripts/core/net_game.gd:3911
 msgctxt "script"
 msgid "VERSUS · YOU ARE %s"
 msgstr ""
 
-#: scripts/core/net_game.gd:3385 scripts/core/net_game.gd:3764
+#: scripts/core/net_game.gd:3385 scripts/core/net_game.gd:3902
 msgctxt "script"
 msgid "VERSUS · YOU ARE %s · WAITING FOR YOUR OPPONENT TO JOIN"
 msgstr ""
 
 #: scripts/core/net_game.gd:3387 scripts/core/net_game.gd:3394
-#: scripts/core/net_game.gd:3766 scripts/core/net_game.gd:3773
+#: scripts/core/net_game.gd:3904 scripts/core/net_game.gd:3911
 msgctxt "script"
 msgid "CO-OP"
 msgstr ""
 
-#: scripts/core/net_game.gd:3387 scripts/core/net_game.gd:3766
+#: scripts/core/net_game.gd:3387 scripts/core/net_game.gd:3904
 msgctxt "script"
 msgid "CO-OP · %d WITH YOU"
 msgstr ""
 
-#: scripts/core/net_game.gd:3388 scripts/core/net_game.gd:3767
+#: scripts/core/net_game.gd:3388 scripts/core/net_game.gd:3905
 msgctxt "script"
 msgid "HOSTING · NOBODY HAS JOINED YET"
 msgstr ""
 
-#: scripts/core/net_game.gd:3393 scripts/core/net_game.gd:3772
+#: scripts/core/net_game.gd:3393 scripts/core/net_game.gd:3910
 msgctxt "script"
 msgid "CATCHING UP WITH THE WAR · %d %%"
 msgstr ""
 
-#: scripts/core/net_game.gd:3397 scripts/core/net_game.gd:3776
+#: scripts/core/net_game.gd:3397 scripts/core/net_game.gd:3914
 msgctxt "script"
 msgid "WATCHING · NO ARMY HERE IS YOURS"
 msgstr ""
 
-#: scripts/core/net_game.gd:3401 scripts/core/net_game.gd:3780
+#: scripts/core/net_game.gd:3401 scripts/core/net_game.gd:3918
 msgctxt "script"
 msgid "%s'S GAME IS NOT RESPONDING · %d S"
 msgstr ""
 
-#: scripts/core/net_game.gd:3403 scripts/core/net_game.gd:3782
+#: scripts/core/net_game.gd:3403 scripts/core/net_game.gd:3920
 msgctxt "script"
 msgid "%d MS"
 msgstr ""
 
-#: scripts/core/net_game.gd:3403 scripts/core/net_game.gd:3782
+#: scripts/core/net_game.gd:3403 scripts/core/net_game.gd:3920
 msgctxt "script"
 msgid "%s · %s'S GAME · %d MS"
 msgstr ""
@@ -17505,11 +17505,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "script"
 msgid "eastern voices, eastern cries, fixes in FRONTLINES"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "script"
-msgid "fill the screen, tactical pause, war table"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -18202,10 +18197,10 @@ msgstr ""
 #: scripts/logistics/facility.gd:693 scripts/logistics/facility.gd:696
 #: scripts/ui/command.gd:3938 scripts/ui/command.gd:3974
 #: scripts/ui/command.gd:3979 scripts/ui/command.gd:4065
-#: scripts/ui/command.gd:4464 scripts/ui/command.gd:4518
-#: scripts/ui/command.gd:4521 scripts/ui/command.gd:4524
-#: scripts/ui/command.gd:4527 scripts/ui/command.gd:4530
-#: scripts/ui/command.gd:4535 scripts/ui/command.gd:4621
+#: scripts/ui/command.gd:4484 scripts/ui/command.gd:4538
+#: scripts/ui/command.gd:4541 scripts/ui/command.gd:4544
+#: scripts/ui/command.gd:4547 scripts/ui/command.gd:4550
+#: scripts/ui/command.gd:4555 scripts/ui/command.gd:4641
 msgctxt "script"
 msgid "NEEDS RESEARCH"
 msgstr ""
@@ -20134,7 +20129,7 @@ msgstr ""
 
 #: scripts/modes/first_battle.gd:1524 scripts/modes/first_battle.gd:1528
 #: scripts/modes/first_battle.gd:1593 scripts/modes/first_battle.gd:1597
-#: scripts/ui/command.gd:2635 scripts/ui/command.gd:2867
+#: scripts/ui/command.gd:2635 scripts/ui/command.gd:2887
 #: scripts/ui/front_line_bar.gd:226 scripts/ui/high_command_alerts.gd:520
 #: scripts/ui/hover_plate.gd:696
 msgctxt "script"
@@ -20212,9 +20207,9 @@ msgstr ""
 #: scripts/modes/first_battle_acts.gd:2267
 #: scripts/modes/first_battle_acts.gd:2269 scripts/ui/base_worth.gd:490
 #: scripts/ui/base_worth.gd:95 scripts/ui/command.gd:20669
-#: scripts/ui/command.gd:20683 scripts/ui/command.gd:22317
-#: scripts/ui/command.gd:22331 scripts/ui/command.gd:3525
-#: scripts/ui/command.gd:3923 scripts/ui/conquest_hud.gd:107
+#: scripts/ui/command.gd:20683 scripts/ui/command.gd:22337
+#: scripts/ui/command.gd:22351 scripts/ui/command.gd:3525
+#: scripts/ui/command.gd:3943 scripts/ui/conquest_hud.gd:107
 #: scripts/ui/conquest_hud.gd:116 scripts/ui/front_line_bar.gd:416
 #: scripts/ui/hover_plate.gd:408 scripts/ui/nuke_countdown.gd:322
 #: scripts/ui/nuke_countdown.gd:327 scripts/ui/onemap_reinf_tags.gd:100
@@ -21805,7 +21800,7 @@ msgstr ""
 
 #: scripts/modes/sandbox.gd:1880 scripts/modes/sandbox.gd:1926
 #: scripts/ui/command.gd:212 scripts/ui/command.gd:219
-#: scripts/ui/command.gd:8038 scripts/ui/command.gd:8954
+#: scripts/ui/command.gd:8038 scripts/ui/command.gd:8974
 #: scripts/ui/hotkey_words.gd:47 scripts/ui/key_tips.gd:30
 #: scripts/ui/ui_guide_words.gd:184
 msgctxt "script"
@@ -22853,7 +22848,7 @@ msgid ""
 "From here we had fewer men standing than they did, and never caught up."
 msgstr ""
 
-#: scripts/ui/aar_story.gd:1176 scripts/ui/command.gd:11127
+#: scripts/ui/aar_story.gd:1176 scripts/ui/command.gd:11147
 #: scripts/ui/command.gd:9970
 msgctxt "script"
 msgid "%d men"
@@ -23183,9 +23178,9 @@ msgctxt "script"
 msgid "AMMO TRUCK"
 msgstr ""
 
-#: scripts/ui/aar_story.gd:44 scripts/ui/command.gd:12169
+#: scripts/ui/aar_story.gd:44 scripts/ui/command.gd:12189
 #: scripts/ui/command.gd:202 scripts/ui/command.gd:209
-#: scripts/ui/command.gd:3817 scripts/ui/command.gd:4343
+#: scripts/ui/command.gd:3817 scripts/ui/command.gd:4363
 #: scripts/vehicles/vehicle.gd:169
 msgctxt "script"
 msgid "RADAR TRUCK"
@@ -23684,7 +23679,7 @@ msgstr ""
 
 #: scripts/ui/army_bar.gd:166 scripts/ui/campaign_unit_card.gd:32
 #: scripts/ui/campaign_unit_card.gd:42 scripts/ui/command.gd:2972
-#: scripts/ui/command.gd:3349 scripts/ui/dossier.gd:2731
+#: scripts/ui/command.gd:3369 scripts/ui/dossier.gd:2731
 #: scripts/ui/dossier.gd:2863 scripts/ui/hover_plate.gd:517
 #: scripts/ui/hull_readout.gd:810 scripts/ui/hull_readout.gd:823
 #: scripts/ui/nuke_countdown.gd:354 scripts/ui/nuke_countdown.gd:360
@@ -23842,19 +23837,19 @@ msgstr ""
 #: scripts/ui/command.gd:20335 scripts/ui/command.gd:20341
 #: scripts/ui/command.gd:20350 scripts/ui/command.gd:20359
 #: scripts/ui/command.gd:20370 scripts/ui/command.gd:20386
-#: scripts/ui/command.gd:20390 scripts/ui/command.gd:20587
-#: scripts/ui/command.gd:21958 scripts/ui/command.gd:21963
-#: scripts/ui/command.gd:21971 scripts/ui/command.gd:21983
-#: scripts/ui/command.gd:21989 scripts/ui/command.gd:21998
-#: scripts/ui/command.gd:22007 scripts/ui/command.gd:22018
-#: scripts/ui/command.gd:22034 scripts/ui/command.gd:22038
+#: scripts/ui/command.gd:20390 scripts/ui/command.gd:20607
+#: scripts/ui/command.gd:21978 scripts/ui/command.gd:21983
+#: scripts/ui/command.gd:21991 scripts/ui/command.gd:22003
+#: scripts/ui/command.gd:22009 scripts/ui/command.gd:22018
+#: scripts/ui/command.gd:22027 scripts/ui/command.gd:22038
+#: scripts/ui/command.gd:22054 scripts/ui/command.gd:22058
 #: scripts/ui/command.gd:4007 scripts/ui/command.gd:4023
 #: scripts/ui/command.gd:4034 scripts/ui/command.gd:4044
 #: scripts/ui/command.gd:4167 scripts/ui/command.gd:4292
-#: scripts/ui/command.gd:4319 scripts/ui/command.gd:4563
-#: scripts/ui/command.gd:4579 scripts/ui/command.gd:4590
-#: scripts/ui/command.gd:4600 scripts/ui/command.gd:4739
-#: scripts/ui/command.gd:4864 scripts/ui/command.gd:4891
+#: scripts/ui/command.gd:4319 scripts/ui/command.gd:4583
+#: scripts/ui/command.gd:4599 scripts/ui/command.gd:4610
+#: scripts/ui/command.gd:4620 scripts/ui/command.gd:4759
+#: scripts/ui/command.gd:4884 scripts/ui/command.gd:4911
 #: scripts/ui/ied_marks.gd:178 scripts/ui/ied_place.gd:129
 #: scripts/ui/outpost_place.gd:140
 msgctxt "script"
@@ -23889,16 +23884,16 @@ msgstr ""
 
 #: Assets/Audio/radio/lines/lines.json scripts/ui/build_ring.gd:900
 #: scripts/ui/campaign_base_panel.gd:1142 scripts/ui/command.gd:2958
-#: scripts/ui/command.gd:2977 scripts/ui/command.gd:3292
-#: scripts/ui/command.gd:3304 scripts/ui/command.gd:3312
-#: scripts/ui/command.gd:3323 scripts/ui/command.gd:3333
-#: scripts/ui/command.gd:3354 scripts/ui/lobby_page.gd:772
+#: scripts/ui/command.gd:2977 scripts/ui/command.gd:3312
+#: scripts/ui/command.gd:3324 scripts/ui/command.gd:3332
+#: scripts/ui/command.gd:3343 scripts/ui/command.gd:3353
+#: scripts/ui/command.gd:3374 scripts/ui/lobby_page.gd:772
 msgctxt "script"
 msgid "READY"
 msgstr ""
 
 #: scripts/ui/build_ring.gd:909 scripts/ui/command.gd:3013
-#: scripts/ui/command.gd:3390 scripts/ui/console_look.gd:496
+#: scripts/ui/command.gd:3410 scripts/ui/console_look.gd:496
 #: scripts/ui/console_look.gd:533 scripts/ui/console_look.gd:662
 #: scripts/ui/console_look.gd:699
 msgctxt "script"
@@ -23929,7 +23924,7 @@ msgstr ""
 #: scripts/ui/campaign_arrivals.gd:158 scripts/ui/campaign_arrivals.gd:68
 #: scripts/ui/campaign_glass.gd:568 scripts/ui/campaign_glass.gd:576
 #: scripts/ui/campaign_map_guns.gd:493 scripts/ui/command.gd:6768
-#: scripts/ui/command.gd:7479 scripts/ui/ui_guide_words.gd:330
+#: scripts/ui/command.gd:7499 scripts/ui/ui_guide_words.gd:330
 #: scripts/ui/ui_guide_words.gd:335
 msgctxt "script"
 msgid "MORTAR"
@@ -24048,7 +24043,7 @@ msgid "NO FUEL"
 msgstr ""
 
 #: scripts/ui/campaign_base_panel.gd:1008 scripts/ui/command.gd:4055
-#: scripts/ui/command.gd:4611
+#: scripts/ui/command.gd:4631
 msgctxt "script"
 msgid "NEEDS %s"
 msgstr ""
@@ -24080,9 +24075,9 @@ msgstr ""
 #: scripts/ui/campaign_top_bar.gd:629 scripts/ui/command.gd:19034
 #: scripts/ui/command.gd:20571 scripts/ui/command.gd:20618
 #: scripts/ui/command.gd:20627 scripts/ui/command.gd:20637
-#: scripts/ui/command.gd:20649 scripts/ui/command.gd:22219
-#: scripts/ui/command.gd:22266 scripts/ui/command.gd:22275
-#: scripts/ui/command.gd:22285 scripts/ui/console_look.gd:257
+#: scripts/ui/command.gd:20669 scripts/ui/command.gd:22239
+#: scripts/ui/command.gd:22286 scripts/ui/command.gd:22295
+#: scripts/ui/command.gd:22305 scripts/ui/console_look.gd:257
 #: scripts/ui/console_look.gd:330 scripts/ui/console_look.gd:384
 #: scripts/ui/console_look.gd:484 scripts/ui/delivery_tally.gd:145
 #: scripts/ui/hover_plate.gd:734 scripts/ui/hunt_army_view.gd:203
@@ -24579,16 +24574,16 @@ msgstr ""
 
 #: scripts/ui/campaign_map_fire.gd:70 scripts/ui/command.gd:6779
 #: scripts/ui/command.gd:6993 scripts/ui/command.gd:7055
-#: scripts/ui/command.gd:7490 scripts/ui/command.gd:7717
-#: scripts/ui/command.gd:7779
+#: scripts/ui/command.gd:7510 scripts/ui/command.gd:7737
+#: scripts/ui/command.gd:7799
 msgctxt "script"
 msgid "DRAG TO SIZE · %d M"
 msgstr ""
 
 #: scripts/ui/campaign_map_fire.gd:72 scripts/ui/campaign_map_guns.gd:454
 #: scripts/ui/command.gd:6788 scripts/ui/command.gd:6999
-#: scripts/ui/command.gd:7062 scripts/ui/command.gd:7501
-#: scripts/ui/command.gd:7723 scripts/ui/command.gd:7786
+#: scripts/ui/command.gd:7062 scripts/ui/command.gd:7521
+#: scripts/ui/command.gd:7743 scripts/ui/command.gd:7806
 msgctxt "script"
 msgid "NO ROUNDS"
 msgstr ""
@@ -24599,7 +24594,7 @@ msgid "%d GUNS"
 msgstr ""
 
 #: scripts/ui/campaign_map_fire.gd:76 scripts/ui/command.gd:6810
-#: scripts/ui/command.gd:7523 scripts/ui/fire_mission_chip.gd:149
+#: scripts/ui/command.gd:7543 scripts/ui/fire_mission_chip.gd:149
 #: scripts/ui/tos_fire_plan.gd:160 scripts/ui/tos_fire_plan.gd:173
 msgctxt "script"
 msgid "FIRE MISSION"
@@ -24776,7 +24771,7 @@ msgid "MISSILES"
 msgstr ""
 
 #: scripts/ui/campaign_map_guns.gd:492 scripts/ui/command.gd:22317
-#: scripts/ui/command.gd:24156 scripts/ui/hover_plate.gd:565
+#: scripts/ui/command.gd:24176 scripts/ui/hover_plate.gd:565
 #: scripts/ui/hull_readout.gd:615 scripts/ui/hull_readout.gd:620
 #: scripts/ui/hull_readout.gd:631 scripts/ui/hull_readout.gd:636
 #: scripts/ui/sandbox_mind.gd:1542 scripts/ui/sandbox_mind.gd:1548
@@ -24789,7 +24784,7 @@ msgid "ROCKETS"
 msgstr ""
 
 #: scripts/ui/campaign_map_guns.gd:494 scripts/ui/command.gd:22316
-#: scripts/ui/command.gd:24155 scripts/ui/ui_guide_stats.gd:92
+#: scripts/ui/command.gd:24175 scripts/ui/ui_guide_stats.gd:92
 #: scripts/ui/unit_stats.gd:296 scripts/ui/unit_stats.gd:305
 msgctxt "script"
 msgid "BOMBS"
@@ -25285,7 +25280,7 @@ msgstr ""
 
 #: scripts/ui/campaign_page.gd:1630 scripts/ui/team_roster.gd:417
 #: scripts/ui/team_roster.gd:424 scripts/ui/tester_menu.gd:1682
-#: scripts/ui/tester_menu.gd:1813
+#: scripts/ui/tester_menu.gd:1823
 msgctxt "script"
 msgid "YOUR SIDE"
 msgstr ""
@@ -26362,7 +26357,7 @@ msgid "HULL"
 msgstr ""
 
 #: scripts/ui/campaign_unit_card.gd:477 scripts/ui/command.gd:22317
-#: scripts/ui/command.gd:24156 scripts/ui/dossier.gd:1052
+#: scripts/ui/command.gd:24176 scripts/ui/dossier.gd:1052
 #: scripts/ui/dossier.gd:1125 scripts/ui/hull_readout.gd:572
 #: scripts/ui/hull_readout.gd:577 scripts/ui/hull_readout.gd:597
 #: scripts/ui/hull_readout.gd:602 scripts/ui/sandbox_squads.gd:175
@@ -26479,171 +26474,171 @@ msgctxt "script"
 msgid "TX"
 msgstr ""
 
-#: scripts/ui/command.gd:10985 scripts/ui/command.gd:9828
+#: scripts/ui/command.gd:11005 scripts/ui/command.gd:9828
 msgctxt "script"
 msgid "sent to dig"
 msgstr ""
 
-#: scripts/ui/command.gd:10996 scripts/ui/command.gd:9839
+#: scripts/ui/command.gd:11016 scripts/ui/command.gd:9839
 msgctxt "script"
 msgid "sent to lay"
 msgstr ""
 
-#: scripts/ui/command.gd:11004 scripts/ui/command.gd:9847
+#: scripts/ui/command.gd:11024 scripts/ui/command.gd:9847
 msgctxt "script"
 msgid "sent to build"
 msgstr ""
 
-#: scripts/ui/command.gd:11732
+#: scripts/ui/command.gd:11752
 msgctxt "script"
 msgid "DRAG FOR COVER"
 msgstr ""
 
-#: scripts/ui/command.gd:11734
+#: scripts/ui/command.gd:11754
 msgctxt "script"
 msgid "HOLD TO REPAIR"
 msgstr ""
 
-#: scripts/ui/command.gd:11818
+#: scripts/ui/command.gd:11838
 msgctxt "script"
 msgid "NO COVER HERE"
 msgstr ""
 
-#: scripts/ui/command.gd:11818
+#: scripts/ui/command.gd:11838
 msgctxt "script"
 msgid "TAKE COVER BEHIND IT"
 msgstr ""
 
-#: scripts/ui/command.gd:10932 scripts/ui/command.gd:12321
+#: scripts/ui/command.gd:10932 scripts/ui/command.gd:12341
 msgctxt "script"
 msgid "RIGHT CLICK TO SEND THEM"
 msgstr ""
 
-#: scripts/ui/command.gd:14450 scripts/ui/command.gd:15980
+#: scripts/ui/command.gd:14450 scripts/ui/command.gd:16000
 msgctxt "script"
 msgid "DRONE  CLICK WHERE IT LOOKS"
 msgstr ""
 
-#: scripts/ui/command.gd:15897 scripts/ui/command.gd:17458
+#: scripts/ui/command.gd:15897 scripts/ui/command.gd:17478
 #: scripts/ui/direct_strip.gd:197 scripts/ui/stance_menu.gd:73
 msgctxt "script"
 msgid "DIRECT"
 msgstr ""
 
-#: scripts/ui/command.gd:15976 scripts/ui/command.gd:17537
+#: scripts/ui/command.gd:15976 scripts/ui/command.gd:17557
 msgctxt "script"
 msgid "NO HATCH TO USE"
 msgstr ""
 
-#: scripts/ui/command.gd:16119 scripts/ui/command.gd:17680
+#: scripts/ui/command.gd:16119 scripts/ui/command.gd:17700
 msgctxt "script"
 msgid "CHARGE BLOWN"
 msgstr ""
 
-#: scripts/ui/command.gd:16930 scripts/ui/command.gd:18491
+#: scripts/ui/command.gd:16930 scripts/ui/command.gd:18511
 msgctxt "script"
 msgid "THE MEDIC TENT IS FULL"
 msgstr ""
 
-#: scripts/ui/command.gd:16931 scripts/ui/command.gd:18492
+#: scripts/ui/command.gd:16931 scripts/ui/command.gd:18512
 msgctxt "script"
 msgid "%d %s TO THE MEDIC TENT"
 msgstr ""
 
-#: scripts/ui/command.gd:16931 scripts/ui/command.gd:18492
+#: scripts/ui/command.gd:16931 scripts/ui/command.gd:18512
 msgctxt "script"
 msgid "MAN GOES"
 msgstr ""
 
-#: scripts/ui/command.gd:16931 scripts/ui/command.gd:18492
+#: scripts/ui/command.gd:16931 scripts/ui/command.gd:18512
 msgctxt "script"
 msgid "MEN GO"
 msgstr ""
 
-#: scripts/ui/command.gd:17275 scripts/ui/command.gd:18836
+#: scripts/ui/command.gd:17275 scripts/ui/command.gd:18856
 msgctxt "script"
 msgid "UNIT UI:  %s"
 msgstr ""
 
-#: scripts/ui/command.gd:17747 scripts/ui/command.gd:19312
+#: scripts/ui/command.gd:17747 scripts/ui/command.gd:19332
 msgctxt "script"
 msgid "HOLD AND DRAW THE LINE"
 msgstr ""
 
-#: scripts/ui/command.gd:17865 scripts/ui/command.gd:19430
+#: scripts/ui/command.gd:17865 scripts/ui/command.gd:19450
 msgctxt "script"
 msgid "COMMUNICATION"
 msgstr ""
 
-#: scripts/ui/command.gd:17865 scripts/ui/command.gd:19430
+#: scripts/ui/command.gd:17865 scripts/ui/command.gd:19450
 #: scripts/ui/trench_bar.gd:42
 msgctxt "script"
 msgid "DUGOUT"
 msgstr ""
 
-#: scripts/ui/command.gd:17865 scripts/ui/command.gd:19430
+#: scripts/ui/command.gd:17865 scripts/ui/command.gd:19450
 msgctxt "script"
 msgid "FIRE TRENCH"
 msgstr ""
 
-#: scripts/ui/command.gd:17865 scripts/ui/command.gd:19430
+#: scripts/ui/command.gd:17865 scripts/ui/command.gd:19450
 #: scripts/ui/trench_bar.gd:42
 msgctxt "script"
 msgid "PIT"
 msgstr ""
 
-#: scripts/ui/command.gd:17865 scripts/ui/command.gd:19430
+#: scripts/ui/command.gd:17865 scripts/ui/command.gd:19450
 #: scripts/ui/trench_bar.gd:42
 msgctxt "script"
 msgid "SAP"
 msgstr ""
 
-#: scripts/ui/command.gd:17871 scripts/ui/command.gd:19436
+#: scripts/ui/command.gd:17871 scripts/ui/command.gd:19456
 msgctxt "script"
 msgid "AS DRAWN"
 msgstr ""
 
-#: scripts/ui/command.gd:17871 scripts/ui/command.gd:19436
+#: scripts/ui/command.gd:17871 scripts/ui/command.gd:19456
 msgctxt "script"
 msgid "BAYS"
 msgstr ""
 
-#: scripts/ui/command.gd:17871 scripts/ui/command.gd:19436
+#: scripts/ui/command.gd:17871 scripts/ui/command.gd:19456
 msgctxt "script"
 msgid "RING"
 msgstr ""
 
-#: scripts/ui/command.gd:17871 scripts/ui/command.gd:19436
+#: scripts/ui/command.gd:17871 scripts/ui/command.gd:19456
 msgctxt "script"
 msgid "SAWTOOTH"
 msgstr ""
 
-#: scripts/ui/command.gd:17871 scripts/ui/command.gd:19436
+#: scripts/ui/command.gd:17871 scripts/ui/command.gd:19456
 msgctxt "script"
 msgid "SNAKE"
 msgstr ""
 
-#: scripts/ui/command.gd:17871 scripts/ui/command.gd:19436
+#: scripts/ui/command.gd:17871 scripts/ui/command.gd:19456
 msgctxt "script"
 msgid "SQUARE"
 msgstr ""
 
-#: scripts/ui/command.gd:17871 scripts/ui/command.gd:19436
+#: scripts/ui/command.gd:17871 scripts/ui/command.gd:19456
 msgctxt "script"
 msgid "STRAIGHT"
 msgstr ""
 
-#: scripts/ui/command.gd:17871 scripts/ui/command.gd:19436
+#: scripts/ui/command.gd:17871 scripts/ui/command.gd:19456
 msgctxt "script"
 msgid "ZIG-ZAG"
 msgstr ""
 
-#: scripts/ui/command.gd:17920 scripts/ui/command.gd:19485
+#: scripts/ui/command.gd:17920 scripts/ui/command.gd:19505
 msgctxt "script"
 msgid "CLICK TO PLACE"
 msgstr ""
 
-#: scripts/ui/command.gd:17922 scripts/ui/command.gd:19487
+#: scripts/ui/command.gd:17922 scripts/ui/command.gd:19507
 msgctxt "script"
 msgid " · FACING BACK"
 msgstr ""
@@ -26669,7 +26664,7 @@ msgctxt "script"
 msgid "WIRE"
 msgstr ""
 
-#: scripts/ui/command.gd:18125 scripts/ui/command.gd:19690
+#: scripts/ui/command.gd:18125 scripts/ui/command.gd:19710
 msgctxt "script"
 msgid "NOBODY NEAR  SEND MEN TO THE LINE"
 msgstr ""
@@ -26726,12 +26721,12 @@ msgctxt "script"
 msgid "SUPPLY LORRY"
 msgstr ""
 
-#: scripts/ui/command.gd:18337 scripts/ui/command.gd:19902
+#: scripts/ui/command.gd:18337 scripts/ui/command.gd:19922
 msgctxt "script"
 msgid "ONE ROW"
 msgstr ""
 
-#: scripts/ui/command.gd:18337 scripts/ui/command.gd:19902
+#: scripts/ui/command.gd:18337 scripts/ui/command.gd:19922
 msgctxt "script"
 msgid "TWO ROWS"
 msgstr ""
@@ -26783,34 +26778,29 @@ msgctxt "script"
 msgid "TUNNEL HATCH"
 msgstr ""
 
-#: scripts/ui/command.gd:18776 scripts/ui/command.gd:20376
+#: scripts/ui/command.gd:18776 scripts/ui/command.gd:20396
 msgctxt "script"
 msgid " · %d HEDGEHOGS"
 msgstr ""
 
-#: scripts/ui/command.gd:20380
+#: scripts/ui/command.gd:20400
 msgctxt "script"
 msgid " · SECOND LAYER"
 msgstr ""
 
-#: scripts/ui/command.gd:20381
+#: scripts/ui/command.gd:20401
 msgctxt "script"
 msgid " · %d BLOCKS"
 msgstr ""
 
-#: scripts/ui/command.gd:18778 scripts/ui/command.gd:20383
+#: scripts/ui/command.gd:18778 scripts/ui/command.gd:20403
 msgctxt "script"
 msgid " · %d M"
 msgstr ""
 
-#: scripts/ui/command.gd:18782 scripts/ui/command.gd:20387
+#: scripts/ui/command.gd:18782 scripts/ui/command.gd:20407
 msgctxt "script"
 msgid " · DRAW TO LAY"
-msgstr ""
-
-#: scripts/ui/command.gd:18971 scripts/ui/command.gd:20584
-msgctxt "script"
-msgid "ON THE EDGE OF THE TRENCH, NOT OVER IT"
 msgstr ""
 
 #: scripts/ui/command.gd:206 scripts/vehicles/vehicle.gd:169
@@ -26818,23 +26808,28 @@ msgctxt "script"
 msgid "2A7V"
 msgstr ""
 
-#: scripts/ui/command.gd:19232 scripts/ui/command.gd:20875
+#: scripts/ui/command.gd:18971 scripts/ui/command.gd:20604
+msgctxt "script"
+msgid "ON THE EDGE OF THE TRENCH, NOT OVER IT"
+msgstr ""
+
+#: scripts/ui/command.gd:19232 scripts/ui/command.gd:20895
 msgctxt "script"
 msgid "ALREADY LAYING ITS BRIDGE"
 msgstr ""
 
-#: scripts/ui/command.gd:19232 scripts/ui/command.gd:20875
+#: scripts/ui/command.gd:19232 scripts/ui/command.gd:20895
 msgctxt "script"
 msgid "NO BRIDGE ABOARD"
 msgstr ""
 
 #: scripts/ui/command.gd:19247 scripts/ui/command.gd:19254
-#: scripts/ui/command.gd:20890 scripts/ui/command.gd:20897
+#: scripts/ui/command.gd:20910 scripts/ui/command.gd:20917
 msgctxt "script"
 msgid "NO SITE"
 msgstr ""
 
-#: scripts/ui/command.gd:19253 scripts/ui/command.gd:20896
+#: scripts/ui/command.gd:19253 scripts/ui/command.gd:20916
 msgctxt "script"
 msgid "LAY A %d M BRIDGE"
 msgstr ""
@@ -26869,12 +26864,12 @@ msgctxt "script"
 msgid "TRIPWIRE"
 msgstr ""
 
-#: scripts/ui/command.gd:19675 scripts/ui/command.gd:21323
+#: scripts/ui/command.gd:19675 scripts/ui/command.gd:21343
 msgctxt "script"
 msgid "TAKEN BACK"
 msgstr ""
 
-#: scripts/ui/command.gd:19846 scripts/ui/command.gd:21494
+#: scripts/ui/command.gd:19846 scripts/ui/command.gd:21514
 msgctxt "script"
 msgid "CANCELLED"
 msgstr ""
@@ -26889,23 +26884,23 @@ msgctxt "script"
 msgid "TUNNEL BARRACKS"
 msgstr ""
 
-#: scripts/ui/command.gd:20285 scripts/ui/command.gd:21933
+#: scripts/ui/command.gd:20285 scripts/ui/command.gd:21953
 msgctxt "script"
 msgid "put on the site placed"
 msgstr ""
 
 #: scripts/ui/command.gd:20306 scripts/ui/command.gd:20356
-#: scripts/ui/command.gd:21954 scripts/ui/command.gd:22004
+#: scripts/ui/command.gd:21974 scripts/ui/command.gd:22024
 msgctxt "script"
 msgid "NO GROUND"
 msgstr ""
 
-#: scripts/ui/command.gd:20365 scripts/ui/command.gd:22013
+#: scripts/ui/command.gd:20365 scripts/ui/command.gd:22033
 msgctxt "script"
 msgid "NO TUNNELS"
 msgstr ""
 
-#: scripts/ui/command.gd:20367 scripts/ui/command.gd:22015
+#: scripts/ui/command.gd:20367 scripts/ui/command.gd:22035
 msgctxt "script"
 msgid "GO DOWN A HATCH FIRST"
 msgstr ""
@@ -26916,12 +26911,12 @@ msgctxt "script"
 msgid "T-90"
 msgstr ""
 
-#: scripts/ui/command.gd:20683 scripts/ui/command.gd:22331
+#: scripts/ui/command.gd:20683 scripts/ui/command.gd:22351
 msgctxt "script"
 msgid "TOO "
 msgstr ""
 
-#: scripts/ui/command.gd:20919 scripts/ui/command.gd:22571
+#: scripts/ui/command.gd:20919 scripts/ui/command.gd:22591
 msgctxt "script"
 msgid "ANOTHER"
 msgstr ""
@@ -26936,17 +26931,17 @@ msgctxt "script"
 msgid "BLACK HAWK"
 msgstr ""
 
-#: scripts/ui/command.gd:22313 scripts/ui/command.gd:24152
+#: scripts/ui/command.gd:22313 scripts/ui/command.gd:24172
 msgctxt "script"
 msgid "SHEAF %d m"
 msgstr ""
 
-#: scripts/ui/command.gd:22321 scripts/ui/command.gd:24160
+#: scripts/ui/command.gd:22321 scripts/ui/command.gd:24180
 msgctxt "script"
 msgid "SMOKE SCREEN %d m  %d OF %d BOMBS"
 msgstr ""
 
-#: scripts/ui/command.gd:22326 scripts/ui/command.gd:24165
+#: scripts/ui/command.gd:22326 scripts/ui/command.gd:24185
 msgctxt "script"
 msgid "AIRBURST %d m  %d ROUNDS  %d-%d M UP"
 msgstr ""
@@ -26958,7 +26953,7 @@ msgid "BUNKER"
 msgstr ""
 
 #: scripts/ui/command.gd:240 scripts/ui/command.gd:248
-#: scripts/ui/command.gd:8418 scripts/ui/command.gd:9525
+#: scripts/ui/command.gd:8418 scripts/ui/command.gd:9545
 msgctxt "script"
 msgid "TACTICAL NUKE"
 msgstr ""
@@ -26981,17 +26976,17 @@ msgctxt "script"
 msgid "SANDBAGS"
 msgstr ""
 
-#: scripts/ui/command.gd:2391 scripts/ui/command.gd:2582
+#: scripts/ui/command.gd:2391 scripts/ui/command.gd:2602
 msgctxt "script"
 msgid "F4  unit UI on or off: everything over your units, the marks, badges, "
 msgstr ""
 
-#: scripts/ui/command.gd:2392 scripts/ui/command.gd:2583
+#: scripts/ui/command.gd:2392 scripts/ui/command.gd:2603
 msgctxt "script"
 msgid "status words and speech bubbles.\n"
 msgstr ""
 
-#: scripts/ui/command.gd:2393 scripts/ui/command.gd:2584
+#: scripts/ui/command.gd:2393 scripts/ui/command.gd:2604
 msgctxt "script"
 msgid "0  the same, with no tenth squad.   \\  speech bubbles alone."
 msgstr ""
@@ -27059,14 +27054,14 @@ msgctxt "script"
 msgid "SNIPER PAIR"
 msgstr ""
 
-#: scripts/ui/command.gd:2610 scripts/ui/command.gd:2833
+#: scripts/ui/command.gd:2610 scripts/ui/command.gd:2853
 msgctxt "script"
 msgid ""
 "Towed 105 mm howitzer on its truck, eight rounds, laid by hand by its two "
 "men."
 msgstr ""
 
-#: scripts/ui/command.gd:2836
+#: scripts/ui/command.gd:2856
 msgctxt "script"
 msgid ""
 "An A-10 called in on a ring you put down where you can see. It comes in low,"
@@ -27074,7 +27069,7 @@ msgid ""
 " cannon, and pulls away. One jet at a time."
 msgstr ""
 
-#: scripts/ui/command.gd:2837
+#: scripts/ui/command.gd:2857
 msgctxt "script"
 msgid ""
 "A guided bomb the A-10 drops on a marker you put down where your men can "
@@ -27082,7 +27077,7 @@ msgid ""
 "mark, the jet comes in and the bomb levels everything round it."
 msgstr ""
 
-#: scripts/ui/command.gd:2838
+#: scripts/ui/command.gd:2858
 msgctxt "script"
 msgid ""
 "An A-10 comes in low and drops two napalm canisters along a line you click. "
@@ -27090,7 +27085,7 @@ msgid ""
 msgstr ""
 
 #: scripts/ui/command.gd:2616 scripts/ui/command.gd:2644
-#: scripts/ui/command.gd:2845 scripts/ui/command.gd:2876
+#: scripts/ui/command.gd:2865 scripts/ui/command.gd:2896
 msgctxt "script"
 msgid "M119 HOWITZER"
 msgstr ""
@@ -27101,7 +27096,7 @@ msgctxt "script"
 msgid "SUPPORT SQUAD"
 msgstr ""
 
-#: scripts/ui/command.gd:2879
+#: scripts/ui/command.gd:2899
 msgctxt "script"
 msgid "%s STRIKE"
 msgstr ""
@@ -27177,40 +27172,40 @@ msgid "ONE-WAY DRONE"
 msgstr ""
 
 #: scripts/ui/command.gd:2945 scripts/ui/command.gd:2988
-#: scripts/ui/command.gd:3279 scripts/ui/command.gd:3365
+#: scripts/ui/command.gd:3299 scripts/ui/command.gd:3385
 #: scripts/ui/direct_strip.gd:296 scripts/ui/hunt_army_view.gd:205
 #: scripts/ui/sandbox_squads.gd:101
 msgctxt "script"
 msgid "%d OF %d"
 msgstr ""
 
-#: scripts/ui/command.gd:2957 scripts/ui/command.gd:3291
+#: scripts/ui/command.gd:2957 scripts/ui/command.gd:3311
 msgctxt "script"
 msgid "CLICK OR B, THEN DRAG"
 msgstr ""
 
-#: scripts/ui/command.gd:2957 scripts/ui/command.gd:3291
+#: scripts/ui/command.gd:2957 scripts/ui/command.gd:3311
 msgctxt "script"
 msgid "CLICK OR P"
 msgstr ""
 
-#: scripts/ui/command.gd:2959 scripts/ui/command.gd:3293
-#: scripts/ui/command.gd:3304 scripts/ui/command.gd:3312
-#: scripts/ui/command.gd:3323 scripts/ui/command.gd:3333
+#: scripts/ui/command.gd:2959 scripts/ui/command.gd:3313
+#: scripts/ui/command.gd:3324 scripts/ui/command.gd:3332
+#: scripts/ui/command.gd:3343 scripts/ui/command.gd:3353
 msgctxt "script"
 msgid "%d READY"
 msgstr ""
 
-#: scripts/ui/command.gd:2966 scripts/ui/command.gd:3298
-#: scripts/ui/command.gd:3317 scripts/ui/command.gd:3327
-#: scripts/ui/command.gd:3336 scripts/ui/command.gd:3343
+#: scripts/ui/command.gd:2966 scripts/ui/command.gd:3318
+#: scripts/ui/command.gd:3337 scripts/ui/command.gd:3347
+#: scripts/ui/command.gd:3356 scripts/ui/command.gd:3363
 #: scripts/ui/hover_plate.gd:552
 msgctxt "script"
 msgid "IN THE AIR"
 msgstr ""
 
-#: scripts/ui/command.gd:3303 scripts/ui/command.gd:3311
-#: scripts/ui/command.gd:3322 scripts/ui/command.gd:3332
+#: scripts/ui/command.gd:3323 scripts/ui/command.gd:3331
+#: scripts/ui/command.gd:3342 scripts/ui/command.gd:3352
 #: scripts/ui/ui_guide.gd:1049 scripts/ui/ui_guide.gd:1061
 #: scripts/ui/ui_guide.gd:117 scripts/ui/ui_guide.gd:118
 #: scripts/ui/ui_guide_sandbox.gd:109 scripts/ui/ui_guide_sandbox.gd:111
@@ -27320,62 +27315,41 @@ msgctxt "script"
 msgid "CLICK"
 msgstr ""
 
-#: scripts/ui/command.gd:2977 scripts/ui/command.gd:3354
+#: scripts/ui/command.gd:2977 scripts/ui/command.gd:3374
 msgctxt "script"
 msgid "CLICK, THEN DRAG"
 msgstr ""
 
-#: scripts/ui/command.gd:3518 scripts/ui/command.gd:3908
+#: scripts/ui/command.gd:3518 scripts/ui/command.gd:3928
 msgctxt "script"
 msgid "~%d SUPPLY A MINUTE A LORRY  ·  %d A RUN"
 msgstr ""
 
-#: scripts/ui/command.gd:20671 scripts/ui/command.gd:22319
-#: scripts/ui/command.gd:3527 scripts/ui/command.gd:3925
+#: scripts/ui/command.gd:20671 scripts/ui/command.gd:22339
+#: scripts/ui/command.gd:3527 scripts/ui/command.gd:3945
 #: scripts/ui/command.gd:4015 scripts/ui/command.gd:4031
-#: scripts/ui/command.gd:4041 scripts/ui/command.gd:4571
-#: scripts/ui/command.gd:4587 scripts/ui/command.gd:4597
+#: scripts/ui/command.gd:4041 scripts/ui/command.gd:4591
+#: scripts/ui/command.gd:4607 scripts/ui/command.gd:4617
 msgctxt "script"
 msgid "NEEDS A BASE"
 msgstr ""
 
-#: scripts/ui/command.gd:3527 scripts/ui/command.gd:3925
+#: scripts/ui/command.gd:3527 scripts/ui/command.gd:3945
 msgctxt "script"
 msgid "NO FOBS LEFT"
 msgstr ""
 
 #: scripts/ui/command.gd:20671 scripts/ui/command.gd:20823
-#: scripts/ui/command.gd:20879 scripts/ui/command.gd:22319
-#: scripts/ui/command.gd:22475 scripts/ui/command.gd:22531
-#: scripts/ui/command.gd:3527 scripts/ui/command.gd:3925
+#: scripts/ui/command.gd:20879 scripts/ui/command.gd:22339
+#: scripts/ui/command.gd:22495 scripts/ui/command.gd:22551
+#: scripts/ui/command.gd:3527 scripts/ui/command.gd:3945
 msgctxt "script"
 msgid "TOO NEAR"
 msgstr ""
 
-#: scripts/ui/command.gd:3527 scripts/ui/command.gd:3925
+#: scripts/ui/command.gd:3527 scripts/ui/command.gd:3945
 msgctxt "script"
 msgid "ZONE"
-msgstr ""
-
-#: scripts/ui/command.gd:3586 scripts/ui/command.gd:3992
-msgctxt "script"
-msgid "FULL  %d / %d"
-msgstr ""
-
-#: scripts/ui/command.gd:3589 scripts/ui/command.gd:3995
-msgctxt "script"
-msgid "BOARD %d, %d / %d SEATS"
-msgstr ""
-
-#: scripts/ui/command.gd:3591 scripts/ui/command.gd:3997
-#: scripts/ui/hover_plate.gd:552
-msgctxt "script"
-msgid "LANDED"
-msgstr ""
-
-#: scripts/ui/command.gd:3591 scripts/ui/command.gd:3997
-msgctxt "script"
-msgid "ROPES DOWN TO THEM"
 msgstr ""
 
 #: scripts/ui/command.gd:4001
@@ -27383,157 +27357,178 @@ msgctxt "script"
 msgid "NEEDS THE DOCKS"
 msgstr ""
 
-#: scripts/ui/command.gd:3627 scripts/ui/command.gd:4153
+#: scripts/ui/command.gd:3586 scripts/ui/command.gd:4012
+msgctxt "script"
+msgid "FULL  %d / %d"
+msgstr ""
+
+#: scripts/ui/command.gd:3589 scripts/ui/command.gd:4015
+msgctxt "script"
+msgid "BOARD %d, %d / %d SEATS"
+msgstr ""
+
+#: scripts/ui/command.gd:3591 scripts/ui/command.gd:4017
+#: scripts/ui/hover_plate.gd:552
+msgctxt "script"
+msgid "LANDED"
+msgstr ""
+
+#: scripts/ui/command.gd:3591 scripts/ui/command.gd:4017
+msgctxt "script"
+msgid "ROPES DOWN TO THEM"
+msgstr ""
+
+#: scripts/ui/command.gd:3627 scripts/ui/command.gd:4173
 msgctxt "script"
 msgid "INTO THE PIT  %s"
 msgstr ""
 
-#: scripts/ui/command.gd:3629 scripts/ui/command.gd:4155
+#: scripts/ui/command.gd:3629 scripts/ui/command.gd:4175
 msgctxt "script"
 msgid "OCCUPIED"
 msgstr ""
 
-#: scripts/ui/command.gd:3632 scripts/ui/command.gd:4158
+#: scripts/ui/command.gd:3632 scripts/ui/command.gd:4178
 msgctxt "script"
 msgid "WON'T FIT"
 msgstr ""
 
-#: scripts/ui/command.gd:3704 scripts/ui/command.gd:4230
+#: scripts/ui/command.gd:3704 scripts/ui/command.gd:4250
 #: scripts/ui/tent_menu.gd:100 scripts/ui/tent_menu.gd:105
 msgctxt "script"
 msgid "CASUALTY POINT"
 msgstr ""
 
-#: scripts/ui/command.gd:3704 scripts/ui/command.gd:4230
+#: scripts/ui/command.gd:3704 scripts/ui/command.gd:4250
 #: scripts/ui/hover_plate.gd:624 scripts/ui/hover_plate.gd:781
 #: scripts/ui/hover_plate.gd:782
 msgctxt "script"
 msgid "RALLY POINT"
 msgstr ""
 
-#: scripts/ui/command.gd:3706 scripts/ui/command.gd:4232
+#: scripts/ui/command.gd:3706 scripts/ui/command.gd:4252
 msgctxt "script"
 msgid "RIGHT-CLICK THE GROUND: %s"
 msgstr ""
 
-#: scripts/ui/command.gd:3707 scripts/ui/command.gd:4233
+#: scripts/ui/command.gd:3707 scripts/ui/command.gd:4253
 msgctxt "script"
 msgid "RIGHT-CLICK IT AGAIN: NO %s"
 msgstr ""
 
-#: scripts/ui/command.gd:3818 scripts/ui/command.gd:4344
+#: scripts/ui/command.gd:3818 scripts/ui/command.gd:4364
 msgctxt "script"
 msgid "RIGHT-CLICK THE GROUND: RALLY POINT"
 msgstr ""
 
-#: scripts/ui/command.gd:3819 scripts/ui/command.gd:4345
+#: scripts/ui/command.gd:3819 scripts/ui/command.gd:4365
 msgctxt "script"
 msgid "RIGHT-CLICK IT AGAIN: NO RALLY POINT"
 msgstr ""
 
-#: scripts/ui/command.gd:3820 scripts/ui/command.gd:4346
+#: scripts/ui/command.gd:3820 scripts/ui/command.gd:4366
 msgctxt "script"
 msgid "SHIFT + RIGHT-CLICK: PACK UP AND MOVE"
 msgstr ""
 
 #: scripts/ui/command.gd:20320 scripts/ui/command.gd:20373
-#: scripts/ui/command.gd:21968 scripts/ui/command.gd:22021
+#: scripts/ui/command.gd:21988 scripts/ui/command.gd:22041
 #: scripts/ui/command.gd:3945 scripts/ui/command.gd:3964
-#: scripts/ui/command.gd:4471 scripts/ui/command.gd:4508
+#: scripts/ui/command.gd:4491 scripts/ui/command.gd:4528
 #: scripts/ui/outpost_place.gd:129
 msgctxt "script"
 msgid "NO SUPPLY"
 msgstr ""
 
 #: scripts/ui/command.gd:3947 scripts/ui/command.gd:4039
-#: scripts/ui/command.gd:4473 scripts/ui/command.gd:4595
+#: scripts/ui/command.gd:4493 scripts/ui/command.gd:4615
 msgctxt "script"
 msgid "NOT IN THIS BUILD"
 msgstr ""
 
-#: scripts/ui/command.gd:3949 scripts/ui/command.gd:4475
+#: scripts/ui/command.gd:3949 scripts/ui/command.gd:4495
 msgctxt "script"
 msgid "THE RADAR IS ALREADY ON THE MAP"
 msgstr ""
 
-#: scripts/ui/command.gd:4481
+#: scripts/ui/command.gd:4501
 msgctxt "script"
 msgid "DRONES IN THE AIR"
 msgstr ""
 
-#: scripts/ui/command.gd:4488 scripts/ui/command.gd:4502
-#: scripts/ui/command.gd:4505
+#: scripts/ui/command.gd:4508 scripts/ui/command.gd:4522
+#: scripts/ui/command.gd:4525
 msgctxt "script"
 msgid "ONE JET AT A TIME"
 msgstr ""
 
 #: scripts/ui/command.gd:3961 scripts/ui/command.gd:3982
 #: scripts/ui/command.gd:3984 scripts/ui/command.gd:3994
-#: scripts/ui/command.gd:4497 scripts/ui/command.gd:4538
-#: scripts/ui/command.gd:4540 scripts/ui/command.gd:4554
+#: scripts/ui/command.gd:4517 scripts/ui/command.gd:4558
+#: scripts/ui/command.gd:4560 scripts/ui/command.gd:4574
 msgctxt "script"
 msgid "ONE AT A TIME"
 msgstr ""
 
-#: scripts/ui/command.gd:3968 scripts/ui/command.gd:4512
+#: scripts/ui/command.gd:3968 scripts/ui/command.gd:4532
 msgctxt "script"
 msgid "NO SPECIAL FORCES"
 msgstr ""
 
-#: scripts/ui/command.gd:3991 scripts/ui/command.gd:4550
-#: scripts/ui/command.gd:4551
+#: scripts/ui/command.gd:3991 scripts/ui/command.gd:4570
+#: scripts/ui/command.gd:4571
 msgctxt "script"
 msgid "ONE AIRCRAFT PER HELIPAD"
 msgstr ""
 
-#: scripts/ui/command.gd:3988 scripts/ui/command.gd:4550
+#: scripts/ui/command.gd:3988 scripts/ui/command.gd:4570
 msgctxt "script"
 msgid "ONE HIND PER HELIPAD"
 msgstr ""
 
-#: scripts/ui/command.gd:4551
+#: scripts/ui/command.gd:4571
 msgctxt "script"
 msgid "NEEDS A HELIPAD"
 msgstr ""
 
-#: scripts/ui/command.gd:4018 scripts/ui/command.gd:4574
+#: scripts/ui/command.gd:4018 scripts/ui/command.gd:4594
 msgctxt "script"
 msgid "EVERY BASE HAS ITS LORRY"
 msgstr ""
 
-#: scripts/ui/command.gd:4019 scripts/ui/command.gd:4575
+#: scripts/ui/command.gd:4019 scripts/ui/command.gd:4595
 msgctxt "script"
 msgid "EVERY BASE HAS ITS LORRIES"
 msgstr ""
 
-#: scripts/ui/command.gd:4058 scripts/ui/command.gd:4614
+#: scripts/ui/command.gd:4058 scripts/ui/command.gd:4634
 msgctxt "script"
 msgid "%s OFFLINE, NO BASE"
 msgstr ""
 
-#: scripts/ui/command.gd:4059 scripts/ui/command.gd:4615
+#: scripts/ui/command.gd:4059 scripts/ui/command.gd:4635
 msgctxt "script"
 msgid "%s IS CUT OFF"
 msgstr ""
 
-#: scripts/ui/command.gd:4062 scripts/ui/command.gd:4618
+#: scripts/ui/command.gd:4062 scripts/ui/command.gd:4638
 msgctxt "script"
 msgid "EVERY MEDIC TENT HAS ITS %d"
 msgstr ""
 
-#: scripts/ui/command.gd:4085 scripts/ui/command.gd:4647
+#: scripts/ui/command.gd:4085 scripts/ui/command.gd:4667
 msgctxt "script"
 msgid "UNIT CAP %d/%d"
 msgstr ""
 
-#: scripts/ui/command.gd:4087 scripts/ui/command.gd:4649
+#: scripts/ui/command.gd:4087 scripts/ui/command.gd:4669
 msgctxt "script"
 msgid "UNIT CAP REACHED"
 msgstr ""
 
-#: scripts/ui/command.gd:17275 scripts/ui/command.gd:18836
-#: scripts/ui/command.gd:4285 scripts/ui/command.gd:4857
-#: scripts/ui/command.gd:4951 scripts/ui/command.gd:5619
+#: scripts/ui/command.gd:17275 scripts/ui/command.gd:18856
+#: scripts/ui/command.gd:4285 scripts/ui/command.gd:4877
+#: scripts/ui/command.gd:4951 scripts/ui/command.gd:5639
 #: scripts/ui/perf_lab_panel.gd:709 scripts/ui/sandbox_build_panel.gd:212
 #: scripts/ui/sandbox_build_panel.gd:213 scripts/ui/sandbox_mind.gd:1237
 #: scripts/ui/sandbox_mind.gd:1243 scripts/ui/sandbox_mind.gd:1546
@@ -27557,40 +27552,40 @@ msgid "OFF"
 msgstr ""
 
 #: scripts/ui/command.gd:4288 scripts/ui/command.gd:4315
-#: scripts/ui/command.gd:4860 scripts/ui/command.gd:4887
+#: scripts/ui/command.gd:4880 scripts/ui/command.gd:4907
 msgctxt "script"
 msgid "NO TENT"
 msgstr ""
 
-#: scripts/ui/command.gd:4290 scripts/ui/command.gd:4862
+#: scripts/ui/command.gd:4290 scripts/ui/command.gd:4882
 msgctxt "script"
 msgid "ONE AT THIS TENT"
 msgstr ""
 
 #: scripts/ui/command.gd:4294 scripts/ui/command.gd:4321
-#: scripts/ui/command.gd:4866 scripts/ui/command.gd:4893
+#: scripts/ui/command.gd:4886 scripts/ui/command.gd:4913
 msgctxt "script"
 msgid "NO MEN"
 msgstr ""
 
-#: scripts/ui/command.gd:4317 scripts/ui/command.gd:4889
+#: scripts/ui/command.gd:4317 scripts/ui/command.gd:4909
 msgctxt "script"
 msgid "TENT FULL"
 msgstr ""
 
-#: scripts/ui/command.gd:17625 scripts/ui/command.gd:19190
-#: scripts/ui/command.gd:4936 scripts/ui/command.gd:5604
+#: scripts/ui/command.gd:17625 scripts/ui/command.gd:19210
+#: scripts/ui/command.gd:4936 scripts/ui/command.gd:5624
 msgctxt "script"
 msgid "UNIT MARKERS:  "
 msgstr ""
 
-#: scripts/ui/command.gd:4950 scripts/ui/command.gd:5618
+#: scripts/ui/command.gd:4950 scripts/ui/command.gd:5638
 msgctxt "script"
 msgid "SPEECH BUBBLES:  %s"
 msgstr ""
 
-#: scripts/ui/command.gd:17275 scripts/ui/command.gd:18836
-#: scripts/ui/command.gd:4951 scripts/ui/command.gd:5619
+#: scripts/ui/command.gd:17275 scripts/ui/command.gd:18856
+#: scripts/ui/command.gd:4951 scripts/ui/command.gd:5639
 #: scripts/ui/perf_lab_panel.gd:709 scripts/ui/sandbox_build_panel.gd:212
 #: scripts/ui/sandbox_build_panel.gd:213 scripts/ui/sandbox_mind.gd:1235
 #: scripts/ui/sandbox_mind.gd:1241 scripts/ui/sandbox_mind.gd:1546
@@ -27606,12 +27601,12 @@ msgctxt "script"
 msgid "ON"
 msgstr ""
 
-#: scripts/ui/command.gd:5023 scripts/ui/command.gd:5691
+#: scripts/ui/command.gd:5023 scripts/ui/command.gd:5711
 msgctxt "script"
 msgid "%d DOWN THE HATCH"
 msgstr ""
 
-#: scripts/ui/command.gd:5028 scripts/ui/command.gd:5696
+#: scripts/ui/command.gd:5028 scripts/ui/command.gd:5716
 msgctxt "script"
 msgid "%d CLIMBING OUT"
 msgstr ""
@@ -27619,23 +27614,6 @@ msgstr ""
 #: scripts/ui/command.gd:691 scripts/ui/command.gd:737
 msgctxt "script"
 msgid "Dug by your nearest infantry."
-msgstr ""
-
-#: scripts/ui/command.gd:6678 scripts/ui/command.gd:7375
-msgctxt "script"
-msgid "%d DRONES"
-msgstr ""
-
-#: scripts/ui/command.gd:6678 scripts/ui/command.gd:7375
-msgctxt "script"
-msgid "ARMED"
-msgstr ""
-
-#: scripts/ui/command.gd:6678 scripts/ui/command.gd:7375
-#: scripts/ui/detonate_chip.gd:32 scripts/ui/ied_marks.gd:265
-#: scripts/ui/ied_marks.gd:269
-msgctxt "script"
-msgid "DETONATE"
 msgstr ""
 
 #: scripts/ui/command.gd:692 scripts/ui/command.gd:738
@@ -27646,6 +27624,23 @@ msgstr ""
 #: scripts/ui/command.gd:693 scripts/ui/command.gd:739
 msgctxt "script"
 msgid "Hidden until someone finds one."
+msgstr ""
+
+#: scripts/ui/command.gd:6678 scripts/ui/command.gd:7395
+msgctxt "script"
+msgid "%d DRONES"
+msgstr ""
+
+#: scripts/ui/command.gd:6678 scripts/ui/command.gd:7395
+msgctxt "script"
+msgid "ARMED"
+msgstr ""
+
+#: scripts/ui/command.gd:6678 scripts/ui/command.gd:7395
+#: scripts/ui/detonate_chip.gd:32 scripts/ui/ied_marks.gd:265
+#: scripts/ui/ied_marks.gd:269
+msgctxt "script"
+msgid "DETONATE"
 msgstr ""
 
 #: scripts/ui/command.gd:694 scripts/ui/command.gd:740
@@ -27678,15 +27673,6 @@ msgctxt "script"
 msgid "Unlocks the marksman and the tank while it stands."
 msgstr ""
 
-#: scripts/ui/command.gd:6782 scripts/ui/command.gd:7057
-#: scripts/ui/command.gd:7455 scripts/ui/command.gd:7493
-#: scripts/ui/command.gd:7499 scripts/ui/command.gd:7781
-#: scripts/ui/hover_plate.gd:573 scripts/ui/hull_readout.gd:459
-#: scripts/ui/hull_readout.gd:464 scripts/ui/tos_fire_plan.gd:168
-msgctxt "script"
-msgid "RE-ARMING"
-msgstr ""
-
 #: scripts/ui/command.gd:700 scripts/ui/command.gd:746
 msgctxt "script"
 msgid "One rifleman. He joins the section that is short."
@@ -27702,6 +27688,15 @@ msgctxt "script"
 msgid "Two men and a Spike missile launcher. Right-click them to set it up."
 msgstr ""
 
+#: scripts/ui/command.gd:6782 scripts/ui/command.gd:7057
+#: scripts/ui/command.gd:7475 scripts/ui/command.gd:7513
+#: scripts/ui/command.gd:7519 scripts/ui/command.gd:7801
+#: scripts/ui/hover_plate.gd:573 scripts/ui/hull_readout.gd:459
+#: scripts/ui/hull_readout.gd:464 scripts/ui/tos_fire_plan.gd:168
+msgctxt "script"
+msgid "RE-ARMING"
+msgstr ""
+
 #: scripts/ui/command.gd:702 scripts/ui/command.gd:748
 msgctxt "script"
 msgid "Treats the wounded."
@@ -27712,45 +27707,31 @@ msgctxt "script"
 msgid "Long-range rifleman. Needs research."
 msgstr ""
 
-#: scripts/ui/command.gd:6784 scripts/ui/command.gd:7495
-msgctxt "script"
-msgid "%d GUNS · %d ROUNDS"
-msgstr ""
-
-#: scripts/ui/command.gd:6784 scripts/ui/command.gd:6997
-#: scripts/ui/command.gd:7495 scripts/ui/command.gd:7721
-msgctxt "script"
-msgid "%d ROUNDS"
-msgstr ""
-
-#: scripts/ui/command.gd:6786 scripts/ui/command.gd:7497
-msgctxt "script"
-msgid "DEPLOY FIRST"
-msgstr ""
-
 #: scripts/ui/command.gd:704 scripts/ui/command.gd:750
 msgctxt "script"
 msgid ""
 "Flies FPV drones at what you point at. Out of the fight while he flies."
 msgstr ""
 
-#: scripts/ui/command.gd:6790 scripts/ui/command.gd:7001
-#: scripts/ui/command.gd:7064 scripts/ui/command.gd:7503
-#: scripts/ui/command.gd:7725 scripts/ui/command.gd:7788
-msgctxt "script"
-msgid "NOT READY"
-msgstr ""
-
-#: scripts/ui/command.gd:6794 scripts/ui/command.gd:7507
-#: scripts/ui/hull_readout.gd:765 scripts/ui/hull_readout.gd:770
-#: scripts/ui/tos_fire_plan.gd:169
-msgctxt "script"
-msgid "FIRING"
-msgstr ""
-
 #: scripts/ui/command.gd:705 scripts/ui/command.gd:751
 msgctxt "script"
 msgid "Carries ten inside and six on the roof."
+msgstr ""
+
+#: scripts/ui/command.gd:6784 scripts/ui/command.gd:7515
+msgctxt "script"
+msgid "%d GUNS · %d ROUNDS"
+msgstr ""
+
+#: scripts/ui/command.gd:6784 scripts/ui/command.gd:6997
+#: scripts/ui/command.gd:7515 scripts/ui/command.gd:7741
+msgctxt "script"
+msgid "%d ROUNDS"
+msgstr ""
+
+#: scripts/ui/command.gd:6786 scripts/ui/command.gd:7517
+msgctxt "script"
+msgid "DEPLOY FIRST"
 msgstr ""
 
 #: scripts/ui/command.gd:706 scripts/ui/command.gd:725
@@ -27759,6 +27740,20 @@ msgstr ""
 #: scripts/ui/command.gd:825
 msgctxt "script"
 msgid "Main battle tank. Needs research."
+msgstr ""
+
+#: scripts/ui/command.gd:6790 scripts/ui/command.gd:7001
+#: scripts/ui/command.gd:7064 scripts/ui/command.gd:7523
+#: scripts/ui/command.gd:7745 scripts/ui/command.gd:7808
+msgctxt "script"
+msgid "NOT READY"
+msgstr ""
+
+#: scripts/ui/command.gd:6794 scripts/ui/command.gd:7527
+#: scripts/ui/hull_readout.gd:765 scripts/ui/hull_readout.gd:770
+#: scripts/ui/tos_fire_plan.gd:169
+msgctxt "script"
+msgid "FIRING"
 msgstr ""
 
 #: scripts/ui/command.gd:707 scripts/ui/command.gd:753
@@ -27864,12 +27859,6 @@ msgctxt "script"
 msgid "Main battle tank. Called in by your radar truck."
 msgstr ""
 
-#: scripts/ui/command.gd:6995 scripts/ui/command.gd:7719
-#: scripts/ui/hull_readout.gd:760 scripts/ui/hull_readout.gd:765
-msgctxt "script"
-msgid "LAYING"
-msgstr ""
-
 #: scripts/ui/command.gd:772
 msgctxt "script"
 msgid ""
@@ -27890,14 +27879,20 @@ msgctxt "script"
 msgid "Tracked carrier with a cannon. Ten inside, six on the roof."
 msgstr ""
 
-#: scripts/ui/command.gd:7002 scripts/ui/command.gd:7726
+#: scripts/ui/command.gd:6995 scripts/ui/command.gd:7739
+#: scripts/ui/hull_readout.gd:760 scripts/ui/hull_readout.gd:765
 msgctxt "script"
-msgid "SMOKE SCREEN"
+msgid "LAYING"
 msgstr ""
 
 #: scripts/ui/command.gd:728 scripts/ui/command.gd:774
 msgctxt "script"
 msgid "Sets up where you place it. Tanks are called in through it."
+msgstr ""
+
+#: scripts/ui/command.gd:7002 scripts/ui/command.gd:7746
+msgctxt "script"
+msgid "SMOKE SCREEN"
 msgstr ""
 
 #: scripts/ui/command.gd:729 scripts/ui/command.gd:775
@@ -27920,16 +27915,6 @@ msgctxt "script"
 msgid "A grenade on a wire across a tunnel."
 msgstr ""
 
-#: scripts/ui/command.gd:7060 scripts/ui/command.gd:7784
-msgctxt "script"
-msgid "%d-%d M UP · %d ROUNDS"
-msgstr ""
-
-#: scripts/ui/command.gd:7065 scripts/ui/command.gd:7789
-msgctxt "script"
-msgid "AIRBURST"
-msgstr ""
-
 #: scripts/ui/command.gd:733 scripts/ui/command.gd:779
 msgctxt "script"
 msgid "A spiked log that swings down a tunnel when tripped."
@@ -27938,6 +27923,16 @@ msgstr ""
 #: scripts/ui/command.gd:734 scripts/ui/command.gd:780
 msgctxt "script"
 msgid "Drops a tunnel's roof on whoever trips it."
+msgstr ""
+
+#: scripts/ui/command.gd:7060 scripts/ui/command.gd:7804
+msgctxt "script"
+msgid "%d-%d M UP · %d ROUNDS"
+msgstr ""
+
+#: scripts/ui/command.gd:7065 scripts/ui/command.gd:7809
+msgctxt "script"
+msgid "AIRBURST"
 msgstr ""
 
 #: scripts/ui/command.gd:735 scripts/ui/command.gd:781
@@ -28253,22 +28248,22 @@ msgid ""
 "goes off like the heavy artillery. Machine guns can bring it down."
 msgstr ""
 
-#: scripts/ui/command.gd:8040 scripts/ui/command.gd:8956
+#: scripts/ui/command.gd:8040 scripts/ui/command.gd:8976
 msgctxt "script"
 msgid "AIR STRIKE  %d BOMBS"
 msgstr ""
 
-#: scripts/ui/command.gd:8042 scripts/ui/command.gd:8958
+#: scripts/ui/command.gd:8042 scripts/ui/command.gd:8978
 msgctxt "script"
 msgid "AIR STRIKE  %d BOMBS OVER %d M"
 msgstr ""
 
-#: scripts/ui/command.gd:8048 scripts/ui/command.gd:8964
+#: scripts/ui/command.gd:8048 scripts/ui/command.gd:8984
 msgctxt "script"
 msgid "AIR STRIKE  NOT IN SIGHT"
 msgstr ""
 
-#: scripts/ui/command.gd:8420 scripts/ui/command.gd:9527
+#: scripts/ui/command.gd:8420 scripts/ui/command.gd:9547
 msgctxt "script"
 msgid "TACTICAL NUKE  DRAG TO SET THE RUN"
 msgstr ""
@@ -29066,6 +29061,11 @@ msgstr ""
 #: scripts/ui/sandbox_mind.gd:1403 scripts/ui/sandbox_mind.gd:1409
 msgctxt "script"
 msgid "%d MORE"
+msgstr ""
+
+#: scripts/ui/extreme_note.gd:27
+msgctxt "script"
+msgid "twice your resolution, %d x %d: needs a strong GPU"
 msgstr ""
 
 #: scripts/ui/fob_menu.gd:115 scripts/ui/fob_menu.gd:118
@@ -41787,12 +41787,12 @@ msgctxt "ui"
 msgid "KEEP"
 msgstr ""
 
-#: scripts/core/game.gd:35219 scripts/core/game.gd:36045
+#: scripts/core/game.gd:35219 scripts/core/game.gd:36059
 msgctxt "ui"
 msgid "loading the replay ..."
 msgstr ""
 
-#: scripts/core/game.gd:35219 scripts/core/game.gd:36046
+#: scripts/core/game.gd:35219 scripts/core/game.gd:36060
 msgctxt "ui"
 msgid "joining the mission ..."
 msgstr ""
@@ -41812,7 +41812,7 @@ msgctxt "ui"
 msgid "building the front -- this takes longer ..."
 msgstr ""
 
-#: scripts/core/game.gd:36045 scripts/core/game.gd:4272
+#: scripts/core/game.gd:36059 scripts/core/game.gd:4272
 #: scripts/core/game.gd:4383 scripts/core/game.gd:4491
 #: scripts/core/game.gd:4629 scripts/core/mp_split.gd:216
 #: scripts/core/solo_split.gd:786 scripts/modes/first_battle.gd:205
@@ -41947,7 +41947,7 @@ msgstr ""
 #: scripts/core/match_config.gd:305 scripts/core/match_config.gd:326
 #: scripts/core/match_config.gd:377 scripts/core/match_config.gd:409
 #: scripts/ui/tester_menu.gd:353 scripts/ui/tester_menu.gd:368
-#: scripts/ui/tester_menu.gd:529 scripts/ui/tester_menu.gd:563
+#: scripts/ui/tester_menu.gd:529 scripts/ui/tester_menu.gd:567
 #: scripts/world/campaign_front.gd:30 scripts/world/east_towns.gd:54
 #: scripts/world/east_towns.gd:58
 msgctxt "ui"
@@ -41974,7 +41974,7 @@ msgstr ""
 
 #: scripts/core/match_config.gd:294 scripts/core/match_config.gd:326
 #: scripts/core/match_config.gd:377 scripts/core/match_config.gd:409
-#: scripts/ui/tester_menu.gd:529 scripts/ui/tester_menu.gd:563
+#: scripts/ui/tester_menu.gd:529 scripts/ui/tester_menu.gd:567
 #: scripts/world/campaign_front.gd:30
 msgctxt "ui"
 msgid "HUGE"
@@ -41982,7 +41982,7 @@ msgstr ""
 
 #: scripts/core/match_config.gd:294 scripts/core/match_config.gd:326
 #: scripts/core/match_config.gd:649 scripts/core/match_config.gd:696
-#: scripts/ui/tester_menu.gd:529 scripts/ui/tester_menu.gd:563
+#: scripts/ui/tester_menu.gd:529 scripts/ui/tester_menu.gd:567
 msgctxt "ui"
 msgid "STANDARD"
 msgstr ""
@@ -42053,7 +42053,7 @@ msgid "SKIRMISH LINE"
 msgstr ""
 
 #: scripts/core/match_config.gd:78 scripts/ui/lobby_page.gd:1182
-#: scripts/ui/tester_menu.gd:2791 scripts/ui/tester_menu.gd:3010
+#: scripts/ui/tester_menu.gd:2791 scripts/ui/tester_menu.gd:3022
 msgctxt "ui"
 msgid "CONQUEST"
 msgstr ""
@@ -42098,8 +42098,8 @@ msgctxt "ui"
 msgid "BATTLE ROYALE"
 msgstr ""
 
-#: scripts/core/match_config.gd:80 scripts/ui/tester_menu.gd:1037
-#: scripts/ui/tester_menu.gd:949
+#: scripts/core/match_config.gd:80 scripts/ui/tester_menu.gd:1047
+#: scripts/ui/tester_menu.gd:955
 msgctxt "ui"
 msgid "CAMPAIGN"
 msgstr ""
@@ -42118,6 +42118,21 @@ msgstr ""
 #: scripts/core/match_config.gd:80
 msgctxt "ui"
 msgid "THUMBNAIL STUDIO"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:42
+msgctxt "ui"
+msgid "3 DEC"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:42
+msgctxt "ui"
+msgid "FILL THE SCREEN"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:42
+msgctxt "ui"
+msgid "TACTICAL PAUSE"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:42
@@ -42165,8 +42180,34 @@ msgstr ""
 #: scripts/core/patch_notes.gd:42
 msgctxt "ui"
 msgid ""
+"new FILL SCREEN option in OPTIONS under INTERFACE. turn it on and the black "
+"bars on an ultrawide monitor or a taller laptop screen become more of the "
+"battlefield"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:42
+msgctxt "ui"
+msgid ""
 "no more heavy breathing on the west radio before they talk, just a cough now"
 " and then. the east keeps theirs"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:42
+msgctxt "ui"
+msgid ""
+"nothing you saw before moves or changes size, the bars just turn into more "
+"map. wider screens see more to the sides and taller ones more above and "
+"below"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:42
+msgctxt "ui"
+msgid "off by default, so nothing changes until you turn it on"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:42
+msgctxt "ui"
+msgid "press SPACE again and everyone carries out what you told them"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:42
@@ -42175,6 +42216,24 @@ msgid ""
 "press SPACE in the skirmish or the TUTORIAL to pause the battle. you can "
 "still move and turn the camera, select your men, give orders, set waypoints,"
 " build and buy units while it is paused"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:42
+msgctxt "ui"
+msgid "the PAUSE button is in the top left too, next to the other buttons"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:42
+msgctxt "ui"
+msgid ""
+"the ai gets nothing out of a pause either. its plans and timers stop with "
+"the game, so a long pause no longer makes it give up an attack or surrender "
+"early"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:42
+msgctxt "ui"
+msgid "the battle fills the screen, the menus keep their shape"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:42
@@ -42214,6 +42273,13 @@ msgid ""
 "start or crashes more after this update please tell me right away"
 msgstr ""
 
+#: scripts/core/patch_notes.gd:42
+msgctxt "ui"
+msgid ""
+"zoomed all the way out a wide screen sees as much ground as a normal screen "
+"does, just wider and a bit shorter"
+msgstr ""
+
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "11 DEC"
@@ -42239,9 +42305,9 @@ msgctxt "ui"
 msgid "15 DEC"
 msgstr ""
 
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
+#: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "3 DEC"
+msgid "16 DEC"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
@@ -42405,11 +42471,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "EXPLOSIONS"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "FILL THE SCREEN"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -42811,11 +42872,6 @@ msgctxt "ui"
 msgid "STILL ON THE LIST"
 msgstr ""
 
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "TACTICAL PAUSE"
-msgstr ""
-
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
@@ -42923,11 +42979,6 @@ msgctxt "ui"
 msgid ""
 "UNDO takes back the last change, and one command or every key can go back to"
 " the default"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "WAR TABLE"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -43509,6 +43560,13 @@ msgid ""
 "fighting, the ai now works out what its side can see, who can safely reach a"
 " wounded man and what each man hears with less work, and nothing about how "
 "the men fight has changed"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"big battles keep up better on slower pcs. soldiers far off your screen now "
+"cost the game much less"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -44297,13 +44355,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid ""
-"in multiplayer SPACE pauses the match for everyone, the same as PAUSE FOR "
-"EVERYONE in the menu, 3 per player and 2 minutes each"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "in multiplayer everyone hears their own side"
 msgstr ""
 
@@ -44634,14 +44685,6 @@ msgid ""
 "loading tips"
 msgstr ""
 
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"new FILL SCREEN option in OPTIONS under INTERFACE. turn it on and the black "
-"bars on an ultrawide monitor or a taller laptop screen become more of the "
-"battlefield"
-msgstr ""
-
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
@@ -44713,19 +44756,6 @@ msgctxt "ui"
 msgid ""
 "nothing can be put down in front of a factory door anymore, so new vehicles "
 "can always drive out"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"nothing you saw before moves or changes size, the bars just turn into more "
-"map. wider screens see more to the sides and taller ones more above and "
-"below"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "off by default, so nothing changes until you turn it on"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -44919,19 +44949,6 @@ msgctxt "ui"
 msgid ""
 "press F8 in a match for tilt-shift. press it again to go back to your "
 "previous view"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "press SPACE again and everyone carries out what you told them"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"press SPACE in any single player match to pause the battle. you can still "
-"move and turn the camera, select your men, give orders, set waypoints, build"
-" and buy units while it is paused"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -45401,11 +45418,6 @@ msgctxt "ui"
 msgid "the M119 HOWITZER costs 650 now"
 msgstr ""
 
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "the PAUSE button is in the top left too, next to the other buttons"
-msgstr ""
-
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
@@ -45503,14 +45515,6 @@ msgid ""
 "tanks and guys"
 msgstr ""
 
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the ai gets nothing out of a pause either. its plans and timers stop with "
-"the game, so a long pause no longer makes it give up an attack or surrender "
-"early"
-msgstr ""
-
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
@@ -45577,11 +45581,6 @@ msgctxt "ui"
 msgid ""
 "the barracks are dug in too and new recruits walk up a slope between "
 "sandbags"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "the battle fills the screen, the menus keep their shape"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -46786,6 +46785,13 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
+"this works in single player, in replays and for everyone who joins a "
+"multiplayer game"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
 "to take cover behind a vehicle instead, right click it and drag off it "
 "before you let go. hold the right click on it for a moment and the full menu"
 " comes up with take cover, repair and dismount"
@@ -46964,6 +46970,13 @@ msgctxt "ui"
 msgid ""
 "want it up all the time for a unit, hit VISION on its card and it shows "
 "whenever that unit is picked, hit it again to turn it off"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"when a big battle drags your frames down the game now lightens its own load "
+"so the picture keeps moving"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -47165,19 +47178,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid ""
-"with the fog of war on BLACK, zooming all the way out no longer turns the "
-"whole war table black. the table, the paper and everything on it stay in "
-"view and only the parts of the map you have not seen are black"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "works in SKIRMISH RTS, the TUTORIAL, FRONTLINES and the SANDBOX"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "works in skirmish and FRONTLINES, and in co-op"
 msgstr ""
 
@@ -47364,13 +47364,6 @@ msgid ""
 "zoom out in FRONTLINES and every trench is now drawn in pencil on the war "
 "table, yours in blue and the enemy in red, and the trenches that come with "
 "the map in grey"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"zoomed all the way out a wide screen sees as much ground as a normal screen "
-"does, just wider and a bit shorter"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -47683,7 +47676,7 @@ msgid "REPAIR KIT"
 msgstr ""
 
 #: scripts/modes/rts_lobby.gd:32 scripts/ui/map_gen_page.gd:131
-#: scripts/ui/tester_menu.gd:1021 scripts/ui/tester_menu.gd:936
+#: scripts/ui/tester_menu.gd:1031 scripts/ui/tester_menu.gd:936
 msgctxt "ui"
 msgid "SKIRMISH RTS"
 msgstr ""
@@ -47705,7 +47698,7 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43 scripts/modes/sandbox_lobby.gd:24
 #: scripts/modes/sandbox_lobby.gd:9 scripts/ui/auto_battler_page.gd:543
-#: scripts/ui/auto_battler_page.gd:569 scripts/ui/tester_menu.gd:1052
+#: scripts/ui/auto_battler_page.gd:569 scripts/ui/tester_menu.gd:1062
 #: scripts/ui/tester_menu.gd:963
 msgctxt "ui"
 msgid "SANDBOX"
@@ -48010,13 +48003,13 @@ msgstr ""
 #: scripts/ui/lobby_page.gd:503 scripts/ui/replays_page.gd:62
 #: scripts/ui/seats_page.gd:251 scripts/ui/sim_lab_chooser.gd:100
 #: scripts/ui/tester_menu.gd:1002 scripts/ui/tester_menu.gd:1024
-#: scripts/ui/tester_menu.gd:1091 scripts/ui/tester_menu.gd:1113
+#: scripts/ui/tester_menu.gd:1101 scripts/ui/tester_menu.gd:1123
 #: scripts/ui/tester_menu.gd:1180 scripts/ui/tester_menu.gd:1268
-#: scripts/ui/tester_menu.gd:1289 scripts/ui/tester_menu.gd:1379
+#: scripts/ui/tester_menu.gd:1299 scripts/ui/tester_menu.gd:1389
 #: scripts/ui/tester_menu.gd:1394 scripts/ui/tester_menu.gd:1404
 #: scripts/ui/tester_menu.gd:1432 scripts/ui/tester_menu.gd:1459
-#: scripts/ui/tester_menu.gd:1516 scripts/ui/tester_menu.gd:1526
-#: scripts/ui/tester_menu.gd:1557 scripts/ui/tester_menu.gd:1584
+#: scripts/ui/tester_menu.gd:1526 scripts/ui/tester_menu.gd:1536
+#: scripts/ui/tester_menu.gd:1567 scripts/ui/tester_menu.gd:1594
 #: scripts/ui/workshop_page.gd:306
 msgctxt "ui"
 msgid "BACK"
@@ -48030,7 +48023,7 @@ msgstr ""
 #: scripts/ui/auto_battler_page.gd:215 scripts/ui/auto_battler_page.gd:223
 #: scripts/ui/auto_battler_page.gd:290 scripts/ui/auto_battler_page.gd:298
 #: scripts/ui/map_gen_page.gd:147 scripts/ui/tester_menu.gd:1457
-#: scripts/ui/tester_menu.gd:1582
+#: scripts/ui/tester_menu.gd:1592
 msgctxt "ui"
 msgid "PLAY"
 msgstr ""
@@ -48661,7 +48654,7 @@ msgstr ""
 #: scripts/ui/menu.gd:498 scripts/ui/menu.gd:501 scripts/ui/menu.gd:561
 #: scripts/ui/menu.gd:562 scripts/ui/menu.gd:565 scripts/ui/menu.gd:568
 #: scripts/ui/menu.gd:569 scripts/ui/menu.gd:576 scripts/ui/menu.gd:577
-#: scripts/ui/tester_menu.gd:2119 scripts/ui/tester_menu.gd:2250
+#: scripts/ui/tester_menu.gd:2119 scripts/ui/tester_menu.gd:2260
 msgctxt "ui"
 msgid "OFF"
 msgstr ""
@@ -48673,7 +48666,7 @@ msgstr ""
 #: scripts/ui/menu.gd:561 scripts/ui/menu.gd:562 scripts/ui/menu.gd:565
 #: scripts/ui/menu.gd:568 scripts/ui/menu.gd:569 scripts/ui/menu.gd:576
 #: scripts/ui/menu.gd:577 scripts/ui/tester_menu.gd:2119
-#: scripts/ui/tester_menu.gd:2250
+#: scripts/ui/tester_menu.gd:2260
 msgctxt "ui"
 msgid "ON"
 msgstr ""
@@ -48828,7 +48821,7 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43 scripts/ui/credits_page.gd:51
 #: scripts/ui/credits_page.gd:98 scripts/ui/tester_menu.gd:904
-#: scripts/ui/tester_menu.gd:988
+#: scripts/ui/tester_menu.gd:994
 msgctxt "ui"
 msgid "CREDITS"
 msgstr ""
@@ -49183,7 +49176,7 @@ msgstr ""
 
 #: scripts/ui/defend_page.gd:182 scripts/ui/hunt_page.gd:155
 #: scripts/ui/lobby_page.gd:1136 scripts/ui/lobby_page.gd:1371
-#: scripts/ui/tester_menu.gd:1361 scripts/ui/tester_menu.gd:1476
+#: scripts/ui/tester_menu.gd:1361 scripts/ui/tester_menu.gd:1486
 msgctxt "ui"
 msgid "AI"
 msgstr ""
@@ -49205,7 +49198,7 @@ msgstr ""
 
 #: scripts/ui/defend_page.gd:76 scripts/ui/lobby_page.gd:1162
 #: scripts/ui/menu.gd:36 scripts/ui/tester_menu.gd:1347
-#: scripts/ui/tester_menu.gd:1458
+#: scripts/ui/tester_menu.gd:1468
 msgctxt "ui"
 msgid "Fog of war"
 msgstr ""
@@ -53147,7 +53140,8 @@ msgid "Game"
 msgstr ""
 
 #: scripts/ui/lobby_page.gd:1071 scripts/ui/tester_menu.gd:1331
-#: scripts/ui/tester_menu.gd:1442 scripts/ui/tester_menu.gd:1567
+#: scripts/ui/tester_menu.gd:1442 scripts/ui/tester_menu.gd:1452
+#: scripts/ui/tester_menu.gd:1577
 msgctxt "ui"
 msgid "Mode"
 msgstr ""
@@ -53190,7 +53184,7 @@ msgid "Defenders"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43 scripts/ui/lobby_page.gd:1182
-#: scripts/ui/tester_menu.gd:1032 scripts/ui/tester_menu.gd:947
+#: scripts/ui/tester_menu.gd:1042 scripts/ui/tester_menu.gd:947
 msgctxt "ui"
 msgid "FRONTLINES"
 msgstr ""
@@ -53362,8 +53356,8 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43 scripts/ui/lobby_page.gd:283
 #: scripts/ui/lobby_page.gd:287 scripts/ui/tester_menu.gd:1009
-#: scripts/ui/tester_menu.gd:1098 scripts/ui/tester_menu.gd:876
-#: scripts/ui/tester_menu.gd:954
+#: scripts/ui/tester_menu.gd:1108 scripts/ui/tester_menu.gd:876
+#: scripts/ui/tester_menu.gd:960
 msgctxt "ui"
 msgid "MULTIPLAYER"
 msgstr ""
@@ -53519,7 +53513,7 @@ msgid "INVITE FRIENDS"
 msgstr ""
 
 #: scripts/ui/lobby_page.gd:1413 scripts/ui/lobby_page.gd:777
-#: scripts/ui/tester_menu.gd:3108 scripts/ui/tester_menu.gd:3369
+#: scripts/ui/tester_menu.gd:3108 scripts/ui/tester_menu.gd:3381
 msgctxt "ui"
 msgid "LEAVE"
 msgstr ""
@@ -53614,8 +53608,8 @@ msgstr ""
 
 #: scripts/ui/lobby_page.gd:892 scripts/ui/lobby_page.gd:894
 #: scripts/ui/lobby_page.gd:904 scripts/ui/tester_menu.gd:1442
-#: scripts/ui/tester_menu.gd:1567 scripts/ui/tester_menu.gd:3095
-#: scripts/ui/tester_menu.gd:3356
+#: scripts/ui/tester_menu.gd:1577 scripts/ui/tester_menu.gd:3095
+#: scripts/ui/tester_menu.gd:3368
 msgctxt "ui"
 msgid "CO-OP"
 msgstr ""
@@ -53714,8 +53708,8 @@ msgstr ""
 
 #: scripts/ui/lobby_page.gd:1252 scripts/ui/lobby_page.gd:1365
 #: scripts/ui/lobby_page.gd:984 scripts/ui/tester_menu.gd:1017
-#: scripts/ui/tester_menu.gd:1106 scripts/ui/tester_menu.gd:3105
-#: scripts/ui/tester_menu.gd:3366
+#: scripts/ui/tester_menu.gd:1116 scripts/ui/tester_menu.gd:3105
+#: scripts/ui/tester_menu.gd:3378
 msgctxt "ui"
 msgid "HOST"
 msgstr ""
@@ -54296,8 +54290,8 @@ msgid "(a new one -- ENTER here for its page)"
 msgstr ""
 
 #: scripts/ui/menu.gd:30 scripts/ui/tester_menu.gd:1263
-#: scripts/ui/tester_menu.gd:1354 scripts/ui/tester_menu.gd:1374
-#: scripts/ui/tester_menu.gd:1465
+#: scripts/ui/tester_menu.gd:1354 scripts/ui/tester_menu.gd:1384
+#: scripts/ui/tester_menu.gd:1475
 msgctxt "ui"
 msgid "Map size"
 msgstr ""
@@ -54336,7 +54330,7 @@ msgstr ""
 
 #: scripts/ui/menu.gd:31 scripts/ui/pause_menu.gd:329
 #: scripts/ui/pause_menu.gd:340 scripts/ui/tester_menu.gd:1071
-#: scripts/ui/tester_menu.gd:1165
+#: scripts/ui/tester_menu.gd:1175
 msgctxt "ui"
 msgid "Graphics"
 msgstr ""
@@ -54376,7 +54370,7 @@ msgstr ""
 
 #: scripts/ui/menu.gd:32 scripts/ui/pause_menu.gd:349
 #: scripts/ui/pause_menu.gd:360 scripts/ui/tester_menu.gd:1095
-#: scripts/ui/tester_menu.gd:1194
+#: scripts/ui/tester_menu.gd:1204
 msgctxt "ui"
 msgid "Frame rate"
 msgstr ""
@@ -54603,35 +54597,35 @@ msgstr ""
 
 #: scripts/ui/menu.gd:52 scripts/ui/pause_menu.gd:360
 #: scripts/ui/pause_menu.gd:371 scripts/ui/tester_menu.gd:1141
-#: scripts/ui/tester_menu.gd:1240
+#: scripts/ui/tester_menu.gd:1250
 msgctxt "ui"
 msgid "Blood"
 msgstr ""
 
 #: scripts/ui/menu.gd:52 scripts/ui/pause_menu.gd:400
 #: scripts/ui/pause_menu.gd:414 scripts/ui/tester_menu.gd:1170
-#: scripts/ui/tester_menu.gd:1279
+#: scripts/ui/tester_menu.gd:1289
 msgctxt "ui"
 msgid "Marker opacity"
 msgstr ""
 
 #: scripts/ui/menu.gd:52 scripts/ui/pause_menu.gd:404
 #: scripts/ui/pause_menu.gd:418 scripts/ui/tester_menu.gd:1176
-#: scripts/ui/tester_menu.gd:1285
+#: scripts/ui/tester_menu.gd:1295
 msgctxt "ui"
 msgid "Speech bubbles"
 msgstr ""
 
 #: scripts/ui/menu.gd:52 scripts/ui/pause_menu.gd:402
 #: scripts/ui/pause_menu.gd:416 scripts/ui/tester_menu.gd:1174
-#: scripts/ui/tester_menu.gd:1283
+#: scripts/ui/tester_menu.gd:1293
 msgctxt "ui"
 msgid "Unit UI"
 msgstr ""
 
 #: scripts/ui/menu.gd:52 scripts/ui/pause_menu.gd:397
 #: scripts/ui/pause_menu.gd:411 scripts/ui/tester_menu.gd:1167
-#: scripts/ui/tester_menu.gd:1276
+#: scripts/ui/tester_menu.gd:1286
 msgctxt "ui"
 msgid "Unit markers"
 msgstr ""
@@ -54753,7 +54747,7 @@ msgstr ""
 
 #: scripts/ui/menu.gd:60 scripts/ui/pause_menu.gd:377
 #: scripts/ui/pause_menu.gd:388 scripts/ui/tester_menu.gd:1130
-#: scripts/ui/tester_menu.gd:1229
+#: scripts/ui/tester_menu.gd:1239
 msgctxt "ui"
 msgid "Radio"
 msgstr ""
@@ -54851,7 +54845,7 @@ msgstr ""
 
 #: scripts/ui/menu.gd:65 scripts/ui/pause_menu.gd:353
 #: scripts/ui/pause_menu.gd:364 scripts/ui/tester_menu.gd:1100
-#: scripts/ui/tester_menu.gd:1199
+#: scripts/ui/tester_menu.gd:1209
 msgctxt "ui"
 msgid "Water reflections"
 msgstr ""
@@ -54899,7 +54893,7 @@ msgstr ""
 
 #: scripts/ui/menu.gd:67 scripts/ui/pause_menu.gd:362
 #: scripts/ui/pause_menu.gd:373 scripts/ui/tester_menu.gd:1143
-#: scripts/ui/tester_menu.gd:1242
+#: scripts/ui/tester_menu.gd:1252
 msgctxt "ui"
 msgid "Record replays"
 msgstr ""
@@ -55440,7 +55434,7 @@ msgid "PAUSE FOR EVERYONE"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43 scripts/ui/pause_menu.gd:287
-#: scripts/ui/pause_menu.gd:293 scripts/ui/tester_menu.gd:1015
+#: scripts/ui/pause_menu.gd:293 scripts/ui/tester_menu.gd:1025
 #: scripts/ui/tester_menu.gd:930 scripts/ui/tutorial.gd:243
 #: scripts/ui/tutorial.gd:386 scripts/ui/ui_guide.gd:116
 #: scripts/ui/ui_guide.gd:117 scripts/ui/ui_guide.gd:214
@@ -55466,93 +55460,93 @@ msgid "QUIT TO MAIN MENU"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43 scripts/ui/pause_menu.gd:296
-#: scripts/ui/pause_menu.gd:307 scripts/ui/tester_menu.gd:1060
+#: scripts/ui/pause_menu.gd:307 scripts/ui/tester_menu.gd:1070
 #: scripts/ui/tester_menu.gd:971
 msgctxt "ui"
 msgid "PERFORMANCE"
 msgstr ""
 
 #: scripts/ui/pause_menu.gd:326 scripts/ui/pause_menu.gd:337
-#: scripts/ui/tester_menu.gd:1068 scripts/ui/tester_menu.gd:1162
+#: scripts/ui/tester_menu.gd:1068 scripts/ui/tester_menu.gd:1172
 msgctxt "ui"
 msgid "DISPLAY"
 msgstr ""
 
 #: scripts/ui/pause_menu.gd:341 scripts/ui/pause_menu.gd:352
-#: scripts/ui/tester_menu.gd:1089 scripts/ui/tester_menu.gd:1188
+#: scripts/ui/tester_menu.gd:1089 scripts/ui/tester_menu.gd:1198
 msgctxt "ui"
 msgid "Display"
 msgstr ""
 
 #: scripts/ui/pause_menu.gd:343 scripts/ui/pause_menu.gd:354
-#: scripts/ui/tester_menu.gd:1152 scripts/ui/tester_menu.gd:1255
+#: scripts/ui/tester_menu.gd:1152 scripts/ui/tester_menu.gd:1265
 msgctxt "ui"
 msgid "Resolution"
 msgstr ""
 
 #: scripts/ui/pause_menu.gd:344 scripts/ui/pause_menu.gd:355
-#: scripts/ui/tester_menu.gd:1091 scripts/ui/tester_menu.gd:1190
+#: scripts/ui/tester_menu.gd:1091 scripts/ui/tester_menu.gd:1200
 msgctxt "ui"
 msgid "Anti-aliasing"
 msgstr ""
 
 #: scripts/ui/pause_menu.gd:346 scripts/ui/pause_menu.gd:357
-#: scripts/ui/tester_menu.gd:1092 scripts/ui/tester_menu.gd:1191
+#: scripts/ui/tester_menu.gd:1092 scripts/ui/tester_menu.gd:1201
 msgctxt "ui"
 msgid "from the next match"
 msgstr ""
 
 #: scripts/ui/pause_menu.gd:350 scripts/ui/pause_menu.gd:361
-#: scripts/ui/tester_menu.gd:1096 scripts/ui/tester_menu.gd:1195
+#: scripts/ui/tester_menu.gd:1096 scripts/ui/tester_menu.gd:1205
 msgctxt "ui"
 msgid "Vsync"
 msgstr ""
 
 #: scripts/ui/pause_menu.gd:351 scripts/ui/pause_menu.gd:362
-#: scripts/ui/tester_menu.gd:1159 scripts/ui/tester_menu.gd:1268
+#: scripts/ui/tester_menu.gd:1159 scripts/ui/tester_menu.gd:1278
 msgctxt "ui"
 msgid "Camera speed"
 msgstr ""
 
 #: scripts/ui/pause_menu.gd:352 scripts/ui/pause_menu.gd:363
-#: scripts/ui/tester_menu.gd:1097 scripts/ui/tester_menu.gd:1196
+#: scripts/ui/tester_menu.gd:1097 scripts/ui/tester_menu.gd:1206
 msgctxt "ui"
 msgid "Show FPS"
 msgstr ""
 
 #: scripts/ui/pause_menu.gd:357 scripts/ui/pause_menu.gd:368
-#: scripts/ui/tester_menu.gd:1137 scripts/ui/tester_menu.gd:1236
+#: scripts/ui/tester_menu.gd:1137 scripts/ui/tester_menu.gd:1246
 msgctxt "ui"
 msgid "GAME"
 msgstr ""
 
 #: scripts/ui/pause_menu.gd:358 scripts/ui/pause_menu.gd:369
-#: scripts/ui/tester_menu.gd:1138 scripts/ui/tester_menu.gd:1237
+#: scripts/ui/tester_menu.gd:1138 scripts/ui/tester_menu.gd:1247
 msgctxt "ui"
 msgid "Bodies & wrecks"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43 scripts/ui/credits_roll.gd
 #: scripts/ui/pause_menu.gd:368 scripts/ui/pause_menu.gd:379
-#: scripts/ui/tester_menu.gd:1121 scripts/ui/tester_menu.gd:1220
+#: scripts/ui/tester_menu.gd:1121 scripts/ui/tester_menu.gd:1230
 msgctxt "ui"
 msgid "SOUND"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43 scripts/ui/pause_menu.gd:387
 #: scripts/ui/pause_menu.gd:398 scripts/ui/tester_menu.gd:1149
-#: scripts/ui/tester_menu.gd:1248
+#: scripts/ui/tester_menu.gd:1258
 msgctxt "ui"
 msgid "INTERFACE"
 msgstr ""
 
-#: scripts/ui/pause_menu.gd:401 scripts/ui/tester_menu.gd:1252
+#: scripts/ui/pause_menu.gd:401 scripts/ui/tester_menu.gd:1262
 msgctxt "ui"
 msgid "Hotkeys"
 msgstr ""
 
 #: scripts/ui/pause_menu.gd:396 scripts/ui/pause_menu.gd:410
-#: scripts/ui/tester_menu.gd:1164 scripts/ui/tester_menu.gd:1273
+#: scripts/ui/tester_menu.gd:1164 scripts/ui/tester_menu.gd:1283
 msgctxt "ui"
 msgid "Orders layout"
 msgstr ""
@@ -55617,6 +55611,13 @@ msgctxt "ui"
 msgid "END BATTLE"
 msgstr ""
 
+#: scripts/ui/renderer_line.gd:22
+msgctxt "ui"
+msgid ""
+"older PCs picture (opengl). this graphics card runs the standard one: a "
+"press here starts the game again in it"
+msgstr ""
+
 #: scripts/ui/replay_warn_card.gd:28
 msgctxt "ui"
 msgid ""
@@ -55637,7 +55638,7 @@ msgid "RECORD"
 msgstr ""
 
 #: scripts/ui/replay_warn_card.gd:89 scripts/ui/replays_page.gd:44
-#: scripts/ui/tester_menu.gd:896 scripts/ui/tester_menu.gd:974
+#: scripts/ui/tester_menu.gd:896 scripts/ui/tester_menu.gd:980
 msgctxt "ui"
 msgid "REPLAYS"
 msgstr ""
@@ -56354,87 +56355,87 @@ msgctxt "ui"
 msgid "the men think, see and shoot the same at every preset. Renderer: "
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1012 scripts/ui/tester_menu.gd:1101
+#: scripts/ui/tester_menu.gd:1012 scripts/ui/tester_menu.gd:1111
 msgctxt "ui"
 msgid ""
 "Steam is not running, so the online lobby is off. Start Steam and open the "
 "game again"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1013 scripts/ui/tester_menu.gd:1102
+#: scripts/ui/tester_menu.gd:1013 scripts/ui/tester_menu.gd:1112
 msgctxt "ui"
 msgid ", or play on this network."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1020 scripts/ui/tester_menu.gd:1109
-#: scripts/ui/tester_menu.gd:3108 scripts/ui/tester_menu.gd:3369
+#: scripts/ui/tester_menu.gd:1020 scripts/ui/tester_menu.gd:1119
+#: scripts/ui/tester_menu.gd:3108 scripts/ui/tester_menu.gd:3381
 msgctxt "ui"
 msgid "JOIN"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1183
+#: scripts/ui/tester_menu.gd:1193
 msgctxt "ui"
 msgid ". Renderer: "
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1183
+#: scripts/ui/tester_menu.gd:1193
 msgctxt "ui"
 msgid "the men think, see and shoot the same at every preset"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1105 scripts/ui/tester_menu.gd:1204
+#: scripts/ui/tester_menu.gd:1105 scripts/ui/tester_menu.gd:1214
 msgctxt "ui"
 msgid "REPORTS"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1106 scripts/ui/tester_menu.gd:1205
+#: scripts/ui/tester_menu.gd:1106 scripts/ui/tester_menu.gd:1215
 msgctxt "ui"
 msgid "Reports"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1109 scripts/ui/tester_menu.gd:1208
+#: scripts/ui/tester_menu.gd:1109 scripts/ui/tester_menu.gd:1218
 msgctxt "ui"
 msgid "Save every match"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1110 scripts/ui/tester_menu.gd:1209
+#: scripts/ui/tester_menu.gd:1110 scripts/ui/tester_menu.gd:1219
 msgctxt "ui"
 msgid "your name on the reports, if you like"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1260
+#: scripts/ui/tester_menu.gd:1270
 msgctxt "ui"
 msgid "Renderer"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1155 scripts/ui/tester_menu.gd:1264
+#: scripts/ui/tester_menu.gd:1155 scripts/ui/tester_menu.gd:1274
 msgctxt "ui"
 msgid "Fill screen"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1156 scripts/ui/tester_menu.gd:1265
+#: scripts/ui/tester_menu.gd:1156 scripts/ui/tester_menu.gd:1275
 msgctxt "ui"
 msgid "the battle, not the menus"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1187 scripts/ui/tester_menu.gd:1296
+#: scripts/ui/tester_menu.gd:1187 scripts/ui/tester_menu.gd:1306
 msgctxt "ui"
 msgid "CHOOSE A MAP"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1284 scripts/ui/tester_menu.gd:1395
+#: scripts/ui/tester_menu.gd:1284 scripts/ui/tester_menu.gd:1405
 msgctxt "ui"
 msgid "CHOOSE YOUR SIDE"
-msgstr ""
-
-#: scripts/ui/tester_menu.gd:1318 scripts/ui/tester_menu.gd:1429
-msgctxt "ui"
-msgid "Enemy"
 msgstr ""
 
 #: scripts/ui/tester_menu.gd:142 scripts/ui/tester_menu.gd:143
 msgctxt "ui"
 msgid "for old or very weak laptops: no shadows, low resolution"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:1318 scripts/ui/tester_menu.gd:1439
+msgctxt "ui"
+msgid "Enemy"
 msgstr ""
 
 #: scripts/ui/tester_menu.gd:143 scripts/ui/tester_menu.gd:144
@@ -56447,14 +56448,14 @@ msgctxt "ui"
 msgid "reduced resolution, no bloom"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1342 scripts/ui/tester_menu.gd:1453
-msgctxt "ui"
-msgid "Drones"
-msgstr ""
-
 #: scripts/ui/tester_menu.gd:145 scripts/ui/tester_menu.gd:146
 msgctxt "ui"
 msgid "balanced: resolution capped for speed, sharp upscale"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:1342 scripts/ui/tester_menu.gd:1463
+msgctxt "ui"
+msgid "Drones"
 msgstr ""
 
 #: scripts/ui/tester_menu.gd:146 scripts/ui/tester_menu.gd:147
@@ -56462,14 +56463,14 @@ msgctxt "ui"
 msgid "the default: sharper shadows, more resolution"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1474
-msgctxt "ui"
-msgid "Seats"
-msgstr ""
-
 #: scripts/ui/tester_menu.gd:147 scripts/ui/tester_menu.gd:148
 msgctxt "ui"
 msgid "full screen resolution, soft shadows, 4x MSAA, SSAO"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:1484
+msgctxt "ui"
+msgid "Seats"
 msgstr ""
 
 #: scripts/ui/tester_menu.gd:148 scripts/ui/tester_menu.gd:149
@@ -56482,90 +56483,90 @@ msgctxt "ui"
 msgid "renders at twice your screen resolution: needs a strong GPU"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1385 scripts/ui/tester_menu.gd:1507
+#: scripts/ui/tester_menu.gd:1385 scripts/ui/tester_menu.gd:1517
 msgctxt "ui"
 msgid "WATCH THE AI PLAY"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1389 scripts/ui/tester_menu.gd:1511
-#: scripts/ui/tester_menu.gd:2886 scripts/ui/tester_menu.gd:3123
+#: scripts/ui/tester_menu.gd:1389 scripts/ui/tester_menu.gd:1521
+#: scripts/ui/tester_menu.gd:2886 scripts/ui/tester_menu.gd:3135
 msgctxt "ui"
 msgid "The AI plays all six sides."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1390 scripts/ui/tester_menu.gd:1512
-#: scripts/ui/tester_menu.gd:2887 scripts/ui/tester_menu.gd:3124
+#: scripts/ui/tester_menu.gd:1390 scripts/ui/tester_menu.gd:1522
+#: scripts/ui/tester_menu.gd:2887 scripts/ui/tester_menu.gd:3136
 msgctxt "ui"
 msgid "The AI plays all three sides."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1390 scripts/ui/tester_menu.gd:1512
-#: scripts/ui/tester_menu.gd:2887 scripts/ui/tester_menu.gd:3124
+#: scripts/ui/tester_menu.gd:1390 scripts/ui/tester_menu.gd:1522
+#: scripts/ui/tester_menu.gd:2887 scripts/ui/tester_menu.gd:3136
 msgctxt "ui"
 msgid "The AI plays both sides."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1410 scripts/ui/tester_menu.gd:1535
+#: scripts/ui/tester_menu.gd:1410 scripts/ui/tester_menu.gd:1545
 msgctxt "ui"
 msgid "JOIN A GAME"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1416 scripts/ui/tester_menu.gd:1541
+#: scripts/ui/tester_menu.gd:1416 scripts/ui/tester_menu.gd:1551
 msgctxt "ui"
 msgid "or the host's address or invite code, from their HOST page"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1417 scripts/ui/tester_menu.gd:1542
+#: scripts/ui/tester_menu.gd:1417 scripts/ui/tester_menu.gd:1552
 msgctxt "ui"
 msgid "DFL-XXXXX-XXXXX  or  192.168.1.23"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1420 scripts/ui/tester_menu.gd:1545
+#: scripts/ui/tester_menu.gd:1420 scripts/ui/tester_menu.gd:1555
 msgctxt "ui"
 msgid "CONNECT"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1425 scripts/ui/tester_menu.gd:1550
+#: scripts/ui/tester_menu.gd:1425 scripts/ui/tester_menu.gd:1560
 msgctxt "ui"
 msgid "COPY RETURN CODE"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1440 scripts/ui/tester_menu.gd:1565
+#: scripts/ui/tester_menu.gd:1440 scripts/ui/tester_menu.gd:1575
 msgctxt "ui"
 msgid "HOST A GAME"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1445 scripts/ui/tester_menu.gd:1570
+#: scripts/ui/tester_menu.gd:1445 scripts/ui/tester_menu.gd:1580
 msgctxt "ui"
 msgid "COPY INVITE CODE"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1450 scripts/ui/tester_menu.gd:1575
+#: scripts/ui/tester_menu.gd:1450 scripts/ui/tester_menu.gd:1585
 msgctxt "ui"
 msgid "their RETURN CODE"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1453 scripts/ui/tester_menu.gd:1578
+#: scripts/ui/tester_menu.gd:1453 scripts/ui/tester_menu.gd:1588
 msgctxt "ui"
 msgid "LET PLAYER IN"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1458 scripts/ui/tester_menu.gd:1583
+#: scripts/ui/tester_menu.gd:1458 scripts/ui/tester_menu.gd:1593
 msgctxt "ui"
 msgid "STOP HOSTING"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1694 scripts/ui/tester_menu.gd:1825
+#: scripts/ui/tester_menu.gd:1694 scripts/ui/tester_menu.gd:1835
 msgctxt "ui"
 msgid "OPENING DEFILADE CLIPS"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1698 scripts/ui/tester_menu.gd:1829
+#: scripts/ui/tester_menu.gd:1698 scripts/ui/tester_menu.gd:1839
 msgctxt "ui"
 msgid "DEFILADE CLIPS IS OPEN IN YOUR BROWSER"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1700 scripts/ui/tester_menu.gd:1831
+#: scripts/ui/tester_menu.gd:1700 scripts/ui/tester_menu.gd:1841
 msgctxt "ui"
 msgid "DEFILADE CLIPS COULD NOT BE OPENED"
 msgstr ""
@@ -56620,24 +56621,14 @@ msgctxt "ui"
 msgid "THE CAPITAL"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:2074 scripts/ui/tester_menu.gd:2205
+#: scripts/ui/tester_menu.gd:2074 scripts/ui/tester_menu.gd:2215
 msgctxt "ui"
 msgid "FULLSCREEN"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:2074 scripts/ui/tester_menu.gd:2205
+#: scripts/ui/tester_menu.gd:2074 scripts/ui/tester_menu.gd:2215
 msgctxt "ui"
 msgid "WINDOWED"
-msgstr ""
-
-#: scripts/ui/tester_menu.gd:2079 scripts/ui/tester_menu.gd:2210
-msgctxt "ui"
-msgid "AUTO"
-msgstr ""
-
-#: scripts/ui/tester_menu.gd:2079 scripts/ui/tester_menu.gd:2210
-msgctxt "ui"
-msgid "FULL"
 msgstr ""
 
 #: scripts/ui/tester_menu.gd:221 scripts/ui/tester_menu.gd:222
@@ -56650,44 +56641,54 @@ msgctxt "ui"
 msgid "REALISTIC EAST SNOW"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:2125 scripts/ui/tester_menu.gd:2256
+#: scripts/ui/tester_menu.gd:2079 scripts/ui/tester_menu.gd:2220
+msgctxt "ui"
+msgid "AUTO"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:2079 scripts/ui/tester_menu.gd:2220
+msgctxt "ui"
+msgid "FULL"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:2125 scripts/ui/tester_menu.gd:2266
 msgctxt "ui"
 msgid "OFF (OPENGL)"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:2262
+#: scripts/ui/tester_menu.gd:2272
 msgctxt "ui"
 msgid "OPENGL (OLDER PCS)"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:2269
+#: scripts/ui/tester_menu.gd:2279
 msgctxt "ui"
 msgid "a press starts the game again in the standard picture (%s)"
-msgstr ""
-
-#: scripts/ui/tester_menu.gd:2271
-msgctxt "ui"
-msgid "a press starts the game again in the older PCs picture (opengl)"
-msgstr ""
-
-#: scripts/ui/tester_menu.gd:2129 scripts/ui/tester_menu.gd:2275
-msgctxt "ui"
-msgid "ANTI-ALIASING:  "
-msgstr ""
-
-#: scripts/ui/tester_menu.gd:2133 scripts/ui/tester_menu.gd:2279
-msgctxt "ui"
-msgid "%d FPS"
-msgstr ""
-
-#: scripts/ui/tester_menu.gd:2133 scripts/ui/tester_menu.gd:2279
-msgctxt "ui"
-msgid "UNCAPPED"
 msgstr ""
 
 #: scripts/ui/tester_menu.gd:227 scripts/ui/tester_menu.gd:228
 msgctxt "ui"
 msgid "Winter. One village in the middle, trenches round it."
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:2281
+msgctxt "ui"
+msgid "a press starts the game again in the older PCs picture (opengl)"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:2129 scripts/ui/tester_menu.gd:2285
+msgctxt "ui"
+msgid "ANTI-ALIASING:  "
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:2133 scripts/ui/tester_menu.gd:2289
+msgctxt "ui"
+msgid "%d FPS"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:2133 scripts/ui/tester_menu.gd:2289
+msgctxt "ui"
+msgid "UNCAPPED"
 msgstr ""
 
 #: scripts/ui/tester_menu.gd:228 scripts/ui/tester_menu.gd:229
@@ -56741,21 +56742,6 @@ msgctxt "ui"
 msgid "Desert. A river city, four rivers to the edges, bridges to hold."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:2239 scripts/ui/tester_menu.gd:2245
-#: scripts/ui/tester_menu.gd:2246 scripts/ui/tester_menu.gd:2385
-#: scripts/ui/tester_menu.gd:2391 scripts/ui/tester_menu.gd:2392
-msgctxt "ui"
-msgid "One size, 1.7 km across. Longer to build than the village."
-msgstr ""
-
-#: scripts/ui/tester_menu.gd:2240 scripts/ui/tester_menu.gd:2241
-#: scripts/ui/tester_menu.gd:2242 scripts/ui/tester_menu.gd:2243
-#: scripts/ui/tester_menu.gd:2386 scripts/ui/tester_menu.gd:2387
-#: scripts/ui/tester_menu.gd:2388 scripts/ui/tester_menu.gd:2389
-msgctxt "ui"
-msgid "One size, 2.2 km across. Longer to build, hard on weak systems."
-msgstr ""
-
 #: scripts/ui/tester_menu.gd:238 scripts/ui/tester_menu.gd:239
 msgctxt "ui"
 msgid ""
@@ -56763,14 +56749,19 @@ msgid ""
 "yours."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:2244 scripts/ui/tester_menu.gd:2390
+#: scripts/ui/tester_menu.gd:2239 scripts/ui/tester_menu.gd:2245
+#: scripts/ui/tester_menu.gd:2246 scripts/ui/tester_menu.gd:2395
+#: scripts/ui/tester_menu.gd:2401 scripts/ui/tester_menu.gd:2402
 msgctxt "ui"
-msgid "Its size is one of its own rows: 1.1, 1.5 or 2.2 km across."
+msgid "One size, 1.7 km across. Longer to build than the village."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:2247 scripts/ui/tester_menu.gd:2393
+#: scripts/ui/tester_menu.gd:2240 scripts/ui/tester_menu.gd:2241
+#: scripts/ui/tester_menu.gd:2242 scripts/ui/tester_menu.gd:2243
+#: scripts/ui/tester_menu.gd:2396 scripts/ui/tester_menu.gd:2397
+#: scripts/ui/tester_menu.gd:2398 scripts/ui/tester_menu.gd:2399
 msgctxt "ui"
-msgid "One size, 1.5 km across. Longer to build than the village."
+msgid "One size, 2.2 km across. Longer to build, hard on weak systems."
 msgstr ""
 
 #: scripts/ui/tester_menu.gd:239 scripts/ui/tester_menu.gd:240
@@ -56778,19 +56769,29 @@ msgctxt "ui"
 msgid "Winter. A natural city, three points to hold in it."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:2258 scripts/ui/tester_menu.gd:2404
+#: scripts/ui/tester_menu.gd:2244 scripts/ui/tester_menu.gd:2400
 msgctxt "ui"
-msgid "ONE SIZE"
+msgid "Its size is one of its own rows: 1.1, 1.5 or 2.2 km across."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:2258 scripts/ui/tester_menu.gd:2404
+#: scripts/ui/tester_menu.gd:2247 scripts/ui/tester_menu.gd:2403
 msgctxt "ui"
-msgid "SET WITH THE MAP"
+msgid "One size, 1.5 km across. Longer to build than the village."
 msgstr ""
 
 #: scripts/ui/tester_menu.gd:240 scripts/ui/tester_menu.gd:241
 msgctxt "ui"
 msgid "Winter. A works town, three points to hold in it."
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:2258 scripts/ui/tester_menu.gd:2414
+msgctxt "ui"
+msgid "ONE SIZE"
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:2258 scripts/ui/tester_menu.gd:2414
+msgctxt "ui"
+msgid "SET WITH THE MAP"
 msgstr ""
 
 #: scripts/ui/tester_menu.gd:241 scripts/ui/tester_menu.gd:242
@@ -56811,24 +56812,24 @@ msgid ""
 "Winter. The capital and its parliament, four villages and a works round it."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:2296 scripts/ui/tester_menu.gd:2442
+#: scripts/ui/tester_menu.gd:244 scripts/ui/tester_menu.gd:245
+msgctxt "ui"
+msgid "Autumn. The city and its towns as they really look, a point each."
+msgstr ""
+
+#: scripts/ui/tester_menu.gd:2296 scripts/ui/tester_menu.gd:2454
 msgctxt "ui"
 msgid ", 4x MSAA"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:2296 scripts/ui/tester_menu.gd:2442
+#: scripts/ui/tester_menu.gd:2296 scripts/ui/tester_menu.gd:2454
 msgctxt "ui"
 msgid ", 8x MSAA"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:2297 scripts/ui/tester_menu.gd:2443
+#: scripts/ui/tester_menu.gd:2297 scripts/ui/tester_menu.gd:2455
 msgctxt "ui"
 msgid "; anti-aliasing "
-msgstr ""
-
-#: scripts/ui/tester_menu.gd:244 scripts/ui/tester_menu.gd:245
-msgctxt "ui"
-msgid "Autumn. The city and its towns as they really look, a point each."
 msgstr ""
 
 #: scripts/ui/tester_menu.gd:2791
@@ -56836,82 +56837,82 @@ msgctxt "ui"
 msgid "CONQUEST  %d"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:2790 scripts/ui/tester_menu.gd:3009
+#: scripts/ui/tester_menu.gd:2790 scripts/ui/tester_menu.gd:3021
 msgctxt "ui"
 msgid "LEGACY"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:3010
+#: scripts/ui/tester_menu.gd:3022
 msgctxt "ui"
 msgid "SUPPLY LINES"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:2796 scripts/ui/tester_menu.gd:3016
+#: scripts/ui/tester_menu.gd:2796 scripts/ui/tester_menu.gd:3028
 msgctxt "ui"
 msgid "BY MAP"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:2829 scripts/ui/tester_menu.gd:3060
+#: scripts/ui/tester_menu.gd:2829 scripts/ui/tester_menu.gd:3072
 msgctxt "ui"
 msgid "Hold more flags than the enemy. His tickets run down."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:2830 scripts/ui/tester_menu.gd:3061
+#: scripts/ui/tester_menu.gd:2830 scripts/ui/tester_menu.gd:3073
 msgctxt "ui"
 msgid "Take or destroy every enemy base to win."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:3063
+#: scripts/ui/tester_menu.gd:3075
 msgctxt "ui"
 msgid "Conquest. Forward bases pay more. Flags pay no men."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:2893 scripts/ui/tester_menu.gd:3132
+#: scripts/ui/tester_menu.gd:2893 scripts/ui/tester_menu.gd:3144
 msgctxt "ui"
 msgid "Six sides, every army on the map twice. Everyone for himself."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:2900 scripts/ui/tester_menu.gd:3139
+#: scripts/ui/tester_menu.gd:2900 scripts/ui/tester_menu.gd:3151
 msgctxt "ui"
 msgid "Three sides, one of each army. Every side fights the other two."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:2908 scripts/ui/tester_menu.gd:3147
+#: scripts/ui/tester_menu.gd:2908 scripts/ui/tester_menu.gd:3159
 msgctxt "ui"
 msgid ". The same kit as yours fights as the %s, in %s bands."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:2921 scripts/ui/tester_menu.gd:3160
+#: scripts/ui/tester_menu.gd:2921 scripts/ui/tester_menu.gd:3172
 msgctxt "ui"
 msgid "pale blue"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:3089 scripts/ui/tester_menu.gd:3350
+#: scripts/ui/tester_menu.gd:3089 scripts/ui/tester_menu.gd:3362
 msgctxt "ui"
 msgid "the other player"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:3089 scripts/ui/tester_menu.gd:3350
+#: scripts/ui/tester_menu.gd:3089 scripts/ui/tester_menu.gd:3362
 msgctxt "ui"
 msgid "your tester"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:3095 scripts/ui/tester_menu.gd:3356
+#: scripts/ui/tester_menu.gd:3095 scripts/ui/tester_menu.gd:3368
 msgctxt "ui"
 msgid "VERSUS"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:3105 scripts/ui/tester_menu.gd:3366
+#: scripts/ui/tester_menu.gd:3105 scripts/ui/tester_menu.gd:3378
 msgctxt "ui"
 msgid "HOSTING  ›"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:3142 scripts/ui/tester_menu.gd:3403
+#: scripts/ui/tester_menu.gd:3142 scripts/ui/tester_menu.gd:3415
 msgctxt "ui"
 msgid "no games found on this network yet …"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:3147 scripts/ui/tester_menu.gd:3408
+#: scripts/ui/tester_menu.gd:3147 scripts/ui/tester_menu.gd:3420
 msgctxt "ui"
 msgid "   in a match"
 msgstr ""
@@ -56933,7 +56934,7 @@ msgstr ""
 
 #: scripts/ui/tester_menu.gd:367 scripts/ui/tester_menu.gd:377
 #: scripts/ui/tester_menu.gd:382 scripts/ui/tester_menu.gd:392
-#: scripts/ui/tester_menu.gd:535 scripts/ui/tester_menu.gd:569
+#: scripts/ui/tester_menu.gd:535 scripts/ui/tester_menu.gd:573
 msgctxt "ui"
 msgid "the map the playtest was tuned on"
 msgstr ""
@@ -57044,131 +57045,131 @@ msgctxt "ui"
 msgid "New here? Your first battle, the basics shown as you play it."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:544
+#: scripts/ui/tester_menu.gd:548
 msgctxt "ui"
 msgid "Build bases and bring up supply until the map is yours."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:545
+#: scripts/ui/tester_menu.gd:549
 msgctxt "ui"
 msgid "A war over a whole front in real time, one town at a time."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:546
+#: scripts/ui/tester_menu.gd:550
 msgctxt "ui"
 msgid "Twenty squads of five drop in and the last one standing wins."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:547
+#: scripts/ui/tester_menu.gd:551
 msgctxt "ui"
 msgid "Each team buys an army, then hunts the others on a big map."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:548
+#: scripts/ui/tester_menu.gd:552
 msgctxt "ui"
 msgid "You pick both armies and place them, then play or just watch."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:549
+#: scripts/ui/tester_menu.gd:553
 msgctxt "ui"
 msgid "The same battle on every PC, to measure how yours runs it."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:550
+#: scripts/ui/tester_menu.gd:554
 msgctxt "ui"
 msgid "Hold your HQ against wave after wave on a generated map."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:551
+#: scripts/ui/tester_menu.gd:555
 msgctxt "ui"
 msgid "A skirmish inside one big city with no artillery or aircraft."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:552
+#: scripts/ui/tester_menu.gd:556
 msgctxt "ui"
 msgid "A short battle that teaches you the controls as you play."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:553
+#: scripts/ui/tester_menu.gd:557
 msgctxt "ui"
 msgid "A set of missions, each briefed on the war table before it."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:536 scripts/ui/tester_menu.gd:570
+#: scripts/ui/tester_menu.gd:536 scripts/ui/tester_menu.gd:574
 msgctxt "ui"
 msgid "About a third more ground. Longer to build, harder on weaker systems."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:537 scripts/ui/tester_menu.gd:571
+#: scripts/ui/tester_menu.gd:537 scripts/ui/tester_menu.gd:575
 msgctxt "ui"
 msgid ""
 "About two thirds more ground. Can overload weaker systems, so HIGH or below "
 "is advised."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:544 scripts/ui/tester_menu.gd:578
+#: scripts/ui/tester_menu.gd:544 scripts/ui/tester_menu.gd:582
 msgctxt "ui"
 msgid "560 m across, about the size of the other maps."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:545 scripts/ui/tester_menu.gd:579
+#: scripts/ui/tester_menu.gd:545 scripts/ui/tester_menu.gd:583
 msgctxt "ui"
 msgid ""
 "920 m across, nearly three times the ground. Longer to build, harder on "
 "weaker systems."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:546 scripts/ui/tester_menu.gd:580
+#: scripts/ui/tester_menu.gd:546 scripts/ui/tester_menu.gd:584
 msgctxt "ui"
 msgid ""
 "1.5 km across, seven times the ground. For strong machines, and HIGH or "
 "below is advised."
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:621 scripts/ui/tester_menu.gd:661
+#: scripts/ui/tester_menu.gd:621 scripts/ui/tester_menu.gd:665
 msgctxt "ui"
 msgid "THE OTHER TWO"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:627 scripts/ui/tester_menu.gd:667
+#: scripts/ui/tester_menu.gd:627 scripts/ui/tester_menu.gd:671
 msgctxt "ui"
 msgid "THE OTHER FIVE"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:851 scripts/ui/tester_menu.gd:920
+#: scripts/ui/tester_menu.gd:851 scripts/ui/tester_menu.gd:926
 msgctxt "ui"
 msgid "ISOMETRIC RTS, DEMO"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:851 scripts/ui/tester_menu.gd:920
+#: scripts/ui/tester_menu.gd:851 scripts/ui/tester_menu.gd:926
 msgctxt "ui"
 msgid "Isometric RTS, test build"
 msgstr ""
 
-#: scripts/core/patch_notes.gd:43 scripts/ui/tester_menu.gd:1010
+#: scripts/core/patch_notes.gd:43 scripts/ui/tester_menu.gd:1020
 #: scripts/ui/tester_menu.gd:872 scripts/ui/tester_menu.gd:925
-#: scripts/ui/tester_menu.gd:942
+#: scripts/ui/tester_menu.gd:948
 msgctxt "ui"
 msgid "SINGLE PLAYER"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:886 scripts/ui/tester_menu.gd:964
+#: scripts/ui/tester_menu.gd:886 scripts/ui/tester_menu.gd:970
 msgctxt "ui"
 msgid "DEFILADE CLIPS"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:980
+#: scripts/ui/tester_menu.gd:986
 msgctxt "ui"
 msgid "WORKSHOP"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:1055 scripts/ui/tester_menu.gd:1148
-#: scripts/ui/tester_menu.gd:899 scripts/ui/tester_menu.gd:983
+#: scripts/ui/tester_menu.gd:1055 scripts/ui/tester_menu.gd:1158
+#: scripts/ui/tester_menu.gd:899 scripts/ui/tester_menu.gd:989
 msgctxt "ui"
 msgid "OPTIONS"
 msgstr ""
 
-#: scripts/ui/tester_menu.gd:906 scripts/ui/tester_menu.gd:990
+#: scripts/ui/tester_menu.gd:906 scripts/ui/tester_menu.gd:996
 msgctxt "ui"
 msgid "QUIT"
 msgstr ""
