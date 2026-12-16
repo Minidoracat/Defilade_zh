@@ -1030,7 +1030,7 @@ def test_mirror_worker_whitelist_and_upstreams() -> None:
 
 
 @pytest.mark.skipif(shutil.which("powershell") is None, reason="需要 Windows PowerShell")
-@pytest.mark.parametrize("mirror", ["github", "ok", "tampered", "down"])
+@pytest.mark.parametrize("mirror", ["github", "ok", "tampered", "down", "menu_tampered"])
 def test_install_ps1_mirror_line_and_github_fallback(tmp_path: Path, mirror: str) -> None:
     import hashlib
     import http.server
@@ -1043,6 +1043,7 @@ def test_install_ps1_mirror_line_and_github_fallback(tmp_path: Path, mirror: str
         zf.writestr("hid.dll", b"MZ defilade_zh_loader_version")
         zf.writestr("defilade_zh/bootstrap.gd", "")
         zf.writestr("defilade_zh/VERSION", "v9.9.9\n")
+        zf.writestr("defilade_zh/config.cfg", 'lang = "auto"\n')
     data = buf.getvalue()
     name = "Defilade_zh-win64-v9.9.9.zip"
     sums = f"{hashlib.sha256(data).hexdigest()}  {name}\n".encode()
@@ -1072,8 +1073,13 @@ def test_install_ps1_mirror_line_and_github_fallback(tmp_path: Path, mirror: str
                 self.send_header("Location", "/releases/tag/v9.9.9")
                 self.end_headers()
                 return
+            if mirror == "menu_tampered":
+                files["/api/repos/Minidoracat/Defilade_zh/releases/tags/v9.9.9"] = files.pop(
+                    "/api/repos/Minidoracat/Defilade_zh/releases/latest")
             body = files.get(self.path)
             self.send_response(200 if body is not None else 404)
+            if self.path.startswith("/api/"):
+                self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(body or b"")))
             self.end_headers()
             if body and not head:
@@ -1101,21 +1107,25 @@ def test_install_ps1_mirror_line_and_github_fallback(tmp_path: Path, mirror: str
         f"""$ErrorActionPreference = "Stop"
 $env:APPDATA = '{tmp_path / "appdata"}'
 $code = [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes('{script}'))
-& ([scriptblock]::Create($code)) -GameDir '{game}' -NoMenu -Lang zh_CN | Out-Null
+& ([scriptblock]::Create($code)) -GameDir '{game}' {"" if mirror == "menu_tampered" else "-NoMenu -Lang zh_CN"} | Out-Null
 """,
         encoding="utf-8-sig",
     )
     try:
         out = subprocess.run(
             ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(driver)],
+            input="1\n3\n\nQ\n" if mirror == "menu_tampered" else None,
             capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120,
         )
     finally:
         server.shutdown()
+    assert out.returncode == 0, out.stdout + out.stderr
     assert (game / "defilade_zh" / "VERSION").read_text(encoding="utf-8").strip() == "v9.9.9", out.stdout + out.stderr
     used_api = any(p.startswith("/api/") for p in hits)
     assert used_api == (mirror != "ok"), hits
-    assert any(p.startswith("/m/") for p in hits) == (mirror in ("ok", "tampered")), hits
+    assert any(p.startswith("/m/") for p in hits) == (mirror in ("ok", "tampered", "menu_tampered")), hits
+    if mirror == "menu_tampered":
+        assert [p for p in hits if p.endswith("/latest")] == ["/m/releases/latest"]
 
 
 @pytest.mark.skipif(shutil.which("powershell") is None, reason="需要 Windows PowerShell")
@@ -1162,10 +1172,10 @@ Set-Content -Path '{game / "hid.dll"}' -Value defilade_zh_loader_version
     assert cache.exists()  # 手動指定目錄，無法排除另一版仍在使用
 
 
-@pytest.mark.skipif(shutil.which("powershell") is None, reason="需要 Windows PowerShell")
-def test_install_ps1_menu_selects_one_game_across_libraries(tmp_path: Path) -> None:
-    import zipfile
-
+@pytest.fixture
+def windows_menu(tmp_path: Path):
+    if not shutil.which("powershell"):
+        pytest.skip("需要 Windows PowerShell")
     steam, external = tmp_path / "steam", tmp_path / "External Drive"
     demo = steam / "steamapps" / "common" / "Defilade Demo"
     full = external / "steamapps" / "common" / "Defilade"
@@ -1175,18 +1185,8 @@ def test_install_ps1_menu_selects_one_game_across_libraries(tmp_path: Path) -> N
         (game.parents[1] / f"appmanifest_{app_id}.acf").write_text(f'"installdir" "{game.name}"', encoding="utf-8")
     (steam / "steamapps" / "libraryfolders.vdf").write_text(
         f'"path" "{steam}"\n"path" "{external}"\n', encoding="utf-8")
-    cache = tmp_path / "appdata" / "Godot" / "app_userdata" / "Defilade" / "defilade_zh"
-    cache.mkdir(parents=True)
-    (cache / "update_skip").write_bytes(b"v1")
-    pkg = tmp_path / "pkg.zip"
-    with zipfile.ZipFile(pkg, "w") as zf:
-        zf.writestr("hid.dll", b"MZ defilade_zh_loader_version")
-        zf.writestr("defilade_zh/bootstrap.gd", "")
-        zf.writestr("defilade_zh/config.cfg", 'lang = "auto"\n')
-        zf.writestr("defilade_zh/VERSION", "v2")
-
     driver = tmp_path / "menu.ps1"
-    driver.write_text(f"""param([string]$Target = 'All', [string]$Lang = '', [switch]$Uninstall)
+    driver.write_text(f"""param([string]$Target = 'All', [string]$Lang = '', [switch]$Uninstall, [string]$Online = '')
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $env:APPDATA = '{tmp_path / "appdata"}'
@@ -1194,8 +1194,19 @@ function Get-ItemProperty($Path) {{
     if ($Path -like '*Valve\\Steam') {{ return @{{SteamPath = '{steam}'}} }}
     return @{{PreferredUILanguages = @('en-US')}}
 }}
+$attempts = [Collections.Queue]::new()
+foreach ($tag in $Online.Split(',')) {{ $attempts.Enqueue($tag) }}
+function Invoke-RestMethod {{
+    Write-Host 'Looking up...'
+    $tag = $attempts.Dequeue()
+    if ($tag -eq 'down') {{ throw 'offline' }}
+    $assets = @(@{{name="Defilade_zh-win64-$tag.zip"}}, @{{name='SHA256SUMS.txt'}})
+    if ($tag -eq 'v0.0.1') {{ $assets = @() }}
+    return @{{tag_name=$tag; assets=$assets}}
+}}
+$zip = if ($Online) {{ '' }} else {{ '{tmp_path / "pkg.zip"}' }}
 $code = [IO.File]::ReadAllText('{ROOT / "install.ps1"}')
-& ([scriptblock]::Create($code)) -ZipPath '{pkg}' -Target $Target -Lang $Lang -Uninstall:$Uninstall
+& ([scriptblock]::Create($code)) -ZipPath $zip -Target $Target -Lang $Lang -Uninstall:$Uninstall
 """, encoding="utf-8-sig")
 
     def menu(keys: str, *args: str) -> str:
@@ -1204,13 +1215,71 @@ $code = [IO.File]::ReadAllText('{ROOT / "install.ps1"}')
         assert out.returncode == 0, out.stdout + out.stderr
         return out.stdout
 
+    return menu, demo, full
+
+
+def test_install_ps1_menu_versions_and_paths(windows_menu) -> None:
+    menu, demo, full = windows_menu
+    for game, version in ((full, "v0.9.9"), (demo, "v0.10.0")):
+        (game / "hid.dll").write_bytes(b"defilade_zh_loader_version")
+        mod = game / "defilade_zh"
+        mod.mkdir()
+        (mod / "bootstrap.gd").touch()
+        (mod / "VERSION").write_text(version)
+        (mod / "config.cfg").write_text('lang = "zh_TW"')
+
+    out = menu("L\n1\nL\n2\nQ\n", "-Online", "v0.10.0")
+    assert out.count("Looking up...") == 1
+    assert "補丁最新版：v0.10.0" in out and "补丁最新版：v0.10.0" in out
+    assert "已安裝 v0.9.9  有新版" in out and "已安装 v0.10.0  已是最新版" in out
+    assert "补丁语言：繁体中文" in out and str(full) not in out and str(demo) not in out
+
+    again = demo.with_name("Defilade")
+    again.mkdir()
+    (again / "Defilade.exe").touch()
+    (again.parents[1] / "appmanifest_5246700.acf").write_text('"installdir" "Defilade"')
+    out = menu("Q\n", "-Online", "v0.10.0")
+    assert str(again) in out and str(full) in out and str(demo) not in out
+    out = menu("L\n1\n1\nT\n2\nQ\n", "-Online", "v0.10.0")
+    assert "[1] 安裝中文化 v0.10.0" in out and "[1] 更新到 v0.10.0" in out
+    assert out.count("Looking up...") == 1 and "先選 [2] 再選 [4]" in out
+
+    out = menu("L\n1\n1\nR\nL\n2\n1\n\nQ\n", "-Online", "down,v0.9.0", "-Target", "Demo")
+    assert out.count("Looking up...") == 2 and "[R] 重新查詢" in out
+    offline = out.rsplit("無法查詢補丁最新版。", 1)[-1].split("正在查詢補丁最新版", 1)[0]
+    assert "[1]" not in offline and "[2] 切換補丁語言" in offline and "可用按鍵" in offline
+    assert "本地版本较新" in out and "可能会降级" in out and "更新到" not in out
+    assert (demo / "defilade_zh/VERSION").read_text() == "v0.10.0"
+
+    (demo / "defilade_zh/VERSION").write_text("v0.10.0-dev")
+    out = menu("L\n1\n1\n\nQ\n", "-Online", "v0.10.0", "-Target", "Demo")
+    assert "v0.10.0-dev  版本不明" in out and "可能會降版" in out
+    out = menu("L\n1\nQ\n", "-Online", "v0.0.1", "-Target", "Demo")
+    last = out.rsplit("Defilade 中文化安裝工具", 1)[-1]
+    assert "缺少安裝檔" in last and "[1]" not in last and "[R]" in last
+
+
+def test_install_ps1_menu_selects_one_game_across_libraries(tmp_path: Path, windows_menu) -> None:
+    import zipfile
+
+    menu, demo, full = windows_menu
+    cache = tmp_path / "appdata" / "Godot" / "app_userdata" / "Defilade" / "defilade_zh"
+    cache.mkdir(parents=True)
+    (cache / "update_skip").write_bytes(b"v1")
+    with zipfile.ZipFile(tmp_path / "pkg.zip", "w") as zf:
+        zf.writestr("hid.dll", b"MZ defilade_zh_loader_version")
+        zf.writestr("defilade_zh/bootstrap.gd", "")
+        zf.writestr("defilade_zh/config.cfg", 'lang = "auto"\n')
+        zf.writestr("defilade_zh/VERSION", "v2")
+
     menu("", "-Target", "Demo", "-Lang", "zh_CN")
     assert (demo / "defilade_zh/config.cfg").read_text().strip() == 'lang = "zh_CN"'
     assert not (full / "defilade_zh").exists()
     # 重選正式版，初裝後更新、取消移除，再切回 Demo 停用補丁。
-    out = menu("L\n3\n2\nT\n1\n1\n0\n1\n2\n\n1\n\n3\n\n\nT\n2\n2\n4\n\nQ\n")
+    out = menu("L\n3\n2\nT\n1\n1\n0\n1\n2\n\n1\ny\n\n3\n\n\nT\n2\n2\n4\n\nQ\n")
+    assert "Looking up..." not in out and "This could downgrade" in out
     assert "[1] Full game" in out and "[2] Defilade Demo" in out and "No patch needed" in out
-    assert "Remove the patch and its settings from Full game" in out
+    assert f"Remove the patch and its settings from Full game  {full}" in out
     assert (full / "defilade_zh/config.cfg").read_text().strip() == 'lang = "zh_TW"', out
     assert (demo / "defilade_zh/config.cfg").read_text().strip() == 'lang = "en"', out
     menu("2\n3\ny\n\nQ\n")

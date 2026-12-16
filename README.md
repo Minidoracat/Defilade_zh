@@ -53,12 +53,14 @@ irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1 |
 irm https://defilade.minidoracat.com/install.ps1 | iex
 ```
 
-若正式版和試玩版都已安裝，先選要管理的版本，按 `T` 可重選。只找到一版或已指定目標時，直接進入操作選單。安裝、更新、切換語言和移除都只影響選中的版本。兩版相容時共用同一份補丁，各自保留設定。
+開啟選單會查一次補丁最新版，並標出哪些安裝「有新版」。查詢失敗時按 `R` 重查，不會直接安裝；仍可切換補丁語言或移除。用 `-ZipPath` 指定本機安裝檔時不連線查版號。
+
+找到多份遊戲時，先選要管理的那一份，按 `T` 可重選。只有同一種遊戲（例如正式版）裝在多個遊戲庫時，第一頁才會列出該版本的完整路徑。只找到一份時直接進入操作選單。操作前可核對完整路徑，每次只改選中的那一份。
 
 - **安裝／更新**：從 GitHub Releases 下載最新版並驗證 SHA-256 雜湊（鏡像指令改從鏡像下載）。之後要更新，再執行同一個指令即可，原本的語言設定會保留。
 - **切換補丁語言**：自動、繁體中文、簡體中文（補丁譯文），或停用補丁。停用不會改寫遊戲內的語言設定。
 - **移除中文化**：確認目標後輸入 `y`，刪除該版本的補丁與設定。另一版仍有補丁、手動指定目錄或無法檢查所有遊戲庫時，保留共用快取和略過更新的紀錄。
-- **選單語言**：預設跟著系統語言（繁中、簡中或英文），可以在選單裡切換。
+- **選單語言**：預設跟著系統語言（繁中、簡中或英文）。按 `L` 只切換選單，不改補丁語言，也不會重新查詢版本。
 
 不顯示選單時，用 `-Target Full` 指定正式版，`-Target Demo` 指定試玩版。**省略目標或指定 `-Target All` 會處理所有找到的版本，移除也一樣。** 也可用 `-GameDir` 直接指定遊戲資料夾。
 
@@ -77,7 +79,7 @@ irm https://defilade.minidoracat.com/install.ps1 | iex
 
 ### 解除安裝
 
-執行上面的同一個指令，選「移除中文化」；或直接刪除遊戲目錄中的 `hid.dll` 與 `defilade_zh/` 資料夾即可恢復原版。
+執行上面的同一個指令，選 `[3] 移除中文化與設定`；或直接刪除遊戲目錄中的 `hid.dll` 與 `defilade_zh/` 資料夾即可恢復原版。
 
 ---
 
@@ -119,7 +121,9 @@ disable_sentry = true   ; 啟用中文化時停用錯誤回報，避免將模組
 /bin/bash -c "$(curl -fsSL https://defilade.minidoracat.com/install.sh)"
 ```
 
-兩版都在時，先選要管理的版本，按 `T` 可重選。每次只操作選中的版本。不顯示選單時，用 `--target full` 指定正式版、`--target demo` 指定試玩版。**非互動安裝或移除時若省略目標或指定 `--target all`，會處理所有找到的版本。**
+開啟選單會查一次補丁最新版。查詢失敗時按 `R` 重查，指定 `--zip` 時只顯示本機來源。找到多份遊戲時先選一份，只有同一種遊戲有多份時才在第一頁列出其完整路徑。按 `T` 重選或按 `L` 切換選單語言，都不會重查或改動補丁。操作選單會顯示完整路徑，每次只改選中的那一份。
+
+不顯示選單時，用 `--target full` 指定正式版、`--target demo` 指定試玩版。**非互動安裝或移除時若省略目標或指定 `--target all`，會處理所有找到的版本。**
 
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)" _ --target full --no-menu --lang zh_TW
@@ -132,7 +136,7 @@ disable_sentry = true   ; 啟用中文化時停用錯誤回報，避免將模組
 - `Defilade.app/Contents/MacOS/libgodotsteam.macos.template_release.universal.dylib`：載入器（遊戲原本的同名檔在 `Contents/Frameworks/`，不會被動到）
 - `defilade_zh/`：放在 `Defilade.app` 旁邊
 
-移除：執行同一個指令選「移除中文化」，或刪除上面這兩樣。若 macOS 跳出「終端機想要修改其他 App」或安裝時說不允許寫入，請到「系統設定 → 隱私權與安全性 → App 管理」允許你用的終端機 App。遊戲更新後若無法啟動，先用同一個指令移除中文化。
+移除：執行同一個指令選 `[3] 移除中文化與設定`，或刪除上面這兩樣。若 macOS 跳出「終端機想要修改其他 App」或安裝時說不允許寫入，請到「系統設定 → 隱私權與安全性 → App 管理」允許你用的終端機 App。遊戲更新後若無法啟動，先用同一個指令移除中文化。
 
 ---
 
@@ -155,7 +159,7 @@ disable_sentry = true   ; 啟用中文化時停用錯誤回報，避免將模組
 - 翻譯錯誤、漏翻（還是英文）、文字被截斷：到 [GitHub Issues](https://github.com/Minidoracat/Defilade_zh/issues/new/choose) 選「翻譯問題」，附上遊戲畫面截圖就能送出。
 - 安裝指令出錯、遊戲打不開或閃退：選「安裝或執行問題」，附上錯誤畫面截圖。
 - 想先問問看或聊天：作者 Minidoracat 的 [Discord 社群](https://discord.gg/Gur2V67)。
-- 在安裝工具選「切換補丁語言」→「停用補丁」後重新啟動遊戲，補丁不會載入，遊戲內建回報功能也會恢復。原版仍會發生的問題，請到 [Steam 討論區](https://steamcommunity.com/app/5246700/discussions/) 回報給開發者 RBGames。
+- 在安裝工具選 `[2] 切換補丁語言或停用補丁` → `[4] 停用補丁` 後重新啟動遊戲，補丁不會載入，遊戲內建回報功能也會恢復。原版仍會發生的問題，請到 [Steam 討論區](https://steamcommunity.com/app/5246700/discussions/) 回報給開發者 RBGames。
 
 ---
 

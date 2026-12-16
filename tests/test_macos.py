@@ -106,7 +106,7 @@ def test_menu_without_input_explains_usage(tmp_path: Path) -> None:
 
 
 # down_then_ok／tampered_then_ok：第一個來源（鏡像）連不上或給錯的檔，要換下一個來源裝好
-@pytest.mark.parametrize("case", ["ok", "tampered", "missing", "down_then_ok", "tampered_then_ok"])
+@pytest.mark.parametrize("case", ["ok", "tampered", "missing", "menu_missing", "down_then_ok", "tampered_then_ok"])
 def test_download_latest_release_checks_sha256(tmp_path: Path, case: str) -> None:
     game, app = _game(tmp_path, "Defilade")
     version = "v9.9.9"
@@ -121,7 +121,7 @@ def test_download_latest_release_checks_sha256(tmp_path: Path, case: str) -> Non
         "/b/download/v9.9.9/SHA256SUMS.txt": f"{'0' * 64}  {zip_name}\n".encode(),
         f"/b/download/v9.9.9/{zip_name}": data,
     }
-    if case != "missing":
+    if case not in ("missing", "menu_missing"):
         files[f"/r/download/{version}/{zip_name}"] = data
 
     class Handler(http.server.BaseHTTPRequestHandler):
@@ -152,7 +152,14 @@ def test_download_latest_release_checks_sha256(tmp_path: Path, case: str) -> Non
     good = f"http://127.0.0.1:{server.server_port}/r"
     first = {"down_then_ok": "http://127.0.0.1:9/b ", "tampered_then_ok": f"http://127.0.0.1:{server.server_port}/b "}.get(case, "")
     try:
-        r = _run(tmp_path, "--game-dir", str(game), "--no-menu", env={"DEFILADE_ZH_RELEASES_URL": first + good})
+        env = {"DEFILADE_ZH_RELEASES_URL": first + good}
+        if case == "menu_missing":
+            r = _run(tmp_path, "--game-dir", str(game), stdin="L\n1\n1\n2\n\nQ\n", env=env)
+            last = r.stdout.rsplit("Defilade 中文化安裝工具", 1)[-1]
+            assert r.returncode == 0 and "v9.9.9" in last and "[R]" in last and "[1]" not in last, r.stdout + r.stderr
+            assert not (game / "defilade_zh").exists()
+            return
+        r = _run(tmp_path, "--game-dir", str(game), "--no-menu", env=env)
     finally:
         server.shutdown()
     installed = (app / "Contents" / "MacOS" / DYLIB).exists() or (game / "defilade_zh").exists()
@@ -186,6 +193,74 @@ def test_refuses_game_with_library_validation(tmp_path: Path) -> None:
     assert r.returncode != 0 and str(app) in r.stdout, r.stdout + r.stderr
     assert sorted(p.name for p in game.iterdir()) == ["Defilade.app"]
     assert sorted(p.name for p in (app / "Contents" / "MacOS").iterdir()) == ["Defilade"]
+
+
+def test_menu_versions_and_paths(tmp_path: Path) -> None:
+    demo, demo_app, full, full_app = _steam_games(tmp_path)
+    for game, app, version in ((full, full_app, "v0.9.9"), (demo, demo_app, "v0.10.0")):
+        (app / "Contents/MacOS" / DYLIB).write_bytes(LOADER)
+        mod = game / "defilade_zh"
+        mod.mkdir()
+        (mod / "bootstrap.gd").touch()
+        (mod / "VERSION").write_text(version)
+        (mod / "config.cfg").write_text('lang = "zh_TW"')
+
+    hits = []
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_HEAD(self) -> None:
+            hits.append(self.path)
+            if self.path == "/latest":
+                self.send_response(302)
+                self.send_header("Location", "/tag/v0.10.0")
+            else:
+                self.send_response(200 if self.path == "/tag/v0.10.0" else 404)
+            self.end_headers()
+
+        def log_message(self, *args: object) -> None:
+            pass
+
+    with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        env = {"DEFILADE_ZH_RELEASES_URL": f"http://127.0.0.1:{server.server_port}"}
+
+        def menu(keys: str, *args: str) -> str:
+            hits.clear()
+            r = _run(tmp_path, *args, stdin=keys, env=env)
+            assert r.returncode == 0, r.stdout + r.stderr
+            return r.stdout
+
+        try:
+            out = menu("L\n1\nL\n2\nQ\n")
+            assert hits == ["/latest", "/tag/v0.10.0"]
+            assert "補丁最新版：v0.10.0" in out and "补丁最新版：v0.10.0" in out
+            assert "已安裝 v0.9.9  有新版" in out and "已安装 v0.10.0  已是最新版" in out
+            assert "补丁语言：繁体中文" in out and str(full) not in out and str(demo) not in out
+
+            other, _ = _game(demo.parent, "Defilade")
+            (other.parents[1] / "appmanifest_5246700.acf").write_text('"installdir" "Defilade"\n')
+            out = menu("Q\n")
+            assert str(other) in out and str(full) in out and str(demo) not in out
+            out = menu("L\n1\n1\nT\n2\nQ\n")
+            assert "[1] 安裝中文化 v0.10.0" in out and "[1] 更新到 v0.10.0" in out
+            assert hits.count("/latest") == 1 and "先選 [2] 再選 [4]" in out
+
+            for version, label in (("v0.11.0", "本機版本較新"), ("v0.10.0-dev", "版本不明")):
+                path = demo / "defilade_zh/VERSION"
+                path.write_text(version)
+                out = menu("L\n1\n1\n\nQ\n", "--target", "demo")
+                assert label in out and "可能會降版" in out and "更新到" not in out
+                assert hits.count("/latest") == 1 and path.read_text() == version
+
+            out = menu("Q\n", "--zip", str(_pkg(tmp_path / "pkg.zip")))
+            assert not hits and "pkg.zip" in out
+            env["DEFILADE_ZH_RELEASES_URL"] += "/down"
+            out = menu("L\n1\nR\nL\n2\n1\nQ\n", "--target", "demo")
+            assert hits == ["/down/latest", "/down/latest"] and "[R] 重新查詢" in out
+            last = out.rsplit("Defilade 汉化安装工具", 1)[-1]
+            assert "[2] 切换补丁语言" in last and "[1]" not in last and "可用按键" in last
+        finally:
+            server.shutdown()
 
 
 @pytest.mark.parametrize(("flags", "allowed"), [("0x2(adhoc)", True), ("0x0(none)", False)])
@@ -275,10 +350,11 @@ def test_menu_selects_one_game_across_libraries(tmp_path: Path, version: str) ->
     (cache / "update_skip").write_bytes(b"v1")
     r = _run(tmp_path, "--zip", pkg, "--target", "demo", "--lang", "zh_CN")
     assert r.returncode == 0 and _lang(demo) == 'lang = "zh_CN"' and not (full / "defilade_zh").exists()
-    r = _run(tmp_path, "--zip", pkg, stdin="L\n3\n2\nT\n1\n1\n0\n1\n2\n\n1\n\n3\n\n\nT\n2\n2\n4\n\nQ\n")
+    r = _run(tmp_path, "--zip", pkg, stdin="L\n3\n2\nT\n1\n1\n0\n1\n2\n\n1\ny\n\n3\n\n\nT\n2\n2\n4\n\nQ\n")
     assert r.returncode == 0, r.stdout + r.stderr
     assert "[1] Full game" in r.stdout and "[2] Defilade Demo" in r.stdout and "No patch needed" in r.stdout
-    assert "Remove the patch and its settings from Full game" in r.stdout
+    assert "This could downgrade" in r.stdout
+    assert f"Remove the patch and its settings from Full game  {full}" in r.stdout
     assert _lang(full) == 'lang = "zh_TW"' and _lang(demo) == 'lang = "en"'
     r = _run(tmp_path, "--zip", pkg, stdin="2\n3\ny\n\nQ\n")
     assert r.returncode == 0 and not (demo / "defilade_zh").exists()
