@@ -1276,8 +1276,10 @@ def test_install_ps1_menu_versions_and_paths(windows_menu) -> None:
         (mod / "VERSION").write_text(version)
         (mod / "config.cfg").write_text('lang = "zh_TW"')
 
-    out = menu("L\n1\nL\n2\nQ\n", "-Online", "v0.10.0")
+    out = menu("L\n1\nL\n2\nL\n3\nQ\n", "-Online", "v0.10.0")
     assert out.count("Looking up...") == 1
+    assert "\x1b" not in out
+    assert "Latest patch: v0.10.0" in out and "Installed v0.9.9  New version available" in out
     assert "補丁最新版：v0.10.0" in out and "补丁最新版：v0.10.0" in out
     assert "已安裝 v0.9.9  有新版" in out and "已安装 v0.10.0  已是最新版" in out
     assert "补丁语言：繁体中文" in out and str(full) not in out and str(demo) not in out

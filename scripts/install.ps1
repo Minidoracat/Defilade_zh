@@ -111,6 +111,27 @@ $SysKind = if ($UiKind -ne "en") { $UiKind } else { Get-ZhKind (Get-Culture).Nam
 $DefaultPick = if ($SysKind -eq "cn" -and $AutoGame -ne "zh_CN") { "3" } else { "1" }
 # 存在雜湊表裡讓函式能改：用 & ([scriptblock]::Create(...)) 執行時 $script: 指向呼叫端，不是這份腳本
 $Menu = @{ Ui = $SysKind }
+$InteractiveOutput = -not [Console]::IsOutputRedirected -and $env:TERM -ne "dumb"
+
+function Write-Tint([string]$text, [string]$color, [switch]$NoNewline) {
+    if ($InteractiveOutput -and -not $env:NO_COLOR) {
+        Write-Host $text -ForegroundColor $color -NoNewline:$NoNewline
+    } else {
+        Write-Host $text -NoNewline:$NoNewline
+    }
+}
+
+function Write-MenuKey([string]$key) {
+    Write-Tint "[$key] " Cyan -NoNewline
+}
+
+# 只拆譯文中的欄位，不在組合後的文字裡搜尋版號或路徑。
+function Write-MenuField([string]$key, [string]$value, [string]$color) {
+    $before, $after = (T $key) -split '\{0\}', 2
+    Write-Host $before -NoNewline
+    Write-Tint $value $color -NoNewline
+    Write-Host $after
+}
 
 function T([string]$key) {
     $s = $Texts[$key][$Menu.Ui]
@@ -265,7 +286,7 @@ function Save-Package($release, [string]$tmpDir) {
     if (-not $zipAsset) { throw (T "bad_release" $release.tag_name) }
     $archive = Join-Path $tmpDir $zipAsset.name
     $shaFile = Join-Path $tmpDir "SHA256SUMS.txt"
-    Write-Host ("[…] " + (T "downloading" $zipAsset.name)) -ForegroundColor Cyan
+    Write-Tint ("[…] " + (T "downloading" $zipAsset.name)) Cyan
     Invoke-WebRequest -UseBasicParsing -Uri $zipAsset.browser_download_url -OutFile $archive -Headers $headers
     Invoke-WebRequest -UseBasicParsing -Uri $shaAsset.browser_download_url -OutFile $shaFile -Headers $headers
     $expected = $null
@@ -281,7 +302,7 @@ function Save-Package($release, [string]$tmpDir) {
     try { $actual = ([System.BitConverter]::ToString([System.Security.Cryptography.SHA256]::Create().ComputeHash($fs)) -replace '-', '').ToLowerInvariant() }
     finally { $fs.Dispose() }
     if ($actual -ne $expected) { throw (T "sha_bad" $expected $actual) }
-    Write-Host ("[✓] " + (T "sha_ok" $release.tag_name)) -ForegroundColor Green
+    Write-Tint ("[✓] " + (T "sha_ok" $release.tag_name)) Green
     return $archive
 }
 
@@ -309,10 +330,10 @@ function Install-Localization($games, $release, [string]$newLang) {
             if (Test-Path $dstMod) { Remove-Item -Path $dstMod -Recurse -Force }
             Copy-Item -Path (Join-Path $stage "defilade_zh") -Destination $dstMod -Recurse -Force
             if ($keep.Count -gt 0) { Set-ConfigValues (Join-Path $dstMod "config.cfg") $keep }
-            Write-Host ("[✓] " + (T "installed_to" $g.Path (Get-LangName (Get-InstallState $g).Lang))) -ForegroundColor Green
+            Write-Tint ("[✓] " + (T "installed_to" $g.Path (Get-LangName (Get-InstallState $g).Lang))) Green
         }
         Write-Host ""
-        Write-Host (T "done_install") -ForegroundColor Yellow
+        Write-Tint (T "done_install") Yellow
     } finally {
         if (Test-Path $tmpDir) { Remove-Item -Path $tmpDir -Recurse -Force -ErrorAction SilentlyContinue }
     }
@@ -324,7 +345,7 @@ function Set-GameLang($games, [string]$code) {
         if (-not (Get-InstallState $g).Installed) { continue }
         Set-ConfigValues (Join-Path $g.Path "defilade_zh\config.cfg") @{ lang = "`"$code`"" }
     }
-    Write-Host ("[✓] " + (T "lang_set" (Get-LangName $code))) -ForegroundColor Green
+    Write-Tint ("[✓] " + (T "lang_set" (Get-LangName $code))) Green
 }
 
 function Uninstall-Localization($games) {
@@ -340,7 +361,7 @@ function Uninstall-Localization($games) {
             $found = $true
         }
         if (Test-Path $mod) { Remove-Item -Path $mod -Recurse -Force; $found = $true }
-        if ($found) { Write-Host ("[✓] " + (T "removed" $g.Path)) -ForegroundColor Green }
+        if ($found) { Write-Tint ("[✓] " + (T "removed" $g.Path)) Green }
         else { Write-Host (T "nothing_removed" $g.Path) }
     }
     # 快取與略過更新紀錄共用；指定目錄或有離線遊戲庫時，無法確認這是最後一份。
@@ -362,12 +383,12 @@ function Read-Choice([string]$text) {
 ## 選遊戲語言；回傳 zh_TW／zh_CN／auto／en，取消時回傳空字串
 function Select-GameLang {
     Write-Host ""
-    Write-Host (T "pick_lang") -ForegroundColor Cyan
-    Write-Host ("  [1] " + (T "follow" (Get-LangName $AutoGame)))
-    Write-Host ("  [2] " + (Get-LangName "zh_TW"))
-    Write-Host ("  [3] " + (T "simplified"))
-    Write-Host ("  [4] " + (T "lang_en"))
-    Write-Host ("  [0] " + (T "cancel"))
+    Write-Tint (T "pick_lang") Cyan
+    Write-MenuKey 1; Write-Host (T "follow" (Get-LangName $AutoGame))
+    Write-MenuKey 2; Write-Host (Get-LangName "zh_TW")
+    Write-MenuKey 3; Write-Host (T "simplified")
+    Write-MenuKey 4; Write-Host (T "lang_en")
+    Write-MenuKey 0; Write-Host (T "cancel")
     while ($true) {
         $c = Read-Choice (T "enter_default" $DefaultPick)
         if ($c -eq "") { $c = $DefaultPick }
@@ -378,7 +399,7 @@ function Select-GameLang {
             "4" { return "en" }
             "0" { return "" }
         }
-        Write-Host (T "invalid") -ForegroundColor Yellow
+        Write-Tint (T "invalid") Yellow
     }
 }
 
@@ -403,38 +424,36 @@ function Show-Menu($games) {
     $release = $null
     $missing = $false
     :menu while ($true) {
-        Clear-Host
-        Write-Host (T "title") -ForegroundColor Cyan
+        if ($InteractiveOutput) { Clear-Host }
+        Write-Tint (T "title") Cyan
         if ($lookup) { Write-Host (T "checking") }
-        elseif ($ZipPath) { Write-Host (T "local_zip" $ZipPath) }
-        elseif (-not $release) { Write-Host (T "latest_fail") -ForegroundColor Yellow }
-        elseif ($missing) { Write-Host (T "bad_release" $release.tag_name) -ForegroundColor Yellow }
-        elseif (-not $game) { Write-Host (T "latest" $release.tag_name) }
-        if (-not $game -and -not $lookup) { Write-Host ("`n" + (T "pick_target")) -ForegroundColor Cyan }
+        elseif ($ZipPath) { Write-MenuField "local_zip" $ZipPath DarkGray }
+        elseif (-not $release) { Write-Tint (T "latest_fail") Yellow }
+        elseif ($missing) { Write-Tint (T "bad_release" $release.tag_name) Yellow }
+        elseif (-not $game) { Write-MenuField "latest" $release.tag_name Cyan }
+        if (-not $game -and -not $lookup) { Write-Host ("`n" + (T "pick_target")) }
 
         $visible = if ($game) { $game } else { $games }
         $keys = @()
         foreach ($g in $visible) {
-            $prefix = ""
             if (-not $game) {
                 $keys += [string]($keys.Count + 1)
-                $prefix = "[$($keys.Count)] "
+                Write-MenuKey $keys.Count
             }
+            Write-Host ((T $g.Edition) + "   ") -NoNewline
             $state = Get-InstallState $g
-            $summary = if ($state.Installed) { T "installed" $state.Version } else { T "not_installed" }
-            $line = $prefix + (T $g.Edition) + "   " + $summary
             $status = Get-VersionStatus $state $release
             if ($status) {
                 $color = if ($status -eq "current") { "Green" } else { "Yellow" }
-                Write-Host $line -NoNewline
-                Write-Host ("  " + (T $status)) -ForegroundColor $color
-            } else { Write-Host $line }
+                Write-MenuField "installed" ($state.Version + "  " + (T $status)) $color
+            } elseif ($state.Installed) { Write-Host (T "installed" $state.Version) }
+            else { Write-Host (T "not_installed") }
             if ($state.Installed -and -not $lookup) {
-                $language = Get-LangName $state.Lang
-                if ($state.Lang -ne "en") { $language = T "patch_lang" $language }
-                Write-Host ("    " + $language)
+                Write-Host "    " -NoNewline
+                if ($state.Lang -ne "en") { Write-Tint (T "patch_lang" "") DarkGray -NoNewline }
+                Write-Host (Get-LangName $state.Lang)
             }
-            if ($game -or $counts[$g.Edition] -gt 1) { Write-Host ("    " + $g.Path) }
+            if ($game -or $counts[$g.Edition] -gt 1) { Write-Tint ("    " + $g.Path) DarkGray }
             Write-Host ""
         }
         if ($lookup) {
@@ -447,22 +466,27 @@ function Show-Menu($games) {
         }
 
         if (-not $ZipPath -and (-not $release -or $missing)) {
-            Write-Host ("[R] " + (T "retry"))
+            Write-MenuKey R; Write-Host (T "retry")
             $keys += "R"
         }
         if ($game) {
-            $label = if ($ZipPath) {
-                if ($state.Installed) { T "m_local_again" } else { T "m_local" }
+            $action = if ($ZipPath) {
+                if ($state.Installed) { "m_local_again" } else { "m_local" }
             } elseif ($release -and -not $missing) {
-                if (-not $state.Installed) { T "m_install" $release.tag_name }
-                elseif ($status -eq "update") { T "m_update" $release.tag_name }
-                elseif ($status -eq "current") { T "m_reinstall" $release.tag_name }
-                else { T "m_replace" $release.tag_name }
+                if (-not $state.Installed) { "m_install" }
+                elseif ($status -eq "update") { "m_update" }
+                elseif ($status -eq "current") { "m_reinstall" }
+                else { "m_replace" }
             }
-            if ($label) { Write-Host ("[1] " + $label); $keys += "1" }
-            if ($state.Installed) { Write-Host ("[2] " + (T "m_lang")); $keys += "2" }
+            if ($action) {
+                Write-MenuKey 1
+                if ($ZipPath) { Write-Host (T $action) }
+                else { Write-MenuField $action $release.tag_name Cyan }
+                $keys += "1"
+            }
+            if ($state.Installed) { Write-MenuKey 2; Write-Host (T "m_lang"); $keys += "2" }
             $remove = if ($state.Installed) { T "m_uninstall" } else { T "m_clean" }
-            Write-Host ("[3] " + $remove)
+            Write-MenuKey 3; Write-Tint $remove Red
             $keys += "3"
             Write-Host ""
             if ($game.Edition -eq "Full") {
@@ -470,19 +494,23 @@ function Show-Menu($games) {
                 Write-Host (T "native_cn")
                 Write-Host ""
             }
-            if ($games.Count -gt 1) { Write-Host ("[T] " + (T "m_target")); $keys += "T" }
         }
-        Write-Host ("[L] " + (T "m_ui") + "   [Q] " + (T "m_quit"))
+        Write-Tint "----------------------------------------" DarkGray
+        if ($game -and $games.Count -gt 1) { Write-MenuKey T; Write-Host (T "m_target"); $keys += "T" }
+        Write-MenuKey L; Write-Host ((T "m_ui") + "   ") -NoNewline
+        Write-MenuKey Q; Write-Host (T "m_quit")
         $keys += "L", "Q"
         do {
             $choice = (Read-Choice (T "prompt")).ToUpperInvariant()
             if ($keys -contains $choice) { break }
-            Write-Host (T "valid_keys" ($keys -join ", ")) -ForegroundColor Yellow
+            Write-Tint (T "valid_keys" ($keys -join ", ")) Yellow
         } while ($true)
         if ($choice -eq "R") { $release = $null; $lookup = $true; continue }
         if ($choice -eq "Q") { return }
         if ($choice -eq "L") {
-            Write-Host "  [1] 繁體中文   [2] 简体中文   [3] English"
+            Write-MenuKey 1; Write-Host "繁體中文   " -NoNewline
+            Write-MenuKey 2; Write-Host "简体中文   " -NoNewline
+            Write-MenuKey 3; Write-Host "English"
             switch (Read-Choice ">") { "1" { $Menu.Ui = "tw" } "2" { $Menu.Ui = "cn" } "3" { $Menu.Ui = "en" } }
             continue
         }
@@ -492,7 +520,8 @@ function Show-Menu($games) {
             switch ($choice) {
                 "1" {
                     if ($state.Installed -and ($ZipPath -or $status -in "newer", "unknown_ver")) {
-                        Write-Host (T "confirm_replace" $label) -ForegroundColor Yellow
+                        $label = if ($ZipPath) { T $action } else { T $action $release.tag_name }
+                        Write-Tint (T "confirm_replace" $label) Red
                         if ((Read-Choice ">") -ne "y") { continue menu }
                     }
                     $newLang = ""
@@ -507,13 +536,13 @@ function Show-Menu($games) {
                     if ($code -ne "") { Set-GameLang @($game) $code }
                 }
                 "3" {
-                    Write-Host (T "confirm_remove" ((T $game.Edition) + "  " + $game.Path)) -ForegroundColor Yellow
+                    Write-Tint (T "confirm_remove" ((T $game.Edition) + "  " + $game.Path)) Red
                     if ((Read-Choice ">") -eq "y") { Uninstall-Localization @($game) }
                 }
             }
         } catch {
             if ($release) { $missing = -not (Get-PackageFiles $release) }
-            Write-Host ("[!] " + (T "error" $_.Exception.Message)) -ForegroundColor Red
+            Write-Tint ("[!] " + (T "error" $_.Exception.Message)) Red
         }
         Write-Host ""
         Read-Choice (T "press_enter") | Out-Null

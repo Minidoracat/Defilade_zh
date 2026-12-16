@@ -29,8 +29,11 @@ TARGET="all"
 GAME_DIR=""
 ZIP_PATH=""
 
-if [ -t 1 ]; then C_OK=$'\033[32m'; C_WARN=$'\033[33m'; C_ERR=$'\033[31m'; C_HEAD=$'\033[36m'; C_END=$'\033[0m'
-else C_OK=""; C_WARN=""; C_ERR=""; C_HEAD=""; C_END=""; fi
+C_OK=""; C_WARN=""; C_ERR=""; C_HEAD=""; C_LATEST=""; C_MUTED=""; C_END=""
+if [ -t 1 ] && [ "${TERM:-}" != dumb ] && [ -z "${NO_COLOR:-}" ]; then
+    C_OK=$'\033[32m'; C_WARN=$'\033[33m'; C_ERR=$'\033[31m'; C_HEAD=$'\033[36m'
+    C_LATEST=$'\033[96m'; C_MUTED=$'\033[90m'; C_END=$'\033[0m'
+fi
 
 # 文字：t <鍵> [參數...]，%s 依序填入參數
 t() {
@@ -252,6 +255,7 @@ t() {
 }
 
 say() { printf '%s\n' "$*"; }
+menu_key() { printf '%s[%s]%s ' "$C_HEAD" "$1" "$C_END"; }
 ok() { printf '%s[✓] %s%s\n' "$C_OK" "$*" "$C_END"; }
 warn() { printf '%s[!] %s%s\n' "$C_WARN" "$*" "$C_END"; }
 die() { printf '%s[!] %s%s\n' "$C_ERR" "$(t error "$*")" "$C_END" >&2; exit 1; }
@@ -594,11 +598,11 @@ ask() {
 select_game_lang() {
     say ""
     printf '%s%s%s\n' "$C_HEAD" "$(t pick_lang)" "$C_END"
-    say "  [1] $(t follow "$(t "name_$AUTO_GAME")")"
-    say "  [2] $(t name_zh_TW)"
-    say "  [3] $(t simplified)"
-    say "  [4] $(t lang_en)"
-    say "  [0] $(t cancel)"
+    menu_key 1; say "$(t follow "$(t "name_$AUTO_GAME")")"
+    menu_key 2; say "$(t name_zh_TW)"
+    menu_key 3; say "$(t simplified)"
+    menu_key 4; say "$(t lang_en)"
+    menu_key 0; say "$(t cancel)"
     while :; do
         ask "$(t enter_default "$DEFAULT_PICK")"
         [ -n "$ANSWER" ] || ANSWER=$DEFAULT_PICK
@@ -614,7 +618,7 @@ select_game_lang() {
 }
 
 show_menu() {
-    local name dir app label choice row prefix i count=0 selected=0 full=0 demo=0
+    local name dir app action choice row i count=0 selected=0 full=0 demo=0
     local lookup=1 missing=0 keys status color lang
     local -a choices
     while IFS= read -r row; do
@@ -627,13 +631,13 @@ show_menu() {
     [ -n "$ZIP_PATH" ] && lookup=0
     TAG=""
     while :; do
-        [ -t 1 ] && printf '\033[H\033[2J'
+        [ -t 1 ] && [ "${TERM:-}" != dumb ] && printf '\033[H\033[2J'
         printf '%s%s%s\n' "$C_HEAD" "$(t title)" "$C_END"
         if [ "$lookup" = 1 ]; then say "$(t checking)"
-        elif [ -n "$ZIP_PATH" ]; then say "$(t local_zip "$ZIP_PATH")"
+        elif [ -n "$ZIP_PATH" ]; then say "$(t local_zip "$C_MUTED$ZIP_PATH$C_END")"
         elif [ -z "$TAG" ]; then warn "$(t latest_fail)"
         elif [ "$missing" = 1 ]; then warn "$(t no_mac_pkg "$TAG")"
-        elif [ "$selected" = 0 ]; then say "$(t latest "$TAG")"; fi
+        elif [ "$selected" = 0 ]; then say "$(t latest "$C_LATEST$TAG$C_END")"; fi
         if [ "$selected" = 0 ] && [ "$lookup" = 0 ]; then say ""; say "$(t pick_target)"; fi
 
         keys=""
@@ -641,29 +645,29 @@ show_menu() {
             [ "$selected" = 0 ] || [ "$selected" = "$i" ] || continue
             IFS=$'\t' read -r name dir app <<< "${choices[i]}"
             state "$dir" "$app"
-            prefix=""
-            if [ "$selected" = 0 ]; then prefix="[$i] "; keys+="$i "; fi
-            printf '%s%s   ' "$prefix" "$(t "$name")"
+            if [ "$selected" = 0 ]; then menu_key "$i"; keys+="$i "; fi
+            printf '%s   ' "$(t "$name")"
             status=""
             if [ "$ST_INSTALLED" = 1 ]; then
-                t installed "$ST_VERSION"
                 status=$(version_status)
                 if [ -n "$status" ]; then
                     color=$C_WARN
                     [ "$status" = current ] && color=$C_OK
-                    printf '  %s%s%s' "$color" "$(t "$status")" "$C_END"
+                    t installed "$color$ST_VERSION  $(t "$status")$C_END"
+                else
+                    t installed "$ST_VERSION"
                 fi
                 say ""
                 if [ "$lookup" = 0 ]; then
                     lang=$(lang_name "$ST_LANG")
-                    [ "$ST_LANG" = en ] || lang=$(t patch_lang "$lang")
+                    [ "$ST_LANG" = en ] || lang="$C_MUTED$(t patch_lang "$C_END$lang")"
                     say "    $lang"
                 fi
             else
                 say "$(t not_installed)"
             fi
             if [[ "$selected" != 0 || ( "$name" = full && "$full" -gt 1 ) || ( "$name" = demo && "$demo" -gt 1 ) ]]; then
-                say "    $dir"
+                say "    $C_MUTED$dir$C_END"
             fi
             say ""
         done
@@ -673,27 +677,30 @@ show_menu() {
             latest_tag menu
             continue
         fi
-        if [[ -z "$ZIP_PATH" && ( -z "$TAG" || "$missing" = 1 ) ]]; then say "[R] $(t retry)"; keys+="R "; fi
+        if [[ -z "$ZIP_PATH" && ( -z "$TAG" || "$missing" = 1 ) ]]; then menu_key R; say "$(t retry)"; keys+="R "; fi
         if [ "$selected" != 0 ]; then
             GAMES=${choices[selected]}
-            label=""
+            action=""
             if [ -n "$ZIP_PATH" ]; then
-                if [ "$ST_INSTALLED" = 1 ]; then label=$(t m_local_again); else label=$(t m_local); fi
+                if [ "$ST_INSTALLED" = 1 ]; then action=m_local_again; else action=m_local; fi
             elif [ -n "$TAG" ] && [ "$missing" = 0 ]; then
                 case "$status" in
-                    "") label=$(t m_install "$TAG") ;;
-                    update) label=$(t m_update "$TAG") ;;
-                    current) label=$(t m_reinstall "$TAG") ;;
-                    *) label=$(t m_replace "$TAG") ;;
+                    "") action=m_install ;;
+                    update) action=m_update ;;
+                    current) action=m_reinstall ;;
+                    *) action=m_replace ;;
                 esac
             fi
-            if [ -n "$label" ]; then say "[1] $label"; keys+="1 "; fi
+            if [ -n "$action" ]; then
+                menu_key 1; say "$(t "$action" "$C_LATEST$TAG$C_END")"
+                keys+="1 "
+            fi
             if [ "$ST_INSTALLED" = 1 ]; then
-                say "[2] $(t m_lang)"
+                menu_key 2; say "$(t m_lang)"
                 keys+="2 "
-                say "[3] $(t m_uninstall)"
+                menu_key 3; say "$C_ERR$(t m_uninstall)$C_END"
             else
-                say "[3] $(t m_clean)"
+                menu_key 3; say "$C_ERR$(t m_clean)$C_END"
             fi
             keys+="3 "
             say ""
@@ -702,9 +709,10 @@ show_menu() {
                 say "$(t native_cn)"
                 say ""
             fi
-            if [ "$count" -gt 1 ]; then say "[T] $(t m_target)"; keys+="T "; fi
         fi
-        say "[L] $(t m_ui)   [Q] $(t m_quit)"
+        say "${C_MUTED}----------------------------------------$C_END"
+        if [ "$selected" != 0 ] && [ "$count" -gt 1 ]; then menu_key T; say "$(t m_target)"; keys+="T "; fi
+        menu_key L; t m_ui; printf '   '; menu_key Q; say "$(t m_quit)"
         keys+="L Q"
         while :; do
             ask "$(t prompt)"
@@ -716,7 +724,7 @@ show_menu() {
             R) TAG=""; lookup=1; continue ;;
             Q) return ;;
             L)
-                say "  [1] 繁體中文   [2] 简体中文   [3] English"
+                menu_key 1; printf '繁體中文   '; menu_key 2; printf '简体中文   '; menu_key 3; say "English"
                 ask ">"
                 case "$ANSWER" in 1) UI=tw ;; 2) UI=cn ;; 3) UI=en ;; esac
                 continue
@@ -731,7 +739,7 @@ show_menu() {
                     select_game_lang
                     [ -n "$PICKED" ] || continue
                 elif [[ -n "$ZIP_PATH" || "$status" = newer || "$status" = unknown_ver ]]; then
-                    ask "$(t confirm_replace "$label")"
+                    ask "$C_ERR$(t confirm_replace "$(t "$action" "$TAG")")$C_END"
                     case "$ANSWER" in y | Y) ;; *) continue ;; esac
                 fi
                 # 子行程裡執行：出錯時只結束這個動作，回到選單
@@ -743,7 +751,7 @@ show_menu() {
                 [ -n "$PICKED" ] && ( set_game_lang "$PICKED" )
                 ;;
             3)
-                ask "$(t confirm_remove "$(t "$name")  $dir")"
+                ask "$C_ERR$(t confirm_remove "$(t "$name")  $dir")$C_END"
                 case "$ANSWER" in y | Y) ( do_uninstall ) ;; esac
                 ;;
         esac

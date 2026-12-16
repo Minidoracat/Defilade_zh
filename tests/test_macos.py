@@ -269,8 +269,10 @@ def test_menu_versions_and_paths(tmp_path: Path) -> None:
             return r.stdout
 
         try:
-            out = menu("L\n1\nL\n2\nQ\n")
+            out = menu("L\n1\nL\n2\nL\n3\nQ\n")
             assert hits == ["/latest", "/tag/v0.10.0"]
+            assert "\x1b" not in out
+            assert "Latest patch: v0.10.0" in out and "Installed v0.9.9  New version available" in out
             assert "補丁最新版：v0.10.0" in out and "补丁最新版：v0.10.0" in out
             assert "已安裝 v0.9.9  有新版" in out and "已安装 v0.10.0  已是最新版" in out
             assert "补丁语言：繁体中文" in out and str(full) not in out and str(demo) not in out
