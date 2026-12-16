@@ -590,7 +590,7 @@ msgstr "你的陣營"
 #: scripts/ui/clip_share_panel.gd:281 scripts/ui/clip_share_panel.gd:382
 #: scripts/ui/credits_page.gd:68 scripts/ui/defend_page.gd:138
 #: scripts/ui/front_defend_page.gd:134 scripts/ui/hunt_page.gd:129
-#: scripts/ui/lobby_page.gd:461 scripts/ui/replays_page.gd:62
+#: scripts/ui/lobby_page.gd:503 scripts/ui/replays_page.gd:62
 #: scripts/ui/seats_page.gd:251 scripts/ui/sim_lab_chooser.gd:100
 #: scripts/ui/tester_menu.gd:1002 scripts/ui/tester_menu.gd:1024
 #: scripts/ui/tester_menu.gd:1091 scripts/ui/tester_menu.gd:1113
@@ -612,8 +612,8 @@ msgid ""
 "game again"
 msgstr "Steam 未執行，線上大廳無法使用。請啟動 Steam 後重新開啟遊戲"
 
-#: scripts/ui/lobby_page.gd:1160 scripts/ui/lobby_page.gd:1273
-#: scripts/ui/lobby_page.gd:892 scripts/ui/tester_menu.gd:1017
+#: scripts/ui/lobby_page.gd:1252 scripts/ui/lobby_page.gd:1365
+#: scripts/ui/lobby_page.gd:984 scripts/ui/tester_menu.gd:1017
 #: scripts/ui/tester_menu.gd:1106 scripts/ui/tester_menu.gd:3105
 #: scripts/ui/tester_menu.gd:3366
 msgctxt "ui"
@@ -740,8 +740,8 @@ msgctxt "ui"
 msgid "SINGLE PLAYER"
 msgstr "單人遊戲"
 
-#: scripts/core/patch_notes.gd:43 scripts/ui/lobby_page.gd:252
-#: scripts/ui/lobby_page.gd:256 scripts/ui/tester_menu.gd:1009
+#: scripts/core/patch_notes.gd:43 scripts/ui/lobby_page.gd:283
+#: scripts/ui/lobby_page.gd:287 scripts/ui/tester_menu.gd:1009
 #: scripts/ui/tester_menu.gd:1098 scripts/ui/tester_menu.gd:876
 #: scripts/ui/tester_menu.gd:954
 msgctxt "ui"
@@ -793,7 +793,7 @@ msgctxt "ui"
 msgid "SKIRMISH RTS"
 msgstr "遭遇戰 RTS"
 
-#: scripts/core/patch_notes.gd:43 scripts/ui/lobby_page.gd:1090
+#: scripts/core/patch_notes.gd:43 scripts/ui/lobby_page.gd:1182
 #: scripts/ui/tester_menu.gd:1032 scripts/ui/tester_menu.gd:947
 msgctxt "ui"
 msgid "FRONTLINES"
@@ -7454,7 +7454,7 @@ msgid "the %d left"
 msgstr "剩下的 %d 個"
 
 #: scripts/modes/sandbox.gd:2428 scripts/modes/sandbox.gd:2474
-#: scripts/ui/campaign_page.gd:363 scripts/ui/lobby_page.gd:668
+#: scripts/ui/campaign_page.gd:363 scripts/ui/lobby_page.gd:760
 #: scripts/ui/royale_page.gd:721 scripts/ui/ui_guide_sandbox.gd:263
 msgctxt "script"
 msgid "START"
@@ -16163,8 +16163,7 @@ msgid "FARMLAND"
 msgstr "農田"
 
 #: scripts/core/match_config.gd:252 scripts/core/match_config.gd:284
-#: scripts/core/patch_notes.gd:43 scripts/ui/tester_menu.gd:214
-#: scripts/ui/tester_menu.gd:215
+#: scripts/ui/tester_menu.gd:214 scripts/ui/tester_menu.gd:215
 msgctxt "ui"
 msgid "RIVERS"
 msgstr "河流"
@@ -16291,7 +16290,7 @@ msgctxt "ui"
 msgid "SKIRMISH LINE"
 msgstr "散兵線"
 
-#: scripts/core/match_config.gd:78 scripts/ui/lobby_page.gd:1090
+#: scripts/core/match_config.gd:78 scripts/ui/lobby_page.gd:1182
 #: scripts/ui/tester_menu.gd:2791 scripts/ui/tester_menu.gd:3010
 msgctxt "ui"
 msgid "CONQUEST"
@@ -21045,7 +21044,7 @@ msgctxt "ui"
 msgid "Map size"
 msgstr "地圖大小"
 
-#: scripts/ui/lobby_page.gd:1023 scripts/ui/lobby_page.gd:1064
+#: scripts/ui/lobby_page.gd:1115 scripts/ui/lobby_page.gd:1156
 #: scripts/ui/menu.gd:30 scripts/ui/seats_page.gd:203
 msgctxt "ui"
 msgid "Teams"
@@ -21182,7 +21181,7 @@ msgctxt "ui"
 msgid "Tickets"
 msgstr "兵力點數"
 
-#: scripts/ui/defend_page.gd:76 scripts/ui/lobby_page.gd:1070
+#: scripts/ui/defend_page.gd:76 scripts/ui/lobby_page.gd:1162
 #: scripts/ui/menu.gd:36 scripts/ui/tester_menu.gd:1347
 #: scripts/ui/tester_menu.gd:1458
 msgctxt "ui"
@@ -21325,7 +21324,7 @@ msgid "%d of %d"
 msgstr "%d / %d"
 
 #: scripts/ui/cqb_lab_panel.gd:215 scripts/ui/defend_page.gd:76
-#: scripts/ui/front_defend_page.gd:159 scripts/ui/lobby_page.gd:1391
+#: scripts/ui/front_defend_page.gd:159 scripts/ui/lobby_page.gd:1483
 #: scripts/ui/menu.gd:498 scripts/ui/menu.gd:501 scripts/ui/menu.gd:561
 #: scripts/ui/menu.gd:562 scripts/ui/menu.gd:565 scripts/ui/menu.gd:568
 #: scripts/ui/menu.gd:569 scripts/ui/menu.gd:576 scripts/ui/menu.gd:577
@@ -21336,8 +21335,8 @@ msgstr "關閉"
 
 #: scripts/ui/cqb_lab_panel.gd:215 scripts/ui/defend_page.gd:76
 #: scripts/ui/fob_menu.gd:487 scripts/ui/fob_menu.gd:539
-#: scripts/ui/front_defend_page.gd:159 scripts/ui/lobby_page.gd:1389
-#: scripts/ui/lobby_page.gd:1391 scripts/ui/menu.gd:498 scripts/ui/menu.gd:501
+#: scripts/ui/front_defend_page.gd:159 scripts/ui/lobby_page.gd:1481
+#: scripts/ui/lobby_page.gd:1483 scripts/ui/menu.gd:498 scripts/ui/menu.gd:501
 #: scripts/ui/menu.gd:561 scripts/ui/menu.gd:562 scripts/ui/menu.gd:565
 #: scripts/ui/menu.gd:568 scripts/ui/menu.gd:569 scripts/ui/menu.gd:576
 #: scripts/ui/menu.gd:577 scripts/ui/tester_menu.gd:2119
@@ -22143,7 +22142,7 @@ msgctxt "ui"
 msgid "ENTER on this row rolls a new map instead of starting."
 msgstr "在這一欄按 ENTER 會隨機產生新地圖，不會開戰。"
 
-#: scripts/ui/lobby_page.gd:252 scripts/ui/menu_logo.gd:41
+#: scripts/ui/lobby_page.gd:283 scripts/ui/menu_logo.gd:41
 #: scripts/ui/menu_logo.gd:52 scripts/ui/tv_card.gd:115
 msgctxt "ui"
 msgid "DEFILADE"
@@ -22733,7 +22732,7 @@ msgctxt "ui"
 msgid "Enemy"
 msgstr "敵方"
 
-#: scripts/ui/lobby_page.gd:979 scripts/ui/tester_menu.gd:1331
+#: scripts/ui/lobby_page.gd:1071 scripts/ui/tester_menu.gd:1331
 #: scripts/ui/tester_menu.gd:1442 scripts/ui/tester_menu.gd:1567
 msgctxt "ui"
 msgid "Mode"
@@ -22745,7 +22744,7 @@ msgid "Drones"
 msgstr "無人機"
 
 #: scripts/ui/defend_page.gd:182 scripts/ui/hunt_page.gd:155
-#: scripts/ui/lobby_page.gd:1044 scripts/ui/lobby_page.gd:1279
+#: scripts/ui/lobby_page.gd:1136 scripts/ui/lobby_page.gd:1371
 #: scripts/ui/tester_menu.gd:1361 scripts/ui/tester_menu.gd:1476
 msgctxt "ui"
 msgid "AI"
@@ -22781,8 +22780,8 @@ msgctxt "ui"
 msgid "HOST A GAME"
 msgstr "建立遊戲"
 
-#: scripts/ui/lobby_page.gd:800 scripts/ui/lobby_page.gd:802
-#: scripts/ui/lobby_page.gd:812 scripts/ui/tester_menu.gd:1442
+#: scripts/ui/lobby_page.gd:892 scripts/ui/lobby_page.gd:894
+#: scripts/ui/lobby_page.gd:904 scripts/ui/tester_menu.gd:1442
 #: scripts/ui/tester_menu.gd:1567 scripts/ui/tester_menu.gd:3095
 #: scripts/ui/tester_menu.gd:3356
 msgctxt "ui"
@@ -29042,7 +29041,7 @@ msgid "Wave length"
 msgstr "每波時長"
 
 #: scripts/modes/defend_setup.gd:35 scripts/modes/defend_setup.gd:42
-#: scripts/ui/lobby_page.gd:741
+#: scripts/ui/lobby_page.gd:833
 msgctxt "ui"
 msgid "Waves"
 msgstr "波數"
@@ -29359,8 +29358,8 @@ msgctxt "ui"
 msgid "READY"
 msgstr "已就緒"
 
-#: scripts/ui/lobby_page.gd:1164 scripts/ui/lobby_page.gd:1277
-#: scripts/ui/lobby_page.gd:896 scripts/ui/lobby_parts.gd:191
+#: scripts/ui/lobby_page.gd:1256 scripts/ui/lobby_page.gd:1369
+#: scripts/ui/lobby_page.gd:988 scripts/ui/lobby_parts.gd:191
 #: scripts/ui/lobby_parts.gd:209 scripts/ui/seats_page.gd:224
 #: scripts/ui/seats_page.gd:94
 msgctxt "ui"
@@ -29397,7 +29396,7 @@ msgctxt "ui"
 msgid "the pause is over"
 msgstr "暫停已結束"
 
-#: scripts/ui/lobby_page.gd:520 scripts/ui/match_pause_banner.gd:119
+#: scripts/ui/lobby_page.gd:569 scripts/ui/match_pause_banner.gd:119
 msgctxt "ui"
 msgid "a player"
 msgstr "一名玩家"
@@ -29489,7 +29488,7 @@ msgctxt "ui"
 msgid "HOSTING  ›"
 msgstr "主持中  ›"
 
-#: scripts/ui/lobby_page.gd:1321 scripts/ui/lobby_page.gd:685
+#: scripts/ui/lobby_page.gd:1413 scripts/ui/lobby_page.gd:777
 #: scripts/ui/tester_menu.gd:3108 scripts/ui/tester_menu.gd:3369
 msgctxt "ui"
 msgid "LEAVE"
@@ -30018,7 +30017,7 @@ msgstr "%d 補給"
 #: scripts/ui/command.gd:2977 scripts/ui/command.gd:3292
 #: scripts/ui/command.gd:3304 scripts/ui/command.gd:3312
 #: scripts/ui/command.gd:3323 scripts/ui/command.gd:3333
-#: scripts/ui/command.gd:3354 scripts/ui/lobby_page.gd:680
+#: scripts/ui/command.gd:3354 scripts/ui/lobby_page.gd:772
 msgctxt "script"
 msgid "READY"
 msgstr "就緒"
@@ -30755,7 +30754,7 @@ msgctxt "script"
 msgid "m4 s3 l4 z0 v1 r1 t2 E"
 msgstr "m4 s3 l4 z0 v1 r1 t2 E"
 
-#: scripts/ui/lobby_page.gd:1318 scripts/ui/lobby_parts.gd:351
+#: scripts/ui/lobby_page.gd:1410 scripts/ui/lobby_parts.gd:351
 #: scripts/ui/lobby_parts.gd:369
 msgctxt "script"
 msgid "JOIN"
@@ -48953,17 +48952,17 @@ msgctxt "script"
 msgid "set by the host"
 msgstr "由房主設定"
 
-#: scripts/ui/lobby_page.gd:479
+#: scripts/ui/lobby_page.gd:521
 msgctxt "script"
 msgid "HOST A GAME"
 msgstr "建立遊戲"
 
-#: scripts/ui/lobby_page.gd:663
+#: scripts/ui/lobby_page.gd:755
 msgctxt "script"
 msgid "JOIN THE MATCH"
 msgstr "加入對戰"
 
-#: scripts/ui/lobby_page.gd:680
+#: scripts/ui/lobby_page.gd:772
 msgctxt "script"
 msgid "CANCEL READY"
 msgstr "取消準備"
@@ -51208,189 +51207,189 @@ msgctxt "ui"
 msgid "CODE  "
 msgstr "代碼  "
 
-#: scripts/ui/lobby_page.gd:1020 scripts/ui/lobby_page.gd:1021
-#: scripts/ui/lobby_page.gd:1026 scripts/ui/lobby_page.gd:1028
+#: scripts/ui/lobby_page.gd:1112 scripts/ui/lobby_page.gd:1113
+#: scripts/ui/lobby_page.gd:1118 scripts/ui/lobby_page.gd:1120
 msgctxt "ui"
 msgid "Ground"
 msgstr "地形"
 
-#: scripts/ui/lobby_page.gd:1027
+#: scripts/ui/lobby_page.gd:1119
 msgctxt "ui"
 msgid "DESERT CITY"
 msgstr "沙漠城市"
 
-#: scripts/ui/lobby_page.gd:1027
+#: scripts/ui/lobby_page.gd:1119
 msgctxt "ui"
 msgid "SNOW CITY"
 msgstr "雪地城市"
 
-#: scripts/ui/lobby_page.gd:1055
+#: scripts/ui/lobby_page.gd:1147
 msgctxt "ui"
 msgid "SET UP THE BATTLE"
 msgstr "設定戰局"
 
-#: scripts/ui/lobby_page.gd:1064
+#: scripts/ui/lobby_page.gd:1156
 msgctxt "ui"
 msgid "Defenders"
 msgstr "守方"
 
-#: scripts/ui/lobby_page.gd:1090
+#: scripts/ui/lobby_page.gd:1182
 msgctxt "ui"
 msgid "Rules"
 msgstr "規則"
 
-#: scripts/ui/lobby_page.gd:1096
+#: scripts/ui/lobby_page.gd:1188
 msgctxt "ui"
 msgid "Runs on"
 msgstr "執行平台"
 
-#: scripts/ui/lobby_page.gd:1107
+#: scripts/ui/lobby_page.gd:1199
 msgctxt "ui"
 msgid "Chat"
 msgstr "聊天"
 
-#: scripts/ui/lobby_page.gd:1111
+#: scripts/ui/lobby_page.gd:1203
 msgctxt "ui"
 msgid "Nothing said yet. Say hello."
 msgstr "還沒有人說話。打聲招呼吧。"
 
-#: scripts/ui/lobby_page.gd:1132
+#: scripts/ui/lobby_page.gd:1224
 msgctxt "ui"
 msgid "%d in"
 msgstr "%d 人已加入"
 
-#: scripts/ui/lobby_page.gd:1132
+#: scripts/ui/lobby_page.gd:1224
 msgctxt "ui"
 msgid "Squads"
 msgstr "小隊"
 
-#: scripts/ui/lobby_page.gd:1137
+#: scripts/ui/lobby_page.gd:1229
 msgctxt "ui"
 msgid "Your squad"
 msgstr "你的小隊"
 
-#: scripts/ui/lobby_page.gd:1173
+#: scripts/ui/lobby_page.gd:1265
 msgctxt "ui"
 msgid "%d squads open: whoever joins takes the next, the AI the rest."
 msgstr "開放 %d 個小隊，玩家依加入順序接手，其餘由 AI 控制。"
 
-#: scripts/ui/lobby_page.gd:1202
+#: scripts/ui/lobby_page.gd:1294
 msgctxt "ui"
 msgid "AI %d"
 msgstr "AI %d"
 
-#: scripts/ui/lobby_page.gd:1206
+#: scripts/ui/lobby_page.gd:1298
 msgctxt "ui"
 msgid "AI on this team"
 msgstr "本隊 AI"
 
-#: scripts/ui/lobby_page.gd:1233
+#: scripts/ui/lobby_page.gd:1325
 msgctxt "ui"
 msgid "Your colour"
 msgstr "你的顏色"
 
-#: scripts/ui/lobby_page.gd:1249
+#: scripts/ui/lobby_page.gd:1341
 msgctxt "ui"
 msgid "%d / %d MEN  ·  %s"
 msgstr "%d / %d 人  ·  %s"
 
-#: scripts/ui/lobby_page.gd:1249
+#: scripts/ui/lobby_page.gd:1341
 msgctxt "ui"
 msgid "PICK ONE"
 msgstr "選擇一項"
 
-#: scripts/ui/lobby_page.gd:1250
+#: scripts/ui/lobby_page.gd:1342
 msgctxt "ui"
 msgid "Your army"
 msgstr "你的部隊"
 
-#: scripts/ui/lobby_page.gd:1258
+#: scripts/ui/lobby_page.gd:1350
 msgctxt "ui"
 msgid "%s of %s supply%s"
 msgstr "%s / %s 補給%s"
 
-#: scripts/ui/lobby_page.gd:1259
+#: scripts/ui/lobby_page.gd:1351
 msgctxt "ui"
 msgid ", over: cut to fit at the start"
 msgstr "，超額：開局時將裁減至上限內"
 
-#: scripts/ui/lobby_page.gd:1281
+#: scripts/ui/lobby_page.gd:1373
 msgctxt "ui"
 msgid "%d MEN"
 msgstr "%d 人"
 
-#: scripts/ui/lobby_page.gd:1301
+#: scripts/ui/lobby_page.gd:1393
 msgctxt "ui"
 msgid "%s's game has a password."
 msgstr "%s 的房間設有密碼。"
 
-#: scripts/ui/lobby_page.gd:1303 scripts/ui/lobby_page.gd:1389
-#: scripts/ui/lobby_page.gd:1391
+#: scripts/ui/lobby_page.gd:1395 scripts/ui/lobby_page.gd:1481
+#: scripts/ui/lobby_page.gd:1483
 msgctxt "ui"
 msgid "Password"
 msgstr "密碼"
 
-#: scripts/ui/lobby_page.gd:1306
+#: scripts/ui/lobby_page.gd:1398
 msgctxt "ui"
 msgid "Ask %s for it."
 msgstr "請向 %s 詢問密碼。"
 
-#: scripts/ui/lobby_page.gd:1309
+#: scripts/ui/lobby_page.gd:1401
 msgctxt "ui"
 msgid "%s Try again, or ask %s."
 msgstr "%s 請再試一次，或詢問 %s。"
 
-#: scripts/ui/lobby_page.gd:1312
+#: scripts/ui/lobby_page.gd:1404
 msgctxt "ui"
 msgid "Checking the password ..."
 msgstr "正在驗證密碼…"
 
-#: scripts/ui/lobby_page.gd:1356
+#: scripts/ui/lobby_page.gd:1448
 msgctxt "ui"
 msgid "At the door"
 msgstr "等候加入"
 
-#: scripts/ui/lobby_page.gd:1365 scripts/ui/lobby_parts.gd:209
+#: scripts/ui/lobby_page.gd:1457 scripts/ui/lobby_parts.gd:209
 msgctxt "ui"
 msgid "WRONG PASSWORD"
 msgstr "密碼錯誤"
 
-#: scripts/ui/lobby_page.gd:1372
+#: scripts/ui/lobby_page.gd:1464
 msgctxt "ui"
 msgid "Not in until they give the password."
 msgstr "輸入正確密碼後才能加入。"
 
-#: scripts/ui/lobby_page.gd:1373
+#: scripts/ui/lobby_page.gd:1465
 msgctxt "ui"
 msgid ""
 "The last host set this password. Turn it off and set your own to let them "
 "in."
 msgstr "這組密碼是上一任房主設定的。請關閉密碼保護，再設定自己的密碼，讓他們加入。"
 
-#: scripts/ui/lobby_page.gd:1394
+#: scripts/ui/lobby_page.gd:1486
 msgctxt "ui"
 msgid ""
 "The last host set it. Turn it off and set your own to let anybody new in."
 msgstr "這是上一任房主設定的密碼。請關閉密碼保護，再設定自己的密碼，讓新玩家加入。"
 
-#: scripts/ui/lobby_page.gd:1399
+#: scripts/ui/lobby_page.gd:1491
 msgctxt "ui"
 msgid "Type it, then ENTER. Everybody in the lobby now stays in."
 msgstr "輸入後按 ENTER。目前已在大廳的人都會留下。"
 
-#: scripts/ui/lobby_page.gd:149
+#: scripts/ui/lobby_page.gd:157
 msgctxt "ui"
 msgid "say something to the others"
 msgstr "跟其他人說點什麼"
 
-#: scripts/ui/lobby_page.gd:259
+#: scripts/ui/lobby_page.gd:290
 msgctxt "ui"
 msgid ""
 "Steam is not running on this computer. Start Steam, then open the game "
 "again."
 msgstr "這台電腦尚未執行 Steam。請先啟動 Steam，再重新開啟遊戲。"
 
-#: scripts/ui/lobby_page.gd:306
+#: scripts/ui/lobby_page.gd:348
 msgctxt "ui"
 msgid "Button"
 msgstr "按鈕"
@@ -51415,309 +51414,309 @@ msgctxt "ui"
 msgid "WEST  ·  2"
 msgstr "西側  ·  2"
 
-#: scripts/ui/lobby_page.gd:474
+#: scripts/ui/lobby_page.gd:516
 msgctxt "ui"
 msgid "Play with friends, or anybody on this build."
 msgstr "與好友或任何使用相同版本的玩家一同遊玩。"
 
-#: scripts/ui/lobby_page.gd:481
+#: scripts/ui/lobby_page.gd:523
 msgctxt "ui"
 msgid "Open a lobby: invite friends, or let anybody find it here."
 msgstr "建立大廳：邀請好友，或讓任何人在這裡找到它。"
 
-#: scripts/ui/lobby_page.gd:491
+#: scripts/ui/lobby_page.gd:540
 msgctxt "ui"
 msgid "Open games"
 msgstr "可加入的遊戲"
 
-#: scripts/ui/lobby_page.gd:512
+#: scripts/ui/lobby_page.gd:561
 msgctxt "ui"
 msgid "in a match"
 msgstr "對戰中"
 
-#: scripts/ui/lobby_page.gd:514
+#: scripts/ui/lobby_page.gd:563
 msgctxt "ui"
 msgid "another build: update the game to join"
 msgstr "版本不同：請更新遊戲後再加入"
 
-#: scripts/ui/lobby_page.gd:516
+#: scripts/ui/lobby_page.gd:565
 msgctxt "ui"
 msgid "the host removed you"
 msgstr "房主已將你踢出房間"
 
-#: scripts/ui/lobby_page.gd:526
+#: scripts/ui/lobby_page.gd:582
 msgctxt "ui"
 msgid ""
 "No open games right now. Host one, or wait here: the list looks again every "
 "few seconds."
 msgstr "目前沒有開放加入的遊戲。你可以自己開房，或在這裡稍候，清單每隔幾秒就會自動更新。"
 
-#: scripts/ui/lobby_page.gd:572
+#: scripts/ui/lobby_page.gd:664
 msgctxt "ui"
 msgid "EAST"
 msgstr "東方"
 
-#: scripts/ui/lobby_page.gd:572
+#: scripts/ui/lobby_page.gd:664
 msgctxt "ui"
 msgid "WEST"
 msgstr "西方"
 
-#: scripts/ui/lobby_page.gd:574
+#: scripts/ui/lobby_page.gd:666
 msgctxt "ui"
 msgid "Waves attack from this side."
 msgstr "敵軍會從這一側發動一波波攻勢。"
 
-#: scripts/ui/lobby_page.gd:613
+#: scripts/ui/lobby_page.gd:705
 msgctxt "ui"
 msgid "The host is building the map. Your game joins by itself when it is up."
 msgstr "房主正在產生地圖。地圖就緒後，你就會自動加入遊戲。"
 
-#: scripts/ui/lobby_page.gd:619
+#: scripts/ui/lobby_page.gd:711
 msgctxt "ui"
 msgid "Connecting to the host over Steam ..."
 msgstr "正在透過 Steam 連線至房主…"
 
-#: scripts/ui/lobby_page.gd:622
+#: scripts/ui/lobby_page.gd:714
 msgctxt "ui"
 msgid "The host's map is up. "
 msgstr "房主的地圖已就緒。 "
 
-#: scripts/ui/lobby_page.gd:626
+#: scripts/ui/lobby_page.gd:718
 msgctxt "ui"
 msgid "Everybody is ready."
 msgstr "全員已就緒。"
 
-#: scripts/ui/lobby_page.gd:629
+#: scripts/ui/lobby_page.gd:721
 msgctxt "ui"
 msgid "%s starts the match when everybody is ready."
 msgstr "%s 會在所有人就緒後開始對戰。"
 
-#: scripts/ui/lobby_page.gd:634 scripts/ui/lobby_page.gd:635
+#: scripts/ui/lobby_page.gd:726 scripts/ui/lobby_page.gd:727
 msgctxt "ui"
 msgid "The host's map is up."
 msgstr "房主的地圖已就緒。"
 
-#: scripts/ui/lobby_page.gd:656
+#: scripts/ui/lobby_page.gd:748
 msgctxt "ui"
 msgid "%d total"
 msgstr "共 %d"
 
-#: scripts/ui/lobby_page.gd:656
+#: scripts/ui/lobby_page.gd:748
 msgctxt "ui"
 msgid "Unlimited armies"
 msgstr "兵力無上限"
 
-#: scripts/ui/lobby_page.gd:657
+#: scripts/ui/lobby_page.gd:749
 msgctxt "ui"
 msgid "%s. %s"
 msgstr "%s。%s"
 
-#: scripts/ui/lobby_page.gd:684
+#: scripts/ui/lobby_page.gd:776
 msgctxt "ui"
 msgid "INVITE FRIENDS"
 msgstr "邀請好友"
 
-#: scripts/ui/lobby_page.gd:741 scripts/ui/lobby_page.gd:949
+#: scripts/ui/lobby_page.gd:1041 scripts/ui/lobby_page.gd:833
 msgctxt "ui"
 msgid "set by the host"
 msgstr "由房主設定"
 
-#: scripts/ui/lobby_page.gd:745
+#: scripts/ui/lobby_page.gd:837
 msgctxt "ui"
 msgid "They come in from the East."
 msgstr "敵軍從東方來襲。"
 
-#: scripts/ui/lobby_page.gd:765
+#: scripts/ui/lobby_page.gd:857
 msgctxt "ui"
 msgid "Coming soon."
 msgstr "即將推出。"
 
-#: scripts/ui/lobby_page.gd:767
+#: scripts/ui/lobby_page.gd:859
 msgctxt "ui"
 msgid "Up to %d people. The AI takes the other squads."
 msgstr "最多 %d 人。其餘小隊由 AI 指揮。"
 
-#: scripts/ui/lobby_page.gd:769
+#: scripts/ui/lobby_page.gd:861
 msgctxt "ui"
 msgid "Up to %d players, four a side. The AI can take any seat."
 msgstr "最多 %d 名玩家，每方四人。任何席位都可交由 AI 接手。"
 
-#: scripts/ui/lobby_page.gd:771
+#: scripts/ui/lobby_page.gd:863
 msgctxt "ui"
 msgid "Up to %d players. The AI can take any seat."
 msgstr "最多 %d 名玩家。任何席位都可交由 AI 接手。"
 
-#: scripts/ui/lobby_page.gd:773
+#: scripts/ui/lobby_page.gd:865
 msgctxt "ui"
 msgid "One side against the other."
 msgstr "雙方對戰。"
 
-#: scripts/ui/lobby_page.gd:773 scripts/ui/lobby_page.gd:798
-#: scripts/ui/lobby_page.gd:810
+#: scripts/ui/lobby_page.gd:865 scripts/ui/lobby_page.gd:890
+#: scripts/ui/lobby_page.gd:902
 msgctxt "ui"
 msgid "PvP"
 msgstr "玩家對戰"
 
-#: scripts/ui/lobby_page.gd:773
+#: scripts/ui/lobby_page.gd:865
 msgctxt "ui"
 msgid "Up to %d players. %s"
 msgstr "最多 %d 名玩家。%s"
 
-#: scripts/ui/lobby_page.gd:774
+#: scripts/ui/lobby_page.gd:866
 msgctxt "ui"
 msgid "The AI takes the empty side."
 msgstr "無人加入的一方由 AI 接手。"
 
-#: scripts/ui/lobby_page.gd:788
+#: scripts/ui/lobby_page.gd:880
 msgctxt "ui"
 msgid " The AI general takes the empty seat."
 msgstr " 空位由 AI 將軍補上。"
 
-#: scripts/ui/lobby_page.gd:789
+#: scripts/ui/lobby_page.gd:881
 msgctxt "ui"
 msgid " The AI general takes the %d empty seats."
 msgstr " AI 將軍會補上 %d 個空位。"
 
-#: scripts/ui/lobby_page.gd:791
+#: scripts/ui/lobby_page.gd:883
 msgctxt "ui"
 msgid "%s, West against East. Every player has his own supply.%s"
 msgstr "%s，西方對抗東方。每名玩家都有獨立的補給。%s"
 
-#: scripts/ui/lobby_page.gd:793
+#: scripts/ui/lobby_page.gd:885
 msgctxt "ui"
 msgid "West, East and the Rebels, every side against the other two.%s"
 msgstr "西方、東方與叛軍，各方都與其他兩方為敵。%s"
 
-#: scripts/ui/lobby_page.gd:795
+#: scripts/ui/lobby_page.gd:887
 msgctxt "ui"
 msgid "%d sides, everyone for himself.%s"
 msgstr "%d 方混戰，各自為戰。%s"
 
-#: scripts/ui/lobby_page.gd:796
+#: scripts/ui/lobby_page.gd:888
 msgctxt "ui"
 msgid ""
 "%s, three sides, every one against the other two. Every player has his own "
 "supply.%s"
 msgstr "%s，三方各自對抗另外兩方。每名玩家都有獨立的補給。%s"
 
-#: scripts/ui/lobby_page.gd:799
+#: scripts/ui/lobby_page.gd:891
 msgctxt "ui"
 msgid "%dv%d, West against East. Every player has his own supply."
 msgstr "%dv%d，西方對抗東方。每名玩家都有獨立的補給。"
 
-#: scripts/ui/lobby_page.gd:801
+#: scripts/ui/lobby_page.gd:893
 msgctxt "ui"
 msgid "%dv%d co-op against two AI generals. Every player has his own supply."
 msgstr "%dv%d，合作對抗兩名 AI 將軍。每名玩家都有獨立的補給。"
 
-#: scripts/ui/lobby_page.gd:803
+#: scripts/ui/lobby_page.gd:895
 msgctxt "ui"
 msgid "Against the AI general. A friend on your side makes it 2v2 co-op."
 msgstr "對抗 AI 將軍。好友加入我方後，就會變成 2v2 合作戰。"
 
-#: scripts/ui/lobby_page.gd:804
+#: scripts/ui/lobby_page.gd:896
 msgctxt "ui"
 msgid ""
 "Up to %d players: 2v2 co-op against two AI generals, or West against East."
 msgstr "最多 %d 名玩家：2v2 合作對抗兩名 AI 將軍，或西方對東方。"
 
-#: scripts/ui/lobby_page.gd:807
+#: scripts/ui/lobby_page.gd:899
 msgctxt "ui"
 msgid "Defend your HQ together. Everyone takes a seat on West."
 msgstr "合力守衛指揮部。所有玩家皆加入西方陣營。"
 
-#: scripts/ui/lobby_page.gd:811
+#: scripts/ui/lobby_page.gd:903
 msgctxt "ui"
 msgid "%dv%d, West against East."
 msgstr "%dv%d，西方對抗東方。"
 
-#: scripts/ui/lobby_page.gd:813
+#: scripts/ui/lobby_page.gd:905
 msgctxt "ui"
 msgid ""
 "Co-op against the AI general. Sit on the other side to play against each "
 "other."
 msgstr "合作對抗 AI 將軍。選擇另一方的席位即可互相對戰。"
 
-#: scripts/ui/lobby_page.gd:814
+#: scripts/ui/lobby_page.gd:906
 msgctxt "ui"
 msgid ""
 "Sit on one side to play together against the AI, or on both to play each "
 "other."
 msgstr "選擇同一方即可合作對抗 AI，分屬兩方則可互相對戰。"
 
-#: scripts/ui/lobby_page.gd:820 scripts/ui/lobby_page.gd:839
+#: scripts/ui/lobby_page.gd:912 scripts/ui/lobby_page.gd:931
 msgctxt "ui"
 msgid " %d bots."
 msgstr " %d 名電腦玩家。"
 
-#: scripts/ui/lobby_page.gd:820 scripts/ui/lobby_page.gd:839
+#: scripts/ui/lobby_page.gd:912 scripts/ui/lobby_page.gd:931
 msgctxt "ui"
 msgid " One bot."
 msgstr " 1 名電腦玩家。"
 
-#: scripts/ui/lobby_page.gd:821
+#: scripts/ui/lobby_page.gd:913
 msgctxt "ui"
 msgid ""
 " An open seat stays empty: add bots to a side, and click a bot to change its"
 " personality."
 msgstr " 空位不會自動補滿。你可以在任一方加入電腦玩家，點選電腦玩家即可變更其個性。"
 
-#: scripts/ui/lobby_page.gd:825
+#: scripts/ui/lobby_page.gd:917
 msgctxt "ui"
 msgid "%s, West against East. Every player and every bot has his own supply."
 msgstr "%s，西方對抗東方。每名真人與電腦玩家都有獨立的補給。"
 
-#: scripts/ui/lobby_page.gd:827
+#: scripts/ui/lobby_page.gd:919
 msgctxt "ui"
 msgid "West, East and the Rebels, every side against the other two."
 msgstr "西方、東方與叛軍，各方都與其他兩方為敵。"
 
-#: scripts/ui/lobby_page.gd:829
+#: scripts/ui/lobby_page.gd:921
 msgctxt "ui"
 msgid "%d sides, everyone for himself."
 msgstr "%d 方混戰，各自為戰。"
 
-#: scripts/ui/lobby_page.gd:831
+#: scripts/ui/lobby_page.gd:923
 msgctxt "ui"
 msgid ""
 "%s, three sides, every one against the other two. Every player and every bot"
 " has his own supply."
 msgstr "%s，三方各自對抗另外兩方。每名真人與電腦玩家都有獨立的補給。"
 
-#: scripts/ui/lobby_page.gd:840
+#: scripts/ui/lobby_page.gd:932
 msgctxt "ui"
 msgid ""
 " An open seat stays empty: add bots to a side, and click a bot to take it "
 "out."
 msgstr " 空位不會自動補滿。你可以在任一方加入電腦玩家，點選電腦玩家即可將其移除。"
 
-#: scripts/ui/lobby_page.gd:842
+#: scripts/ui/lobby_page.gd:934
 msgctxt "ui"
 msgid ""
 "%s, West against East. Every player and every bot has his own supply.%s%s"
 msgstr "%s，西方對抗東方。每名真人與電腦玩家都有獨立的補給。%s%s"
 
-#: scripts/ui/lobby_page.gd:905 scripts/ui/lobby_page.gd:910
+#: scripts/ui/lobby_page.gd:1002 scripts/ui/lobby_page.gd:997
 msgctxt "ui"
 msgid "BOT"
 msgstr "電腦"
 
-#: scripts/ui/lobby_page.gd:940
+#: scripts/ui/lobby_page.gd:1032
 msgctxt "ui"
 msgid "Bots on this side"
 msgstr "這一方的電腦玩家"
 
-#: scripts/ui/lobby_page.gd:948
+#: scripts/ui/lobby_page.gd:1040
 msgctxt "ui"
 msgid "Match"
 msgstr "對戰"
 
-#: scripts/ui/lobby_page.gd:958 scripts/ui/lobby_page.gd:969
+#: scripts/ui/lobby_page.gd:1050 scripts/ui/lobby_page.gd:1061
 msgctxt "ui"
 msgid "Game"
 msgstr "遊戲"
 
-#: scripts/ui/lobby_page.gd:984
+#: scripts/ui/lobby_page.gd:1076
 msgctxt "ui"
 msgid "AI commander"
 msgstr "AI 指揮官"
@@ -52345,7 +52344,7 @@ msgctxt "script"
 msgid "EARLY ACCESS · %s · © 2026 RBGames"
 msgstr "搶先體驗 · %s · © 2026 RBGames"
 
-#: scripts/ui/lobby_page.gd:159
+#: scripts/ui/lobby_page.gd:167
 msgctxt "ui"
 msgid "password"
 msgstr "密碼"
@@ -52495,11 +52494,6 @@ msgstr "多人遊戲、已修正、效能"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "script"
-msgid "new, fixes, frontlines, made over"
-msgstr "新增內容、問題修正、前線、全面翻新"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "script"
 msgid "new, frontlines, performance lab"
 msgstr "新增內容、前線、效能實驗室"
 
@@ -52512,11 +52506,6 @@ msgstr "新增內容、選單、中文"
 msgctxt "script"
 msgid "new, sound"
 msgstr "新增內容、音效"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "script"
-msgid "outposts, pathfinding fixes, crash fixes"
-msgstr "前哨站、尋路問題修正、崩潰修正"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "script"
@@ -52903,11 +52892,6 @@ msgstr "前線：前進作戰基地"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "FRONTLINES, MADE OVER"
-msgstr "前線：全面改版"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "FRONTLINES, THE AI COMMANDER"
 msgstr "前線：AI 指揮官"
 
@@ -52948,13 +52932,6 @@ msgstr "手榴彈"
 msgctxt "ui"
 msgid "GRENADES IN BUILDINGS"
 msgstr "建築物內的手榴彈"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"GROUND on snow maps. REALISTIC is the new photographed snow with dead grass,"
-" CLASSIC is the towns and trenches snow"
-msgstr "雪地地圖的「地表」選項。「寫實」採用全新實景拍攝、夾雜枯草的雪地；「經典」則採用「城鎮與壕溝」的雪地"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -53036,11 +53013,6 @@ msgstr "機槍陣地"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "MAP GENERATOR. two new rows, GROUND and TIME"
-msgstr "地圖產生器新增「地面」和「時間」兩列"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "MINE DROP"
 msgstr "空投佈雷"
 
@@ -53080,11 +53052,6 @@ msgid ""
 "PATCH NOTES now keeps the last 30 updates, and the tab, the card and the "
 "notes themselves are bigger and easier to read"
 msgstr "「更新說明」現在會保留最近 30 次更新的紀錄，分頁標籤、卡片和說明文字也都放大了，閱讀更輕鬆"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "PATHFINDING FIXES"
-msgstr "尋路修正"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -53332,13 +53299,6 @@ msgstr "三方交戰，一方出局"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid ""
-"TIME is DAY like before, or DUSK, with the sun going down. in frontlines a "
-"dusk maps war starts at dusk and carries on into the night"
-msgstr "「時間」可選擇和以往一樣的「白天」，或太陽西沉的「黃昏」。在「前線」模式中，黃昏地圖的戰事會從黃昏一路持續到夜裡"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "TRACERS"
 msgstr "曳光彈"
 
@@ -53419,13 +53379,6 @@ msgstr "炸裂的牆塊會被炸飛，殘骸落在幾公尺外。一個缺口就
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"a candle burns at the end of the table, a compass and a pen lie on the map, "
-"rolled up maps of the other fronts on the side and an ak at the back"
-msgstr "桌子一端點著蠟燭，地圖上擺著指北針和一支筆，旁邊放著捲起來的其他戰線地圖，後方還有一把 AK"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "a carpet bomb run down a trench line now batters it and caves it in. about "
 "100 bombs along one line cave in nearly all of it"
 msgstr "現在沿著壕溝實施地毯式轟炸，會把壕溝炸得嚴重受損並塌陷。沿線投下約 100 枚炸彈，幾乎能炸塌整條壕溝"
@@ -53443,11 +53396,6 @@ msgid ""
 "a damaged game file no longer crashes the game at the menu. if it still will"
 " not start use verify integrity of game files in steam"
 msgstr "遊戲檔案損毀不再導致遊戲在選單畫面崩潰。若仍無法啟動，請使用 Steam 的「驗證遊戲檔案的完整性」"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "a depot the other side holds shows them your guys the same way"
-msgstr "對方佔領的補給站，也會以同樣方式讓他們看到你的人員"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -53568,12 +53516,6 @@ msgstr "與 ECHELON 對戰時，架橋戰車放下橋梁不再導致遊戲崩潰
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"a medic dragging a wounded man on his own can still get stuck on a corner"
-msgstr "醫護兵獨自拖行傷兵時，仍可能卡在轉角"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "a medic dragging a wounded man round a corner on his own keeps going instead"
 " of standing still and leaving him on the floor"
 msgstr "醫護兵獨自拖著傷兵繞過轉角時會繼續前進，不再停在原地把傷兵丟在地上"
@@ -53607,13 +53549,6 @@ msgid ""
 "a new battle on the battles page, 500 v 500. five hundred riflemen a side in"
 " one long line, both sides played by the ai"
 msgstr "「戰鬥」頁面新增一場戰鬥：500 對 500。雙方各有 500 名步槍兵排成一列長隊，兩邊都由 AI 操控"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"a new general for frontlines that guards its railhead and hunts yours. it "
-"plays its first whole wars before it goes in"
-msgstr "「前線」模式的新將軍會守住自己的鐵路終點站，並搜尋你的鐵路終點站。正式加入遊戲前，會先讓他打完頭幾場完整的戰爭"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -53666,7 +53601,7 @@ msgid ""
 "which should stop the long freeze as it starts"
 msgstr "同一次遊戲工作階段中進行第二場對局時，現在會分批載入特效，應可避免開局時的長時間凍結"
 
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
+#: scripts/core/patch_notes.gd:42
 msgctxt "ui"
 msgid ""
 "a second mid match crash is fixed too, it came from a light going out next "
@@ -53715,14 +53650,6 @@ msgstr "踩到人員殺傷地雷的士兵會負傷倒地，而不是陣亡。在
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid ""
-"a squad sent the long way round to the far bank of a river no longer gives "
-"up at the waters edge or walks onto the island. it goes round by the bridge "
-"that gets it there"
-msgstr "派小隊繞遠路前往河對岸時，小隊不再走到水邊就放棄，也不會走上河中小島，而是會繞道走能通往目的地的橋。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "a squad shows all its guys views together"
 msgstr "小隊會一併顯示所有隊員的視野。"
 
@@ -53732,13 +53659,6 @@ msgid ""
 "a squad that is low on ammo and not in a fight now shows a blue light on its"
 " marker and in the unit list, so you can see who needs to go"
 msgstr "彈藥不足且未在交戰的小隊，現在會在小隊標記和單位清單上亮藍燈，方便你看出誰該去補給。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"a squad you garrison or fortify into a building now stays in it, it no "
-"longer walks back out to its old move or its next waypoint"
-msgstr "命令小隊進駐建築物或在裡面設防後，小隊會留在裡面，不再走出去繼續執行先前的移動命令或前往下一個路徑點。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -53756,13 +53676,6 @@ msgstr "補給卡車現在每趟會在所屬前進作戰基地卸下 3 個彈藥
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"a tank passing your guys on a concrete bridge no longer pushes one of them "
-"over the side into the river"
-msgstr "戰車在混凝土橋上經過你的士兵時，不再把其中一人擠下橋掉進河裡"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "a tank sent along with a parked supply lorry drives round the lorry instead "
 "of backing up and trying again over and over"
 msgstr "戰車行進時遇到停放的補給卡車，會繞過卡車，不再反覆倒車重試。"
@@ -53773,19 +53686,6 @@ msgid ""
 "a town circle no longer says +0. your supply comes from your lorries, so the"
 " circle shows the town letter and name only"
 msgstr "城鎮標示圈不再顯示 +0。補給來自你的卡車，因此圈內只顯示城鎮代號字母和名稱。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"a town now sits beside the main road with its own street branching off it "
-"and ending in a T, instead of the road running through the middle of every "
-"town"
-msgstr "城鎮現在位於幹道旁，各有一條從幹道岔出、盡頭為丁字路口的街道，幹道不再穿過每座城鎮的中心。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "a town that the roads left out is now joined to the rest"
-msgstr "原本沒有道路連通的城鎮，現在也接上了路網。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -53818,13 +53718,6 @@ msgstr "等候通行的車輛會在資訊卡上顯示「等待通行」，讓你
 msgctxt "ui"
 msgid "a wall can no longer be built across a planned trench"
 msgstr "現在無法再跨過已規劃的壕溝修築圍牆"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"a war is about an hour now. nothing drains for the first 15 minutes so you "
-"can build and probe, then it drains faster from 45 minutes and again from 55"
-msgstr "一場戰爭現在約一小時。前 15 分鐘不會有任何消耗，讓你建設和試探，之後從 45 分鐘起消耗加快，55 分鐘起再次加快"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -53937,7 +53830,7 @@ msgid ""
 "explosion"
 msgstr "彈藥打光的 Grad 已沒有東西可發射，因此被摧毀時只會發生較大的那次爆炸"
 
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
+#: scripts/core/patch_notes.gd:42
 msgctxt "ui"
 msgid ""
 "an outpost can no longer go down with a tree or a fence standing inside its "
@@ -53970,26 +53863,9 @@ msgstr "關閉「自動補充彈藥」後，火砲會留在射擊位置，不再
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"at dusk and at night the river goes dark with the rest of the map instead of"
-" glowing"
-msgstr "黃昏和夜間，河面會和地圖其他區域一起變暗，不再發光。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "at dusk everyone sees a bit less far, both sides the same"
-msgstr "黃昏時，雙方所有單位的視距都會稍微縮短，幅度相同。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "at the edge of a field and behind a tree line the furrows now end in short "
 "pieces as the snow covers them, instead of fading out"
 msgstr "在田地邊緣和樹林帶後方，田溝末端被積雪覆蓋時，現在會露出一小段一小段的溝紋，不再逐漸淡出。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "autumn maps are now on the realistic autumn ground with the 3d grass"
-msgstr "秋季地圖現在採用寫實的秋季地表，並搭配 3D 草地。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -54115,7 +53991,7 @@ msgid ""
 "lies in the hollows between them"
 msgstr "現在拉近看，田壟上露出的泥土與積雪交融得更自然。積雪邊緣會隨土塊起伏，不再整齊得像一刀切過，土塊間的凹處也積了雪。"
 
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
+#: scripts/core/patch_notes.gd:42
 msgctxt "ui"
 msgid "crashes inside the nvidia driver on some of the newest laptop cards"
 msgstr "部分最新筆電顯示卡在 NVIDIA 驅動程式內部發生當機的問題"
@@ -54139,12 +54015,6 @@ msgid ""
 "inside no longer puts the men out. the vehicle drives where you dragged and "
 "they stay in"
 msgstr "同時選取布萊德雷或其他運兵車與車內士兵時，拖曳畫線不再讓士兵下車。車輛會開到你畫線的位置，士兵則留在車內。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"drawing your own supply line, picking where your units come in, a cqb unit"
-msgstr "自行繪製補給線、選擇單位的進場位置、近距離戰鬥單位"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -54219,17 +54089,6 @@ msgstr "每一處邊緣都有一道微微隆起的圓弧形土埂。"
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"every fob pays the same now, 120 supply a minute and a few men. it starts "
-"paying when its first supply truck gets there, the zone says NO LORRY YET "
-"until then. if that truck gets killed the zone says LORRY LOST and pays "
-"nothing until the next one arrives. a cut road stops it like before"
-msgstr ""
-"現在每座前進作戰基地提供的資源都一樣，每分鐘提供 120 "
-"點補給和幾名士兵。第一輛補給卡車抵達後才會開始供應，在此之前，區域會顯示「卡車尚未抵達」。如果卡車被擊毀，區域會顯示「卡車損失」，並停止供應，直到下一輛抵達。和以前一樣，道路一旦中斷，供應也會停止。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "every graphics setting above Medium can be picked again on Linux and the "
 "Steam Deck"
 msgstr "Linux 和 Steam Deck 上又能選用所有高於「中」的畫質設定了。"
@@ -54241,16 +54100,6 @@ msgid ""
 " down rockets, mortar bombs, shells, bombs and drones coming down on the hq "
 "with its gatling gun"
 msgstr "現在每座指揮部都配有一套 C-RAM，設在基地角落的高塔上。它會用格林機砲擊落來襲的火箭彈、迫擊砲彈、砲彈、炸彈及無人機。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"every loss costs morale by what its worth. a supply truck 0.3, a tank 1.5, a"
-" gunship 4, a grad 5, a tos 6, an outpost 2 and a fob 10. before every "
-"vehicle cost the same. a big loss is named on the bar, like GRAD LOST"
-msgstr ""
-"現在每筆損失都會按其價值扣減士氣。補給卡車扣 0.3 點、戰車 1.5 點、攻擊直升機 4 點、Grad 5 點、TOS 6 點、前哨站 2 "
-"點、前進作戰基地 10 點。以前損失任何車輛扣的士氣都一樣。發生重大損失時，士氣條會標明損失項目，例如「損失 Grad」。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -54503,15 +54352,6 @@ msgstr "「前線」模式的作戰沙盤和上面的單位符號也會使用我
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"fuel depots, ammo dumps and flags dont pay supply or men anymore, and taking"
-" one gives no supply either. a depot you hold shows you every enemy within "
-"250m of it. an ammo dump still rearms your guys"
-msgstr ""
-"燃料庫、彈藥庫和旗幟不再提供補給或兵力，占領時也不會獲得補給。你控制的燃料庫會顯示其 250 公尺範圍內的所有敵人。彈藥庫仍會為你的部隊補充彈藥"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "going down in GRAPHICS now frees the memory the close up trees took. before,"
 " once you had played on HIGH or ULTRA those trees stayed loaded for the rest"
 " of the session, even on LOW, and on graphics cards with less memory a long "
@@ -54552,13 +54392,6 @@ msgid ""
 "colour for your guys and the enemy colour for theirs, machine guns and "
 "vehicles a bit heavier"
 msgstr "開火時會顯示從射手到彈著點的曳光，我軍使用我方代表色，敵軍使用敵方代表色。機槍和載具的曳光稍粗。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"guys no longer get stuck in the corner pits of a fob or the hq, they walk "
-"out on your next order"
-msgstr "士兵不再卡在前進作戰基地或指揮部角落的掩體坑裡，下達下一道命令時就會走出來。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -54628,11 +54461,6 @@ msgstr "選取任一我軍士兵、小隊或載具後，按住 CTRL 即可查看
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "houses no longer stand inside a hill on large maps with two cities"
-msgstr "在有兩座城市的大型地圖上，房屋不再嵌在山丘裡"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid ""
 "hover one and the pointer shows three rounds, and a plate under it shows how"
 " many of your guys will take ammo there and how many crates it has left"
@@ -54662,7 +54490,7 @@ msgctxt "ui"
 msgid "if a guy goes down on the way back his mates still go and drag him"
 msgstr "若有士兵在返回途中倒下，同伴仍會過去把他拖回來"
 
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
+#: scripts/core/patch_notes.gd:42
 msgctxt "ui"
 msgid ""
 "if some of the games files are damaged the game now tells you, and how to "
@@ -54745,14 +54573,6 @@ msgctxt "ui"
 msgid ""
 "if you tucked the panel away it comes back out when you click one of them"
 msgstr "如果你收起了面板，點選其中任何一個就會重新展開面板。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"if your graphics card stops answering and the game closes, the next start "
-"drops the graphics one level by itself so it does not happen again. on the "
-"cards that lose it most it starts in the older pcs mode"
-msgstr "如果顯示卡停止回應導致遊戲關閉，下次啟動時會自動將畫質調低一級，避免再次發生。使用最常出現這個問題的顯示卡時，遊戲會以舊型電腦模式啟動。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -55094,7 +54914,7 @@ msgstr ""
 "Jimmy "
 "不再幾乎每次收到移動命令都回「移動中」或「我在移動了」。現在他偶爾才會這麼說，其餘時候由小隊用原有的語音回覆「收到」、「明白」、「這就過去」等。"
 
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
+#: scripts/core/patch_notes.gd:42
 msgctxt "ui"
 msgid ""
 "laptops with built in graphics that cannot hold the menu now restart "
@@ -55122,13 +54942,6 @@ msgid ""
 "and the burning windows now let their memory go when nothing is using them "
 "and load again when they are needed"
 msgstr "長時間對戰不再持續累積顯示記憶體用量。空炸和窗戶燃燒特效現在會在不再使用時釋放記憶體，需要時再重新載入。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"longer weapon ranges for vehicles, rpgs and snipers in frontlines (the vote "
-"was tadlers list at a third)"
-msgstr "「前線」中載具武器、RPG 和狙擊手的射程加長了（投票結果為採用 Tadler 清單所列數值的三分之一）。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -55163,13 +54976,6 @@ msgstr "在壕溝內就位的機槍手蹲下時，不再把機槍舉過頭頂。
 msgctxt "ui"
 msgid "machine guns that start on the map get the new sandbags too"
 msgstr "開戰時就部署在地圖上的機槍也換上了新沙包。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"medics no longer give up on a wounded man halfway back just because the way "
-"home bends around a building or a trench"
-msgstr "醫護兵後送傷兵時，不再只因為回程得繞過建築物或壕溝，就把傷兵丟在半路上。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -55273,24 +55079,9 @@ msgstr "「防禦工事」分頁新增 HESCO 防爆牆。選取後，像架設�
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"new river water. fine ripples that run with the current, calm patches and "
-"ruffled patches, white water only where the river breaks"
-msgstr "河流水面煥然一新。細密的漣漪順流而下，水面有些地方平靜，有些地方波紋起伏，只有水流激盪處才會泛起白浪"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "no BMPs or Bradleys in INFANTRY mode and on the city maps. tanks stay out as"
 " before"
 msgstr "「步兵」模式和城市地圖中不再出現 BMP 或布萊德雷，戰車則和以前一樣不會出現"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"no more 3d grass on bridges or hanging over the water, also not on a bridge "
-"your bridge tank lays. the grass on the river banks is taller and greener, "
-"like a marsh"
-msgstr "橋面上不再長出 3D 草叢，也不會有草叢懸在水面上，架橋戰車架設的橋梁也一樣。河岸的草長得更高、更綠，宛如沼澤"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -55315,25 +55106,10 @@ msgstr "不再顯示敵軍增援標記，也不會收到敵軍增援的無線電
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "no more fake sandbag piles on street corners in generated towns"
-msgstr "自動產生的城鎮中，街角不再出現假的沙包堆"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid ""
 "no more houses standing in the river on generated maps, a town by a river "
 "keeps its houses on dry ground"
 msgstr "自動產生的地圖上不再有房屋矗立在河中，沿河城鎮的房屋都會蓋在陸地上"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "no more ring road around every town and city"
-msgstr "不再於每座城鎮與城市周圍都生成環城道路。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "no more striped patches on the water where a river bends or forks"
-msgstr "河流轉彎或分岔處的水面不再出現條紋狀色塊。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -55413,13 +55189,6 @@ msgstr ""
 msgctxt "ui"
 msgid "on every map, in every mode and in co-op"
 msgstr "適用於所有地圖、所有模式與合作模式。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"on generated maps the road now runs up the ramp onto every bridge, and a "
-"bridge that had no road at one end gets one"
-msgstr "自動產生的地圖上，道路現在會沿著引道斜坡接上每座橋，原本有一端沒接道路的橋也會補上道路"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -55524,11 +55293,6 @@ msgid ""
 "outposts now show on the FRONTLINES map as a small triangle, theirs once you"
 " have seen them"
 msgstr "前哨站現在會在「前線」地圖上以小三角形顯示，敵方的前哨站則要在你發現後才會顯示"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "outposts with 2 or 3 guys, that comes with the ranges"
-msgstr "由 2 或 3 名士兵駐守的哨站，會隨射程一併推出"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -55677,13 +55441,6 @@ msgstr "在地圖上按右鍵或 ESC 也能退出「火力任務」"
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"right clicking a machine gun with your guys selected now gets the nearest "
-"guy onto the gun instead of him stopping in cover nearby"
-msgstr "選取我軍士兵後，用滑鼠右鍵點擊機槍，距離最近的士兵就會就位操作機槍，不會再停在附近的掩體裡"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "right clicking an enemy tank now goes for the tank and not the infantry "
 "standing next to it"
 msgstr "對敵方戰車按右鍵，現在會攻擊戰車本身，而非旁邊的步兵"
@@ -55694,20 +55451,6 @@ msgid ""
 "right clicking one of your vehicles with nothing selected no longer empties "
 "it"
 msgstr "未選取任何單位時，用滑鼠右鍵點擊我方車輛，不會再讓車上所有人下車"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"river banks are wooded in stands and runs, with the crossings kept open. "
-"more trees in and around the villages"
-msgstr "河岸沿線有成片和成帶的樹林，渡河點則保持開闊。村莊內外也有更多樹木"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"roads follow the direction of the fields and tree lines where they can, run "
-"through to the edge of the map, and no road stops in the middle of a field"
-msgstr "道路盡量順著田地和林帶的走向鋪設，一路延伸到地圖邊緣，不會再有道路斷在田中央"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -55874,18 +55617,6 @@ msgstr "切換至全螢幕或開關 VSYNC 時，現在會等螢幕穩定後再�
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"take their railhead and hold it and the war is over. 3 of your guys on foot "
-"on their railhead with none of theirs there starts a 3 minute clock on the "
-"bar for both sides. one of theirs back on it stops the clock, and if your "
-"guys leave for 20 seconds it starts over. it cant happen in the first 5 "
-"minutes"
-msgstr ""
-"奪下並守住敵方鐵路終點站，就能結束戰爭。只要有 3 名我軍徒步進入敵方鐵路終點站，且站內沒有敵軍，雙方的狀態列就會開始 3 "
-"分鐘倒數。只要有一名敵軍返回站內，倒數就會暫停；我軍若離開 20 秒，倒數就會重設。開戰後的前 5 分鐘內不會觸發倒數"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "taking control of an fpv drone while the game is paused no longer locks the "
 "game, SPACE now starts the battle again and the drone flies on from there"
 msgstr "遊戲暫停時接管 FPV 無人機不會再讓遊戲卡住，現在按 SPACE 即可恢復戰鬥，無人機會從當下位置繼續飛行"
@@ -55894,13 +55625,6 @@ msgstr "遊戲暫停時接管 FPV 無人機不會再讓遊戲卡住，現在按 
 msgctxt "ui"
 msgid "taking or losing a point gets its own moment in the story too"
 msgstr "奪下或失去據點也會在故事中擁有專屬橋段"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"tanks and other tracked vehicles that jam on something twice now find "
-"another way around instead of trying the same spot over and over"
-msgstr "戰車和其他履帶車輛在同一處卡住兩次後，現在會另找路線繞行，不會再反覆嘗試通過同一處"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -56256,13 +55980,6 @@ msgstr "AI 不再於河中、橋上或河岸架設鐵絲網、埋設地雷、布
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"the ammo truck now drives over small trees like the other carriers do "
-"instead of backing into the same one again and again"
-msgstr "彈藥車現在會像其他運輸車一樣直接輾過小樹，不再一次又一次倒車撞上同一棵樹"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "the arrows that show where a wave is coming from are now drawn like a thick "
 "red marker on a map, a hand drawn line with its own arrowhead and the wave "
 "number written beside it"
@@ -56409,20 +56126,6 @@ msgstr "城鎮周圍的圓圈現在會圈住該城鎮的所有房屋，村落不
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"the cities on snow and autumn maps are now laid out like a real soviet city,"
-" a cross street off the main road with parallel streets up from it"
-msgstr "雪地和秋季地圖上的城市現在採用真實的蘇聯城市格局，從幹道岔出一條橫街，再從橫街延伸出數條平行街道"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the city is no longer always in the dead centre. it stands to one side, the "
-"same distance from both starts"
-msgstr "城市不再總是位於正中央。現在會偏向一側，與雙方起點的距離相同"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "the closer a hit lands the more it counts, out to the edge of its crater. a "
 "bomb from the air reaches about 9 m, a big shell about 7, a mortar bomb "
 "about 2 and still counts as a third of a big shell"
@@ -56488,11 +56191,6 @@ msgstr "枯草現在集中在地面露出的地方，不再遍布整片雪地"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "the desert keeps its own towns and city"
-msgstr "沙漠地圖仍保留其專屬的城鎮與城市"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid ""
 "the digger carries its bucket higher when it drives, so the bucket no longer"
 " ploughs through the ground on the way"
@@ -56511,13 +56209,6 @@ msgid ""
 "the digger no longer gets stuck inside the factory or building it just "
 "built, or in the tank trench, tank traps or wall it just laid"
 msgstr "挖土機不再卡在剛建好的工廠或建築物內，也不會卡在剛挖好的反戰車壕、剛布設的反戰車障礙物或牆內"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the digger no longer keeps trying to squeeze between two buildings it does "
-"not fit through, after a try or two it goes around"
-msgstr "兩棟建築之間的空隙太窄時，挖土機不會再一直硬擠，試個一兩次就會繞道"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -56633,11 +56324,6 @@ msgstr "滾動滾輪拉遠鏡頭後，地圖遠景會更快顯示，而且只會
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "the far side of the table goes soft like a real camera lens"
-msgstr "桌面遠端會像透過真實相機鏡頭拍攝一樣呈現柔焦效果"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid ""
 "the fire mission circle on the map is the same shape and size as the one on "
 "the ground, it no longer changes when you zoom in and out"
@@ -56649,13 +56335,6 @@ msgid ""
 "the first time you play a map the start can hold still for a few seconds "
 "while its ground is built. after that the same map starts straight away"
 msgstr "第一次遊玩某張地圖時，開局可能會因生成地形而停頓幾秒。之後再玩同一張地圖就能立即開局"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the front lines are drawn on it in grease pencil, each side shaded along its"
-" own line"
-msgstr "上面以油性蠟筆畫出前線，雙方沿各自的戰線塗上陰影"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -56712,17 +56391,6 @@ msgid ""
 "the grey patches in the ploughed fields are gone, the furrows are filled "
 "with the same real snow as the rest of the map"
 msgstr "犁過的田地不再出現灰斑，犁溝裡現在填滿了和地圖其他地方一樣的真實積雪"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the ground on the map is held by what you build. your railhead, your fobs "
-"and your outposts hold the ground around them, soldiers standing somewhere "
-"dont paint it anymore. where both sides have builds close together the "
-"ground between them is nobodys. you can put a fob on any ground in a zone "
-"that the enemy doesnt hold"
-msgstr ""
-"地圖上的地盤現在由你建造的設施控制。你的鐵路終點站、前進作戰基地與前哨會控制周圍的地盤，士兵站在某處不會再將該處染成己方顏色。雙方建築彼此相近時，兩者之間的地帶為無主之地。在敵方未控制的區域內，你可以在任何地面上建立前進作戰基地。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -57009,12 +56677,6 @@ msgstr "戰後報告中的地圖現在會以相同的繪製方式，顯示對戰
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid ""
-"the map row on the map generator page no longer switches you to other maps"
-msgstr "地圖產生器頁面上的地圖列不再會把你切換到其他地圖"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "the maps tab is called pre-made maps now"
 msgstr "「地圖」分頁現已更名為「預製地圖」。"
 
@@ -57079,7 +56741,7 @@ msgid ""
 " stronger"
 msgstr "頂端的士氣列縮小了許多，也更不顯眼。士氣列和右上角資訊列上的 A B C 標記都已移除，我方的藍色更深，敵方的紅色更鮮明。"
 
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
+#: scripts/core/patch_notes.gd:42
 msgctxt "ui"
 msgid ""
 "the most common crash is fixed, the one where the game closed in the middle "
@@ -57188,11 +56850,6 @@ msgstr "「前線」已移除雷達車，「載具」分頁也移除了對應卡
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "the radar uses the same photo of the map"
-msgstr "雷達使用同一張地圖照片"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid ""
 "the railhead is gone from FRONTLINES, no more trains. the HQ stays where it "
 "stood and still trains your guys, sends your reserves out and holds the "
@@ -57229,13 +56886,6 @@ msgstr "跳彈的呼嘯聲現在改用真實錄音"
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"the river water is cheaper to draw. the waves are baked instead of worked "
-"out every frame"
-msgstr "河水的繪製負擔降低了。水波改為預先烘焙，不再每個影格即時計算。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "the rockets still in its tubes go off and fly out in every direction, some "
 "low and fast, some lobbed far out, some nearly straight up. each one comes "
 "down like a grad rocket and hurts whoever is there, your own guys too"
@@ -57248,11 +56898,6 @@ msgid ""
 "the round that finishes off a wounded guy lying on the ground now shows "
 "blood too, before it showed nothing"
 msgstr "擊斃倒地傷兵的那一槍現在也會顯示血花，先前則沒有任何視覺反應"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "the round woods in the open stay. the branched green blobs are gone"
-msgstr "空曠地帶的圓形樹林保留了，分叉的綠色團塊則已移除"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -57430,14 +57075,6 @@ msgstr "「防守」模式中的城鎮現在只顯示名稱，周圍不再有圓
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"the towns on snow and autumn maps are now the eastern front village houses, "
-"with their yards, sheds and fences. no more towns and trenches houses on a "
-"generated map"
-msgstr "雪地和秋季地圖上的城鎮現在採用「東線村莊」的房屋，連同庭院、棚屋和圍籬一起呈現。自動產生的地圖不再使用「城鎮與壕溝」的房屋"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "the trails start thin behind the rocket, widen and thin out, drift with the "
 "wind and break up as they hang in the air"
 msgstr "火箭彈尾端的煙跡起初很細，接著逐漸變寬、變淡，隨風飄移，在空中停留時逐漸散開"
@@ -57453,7 +57090,7 @@ msgstr ""
 "上一張地圖的樹木現在會在下一張地圖載入前從顯示卡中卸載。先前這些樹木會殘留下來，若同一次遊玩中的第二場對戰換成另一個季節的地圖（例如在秋季城市之後玩冬季地圖），會讓"
 " 8GB 顯示卡的影格率大幅下降。"
 
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
+#: scripts/core/patch_notes.gd:42
 msgctxt "ui"
 msgid ""
 "the trench to an outpost now goes around yard fences, walls and tree trunks "
@@ -57675,11 +57312,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "trenches holding a bit of ground"
-msgstr "靠壕溝守住一小塊陣地"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "trenches look completely different now, on every map"
 msgstr "現在所有地圖上的壕溝都換上了全新的外觀。"
 
@@ -57698,7 +57330,7 @@ msgid ""
 " used to drop hard while you turned"
 msgstr "現在在遭轟炸的地圖上用 Q 和 E 旋轉鏡頭時，影格率能維持穩定，以前一轉動鏡頭就會大幅下降。"
 
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
+#: scripts/core/patch_notes.gd:42
 msgctxt "ui"
 msgid ""
 "turning vsync off, or switching between fullscreen and windowed, no longer "
@@ -57816,13 +57448,6 @@ msgid ""
 "want it up all the time for a unit, hit VISION on its card and it shows "
 "whenever that unit is picked, hit it again to turn it off"
 msgstr "想讓某個單位每次被選取時都顯示視野，只要按下單位卡上的「視野」即可。再按一次就能關閉。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"wet green lowlands stem out from the rivers and from each other, and towns "
-"sit near them"
-msgstr "潮濕的綠色低地從河岸向外延伸，彼此分支相連，城鎮則坐落在附近。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -58007,7 +57632,7 @@ msgid ""
 "cover behind a vehicle and AIRBURST among them"
 msgstr "你的人員走向旗幟時，會看到六則載入畫面提示，其中包括「躲在車輛後方掩蔽」和「空爆」"
 
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
+#: scripts/core/patch_notes.gd:42
 msgctxt "ui"
 msgid ""
 "windows runs on a new build of the engine for this, so if the game does not "
@@ -58132,19 +57757,6 @@ msgstr "不論選哪個陣營，你都聽得到他們的聲音。現在選西方
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"you start with 2 diggers, a maxxpro or kozak squad, a sniper pair, a rifle "
-"squad and an at team at your railhead, on top of your supply and men. on the"
-" city maps you get a second rifle squad in place of the vehicles. with 2 or "
-"3 players on a side each one gets a smaller set so the side still fits its "
-"army room"
-msgstr ""
-"開局時，除了補給和兵員，你在鐵路終點站還有 2 輛挖土機、一個 MaxxPro 或 KOZAK "
-"小隊、一組雙人狙擊手、一個步槍班和一個反戰車小組。城市地圖則以第二個步槍班取代車輛。同一陣營有 2 或 3 "
-"名玩家時，每人分到的部隊會少一些，以免超出該陣營的兵力上限。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "your HQ lorry always brings in a steady amount so a side that gets pushed "
 "back can still come back"
 msgstr "你的指揮部卡車始終會穩定運來一定數量的物資，讓被逼退的一方仍有機會扳回一城。"
@@ -58249,22 +57861,6 @@ msgstr "隊友也能聽到提示音、看到標記，只有我方會收到這些
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"zoom all the way out and the map is now a real map on a war table. a photo "
-"of your actual battlefield, in the same colours and light as the battle, "
-"printed on old paper with its folds and stains"
-msgstr ""
-"鏡頭拉到最遠時，地圖現在會變成作戰桌上的一張實體地圖。上頭印的是你實際交戰的戰場照片，色彩和光線與戰場完全一致，紙張則是帶著摺痕和污漬的舊紙。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"zoom in and the map turns into the battle under it, the same ground in the "
-"same place all the way down"
-msgstr "拉近鏡頭，地圖就會化為下方的戰場。一路拉近，地形和位置始終一一對應。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "zoom out in FRONTLINES and every trench is now drawn in pencil on the war "
 "table, yours in blue and the enemy in red, and the trenches that come with "
 "the map in grey"
@@ -58342,6 +57938,413 @@ msgid ""
 msgstr ""
 "修正對戰開始時畫面卡住好一陣子的問題。被載入畫面蓋住的遊戲畫面會停住好幾秒，Windows 還可能顯示遊戲沒有回應，AMD "
 "顯示卡上尤其明顯。原因是熱像儀瞄準鏡和無人機護目鏡會在同一個畫格裡逐一編譯著色器，現在改成和其他著色器一起預先編譯。"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "script"
+msgid "fixes, multiplayer"
+msgstr "問題修正、多人遊戲"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"a fix for a crash to desktop in frontlines. it mostly hit about half a "
+"minute after an army broke and gave up. a man who was let go could be left "
+"with no squad for a moment and that took the game down"
+msgstr "修正「前線戰役」中遊戲閃退到桌面的問題。這通常發生在一支軍隊潰敗投降後約半分鐘。獲釋的士兵可能會短暫不隸屬於任何班，導致遊戲當機。"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid "a fix for a crash while an autumn map loads"
+msgstr "修正載入秋季地圖時遊戲可能當機的問題。"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"if a big battle gets too heavy for your pc, pick a lower army cap before the"
+" match"
+msgstr "如果大規模戰鬥讓電腦負荷過重，可以在對戰開始前調低兵力上限。"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"the army cap no longer drops to 25 in the middle of a match. the cap you set"
+" in the lobby or before a skirmish is now the cap for the whole game, for "
+"you, your teammates and the ai. it used to get cut down whenever the hosts "
+"pc slowed and almost never came back"
+msgstr ""
+"兵力上限不會再於對戰途中降到 25。你在大廳或遭遇戰開始前設定的上限，整場對戰都適用於你、隊友和 "
+"AI。過去只要房主的電腦變慢，上限就會跟著調低，之後幾乎不會恢復。"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"the multiplayer page has a search box under HOST A GAME. type the start of "
+"the hosts steam name and you get their games from anywhere, not only the "
+"nearest 50 that steam sends to the list. a lobby made on an older update "
+"wont show up in a search, only in the list"
+msgstr ""
+"「多人遊戲」頁面的「建立遊戲」下方新增了搜尋欄。輸入房主 Steam 名稱開頭的幾個字，不論對方在哪裡，都能找到他開的房間，不再只限於 Steam "
+"清單上距離最近的 50 間。用舊版遊戲建立的房間只會出現在清單上，無法透過搜尋找到。"
+
+#: scripts/ui/lobby_page.gd:175
+msgctxt "ui"
+msgid "find a host by name"
+msgstr "依名稱搜尋房主"
+
+#: scripts/ui/lobby_page.gd:577
+msgctxt "ui"
+msgid "Looking for that host on Steam ..."
+msgstr "正在 Steam 上搜尋房主……"
+
+#: scripts/ui/lobby_page.gd:579
+msgctxt "ui"
+msgid ""
+"No open games from a host by that name. Type the start of their Steam name."
+msgstr "找不到這位房主開放的房間。請輸入房主 Steam 名稱開頭的幾個字。"
+
+#~ msgctxt "script"
+#~ msgid "new, fixes, frontlines, made over"
+#~ msgstr "新增內容、問題修正、前線、全面翻新"
+
+#~ msgctxt "script"
+#~ msgid "outposts, pathfinding fixes, crash fixes"
+#~ msgstr "前哨站、尋路問題修正、崩潰修正"
+
+#~ msgctxt "ui"
+#~ msgid "FRONTLINES, MADE OVER"
+#~ msgstr "前線：全面改版"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "GROUND on snow maps. REALISTIC is the new photographed snow with dead grass,"
+#~ " CLASSIC is the towns and trenches snow"
+#~ msgstr "雪地地圖的「地表」選項。「寫實」採用全新實景拍攝、夾雜枯草的雪地；「經典」則採用「城鎮與壕溝」的雪地"
+
+#~ msgctxt "ui"
+#~ msgid "MAP GENERATOR. two new rows, GROUND and TIME"
+#~ msgstr "地圖產生器新增「地面」和「時間」兩列"
+
+#~ msgctxt "ui"
+#~ msgid "PATHFINDING FIXES"
+#~ msgstr "尋路修正"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "TIME is DAY like before, or DUSK, with the sun going down. in frontlines a "
+#~ "dusk maps war starts at dusk and carries on into the night"
+#~ msgstr "「時間」可選擇和以往一樣的「白天」，或太陽西沉的「黃昏」。在「前線」模式中，黃昏地圖的戰事會從黃昏一路持續到夜裡"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "a candle burns at the end of the table, a compass and a pen lie on the map, "
+#~ "rolled up maps of the other fronts on the side and an ak at the back"
+#~ msgstr "桌子一端點著蠟燭，地圖上擺著指北針和一支筆，旁邊放著捲起來的其他戰線地圖，後方還有一把 AK"
+
+#~ msgctxt "ui"
+#~ msgid "a depot the other side holds shows them your guys the same way"
+#~ msgstr "對方佔領的補給站，也會以同樣方式讓他們看到你的人員"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "a medic dragging a wounded man on his own can still get stuck on a corner"
+#~ msgstr "醫護兵獨自拖行傷兵時，仍可能卡在轉角"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "a new general for frontlines that guards its railhead and hunts yours. it "
+#~ "plays its first whole wars before it goes in"
+#~ msgstr "「前線」模式的新將軍會守住自己的鐵路終點站，並搜尋你的鐵路終點站。正式加入遊戲前，會先讓他打完頭幾場完整的戰爭"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "a squad sent the long way round to the far bank of a river no longer gives "
+#~ "up at the waters edge or walks onto the island. it goes round by the bridge "
+#~ "that gets it there"
+#~ msgstr "派小隊繞遠路前往河對岸時，小隊不再走到水邊就放棄，也不會走上河中小島，而是會繞道走能通往目的地的橋。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "a squad you garrison or fortify into a building now stays in it, it no "
+#~ "longer walks back out to its old move or its next waypoint"
+#~ msgstr "命令小隊進駐建築物或在裡面設防後，小隊會留在裡面，不再走出去繼續執行先前的移動命令或前往下一個路徑點。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "a tank passing your guys on a concrete bridge no longer pushes one of them "
+#~ "over the side into the river"
+#~ msgstr "戰車在混凝土橋上經過你的士兵時，不再把其中一人擠下橋掉進河裡"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "a town now sits beside the main road with its own street branching off it "
+#~ "and ending in a T, instead of the road running through the middle of every "
+#~ "town"
+#~ msgstr "城鎮現在位於幹道旁，各有一條從幹道岔出、盡頭為丁字路口的街道，幹道不再穿過每座城鎮的中心。"
+
+#~ msgctxt "ui"
+#~ msgid "a town that the roads left out is now joined to the rest"
+#~ msgstr "原本沒有道路連通的城鎮，現在也接上了路網。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "a war is about an hour now. nothing drains for the first 15 minutes so you "
+#~ "can build and probe, then it drains faster from 45 minutes and again from 55"
+#~ msgstr "一場戰爭現在約一小時。前 15 分鐘不會有任何消耗，讓你建設和試探，之後從 45 分鐘起消耗加快，55 分鐘起再次加快"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "at dusk and at night the river goes dark with the rest of the map instead of"
+#~ " glowing"
+#~ msgstr "黃昏和夜間，河面會和地圖其他區域一起變暗，不再發光。"
+
+#~ msgctxt "ui"
+#~ msgid "at dusk everyone sees a bit less far, both sides the same"
+#~ msgstr "黃昏時，雙方所有單位的視距都會稍微縮短，幅度相同。"
+
+#~ msgctxt "ui"
+#~ msgid "autumn maps are now on the realistic autumn ground with the 3d grass"
+#~ msgstr "秋季地圖現在採用寫實的秋季地表，並搭配 3D 草地。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "drawing your own supply line, picking where your units come in, a cqb unit"
+#~ msgstr "自行繪製補給線、選擇單位的進場位置、近距離戰鬥單位"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "every fob pays the same now, 120 supply a minute and a few men. it starts "
+#~ "paying when its first supply truck gets there, the zone says NO LORRY YET "
+#~ "until then. if that truck gets killed the zone says LORRY LOST and pays "
+#~ "nothing until the next one arrives. a cut road stops it like before"
+#~ msgstr ""
+#~ "現在每座前進作戰基地提供的資源都一樣，每分鐘提供 120 "
+#~ "點補給和幾名士兵。第一輛補給卡車抵達後才會開始供應，在此之前，區域會顯示「卡車尚未抵達」。如果卡車被擊毀，區域會顯示「卡車損失」，並停止供應，直到下一輛抵達。和以前一樣，道路一旦中斷，供應也會停止。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "every loss costs morale by what its worth. a supply truck 0.3, a tank 1.5, a"
+#~ " gunship 4, a grad 5, a tos 6, an outpost 2 and a fob 10. before every "
+#~ "vehicle cost the same. a big loss is named on the bar, like GRAD LOST"
+#~ msgstr ""
+#~ "現在每筆損失都會按其價值扣減士氣。補給卡車扣 0.3 點、戰車 1.5 點、攻擊直升機 4 點、Grad 5 點、TOS 6 點、前哨站 2 "
+#~ "點、前進作戰基地 10 點。以前損失任何車輛扣的士氣都一樣。發生重大損失時，士氣條會標明損失項目，例如「損失 Grad」。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "fuel depots, ammo dumps and flags dont pay supply or men anymore, and taking"
+#~ " one gives no supply either. a depot you hold shows you every enemy within "
+#~ "250m of it. an ammo dump still rearms your guys"
+#~ msgstr ""
+#~ "燃料庫、彈藥庫和旗幟不再提供補給或兵力，占領時也不會獲得補給。你控制的燃料庫會顯示其 250 公尺範圍內的所有敵人。彈藥庫仍會為你的部隊補充彈藥"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "guys no longer get stuck in the corner pits of a fob or the hq, they walk "
+#~ "out on your next order"
+#~ msgstr "士兵不再卡在前進作戰基地或指揮部角落的掩體坑裡，下達下一道命令時就會走出來。"
+
+#~ msgctxt "ui"
+#~ msgid "houses no longer stand inside a hill on large maps with two cities"
+#~ msgstr "在有兩座城市的大型地圖上，房屋不再嵌在山丘裡"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "if your graphics card stops answering and the game closes, the next start "
+#~ "drops the graphics one level by itself so it does not happen again. on the "
+#~ "cards that lose it most it starts in the older pcs mode"
+#~ msgstr "如果顯示卡停止回應導致遊戲關閉，下次啟動時會自動將畫質調低一級，避免再次發生。使用最常出現這個問題的顯示卡時，遊戲會以舊型電腦模式啟動。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "longer weapon ranges for vehicles, rpgs and snipers in frontlines (the vote "
+#~ "was tadlers list at a third)"
+#~ msgstr "「前線」中載具武器、RPG 和狙擊手的射程加長了（投票結果為採用 Tadler 清單所列數值的三分之一）。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "medics no longer give up on a wounded man halfway back just because the way "
+#~ "home bends around a building or a trench"
+#~ msgstr "醫護兵後送傷兵時，不再只因為回程得繞過建築物或壕溝，就把傷兵丟在半路上。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "new river water. fine ripples that run with the current, calm patches and "
+#~ "ruffled patches, white water only where the river breaks"
+#~ msgstr "河流水面煥然一新。細密的漣漪順流而下，水面有些地方平靜，有些地方波紋起伏，只有水流激盪處才會泛起白浪"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "no more 3d grass on bridges or hanging over the water, also not on a bridge "
+#~ "your bridge tank lays. the grass on the river banks is taller and greener, "
+#~ "like a marsh"
+#~ msgstr "橋面上不再長出 3D 草叢，也不會有草叢懸在水面上，架橋戰車架設的橋梁也一樣。河岸的草長得更高、更綠，宛如沼澤"
+
+#~ msgctxt "ui"
+#~ msgid "no more fake sandbag piles on street corners in generated towns"
+#~ msgstr "自動產生的城鎮中，街角不再出現假的沙包堆"
+
+#~ msgctxt "ui"
+#~ msgid "no more ring road around every town and city"
+#~ msgstr "不再於每座城鎮與城市周圍都生成環城道路。"
+
+#~ msgctxt "ui"
+#~ msgid "no more striped patches on the water where a river bends or forks"
+#~ msgstr "河流轉彎或分岔處的水面不再出現條紋狀色塊。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "on generated maps the road now runs up the ramp onto every bridge, and a "
+#~ "bridge that had no road at one end gets one"
+#~ msgstr "自動產生的地圖上，道路現在會沿著引道斜坡接上每座橋，原本有一端沒接道路的橋也會補上道路"
+
+#~ msgctxt "ui"
+#~ msgid "outposts with 2 or 3 guys, that comes with the ranges"
+#~ msgstr "由 2 或 3 名士兵駐守的哨站，會隨射程一併推出"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "right clicking a machine gun with your guys selected now gets the nearest "
+#~ "guy onto the gun instead of him stopping in cover nearby"
+#~ msgstr "選取我軍士兵後，用滑鼠右鍵點擊機槍，距離最近的士兵就會就位操作機槍，不會再停在附近的掩體裡"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "river banks are wooded in stands and runs, with the crossings kept open. "
+#~ "more trees in and around the villages"
+#~ msgstr "河岸沿線有成片和成帶的樹林，渡河點則保持開闊。村莊內外也有更多樹木"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "roads follow the direction of the fields and tree lines where they can, run "
+#~ "through to the edge of the map, and no road stops in the middle of a field"
+#~ msgstr "道路盡量順著田地和林帶的走向鋪設，一路延伸到地圖邊緣，不會再有道路斷在田中央"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "take their railhead and hold it and the war is over. 3 of your guys on foot "
+#~ "on their railhead with none of theirs there starts a 3 minute clock on the "
+#~ "bar for both sides. one of theirs back on it stops the clock, and if your "
+#~ "guys leave for 20 seconds it starts over. it cant happen in the first 5 "
+#~ "minutes"
+#~ msgstr ""
+#~ "奪下並守住敵方鐵路終點站，就能結束戰爭。只要有 3 名我軍徒步進入敵方鐵路終點站，且站內沒有敵軍，雙方的狀態列就會開始 3 "
+#~ "分鐘倒數。只要有一名敵軍返回站內，倒數就會暫停；我軍若離開 20 秒，倒數就會重設。開戰後的前 5 分鐘內不會觸發倒數"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "tanks and other tracked vehicles that jam on something twice now find "
+#~ "another way around instead of trying the same spot over and over"
+#~ msgstr "戰車和其他履帶車輛在同一處卡住兩次後，現在會另找路線繞行，不會再反覆嘗試通過同一處"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the ammo truck now drives over small trees like the other carriers do "
+#~ "instead of backing into the same one again and again"
+#~ msgstr "彈藥車現在會像其他運輸車一樣直接輾過小樹，不再一次又一次倒車撞上同一棵樹"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the cities on snow and autumn maps are now laid out like a real soviet city,"
+#~ " a cross street off the main road with parallel streets up from it"
+#~ msgstr "雪地和秋季地圖上的城市現在採用真實的蘇聯城市格局，從幹道岔出一條橫街，再從橫街延伸出數條平行街道"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the city is no longer always in the dead centre. it stands to one side, the "
+#~ "same distance from both starts"
+#~ msgstr "城市不再總是位於正中央。現在會偏向一側，與雙方起點的距離相同"
+
+#~ msgctxt "ui"
+#~ msgid "the desert keeps its own towns and city"
+#~ msgstr "沙漠地圖仍保留其專屬的城鎮與城市"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the digger no longer keeps trying to squeeze between two buildings it does "
+#~ "not fit through, after a try or two it goes around"
+#~ msgstr "兩棟建築之間的空隙太窄時，挖土機不會再一直硬擠，試個一兩次就會繞道"
+
+#~ msgctxt "ui"
+#~ msgid "the far side of the table goes soft like a real camera lens"
+#~ msgstr "桌面遠端會像透過真實相機鏡頭拍攝一樣呈現柔焦效果"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the front lines are drawn on it in grease pencil, each side shaded along its"
+#~ " own line"
+#~ msgstr "上面以油性蠟筆畫出前線，雙方沿各自的戰線塗上陰影"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the ground on the map is held by what you build. your railhead, your fobs "
+#~ "and your outposts hold the ground around them, soldiers standing somewhere "
+#~ "dont paint it anymore. where both sides have builds close together the "
+#~ "ground between them is nobodys. you can put a fob on any ground in a zone "
+#~ "that the enemy doesnt hold"
+#~ msgstr ""
+#~ "地圖上的地盤現在由你建造的設施控制。你的鐵路終點站、前進作戰基地與前哨會控制周圍的地盤，士兵站在某處不會再將該處染成己方顏色。雙方建築彼此相近時，兩者之間的地帶為無主之地。在敵方未控制的區域內，你可以在任何地面上建立前進作戰基地。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the map row on the map generator page no longer switches you to other maps"
+#~ msgstr "地圖產生器頁面上的地圖列不再會把你切換到其他地圖"
+
+#~ msgctxt "ui"
+#~ msgid "the radar uses the same photo of the map"
+#~ msgstr "雷達使用同一張地圖照片"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the river water is cheaper to draw. the waves are baked instead of worked "
+#~ "out every frame"
+#~ msgstr "河水的繪製負擔降低了。水波改為預先烘焙，不再每個影格即時計算。"
+
+#~ msgctxt "ui"
+#~ msgid "the round woods in the open stay. the branched green blobs are gone"
+#~ msgstr "空曠地帶的圓形樹林保留了，分叉的綠色團塊則已移除"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the towns on snow and autumn maps are now the eastern front village houses, "
+#~ "with their yards, sheds and fences. no more towns and trenches houses on a "
+#~ "generated map"
+#~ msgstr "雪地和秋季地圖上的城鎮現在採用「東線村莊」的房屋，連同庭院、棚屋和圍籬一起呈現。自動產生的地圖不再使用「城鎮與壕溝」的房屋"
+
+#~ msgctxt "ui"
+#~ msgid "trenches holding a bit of ground"
+#~ msgstr "靠壕溝守住一小塊陣地"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "wet green lowlands stem out from the rivers and from each other, and towns "
+#~ "sit near them"
+#~ msgstr "潮濕的綠色低地從河岸向外延伸，彼此分支相連，城鎮則坐落在附近。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "you start with 2 diggers, a maxxpro or kozak squad, a sniper pair, a rifle "
+#~ "squad and an at team at your railhead, on top of your supply and men. on the"
+#~ " city maps you get a second rifle squad in place of the vehicles. with 2 or "
+#~ "3 players on a side each one gets a smaller set so the side still fits its "
+#~ "army room"
+#~ msgstr ""
+#~ "開局時，除了補給和兵員，你在鐵路終點站還有 2 輛挖土機、一個 MaxxPro 或 KOZAK "
+#~ "小隊、一組雙人狙擊手、一個步槍班和一個反戰車小組。城市地圖則以第二個步槍班取代車輛。同一陣營有 2 或 3 "
+#~ "名玩家時，每人分到的部隊會少一些，以免超出該陣營的兵力上限。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "zoom all the way out and the map is now a real map on a war table. a photo "
+#~ "of your actual battlefield, in the same colours and light as the battle, "
+#~ "printed on old paper with its folds and stains"
+#~ msgstr ""
+#~ "鏡頭拉到最遠時，地圖現在會變成作戰桌上的一張實體地圖。上頭印的是你實際交戰的戰場照片，色彩和光線與戰場完全一致，紙張則是帶著摺痕和污漬的舊紙。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "zoom in and the map turns into the battle under it, the same ground in the "
+#~ "same place all the way down"
+#~ msgstr "拉近鏡頭，地圖就會化為下方的戰場。一路拉近，地形和位置始終一一對應。"
 
 #~ msgctxt "script"
 #~ msgid "new, the ai, fixes"
