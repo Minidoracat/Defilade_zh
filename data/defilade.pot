@@ -11934,6 +11934,41 @@ msgctxt "script"
 msgid "BEGIN"
 msgstr ""
 
+#: scripts/ai/defend_bridge.gd:330
+msgctxt "script"
+msgid "on our left"
+msgstr ""
+
+#: scripts/ai/defend_bridge.gd:332
+msgctxt "script"
+msgid "on our right"
+msgstr ""
+
+#: scripts/ai/defend_bridge.gd:333
+msgctxt "script"
+msgid "in front of us"
+msgstr ""
+
+#: scripts/ai/defend_bridge.gd:336
+msgctxt "script"
+msgid "behind us"
+msgstr ""
+
+#: scripts/ai/defend_bridge.gd:336
+msgctxt "script"
+msgid "behind us, %s"
+msgstr ""
+
+#: scripts/ai/defend_bridge.gd:337
+msgctxt "script"
+msgid "They are laying a bridge %s"
+msgstr ""
+
+#: scripts/ai/defend_bridge.gd:337
+msgctxt "script"
+msgid "They are laying a bridge %s."
+msgstr ""
+
 #: scripts/ai/field_order.gd:62 scripts/ui/console_look.gd:169
 #: scripts/ui/console_look.gd:178 scripts/ui/ui_guide_words.gd:52
 msgctxt "script"
@@ -17504,6 +17539,11 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "script"
+msgid "defend, fixes"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "script"
 msgid "eastern voices, eastern cries, fixes in FRONTLINES"
 msgstr ""
 
@@ -17530,12 +17570,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "script"
 msgid "frontlines, skirmish, bridges"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "script"
-msgid ""
-"frontlines, the ai commander, frontlines, fobs, frontlines, the war table"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -42132,12 +42166,32 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:42
 msgctxt "ui"
+msgid "CRASH FIXES"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:42
+msgctxt "ui"
 msgid "FILL THE SCREEN"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:42
 msgctxt "ui"
+msgid ""
+"RESTART no longer carries the last match into the new one. a burning ammo "
+"truck, falling bombs, missiles and shells in the air are gone when the new "
+"match starts and can no longer blow up your new base or your first truck"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:42
+msgctxt "ui"
 msgid "TACTICAL PAUSE"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:42
+msgctxt "ui"
+msgid ""
+"a second match in the same session now loads its effects a few at a time, "
+"which should stop the long freeze as it starts"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:42
@@ -42157,6 +42211,13 @@ msgstr ""
 #: scripts/core/patch_notes.gd:42
 msgctxt "ui"
 msgid "crashes inside the nvidia driver on some of the newest laptop cards"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:42
+msgctxt "ui"
+msgid ""
+"fixed an error at launch on some pcs that kept a few parts of the game from "
+"starting"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:42
@@ -42225,6 +42286,14 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:42
 msgctxt "ui"
+msgid ""
+"switching to fullscreen or turning VSYNC on or off now lets the screen "
+"settle before the game draws again, which should stop the crash some of you "
+"got right after the switch"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:42
+msgctxt "ui"
 msgid "the PAUSE button is in the top left too, next to the other buttons"
 msgstr ""
 
@@ -42239,6 +42308,13 @@ msgstr ""
 #: scripts/core/patch_notes.gd:42
 msgctxt "ui"
 msgid "the battle fills the screen, the menus keep their shape"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:42
+msgctxt "ui"
+msgid ""
+"the game no longer crashes in its first seconds after launch on some pcs, it"
+" was the sound starting up while the menu music played"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:42
@@ -42276,6 +42352,13 @@ msgctxt "ui"
 msgid ""
 "windows runs on a new build of the engine for this, so if the game does not "
 "start or crashes more after this update please tell me right away"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:42
+msgctxt "ui"
+msgid ""
+"with a fan translation installed the game no longer crashes every time you "
+"close it"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:42
@@ -42411,11 +42494,6 @@ msgid ""
 "CLEAR on footprints or craters wipes every one on the map, the ones from the"
 " match too, so late in a match you can see straight away what they were "
 "costing you"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "CRASH FIXES"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -42567,26 +42645,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "FRONTLINES, AMMO"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "FRONTLINES, FOBS"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "FRONTLINES, THE AI COMMANDER"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "FRONTLINES, THE WAR TABLE"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid ""
 "FRONTLINES. a town captured or lost, a breakthrough, H-hour and an operation"
 " called off, the army breaking and the front holding again, the war won or "
@@ -42616,11 +42674,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "GRENADES IN BUILDINGS"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "GUNFIRE"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -42762,19 +42815,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "RE-ARM"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"RESTART no longer carries the last match into the new one. a burning ammo "
-"truck, falling bombs, missiles and shells in the air are gone when the new "
-"match starts and can no longer blow up your new base or your first truck"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "ROCKET SMOKE"
 msgstr ""
 
@@ -42803,11 +42843,6 @@ msgctxt "ui"
 msgid ""
 "SEARCH AND DESTROY. the zone closing, get inside the zone, you are outside "
 "the zone, and a team wiped out"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "SEEING WHAT YOUR GUYS SEE"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -43065,18 +43100,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"a damaged game file no longer crashes the game at the menu. if it still will"
-" not start use verify integrity of game files in steam"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "a digger no longer parks on a bridge to dig or build next to it"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "a digger with nothing to do now gets straight on with any unfinished "
 "building or defence close to it, even with auto build off. when it finishes "
 "one job it starts on whatever is still unbuilt around it"
@@ -43112,25 +43135,12 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid ""
-"a fob in a zone still holds that zone and gets your side its supply and men."
-" a fob outside every zone holds no zone and pays nothing, but it is still a "
-"base for ammo, men and the ground around it"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "a forward base can go in a house next to a base you captured"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "a game with a password says so in the open games list"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "a grad that gets destroyed now goes up in an explosion twice as big"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -43147,20 +43157,6 @@ msgid ""
 "a group can go ahead when it thinks the odds are against it. if two squads "
 "stay stuck at the same base it slows down on new infantry orders and tries "
 "to get the squads moving again"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"a guy shooting from far away used to be just cracks with no shot of his own."
-" now you hear his gun too"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"a join that does not connect the first time now keeps trying by itself for "
-"up to 90 seconds instead of giving up at once"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -43260,13 +43256,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"a pale line runs round what they can see and a fainter one round how far "
-"they can see, with the distance in metres on the ring"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "a ping off your screen sits at the edge of the screen with an arrow pointing"
 " to it"
 msgstr ""
@@ -43283,13 +43272,6 @@ msgctxt "ui"
 msgid ""
 "a river bridge now gives way under heavy fire on its deck, hits on the sides"
 " alone will not drop it"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"a second match in the same session now loads its effects a few at a time, "
-"which should stop the long freeze as it starts"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -43340,21 +43322,7 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"a squad that is low on ammo and not in a fight now shows a blue light on its"
-" marker and in the unit list, so you can see who needs to go"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "a supply road built through a courtyard clears whatever stands in its way"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"a supply truck now drops 3 ammo crates at its fob every run instead of 2, "
-"and a run still costs 400 supply"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -43381,21 +43349,7 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"a trench dug during the war shows up on the table as it is dug, a stretch at"
-" a time"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "a unit you pick from the outpost shows its own marker while it is selected"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"a waiting vehicle says WAITING TO CROSS on its card so you know it is not "
-"stuck"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -43409,6 +43363,20 @@ msgid ""
 "a war you leave with QUIT TO MAIN MENU now carries on on its own map. "
 "before, CARRY ON could load a different map and season. a war saved that way"
 " before this update cant be put right, so start that one again"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"a wave going the long way round a river to a bridge no longer stops halfway "
+"and waits before it sets off again"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"a wave is no longer sent down a side that has no way over the river, unless "
+"it brings a bridge tank"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -43509,13 +43477,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"an empty grad has nothing left to fire, so it only goes up with the bigger "
-"explosion"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "an outpost that lost its base links to your nearest base that can take it, "
 "with a new trench staked out to it, and a new outpost only links to one that"
 " still gets supply"
@@ -43600,13 +43561,6 @@ msgctxt "ui"
 msgid ""
 "build it on open ground almost anywhere, never on a trench, a building, a "
 "road or water"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"clearing a building they talk each other through it, from stacking up to "
-"calling it clear"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -43740,6 +43694,13 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
+"even with the bridges standing, from the second wave on a wave can lay a "
+"bridge of its own away from them and come at you from the side"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
 "every command can have two keys, and a right click on a key box empties it"
 msgstr ""
 
@@ -43851,27 +43812,9 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"every war it picks its own way of fighting. it can storm you with armour, "
-"dig in for a long siege, hold back for one big hammer blow or raid you with "
-"hooks and small attacks, and it changes its plan when it is falling behind "
-"or pulling ahead, so no two wars play the same"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "every warning has its own line. when the enemy is taking one of your bases "
 "he says so, and when a building of your base is hit he names it, barracks, "
 "factory, research block, helipad, medic tent, docks or missile silo"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"everyone carries 35% less ammo in frontlines. riflemen get 3 spare mags "
-"instead of 5 and machine gunners 5 belts instead of 8. tanks carry 16 shells"
-" and 3 belts instead of 24 and 4, and every other vehicle with a gun gets "
-"the same cut on its rounds, belts and missiles"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -43944,11 +43887,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "fewer crashes of the picture at the menu and as a match ends"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid ""
 "finding a way through the tunnels takes less of the games time now, same "
 "routes as before"
@@ -43965,13 +43903,6 @@ msgstr ""
 msgctxt "ui"
 msgid ""
 "fixed a co-op host crash that could happen after an aircraft left the map"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"fixed an error at launch on some pcs that kept a few parts of the game from "
-"starting"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -44035,11 +43966,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "grenades, rpgs, mortars, grads and anti air keep the ammo they had"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid ""
 "ground control goes by what you build and hold, the HQ holds the most "
 "ground, then a FOB, then an outpost, then a trench with your guys in it"
@@ -44058,13 +43984,6 @@ msgid ""
 "gunfire shows as tracers from the shooter to where the rounds go, your "
 "colour for your guys and the enemy colour for theirs, machine guns and "
 "vehicles a bit heavier"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"he has three voices on the radio, his own and two deeper ones, and each of "
-"your guys keeps the same one"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -44124,13 +44043,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid ""
-"hover one and the pointer shows three rounds, and a plate under it shows how"
-" many of your guys will take ammo there and how many crates it has left"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "icicles under the lip in winter and dead grass at the sides"
 msgstr ""
 
@@ -44150,14 +44062,15 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid ""
-"if a few of yours have to wait they line up at the side of the road and "
-"cross one after the other"
+msgid "if a guy goes down on the way back his mates still go and drag him"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "if a guy goes down on the way back his mates still go and drag him"
+msgid ""
+"if one of your men sees the bridge tank at the river you hear where they are"
+" laying it, on your left, on your right, in front of you or behind you. if "
+"nobody sees it, it comes as a surprise"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -44219,14 +44132,6 @@ msgid ""
 "if you left the lobby during a match and came back you get READY again "
 "instead of JOIN THE MATCH, so the next match is no longer stuck waiting for "
 "you"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"if you made the lobby and the match ran on another players pc, your own game"
-" could fail to join it and say it could not connect, and join the match did "
-"nothing after that. it now gets in"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -44437,33 +44342,8 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"it also rushes bases it sees are weak, feints on one side before it hits the"
-" other, guards its forward bases and counter attacks the ones you took off "
-"it"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"it buys its own army to suit its plan and answers what you bring. bring "
-"armour and it brings anti tank teams and tanks, bring aircraft and it brings"
-" anti air"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "it costs 8 for every 2 blocks. erase a section and you get back what its "
 "standing blocks cost"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"it digs proper trench networks round every base it holds. a fire line with "
-"bunkers, a second line behind it, communication trenches, anti tank ditches "
-"and minefields, trenches joining its bases and saps pushed out towards you, "
-"and it puts men in them"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -44538,19 +44418,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"its attacks are combined arms now. a main body with its armour up front plus"
-" one or two smaller flanking groups with carriers and infantry, each forming"
-" up on its own before they go in"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "its mortars and grads harass your trenches and bases"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "its squads now finish their assault formations instead of breaking off "
 "halfway when it hands out new jobs"
 msgstr ""
@@ -44561,6 +44428,12 @@ msgid ""
 "jimmy no longer answers almost every move order with moving or im moving, he"
 " says it now and then and the squad answers the rest in the old voices, "
 "roger that, copy that, on my way and the rest"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"knock out the bridge tank before it lays and that wave loses its crossing"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -44632,6 +44505,22 @@ msgid ""
 "men coming down under a parachute land in one smooth motion. their hands "
 "come down off the toggles as they flare, and you can give them orders the "
 "moment they are on their feet"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"men crossing a laid bridge no longer walk off its side into the river when "
+"their squad spreads out again on the far bank"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"men no longer stand stuck at the near end of a bridge laid by a bridge tank."
+" they walked into the side of the ramp and stayed there, and under fire the "
+"whole group bunched up and got shot. this goes for your men and the ai, "
+"wherever a bridge tank lays a bridge"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -44772,11 +44661,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "old intel hd graphics 2500 and 4000 chips no longer crash at the menu"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "on EASTERN FRONT VILLAGE and every map that uses its snow"
 msgstr ""
 
@@ -44816,11 +44700,6 @@ msgid ""
 "cars and street things, roads, bridges, water, trees, bushes, grass, rocks "
 "or trenches, one at a time or all at once, and bring them back. it only "
 "hides them on your screen, and each row shows what it did to your frame rate"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "once full they wait there for your next order"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -44920,13 +44799,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"pcs short on memory no longer crash while the game loads. a texture that "
-"does not fit is left blank instead"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "pick DEFEND in SINGLE PLAYER or choose FRONTLINES in a multiplayer lobby and"
 " change MODE to DEFEND"
 msgstr ""
@@ -44999,13 +44871,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"rearming a vehicle at a base or an ammo truck is quicker and takes fewer "
-"crates to match, so every round costs what it did"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "rebels cant build a barracks in the tunnels anymore, it goes on the surface "
 "like everyone elses"
 msgstr ""
@@ -45021,11 +44886,6 @@ msgid ""
 "rifle tracers are faster and every machine gun tracer is faster still, the "
 "outpost guns, machine gun nests, gunners and vehicle guns included, so long "
 "bursts no longer hang in the air"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "rifles and the machine guns on vehicles sound a bit deeper"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -45060,27 +44920,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "russian and ukrainian are next"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"select a unit and the ground it cant see is shaded and hatched around it, so"
-" you can see at a glance what your guys can see from where they stand"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"select a whole squad and you see what all of them see together. it works for"
-" your vehicles too, and in the tactical pause"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"select your guys and right click your own ammo truck, a base or an outpost "
-"that has ammo and they run over and fill up there"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -45157,11 +44996,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "special forces cost 900 supply now instead of 2700"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid ""
 "squads get into your vehicles again after a pause instead of bunching up "
 "behind them, the Black Hawk too"
@@ -45195,14 +45029,6 @@ msgctxt "ui"
 msgid ""
 "supply trucks no longer drive into the enemy base after yours is captured, "
 "they go back the way they came"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"switching to fullscreen or turning VSYNC on or off now lets the screen "
-"settle before the game draws again, which should stop the crash some of you "
-"got right after the switch"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -45351,11 +45177,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "the GEPARD costs 400 now"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "the Gepard goes back to rearm by itself after a fight"
 msgstr ""
 
@@ -45420,11 +45241,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "the M119 HOWITZER costs 650 now"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid ""
 "the PERFORMANCE page has a new LOADS tab in single player. type a number and"
 " press ADD to put down that many footprints, craters, trench lines, trees, "
@@ -45473,11 +45289,6 @@ msgid ""
 "the SHAHED now comes when you click where to send it, and hits there about "
 "ten seconds later wherever on the map you aim. before, the click sent it "
 "nowhere and no drone came"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "the SPECIAL FORCES cost 750 now"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -45802,11 +45613,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "the east and hq sound the same as before"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid ""
 "the east has its own buildings now and they no longer look like the west "
 "ones"
@@ -45899,11 +45705,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "the frontlines ai commander has been rebuilt"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid ""
 "the frontlines page opens on a new war and on the map generator now, your "
 "saved war is still there under carry on"
@@ -45929,13 +45730,6 @@ msgctxt "ui"
 msgid ""
 "the game closing at the menu every time on older intel laptops and PCs with "
 "HD Graphics 4400 or 4600 or Iris Pro"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the game no longer crashes in its first seconds after launch on some pcs, it"
-" was the sound starting up while the menu music played"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -45979,20 +45773,8 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"the guns are a lot louder and heavier now. what you hear first is the gun "
-"going off, with a lot more body and bass in it"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "the gunship is cheaper at 6000, the Apache for the west and the Hind for the"
 " east"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "the guys standing right next to it get thrown and the closest can die"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -46422,11 +46204,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "the rebels katyusha does the same with the rockets on its rails"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid ""
 "the result comes up over the battlefield after that, like the last frame of "
 "a film"
@@ -46435,14 +46212,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "the ricochet whine is a real recording now"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the rockets still in its tubes go off and fly out in every direction, some "
-"low and fast, some lobbed far out, some nearly straight up. each one comes "
-"down like a grad rocket and hurts whoever is there, your own guys too"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -46590,13 +46359,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"the supersonic cracks are still there when rounds fly past you, but they sit"
-" under the guns now instead of over them"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "the supply road you see on the zoomed out map is now the same road you see "
 "on the ground, and the lorries drive that road"
 msgstr ""
@@ -46661,6 +46423,13 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
+msgid ""
+"the v0.1.242 update was posted but it was not pushed to the game. everything"
+" from it is in now, listed again below"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
 msgid "the village gardens behind the houses are ploughed for winter too"
 msgstr ""
 
@@ -46679,26 +46448,17 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
+"the waves bring bridge tanks now. a wave that has no way over the river to "
+"you brings a bridge tank, lays its own bridge and comes over it"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
 "the west flies its own jet now. wherever the east calls in the SU-35, the "
 "west calls in an A-10 warthog. same card under VEHICLES, same price, built "
 "on the helipad after the research centre, same ring, two missiles on "
 "vehicles and the cannon on men, and it drops the JDAM too"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the west guys have a lot of new lines from our voice actor. getting hit, "
-"calling for a medic, dragging and treating the wounded, the rope, a mate "
-"killed, a kill, the last stand, the charge, hand to hand, drones, clearing "
-"trenches and giving up"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the west guys on the radio now use our voice actor wherever he has a line "
-"for it, answering orders, contact calls, the charge, man down and more"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -46749,14 +46509,6 @@ msgctxt "ui"
 msgid ""
 "they are your guys, so you can click or drag select them and send them "
 "anywhere. the ai keeps its defenders at its hq"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"they call out what is coming at them now. tanks, armour and helicopters when"
-" they see them, incoming, mortars, artillery, air raids, rpgs, mines and "
-"tripwires"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -46904,24 +46656,9 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"vehicles no longer stop on a bridge to let another one past. that is what "
-"jammed diggers, carriers and your guys on the deck"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "vehicles now do their driving on the spare cores of your processor when a "
 "dozen or more are on the move, so a big armoured push weighs a little less "
 "on your frame rate"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"vehicles now take turns on a bridge. if some are already coming across "
-"towards yours, yours pulls over at the side of the road just before the "
-"bridge and goes when it is clear"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -46961,13 +46698,6 @@ msgctxt "ui"
 msgid ""
 "walls and bunkers that are still going up can be cancelled, click one and "
 "press CANCEL, or right click it"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"walls, houses, vehicles, trench works and smoke all block their view. trees "
-"only block it with their trunks"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -47071,20 +46801,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"when the hosts pc is busy with something else everyones units can still "
-"stutter for a moment"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"when they take prisoners they shout their orders out loud and the prisoners "
-"answer"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "when you host a skirmish from a multiplayer lobby, the battle now runs on "
 "its own on your computer, the same way single player does since the last "
 "update. your game window only draws the battle, like the other players "
@@ -47160,25 +46876,11 @@ msgid ""
 "cover behind a vehicle and AIRBURST among them"
 msgstr ""
 
-#: scripts/core/patch_notes.gd:42 scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"with a fan translation installed the game no longer crashes every time you "
-"close it"
-msgstr ""
-
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
 "with fog of war on you only see enemy gunfire from guys you can actually "
 "see, explosions show everywhere"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"with fog of war on, enemy trenches only show once your guys have seen them, "
-"and they stay on the map after that"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -47205,11 +46907,6 @@ msgctxt "ui"
 msgid ""
 "wounded eastern soldiers lying on the ground moan now and then and call for "
 "a medic"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "you can build a fob anywhere in frontlines now, not only in a zone"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -47288,13 +46985,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"your guys and your vehicles crossing the same bridge at the same moment can "
-"still get in each others way"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "your guys inside a building now hold the ground there just like guys in a "
 "trench, garrisoned, fortified or just inside"
 msgstr ""
@@ -47339,21 +47029,7 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"your own fobs follow the same rules as skirmish. they need some room between"
-" each other and the map size sets how many you can have"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "your supply and manpower coming in a minute now shows beside SUPPLY and MEN"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"your teammates fobs dont count against yours. they can build right next to "
-"your fob and you can build right next to theirs"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -47365,22 +47041,7 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid ""
-"zoom out in FRONTLINES and every trench is now drawn in pencil on the war "
-"table, yours in blue and the enemy in red, and the trenches that come with "
-"the map in grey"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "zoomed out on the map you now see the fighting as it happens"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"zoomed out the fight stays loud, you dont lose the guns when you pull the "
-"camera back"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -48756,7 +48417,7 @@ msgctxt "ui"
 msgid "A GAME BY"
 msgstr ""
 
-#: scripts/core/patch_notes.gd:43 scripts/ui/credits_page.gd:148
+#: scripts/ui/credits_page.gd:148
 msgctxt "ui"
 msgid "VOICES"
 msgstr ""
@@ -49853,8 +49514,7 @@ msgctxt "ui"
 msgid "APC"
 msgstr ""
 
-#: scripts/core/patch_notes.gd:43 scripts/ui/force_menu.gd:80
-#: scripts/ui/loadout_menu.gd:37
+#: scripts/ui/force_menu.gd:80 scripts/ui/loadout_menu.gd:37
 msgctxt "ui"
 msgid "GRAD"
 msgstr ""

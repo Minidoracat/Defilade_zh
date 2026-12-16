@@ -36,6 +36,7 @@ BYTECODE = "4.7.0"  # gdre_tools 反編譯用的 GDScript 位元組碼版本；�
 
 # 純開發者除錯、效能實驗室、贊助者名單、引擎日誌與網路測試腳本（不翻譯）
 EXCLUDED_FILES: set[str] = {
+    "scripts/ai/bridge_head.gd",  # 狀態與診斷理由；玩家通報在 defend_bridge._word
     "scripts/ui/dev_panel.gd",
     "scripts/ui/explosion_panel.gd",
     "scripts/ui/ui_panel.gd",
@@ -220,6 +221,7 @@ FORCED_CALLS: list[tuple[re.Pattern[str], str]] = [
 ]
 # 這些函式裡的字串會被畫出：town_word() 回傳給「%s UNHELD」組句；教學 _world()/world() 產生地圖標記的字
 DISPLAY_FUNCS: dict[str, set[str]] = {
+    "scripts/ai/defend_bridge.gd": {"_word"},
     "scripts/logistics/supply_net.gd": {"town_word"},
     "scripts/modes/first_battle.gd": {"_world"},
     "scripts/modes/first_battle_acts.gd": {"world"},
@@ -621,6 +623,11 @@ def classify_gd_file(
         else:
             forced = "script" if cur_func in display_funcs else None
         if forced and lits:
+            if rel_path == "scripts/ai/defend_bridge.gd" and cur_func == "_word":
+                if masked.lstrip().startswith("if "):  # 狀態比較，不是通報內容
+                    continue
+                # 戰役無線電保留句點，前線字幕先去掉句點再轉大寫。
+                lits = lits + [(s[:-1], flag) for s, flag in lits if s.endswith(".")]
             for text, _ in lits:
                 if not should_skip_literal(text, keep_lower=keep_lower):
                     locs[text].append((rel_path, str(lineno)))

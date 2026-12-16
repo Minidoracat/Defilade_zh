@@ -637,6 +637,14 @@ def test_composed_hud_and_report_text(lang: str, town: str, village: str, raid: 
         assert ps.resolve(f"ENEMY HOLDS {src}", exact) == f"{enemy}控制{noun}"
         assert ps.resolve(f"ENEMY HOLDS 2 {src}S", exact) == f"{enemy}控制 2 座{noun}"
     assert ps.resolve("RAID CALLED OFF", exact) == raid + "已取消"
+    for side, tw, cn in (
+        ("on our left", "左", "左"), ("on our right", "右", "右"), ("in front of us", "前", "前"),
+        ("behind us", "後", "后"), ("behind us, on our left", "左後", "左后"), ("behind us, on our right", "右後", "右后"),
+    ):
+        message = f"They are laying a bridge {side}."
+        expected = f"敵軍正在我們{tw}方架橋" if lang == "zh_TW" else f"敌军正在我们{cn}方架桥"
+        assert ps.resolve(message, exact) == expected + "。"
+        assert ps.resolve(message[:-1].upper(), exact) == expected
     prefix = "scripts/ui/after_action.gdc\u0004"
     exact.update({k.removeprefix(prefix): v for k, v in ui.items() if k.startswith(prefix)})
     assert ps.resolve("Raid called off", exact) == raid + "已取消"
