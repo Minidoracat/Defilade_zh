@@ -7685,7 +7685,7 @@ msgstr "DEEP"
 #: scripts/ui/royale_page.gd:634
 msgctxt "script"
 msgid "RIVER"
-msgstr "RIVER"
+msgstr "河流"
 
 #: scripts/ui/base_worth.gd:95
 msgctxt "script"
@@ -12903,7 +12903,7 @@ msgstr "已无火箭弹可分配"
 #: scripts/ui/town_banner.gd:211 scripts/ui/town_banner.gd:219
 msgctxt "script"
 msgid "%d OF %d %sS HELD"
-msgstr "已控制 %d / %d 个 %s"
+msgstr "已控制 %d/%d 座%s"
 
 #: scripts/ui/town_banner.gd:212 scripts/ui/town_banner.gd:220
 msgctxt "script"
@@ -12913,7 +12913,7 @@ msgstr "每次运送均有补给加成"
 #: scripts/ui/town_banner.gd:221 scripts/ui/town_banner.gd:229
 msgctxt "script"
 msgid "ENEMY HOLDS %d %sS"
-msgstr "敌方控制 %d 个 %s"
+msgstr "敌军控制 %d 座%s"
 
 #: scripts/ui/town_banner.gd:222 scripts/ui/town_banner.gd:228
 #: scripts/ui/town_banner.gd:230 scripts/ui/town_banner.gd:236
@@ -29555,7 +29555,7 @@ msgstr "自动： "
 #: scripts/ai/assault_play.gd:982 scripts/ui/aar_general.gd:416
 msgctxt "script"
 msgid "called off"
-msgstr "called off"
+msgstr "已取消"
 
 #: scripts/ai/assault_play.gd:854
 msgctxt "script"
@@ -29844,12 +29844,12 @@ msgstr "它们"
 #: scripts/ui/aar_general.gd:216 scripts/ui/aar_general.gd:276
 msgctxt "script"
 msgid "PROBE"
-msgstr "PROBE"
+msgstr "试探进攻"
 
 #: scripts/logistics/general_mind.gd:38 scripts/ui/aar_general.gd:216
 msgctxt "script"
 msgid "RAID"
-msgstr "RAID"
+msgstr "突袭"
 
 #: scripts/logistics/general_mind.gd:383
 msgctxt "script"
@@ -29859,12 +29859,12 @@ msgstr "last"
 #: scripts/logistics/general_mind.gd:39 scripts/ui/aar_general.gd:217
 msgctxt "script"
 msgid "AIRBORNE"
-msgstr "AIRBORNE"
+msgstr "空中突击"
 
 #: scripts/logistics/general_mind.gd:39 scripts/ui/aar_general.gd:217
 msgctxt "script"
 msgid "COMBINED"
-msgstr "COMBINED"
+msgstr "协同进攻"
 
 #: scripts/logistics/general_mind.gd:396
 msgctxt "script"
@@ -30089,7 +30089,7 @@ msgstr "RECON"
 #: scripts/ui/ui_guide_words.gd:327 scripts/ui/ui_guide_words.gd:332
 msgctxt "script"
 msgid "ARTILLERY"
-msgstr "ARTILLERY"
+msgstr "火炮"
 
 #: scripts/ui/campaign_arrivals.gd:160 scripts/ui/campaign_arrivals.gd:70
 #: scripts/ui/campaign_glass.gd:574 scripts/ui/campaign_glass.gd:583
@@ -30118,7 +30118,7 @@ msgstr "AA"
 #: scripts/ui/campaign_glass.gd:583
 msgctxt "script"
 msgid "HELICOPTER"
-msgstr "HELICOPTER"
+msgstr "直升机"
 
 #: scripts/ui/campaign_glass.gd:581 scripts/ui/campaign_glass.gd:590
 #: scripts/ui/ui_guide_words.gd:340 scripts/ui/ui_guide_words.gd:430
@@ -31046,22 +31046,22 @@ msgstr "目标点"
 #: scripts/ui/town_banner.gd:210 scripts/ui/town_banner.gd:218
 msgctxt "script"
 msgid "%s HELD"
-msgstr "已控制 %s"
+msgstr "已控制%s"
 
 #: scripts/ui/town_banner.gd:220 scripts/ui/town_banner.gd:228
 msgctxt "script"
 msgid "ENEMY HOLDS %s"
-msgstr "敌军控制 %s"
+msgstr "敌军控制%s"
 
 #: scripts/ui/town_banner.gd:227 scripts/ui/town_banner.gd:235
 msgctxt "script"
 msgid "%d %sS UNHELD"
-msgstr "%d 处 %s 无人控制"
+msgstr "%d 座%s无人控制"
 
 #: scripts/ui/town_banner.gd:227 scripts/ui/town_banner.gd:235
 msgctxt "script"
 msgid "%s UNHELD"
-msgstr "%s 无人控制"
+msgstr "%s无人控制"
 
 #: scripts/ui/town_banner.gd:235 scripts/ui/town_banner.gd:249
 msgctxt "script"
@@ -31473,7 +31473,7 @@ msgstr "观察员"
 #: scripts/logistics/supply_net.gd:7710 scripts/logistics/supply_net.gd:7711
 msgctxt "script"
 msgid "TOWN"
-msgstr "TOWN"
+msgstr "城镇"
 
 #: scripts/logistics/supply_net.gd:7273 scripts/logistics/supply_net.gd:7710
 #: scripts/ui/campaign_map_rock.gd:133
@@ -34244,7 +34244,7 @@ msgstr "笔记已发送"
 #: scripts/ui/perf_lab_panel.gd:1027 scripts/ui/perf_lab_panel.gd:843
 msgctxt "script"
 msgid "the battle"
-msgstr "the battle"
+msgstr "战斗模拟"
 
 #: scripts/ui/campaign_note.gd:381 scripts/ui/campaign_note.gd:390
 msgctxt "script"
@@ -45356,7 +45356,7 @@ msgstr "人员未到齐，先以现有兵力出击。"
 #: scripts/ui/aar_general.gd:379
 msgctxt "script"
 msgid "%s GOES"
-msgstr "%s 出击"
+msgstr "%s开始"
 
 #: scripts/ui/aar_general.gd:380
 msgctxt "script"
@@ -45416,17 +45416,17 @@ msgstr "人员损失过大。"
 #: scripts/ui/aar_general.gd:415
 msgctxt "script"
 msgid "%s CALLED OFF"
-msgstr "%s 已取消"
+msgstr "%s已取消"
 
 #: scripts/ui/aar_general.gd:415
 msgctxt "script"
 msgid "%s OVER"
-msgstr "%s 已结束"
+msgstr "%s已结束"
 
 #: scripts/ui/aar_general.gd:416
 msgctxt "script"
 msgid "The %s is %s: %s %s"
-msgstr "%s 已%s：%s %s"
+msgstr "%s%s：%s%s"
 
 #: scripts/ui/aar_general.gd:417
 msgctxt "script"
@@ -58001,6 +58001,11 @@ msgid ""
 "older PCs picture (opengl). this graphics card runs the standard one: a "
 "press here starts the game again in it"
 msgstr "当前使用老款电脑显示模式（OpenGL）。你的显卡支持标准画面模式，点击此处即可切换并重启游戏。"
+
+#: scripts/ui/royale_pact_panel.gd:172
+msgctxt "script:scripts/ui/royale_pact_panel.gd"
+msgid "END"
+msgstr "解盟"
 
 #~ msgctxt "script"
 #~ msgid "fill the screen, tactical pause, war table"

@@ -41634,6 +41634,11 @@ msgctxt "script"
 msgid "CITY SQUARE"
 msgstr ""
 
+#: scripts/ui/royale_pact_panel.gd:172
+msgctxt "script:scripts/ui/royale_pact_panel.gd"
+msgid "END"
+msgstr ""
+
 #: scripts/ui/trench_bar.gd:42
 msgctxt "script:scripts/ui/trench_bar.gd"
 msgid "FIRE"

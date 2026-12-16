@@ -619,6 +619,31 @@ def test_compile_bundle_has_no_constant_replacements(tmp_path: Path) -> None:
     assert bundle["sinks"] == SINKS
 
 
+@pytest.mark.parametrize("lang,town,village,raid", [("zh_TW", "城鎮", "村莊", "突襲"), ("zh_CN", "城镇", "村庄", "突袭")])
+def test_composed_hud_and_report_text(lang: str, town: str, village: str, raid: str) -> None:
+    bundle, rows = build_mod.compile_lang_bundle(ROOT, lang)
+    ui = bundle["ui"]
+    assert ui["script\u0004END"] == "END"
+    assert ui["scripts/ui/royale_pact_panel.gdc\u0004END"] == "解盟"
+    assert "script\u0004raid" not in ui and "script\u0004over" not in ui
+    ps = patterns_mod.PatternSet([patterns_mod.Pattern(**p) for p in rows])
+    exact = {k.split("\u0004", 1)[1]: v for k, v in ui.items() if k.startswith("script\u0004")}
+    neutral, enemy = ("無人控制", "敵軍") if lang == "zh_TW" else ("无人控制", "敌军")
+    for src, noun in (("TOWN", town), ("VILLAGE", village)):
+        assert ps.resolve(f"5 {src}S UNHELD", exact) == f"5 座{noun}{neutral}"
+        assert ps.resolve(f"{src} UNHELD", exact) == noun + neutral
+        assert ps.resolve(f"2 OF 5 {src}S HELD", exact) == f"已控制 2/5 座{noun}"
+        assert ps.resolve(f"{src} HELD", exact) == "已控制" + noun
+        assert ps.resolve(f"ENEMY HOLDS {src}", exact) == f"{enemy}控制{noun}"
+        assert ps.resolve(f"ENEMY HOLDS 2 {src}S", exact) == f"{enemy}控制 2 座{noun}"
+    assert ps.resolve("RAID CALLED OFF", exact) == raid + "已取消"
+    prefix = "scripts/ui/after_action.gdc\u0004"
+    exact.update({k.removeprefix(prefix): v for k, v in ui.items() if k.startswith(prefix)})
+    assert ps.resolve("Raid called off", exact) == raid + "已取消"
+    report = ps.resolve("The raid is called off: it was not strong enough to win. Nobody came.", exact)
+    assert report == raid + "已取消：" + exact["it was not strong enough to win."] + exact["Nobody came."]
+
+
 def test_auto_patterns_cover_plural_slots_numbers_and_skip_loose_templates() -> None:
     po = polib.POFile()
     for msgid, msgstr in [

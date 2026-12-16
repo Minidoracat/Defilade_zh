@@ -108,6 +108,13 @@
         "#w"
       ]
     ],
+    "scripts/ui/royale_pact_panel.gdc": [
+      [
+        "_button",
+        "words",
+        ""
+      ]
+    ],
     "scripts/ui/ui_guide.gdc": [
       [
         "_wrap",
@@ -187,6 +194,7 @@
     "scripts/ui/post_marks.gdc",
     "scripts/ui/prisoner_intel.gdc",
     "scripts/ui/report_guide.gdc",
+    "scripts/ui/royale_pact_panel.gdc",
     "scripts/ui/rts_radar.gdc",
     "scripts/ui/shahed_aim.gdc",
     "scripts/ui/site_tags.gdc",

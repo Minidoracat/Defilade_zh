@@ -26,7 +26,7 @@ from pathlib import Path
 
 import polib
 
-from patterns import PatternSet, expand, runtime_patterns
+from patterns import PatternSet, add_aar_aliases, expand, runtime_patterns
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -184,6 +184,8 @@ def run_verify(root: Path = ROOT, allow_fuzzy: bool = False) -> tuple[list[str],
         lang: {k[1]: e.msgstr for k, e in sorted(m.items(), key=lambda kv: kv[0][0] == "ui") if e.msgstr and k[0] in ("ui", "script")}
         for lang, m in (("zh_TW", tw_map), ("zh_CN", cn_map))
     }
+    for exact in exact_by_lang.values():
+        add_aar_aliases(exact)
 
     only_tw = set(tw_map) - set(cn_map)
     only_cn = set(cn_map) - set(tw_map)

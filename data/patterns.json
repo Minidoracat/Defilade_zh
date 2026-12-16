@@ -75,6 +75,32 @@
     }
   },
   {
+    "id": "aar_plan_result",
+    "key": "The",
+    "regex": "^(The (?:probe|raid|assault|armour|airborne|combined) is (?:over|called off)): (.+?\\.) (.+)$",
+    "replace_zh_TW": "$T1：$t2$t3",
+    "replace_zh_CN": "$T1：$t2$t3",
+    "tests": {
+      "match": [
+        {
+          "in": "The raid is called off: it was not strong enough to win. Nobody came.",
+          "zh_TW": "突襲已取消：兵力不足以取勝。無人到場。",
+          "zh_CN": "突袭已取消：兵力不足以取胜。无人到场。"
+        },
+        {
+          "in": "The assault is over: Its men broke. Too few.",
+          "zh_TW": "突擊已結束：該部隊已潰散。兵力不足。",
+          "zh_CN": "突击已结束：该部队已溃散。兵力不足。"
+        }
+      ],
+      "no_match": [
+        "The Smith is over: Its men broke. Too few.",
+        "THE RAID IS OVER: ITS MEN BROKE. TOO FEW.",
+        "Raid called off"
+      ]
+    }
+  },
+  {
     "id": "pronoun_it",
     "key": "it",
     "regex": "^it$",

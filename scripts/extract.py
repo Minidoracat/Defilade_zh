@@ -233,6 +233,7 @@ FUNC_DECL_RE = re.compile(r"^(?:static\s+)?func\s+([A-Za-z0-9_]+)")
 SPLIT_CTX: dict[str, set[str]] = {
     "OVER": {"scripts/weapons/scope_view.gd"},  # 彈道偏上；其他檔是「已結束」
     "FIRE": {"scripts/ui/trench_bar.gd"},  # 戰壕種類「射擊壕」；其他檔是「開火」（file_calls 讓它用自己的 ctx）
+    "END": {"scripts/ui/royale_pact_panel.gd"},  # 解除同盟；熱鍵表保留鍵名
 }
 
 # ── 語句與字串內容過濾規則 ────────────────────────────────────────────────────

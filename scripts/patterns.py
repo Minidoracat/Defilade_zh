@@ -190,6 +190,22 @@ def _replacement(msgstr: str, toks: list[_Tok]) -> str | None:
     return "".join(out)
 
 
+def add_aar_aliases(words: dict[str, str], source: str = "", target: str = "") -> None:
+    """戰報把標題改成句首大寫、敘述改成小寫；只對完整片語建別名，避免翻到同名玩家。"""
+    for plan in ("PROBE", "RAID", "ASSAULT", "ARMOUR", "AIRBORNE", "COMBINED"):
+        name = words.get(source + plan)
+        if not name:
+            continue
+        for state in ("GOES", "OVER", "CALLED OFF"):
+            template = words.get(source + "%s " + state)
+            if not template:
+                continue
+            text = template.replace("%s", name)
+            words.setdefault(target + f"{plan} {state}".capitalize(), text)
+            if state != "GOES":
+                words.setdefault(target + f"The {plan.lower()} is {state.lower()}", text)
+
+
 def auto_patterns(po: polib.POFile) -> list[Pattern]:
     """由 po 裡含佔位符、已翻譯的 ui／script 條目產生樣板，依字面長度由長到短排序（越具體越先試）。"""
     raw: list[tuple[int, str, list[_Tok], str, str]] = []
