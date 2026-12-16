@@ -44,7 +44,7 @@ def _pkg(path: Path, version: str = "v9.9.9") -> Path:
 
 
 def _run(tmp_path: Path, *args: str, stdin: str = "", env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
-    script = (ROOT / "install.sh").read_text(encoding="utf-8")
+    script = (ROOT / "scripts" / "install.sh").read_text(encoding="utf-8")
     return subprocess.run(
         ["/bin/bash", "-c", script, "_", *args],
         input=stdin, capture_output=True, text=True, timeout=120,
@@ -54,6 +54,44 @@ def _run(tmp_path: Path, *args: str, stdin: str = "", env: dict[str, str] | None
 
 def _lang(game: Path) -> str:
     return next(ln for ln in (game / "defilade_zh" / "config.cfg").read_text(encoding="utf-8").splitlines() if ln.startswith("lang"))
+
+
+def test_cached_launcher(tmp_path: Path, installer_site) -> None:
+    base, files, hits = installer_site
+    path = "/api/scripts/install.sh"
+    game, _ = _game(tmp_path)
+    pkg = _pkg(tmp_path / "local file.zip")
+
+    def run(*args: str):
+        return subprocess.run(
+            ["/bin/bash", "-c", f'/bin/bash -c "$(curl -fsSL {base}/install.sh)" _ "$@"', "_", *args],
+            env={**os.environ, "HOME": str(tmp_path / "home")}, input="L\n1\nQ\n",
+            capture_output=True, text=True, timeout=30,
+        )
+
+    real = files[path]
+    files[path] = 200, b"echo older\n# Defilade_zh install.sh EOF\n"
+    first = run()
+    assert first.returncode == 0 and "older" in first.stdout, first.stderr
+
+    files[path] = real
+    menu = run("--game-dir", str(game), "--zip", str(pkg))
+    assert menu.returncode == 0 and "安裝來源：" in menu.stdout and pkg.name in menu.stdout and str(game) in menu.stdout, menu.stdout + menu.stderr
+    assert hits[::2] == ["/install.sh"] * 2
+    assert hits[1] != hits[3] and all(p.startswith(path + "?ref=main&t=") for p in hits[1::2]), hits
+
+    for status, suffix in [(200, b""), (503, b"\n# Defilade_zh install.sh EOF")]:
+        files[path] = status, b"echo ran-unexpectedly" + suffix
+        bad = run()
+        assert bad.returncode != 0 and "ran-unexpectedly" not in bad.stdout, bad.stdout + bad.stderr
+        assert hits[-1].startswith(path + "?"), hits
+
+    files["/scripts/install.sh"] = real
+    for status in (403, 429):
+        files[path] = status, b"rate limited"
+        backup = run("--game-dir", str(game), "--zip", str(pkg))
+        assert backup.returncode == 0 and pkg.name in backup.stdout, backup.stdout + backup.stderr
+        assert hits[-1] == "/scripts/install.sh"
 
 
 def test_install_update_keeps_lang_refuses_foreign_and_uninstall_cleans(tmp_path: Path) -> None:

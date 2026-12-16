@@ -14,14 +14,14 @@
 
 ### macOS（`libgodotsteam` 同名 dylib，只新增檔案）
 
-v0.3.1 起兩個平台共用同一個 Release。`install.sh` 讀取套件內的 `VERSION`，避免把舊的試玩版套件安裝到正式版。鏡像僅在歷史版本 v0.3.0 的下載頁連到 macOS v0.2.5。
+v0.3.1 起兩個平台共用同一個 Release。`scripts/install.sh` 讀取套件內的 `VERSION`，避免把舊的試玩版套件安裝到正式版。鏡像僅在歷史版本 v0.3.0 的下載頁連到 macOS v0.2.5。
 - 遊戲是 Godot `4.7.1` 自編版，`Defilade.app` 與內附的 `Contents/Frameworks/libgodotsteam.macos.template_release.universal.dylib` 都是 ad-hoc 簽章，沒有 Hardened Runtime，也沒有 entitlements（Demo buildid 27136715 實機檢查）。
 - Godot 的 `OS_MacOS::open_dynamic_library` 找 GDExtension 函式庫的順序是：相對路徑 → `Contents/MacOS/<檔名>` → `Contents/Frameworks/<檔名>`，找到檔案就用它，載入失敗也不會再往下找。因此載入器以同一個檔名放在 `Contents/MacOS/`，先被找到；原版留在 `Contents/Frameworks/` 不動。
 - `loader/mac/proxy_mac.c` 的 `godotsteam_init` 用 `dladdr` 取得自己的位置，`dlopen` 同一個資料夾上一層 `Frameworks/` 裡的原版並轉呼叫它；之後包裝初始化回呼的做法和 Windows 相同（CORE 清空 Sentry DSN、SCENE 註冊 `autoload_prepend/DefiladeZh`）。macOS 只有 godotsteam 這一個攔截點，Sentry 清得到是因為 `extension_list.cfg` 裡 godotsteam 排在 sentry 前面。原版一定要載得到：載不到就回報初始化失敗（設了 `DEFILADE_ZH_LOADER_LOG` 時另寫日誌），避免遊戲靜默少了 Steam 功能。
 - 模組資料放在 `Defilade.app` 旁邊的 `defilade_zh/`（載入器用 `<dylib 資料夾>/../../../defilade_zh` 找）。缺少 `bootstrap.gd` 或 `config.cfg` 設成 `lang = "en"` 時，載入器只轉呼叫原版，不做任何注入。
 - 以 `clang -arch arm64 -arch x86_64 -mmacosx-version-min=11.0 -fvisibility=hidden` 編譯、ad-hoc 簽章；`build_mac.sh` 檢查架構、只相依 `libSystem`、只匯出 `godotsteam_init` 與 `defilade_zh_loader_version`、簽章有效。
-- 試玩版實機驗證過：新增的 dylib 從 Steam 啟動會被載入、Steam 驗證檔案完整性不會刪除它、帶 `com.apple.quarantine` 也照樣載入；在 App 套件裡加檔案不需要重新簽章遊戲。`install.sh` 換新檔時寫到暫存檔再 `mv`（新的 inode），因為 Apple Silicon 會記住載入過的檔案簽章，原地覆寫內容會讓下次啟動被系統結束。
-- 遊戲若改用 Hardened Runtime 的程式庫驗證（沒有 `disable-library-validation`），ad-hoc 簽章的載入器載不進去，連 Steam 元件都會跟著失敗；改用 Developer ID 簽章或公證時，加檔後系統會不會拒絕開啟還沒實測。`install.sh` 安裝前先用 `codesign` 檢查，只裝在 ad-hoc 簽章、沒有程式庫驗證的遊戲上；`Contents/Frameworks/` 找不到原版時也不裝，但仍能移除。
+- 試玩版實機驗證過：新增的 dylib 從 Steam 啟動會被載入、Steam 驗證檔案完整性不會刪除它、帶 `com.apple.quarantine` 也照樣載入；在 App 套件裡加檔案不需要重新簽章遊戲。`scripts/install.sh` 換新檔時寫到暫存檔再 `mv`（新的 inode），因為 Apple Silicon 會記住載入過的檔案簽章，原地覆寫內容會讓下次啟動被系統結束。
+- 遊戲若改用 Hardened Runtime 的程式庫驗證（沒有 `disable-library-validation`），ad-hoc 簽章的載入器載不進去，連 Steam 元件都會跟著失敗；改用 Developer ID 簽章或公證時，加檔後系統會不會拒絕開啟還沒實測。`scripts/install.sh` 安裝前先用 `codesign` 檢查，只裝在 ad-hoc 簽章、沒有程式庫驗證的遊戲上；`Contents/Frameworks/` 找不到原版時也不裝，但仍能移除。
 - 字型：macOS 版遊戲的系統字型回退找到 `PingFangUI.ttc` 卻載不進來，沒掛字型的中文都是方框。`font_patch.gd` 在 macOS 另外把思源黑體掛到介面字型 Inter 本體（見下方「字型完全分流」）。
 
 ---
@@ -78,27 +78,29 @@ v0.3.1 起兩個平台共用同一個 Release。`install.sh` 讀取套件內的 
 
 公開的 issue 只列檔名、函式名與數量，不放原文全文與反編譯內容；完整報告留在維護者本機。發版時把 `data/game_builds.json` 的 buildid 更新成這次支援的版本。
 
-## 4. 鏡像（給連不上 GitHub 的地區）
+## 4. 安裝指令與鏡像
+
+GitHub 的一行指令仍讀 main 根目錄的 `install.ps1`、`install.sh`。啟動器每次向 GitHub Contents API 要求 `scripts/` 下的同名檔（`ref=main`、時間戳記及 `Accept: application/vnd.github.raw+json`），確認下載完成、檔尾標記相符才把參數和鍵盤輸入交給它。標記只用來攔截截斷或拿錯檔案，不是數位簽章。更新選單只改 `scripts/` 的完整腳本，保留鏡像設定行與檔尾標記；新增 Windows 參數要同步更新啟動器的 `param`。
+
+Raw 可能忽略時間戳記，首次切換或修改啟動器仍要等根目錄的快取到期。啟動器和鏡像都只在 API 回 403 或 429 時改抓 Raw 的完整腳本，可能看到上游快取的舊選單。GitHub 未登入的 REST API 限額是每個來源 IP 每小時 60 次，Windows 查補丁版號也使用同一額度。其他下載錯誤或內容不完整時中止，不沿用上次的腳本。
 
 中國大陸常連不上 `raw.githubusercontent.com` 與 `github.com`（2026-12-10 三家寬頻 11 個節點：raw 5/11、中國移動 0/4；github.com 6/11；`api.github.com` 11/11）。`mirror/_worker.js` 部署成 Cloudflare Pages 專案 `defilade-zh`，同一份程式有兩個網址：`https://defilade.minidoracat.com`（自訂網域，對外公布）與 `https://defilade-zh.pages.dev`（備用：自訂網域在福州聯通被重置連線，pages.dev 可以）。
 
 | 路徑 | 行為 |
 |---|---|
-| `/install.ps1`、`/install.sh` | 轉發 raw 的 main 分支，把空的 `$Mirror = ""`／`MIRROR=""` 那一行換成請求的網域（找不到那一行回 502），Cache API 依網域各快取 5 分鐘 |
-| `/releases/latest` | 問 GitHub，回 302 到相對的 `/releases/tag/<tag>`，快取 5 分鐘 |
+| `/install.ps1`、`/install.sh` | Worker 直接取 `main/scripts/` 的完整腳本，向上游請求及回給玩家都設 `no-store`。把空的 `$Mirror = ""`／`MIRROR=""` 換成請求的網域，缺設定行或檔尾標記回 502 |
+| `/releases/latest` | 問 GitHub，回 302 到相對的 `/releases/tag/<tag>`，每個網域、資料中心分別快取 30 秒；失敗不快取 |
 | `/releases/tag/<tag>` | 小下載頁，不連上游（`install.sh` 跟轉址到這裡要回 200） |
 | `/releases/download/<tag>/<檔名>` | 只收同一個 tag 的 `Defilade_zh-(win64\|macos)-<tag>.zip` 與 `SHA256SUMS.txt`，串流轉發、不快取 |
 | 其他 | 404，不連上游；GET／HEAD 以外 405 |
 
-- 只轉發、不另存：GitHub Releases 仍是唯一來源，發版不用多做事；推到 main 的安裝腳本最慢約 10 分鐘（raw 5 分鐘加鏡像 5 分鐘）出現在鏡像上。
-- 用戶端順序：從 GitHub 下載的 `install.ps1`、`install.sh` 鏡像那一行是空的，只連 GitHub，和沒有鏡像時相同。從鏡像下載的那份先用送出它的網域（玩家連得到的那個），失敗（含 SHA-256 不符）再回 GitHub。`--repo`／`-Repo` 改成別的 repo 時不用鏡像。`update.gd` 只有簡中問鏡像（見第 2 節第 10 點）。
+- GitHub Releases 仍是補丁的唯一來源。GitHub 指令只連 GitHub。鏡像指令直接取得整份安裝工具，不需連 GitHub Raw；下載補丁先用同一鏡像，失敗（含 SHA-256 不符）再回 GitHub。`--repo`／`-Repo` 改成別的 repo 時不用鏡像。`update.gd` 只有簡中問鏡像（見第 2 節第 10 點）。
 - 信任範圍：鏡像和 SHA256SUMS.txt 同一個來源，SHA-256 只防傳輸損壞，不防鏡像被換掉；能部署 Pages 專案的 Cloudflare token 等於能改所有走鏡像的人收到的腳本，不放進 GitHub Secrets，改 `_worker.js` 由維護者手動部署。
 - 額度：Workers 免費方案每天 10 萬次請求（整個 Cloudflare 帳號共用），超過回 Error 1027，用戶端會退回 GitHub。一次安裝約 4 次請求，簡中每次開遊戲 1 次。
 - 換網域要改：`update.gd` 的 `_MIRRORS`、`scripts/mirror_watch.py` 的 `MIRRORS`、`loader/mac/INSTALL.txt`、`README.md`、`.github/workflows/release.yml` 的發布說明（安裝腳本由 Worker 填網域，不用改）。已發出去的 `update.gd` 與 `INSTALL.txt` 要等下一版才換掉。改安裝腳本時保留鏡像那一行，鏡像才送得出去（`tests/mirror_test.mjs` 測 Worker 的替換）。
-- 部署（維護者手動，token 只有 Pages 編輯權限）：`npx wrangler pages deploy mirror --project-name defilade-zh --branch main`。Worker 找不到鏡像那一行會回 502，所以順序是：
-  1. 先推 main，等 raw 更新（`curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1 | grep -c '^\$Mirror = ""'` 回 1）。
-  2. 再部署 Worker。
-  3. 驗證 `diff <(git show origin/main:install.ps1) <(curl -fsSL https://defilade.minidoracat.com:8443/install.ps1)` 只差鏡像那一行（`:8443` 是另一份快取，不必等 5 分鐘），`install.sh` 同樣驗。
-  日後要改那一行的寫法時反過來：先部署新舊兩種都認得的 Worker，再推 main。
+- 首次切換要分兩次推 main。舊 Worker 讀根目錄，直接把根目錄換成啟動器會因缺鏡像設定行而回 502。
+  1. 先推 `scripts/install.ps1`、`scripts/install.sh`、`mirror/_worker.js` 與 `tests/mirror_test.mjs`，保留根目錄的舊腳本。確認 Contents API 與 Raw 兩個來源都已回 200、檔尾標記正確，再往下做。
+  2. 確認 Pages 的相容日期至少為 `2024-11-11`（支援 `cache: "no-store"`），再由維護者用 Pages 編輯權限部署：`npx wrangler pages deploy mirror --project-name defilade-zh --branch main`。
+  3. 在兩個鏡像網域驗證 `/install.ps1`、`/install.sh` 都回 `Cache-Control: no-store`，內容與 `git show origin/main:scripts/<檔名>` 只差鏡像設定行；`/releases/latest` 回 302 且 `max-age=30`。通過後才推根目錄啟動器及其餘變更。若要回復舊 Worker，先還原根目錄的完整腳本並確認 Raw 已更新。
 - 不要刪 Pages 專案 `defilade-zh`、不要讓 `minidoracat.com` 過期：已發出去的 `update.gd` 與 `INSTALL.txt` 會一直指向這兩個名字，別人拿到名字就能對舊版玩家送安裝指令。zone 開 Bot Fight Mode 或 Under Attack 會擋 `curl`、`irm` 與遊戲內的請求。
 - 監測：`game-watch.yml` 每 30 分鐘跑 `scripts/mirror_watch.py`，兩個網域的 `install.ps1`、`install.sh` 要回 200 且帶自己網域的鏡像那一行，`/releases/latest` 要回 302 到 `vX.Y.Z`。失敗時一分鐘後重查，兩次都壞才開 `mirror-down` issue（已開著就不再開），恢復後自動留言關閉。只從 GitHub Actions 的機器連，量不到中國境內連不連得上。

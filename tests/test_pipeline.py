@@ -1029,6 +1029,54 @@ def test_mirror_worker_whitelist_and_upstreams() -> None:
     subprocess.run(["node", str(ROOT / "tests" / "mirror_test.mjs")], check=True, timeout=60)
 
 
+@pytest.mark.parametrize("shell", ["powershell", "pwsh"])
+def test_install_ps1_cached_launcher(tmp_path: Path, installer_site, shell: str) -> None:
+    if not shutil.which(shell):
+        pytest.skip(f"需要 {shell}")
+    base, files, hits = installer_site
+    path = "/api/scripts/install.ps1"
+    game = tmp_path / "Demo game"
+    game.mkdir()
+    (game / "Defilade.exe").touch()
+
+    def run(command: str):
+        # PowerShell 7 的 Clear-Host 要移動實體游標；擷取輸出時以換頁字元分隔畫面。
+        return subprocess.run(
+            [shell, "-NoProfile", "-Command",
+             "[Console]::OutputEncoding=[Text.Encoding]::UTF8; function Clear-Host { [Console]::Write([char]12) }; " + command],
+            env={**os.environ, "APPDATA": str(tmp_path / "appdata")},
+            input="L\n1\nQ\n", capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30,
+        )
+
+    entry = f"irm {base}/install.ps1"
+    real = files[path]
+    files[path] = 200, b"Write-Output 'older'\r\n# Defilade_zh install.ps1 EOF\r\n"
+    first = run(f"{entry} | iex")
+    assert first.returncode == 0 and "older" in first.stdout, first.stderr
+
+    files[path] = real
+    menu = run(f"& ([scriptblock]::Create(({entry}))) -GameDir '{game}' -ZipPath 'local file.zip' -Uninstall:$false")
+    assert menu.returncode == 0 and "安裝來源：local file.zip" in menu.stdout and str(game) in menu.stdout, menu.stdout + menu.stderr
+    assert hits[::2] == ["/install.ps1"] * 2
+    assert hits[1] != hits[3] and all(p.startswith(path + "?ref=main&t=") for p in hits[1::2]), hits
+
+    stale = """$old = "Write-Output 'stale-installer'`n# Defilade_zh install.ps1 EOF"
+$response = @{StatusCode=200;Content=$old;RawContentStream=[IO.MemoryStream]::new([Text.Encoding]::UTF8.GetBytes($old))}
+"""
+    for status, suffix in [(200, b""), (503, b"\n# Defilade_zh install.ps1 EOF")]:
+        files[path] = status, b"Write-Output 'ran-unexpectedly'" + suffix
+        bad = run(stale + f"{entry} | iex")
+        assert bad.returncode != 0 and "ran-unexpectedly" not in bad.stdout and "stale-installer" not in bad.stdout, bad.stdout + bad.stderr
+        assert hits[-1].startswith(path + "?"), hits
+
+    files["/scripts/install.ps1"] = real
+    for status in (403, 429):
+        files[path] = status, b"rate limited"
+        backup = run(f"& ([scriptblock]::Create(({entry}))) -GameDir '{game}' -ZipPath 'local file.zip'")
+        assert backup.returncode == 0 and "安裝來源：local file.zip" in backup.stdout, backup.stdout + backup.stderr
+        assert hits[-1] == "/scripts/install.ps1"
+
+
 @pytest.mark.skipif(shutil.which("powershell") is None, reason="需要 Windows PowerShell")
 @pytest.mark.parametrize("mirror", ["github", "ok", "tampered", "down", "menu_tampered"])
 def test_install_ps1_mirror_line_and_github_fallback(tmp_path: Path, mirror: str) -> None:
@@ -1092,7 +1140,7 @@ def test_install_ps1_mirror_line_and_github_fallback(tmp_path: Path, mirror: str
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{server.server_port}"
     # github：照 repo 裡的腳本（鏡像那一行是空的）；其他：模擬 Worker 把那一行換成鏡像網址（down：連不上的埠）。GitHub API 指到假伺服器
-    code = (ROOT / "install.ps1").read_text(encoding="utf-8")
+    code = (ROOT / "scripts" / "install.ps1").read_text(encoding="utf-8")
     for old, new in [('$Mirror = ""', '$Mirror = ""' if mirror == "github" else f'$Mirror = "{base}/m"' if mirror != "down" else '$Mirror = "http://127.0.0.1:9"'),
                      ("https://api.github.com", f"{base}/api")]:
         assert old in code
@@ -1147,7 +1195,7 @@ def test_install_ps1_update_keeps_lang_and_uninstall_cleans(tmp_path: Path) -> N
     driver = tmp_path / "drive.ps1"
     driver.write_text(
         f"""$ErrorActionPreference = "Stop"
-$code = [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes('{ROOT / "install.ps1"}'))
+$code = [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes('{ROOT / "scripts" / "install.ps1"}'))
 $env:APPDATA = '{tmp_path / "appdata"}'
 $a = @{{ GameDir = '{game}'; ZipPath = '{pkg}' }}
 $cfg = '{game / "defilade_zh" / "config.cfg"}'
@@ -1205,7 +1253,7 @@ function Invoke-RestMethod {{
     return @{{tag_name=$tag; assets=$assets}}
 }}
 $zip = if ($Online) {{ '' }} else {{ '{tmp_path / "pkg.zip"}' }}
-$code = [IO.File]::ReadAllText('{ROOT / "install.ps1"}')
+$code = [IO.File]::ReadAllText('{ROOT / "scripts" / "install.ps1"}')
 & ([scriptblock]::Create($code)) -ZipPath $zip -Target $Target -Lang $Lang -Uninstall:$Uninstall
 """, encoding="utf-8-sig")
 
@@ -1302,7 +1350,7 @@ def test_install_ps1_menu_removes_leftovers(tmp_path: Path) -> None:
     driver = tmp_path / "menu.ps1"
     driver.write_text(
         f"""$env:APPDATA = '{tmp_path / "appdata"}'
-$code = [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes('{ROOT / "install.ps1"}'))
+$code = [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes('{ROOT / "scripts" / "install.ps1"}'))
 & ([scriptblock]::Create($code)) -GameDir '{game}' -ZipPath '{tmp_path / "unused.zip"}'
 """,
         encoding="utf-8-sig",

@@ -53,6 +53,8 @@ irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1 |
 irm https://defilade.minidoracat.com/install.ps1 | iex
 ```
 
+每次都用原指令即可。安裝工具會透過 GitHub API 重新取得，鏡像則直接提供完整工具。若 API 拒絕請求或限流，會改用 GitHub Raw，這時可能暫時看到舊選單。要離線使用，請先另存 [完整 PowerShell 腳本](scripts/install.ps1) 和安裝包，再用 `-ZipPath` 指定安裝包。
+
 開啟選單會查一次補丁最新版，並標出哪些安裝「有新版」。查詢失敗時按 `R` 重查，不會直接安裝；仍可切換補丁語言或移除。用 `-ZipPath` 指定本機安裝檔時不連線查版號。
 
 找到多份遊戲時，先選要管理的那一份，按 `T` 可重選。只有同一種遊戲（例如正式版）裝在多個遊戲庫時，第一頁才會列出該版本的完整路徑。只找到一份時直接進入操作選單。操作前可核對完整路徑，每次只改選中的那一份。
@@ -101,7 +103,7 @@ disable_sentry = true   ; 啟用中文化時停用錯誤回報，避免將模組
 
 **新版提示**：有新版中文化時，主選單右上角會出現提示卡，可以複製更新指令，或打開下載頁（繁中是 GitHub、簡中是鏡像）與 Nexus Mods；「這版不再提醒」會略過這一版，到下一版才再出現。檢查方式是每次開遊戲、進主選單時查一次最新的版本號：繁體中文向 `github.com` 送一次請求；簡體中文先問鏡像 `defilade.minidoracat.com`、`defilade-zh.pages.dev`，查不到再問 `github.com`。不送出遊戲或個人資料，也不會自動下載。不想連線就把 `check_update` 改成 `false`，或刪掉 `defilade_zh/update.gd`。從 Nexus Mods 下載的版本不含這個功能（解壓蓋在 GitHub 版上時，舊的 `update.gd` 會留著，要自己刪）。
 
-**鏡像**：`defilade.minidoracat.com`（備用網址 `defilade-zh.pages.dev`，內容相同）是作者在 Cloudflare 上架的轉發站，只轉發本 repo 的安裝腳本與 Releases 的安裝檔，不另存檔案，程式在 [`mirror/_worker.js`](mirror/_worker.js)。用鏡像指令時從鏡像下載、失敗才連 GitHub；GitHub 的指令只連 GitHub。下載的檔案都會驗證 SHA-256。
+**鏡像**：`defilade.minidoracat.com`（備用網址 `defilade-zh.pages.dev`，內容相同）是作者在 Cloudflare 上架的轉發站，程式在 [`mirror/_worker.js`](mirror/_worker.js)。鏡像不快取安裝腳本，補丁最新版號快取 30 秒。用鏡像指令時先從鏡像下載補丁、失敗才連 GitHub；GitHub 的指令只連 GitHub。自動下載的補丁壓縮檔會驗證 SHA-256。
 
 ---
 
@@ -120,6 +122,8 @@ disable_sentry = true   ; 啟用中文化時停用錯誤回報，避免將模組
 ```bash
 /bin/bash -c "$(curl -fsSL https://defilade.minidoracat.com/install.sh)"
 ```
+
+和 Windows 一樣，原指令會自動重新取得安裝工具。要離線使用，請先另存 [完整 Bash 腳本](scripts/install.sh) 和安裝包，再用 `/bin/bash install.sh --zip <安裝包路徑>` 執行。
 
 開啟選單會查一次補丁最新版。查詢失敗時按 `R` 重查，指定 `--zip` 時只顯示本機來源。找到多份遊戲時先選一份，只有同一種遊戲有多份時才在第一頁列出其完整路徑。按 `T` 重選或按 `L` 切換選單語言，都不會重查或改動補丁。操作選單會顯示完整路徑，每次只改選中的那一份。
 
