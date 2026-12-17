@@ -8,12 +8,42 @@
 
 **v0.3.5 支援 Windows 與 [macOS（Apple Silicon）](#安裝方式macos)**，可選 Steam 正式版（搶先體驗 v0.1.247，Build 27469861）或試玩版（v0.1.212，Build 27136715）。繁中、簡中各 10,289 條。
 
-**只需要官方簡中？** 正式版在 Options → Language 選「简体中文」即可，不必安裝補丁。補丁提供台灣繁中，以及另一份獨立翻譯的簡中。
+**覺得官方簡中的字太小？** 正式版內建簡中，但「快捷鍵」等頁面的說明字偏小，讀起來比較吃力。模組的簡中採用 **Noto Sans SC**，筆畫較粗，小字更容易辨認。繁中則採用 **Noto Sans TC** 和台灣慣用的軍事、介面用語。
+
+## 一行安裝或更新
+
+先關閉遊戲，複製對應平台的指令，貼到下列程式中執行。
+
+**Windows｜PowerShell**
+
+```powershell
+irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1 | iex
+```
+
+**macOS（Apple Silicon）｜終端機**
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"
+```
+
+同時裝了正式版和試玩版時，先選要管理的版本，再選「安裝／更新」。如果之前只替試玩版裝過中文化，買了正式版後要再為正式版安裝一次。之後可用同一行指令更新、切換語言或移除。
+
+連不上 GitHub 或想手動安裝？請看 [Windows](#安裝方式windows) 或 [macOS](#安裝方式macos) 的鏡像指令與安裝說明。
+
+## 模組特色
 
 - **免前置依賴**：只需要安裝這一個 MOD，不需要先安裝其他腳本擴充器或前置載入器，並與既有社群模組保持和平共存。
 - **零改遊戲原檔**：Windows 不動 `Defilade.exe`、`Defilade.pck` 或任何 Steam 原檔；macOS 只在 `Defilade.app` 裡新增一個檔案，不修改、不改名任何原檔。Steam 更新與「驗證遊戲檔案完整性」不會覆蓋載入器。
-- **繁簡獨立翻譯與專屬字型**：繁體採用台灣軍事與介面用語配 **Noto Sans TC**，簡體採用中國軍事與介面用語配 **Noto Sans SC**。兩種語言都由三個 AI 模型從英文逐行翻譯，絕不做機械簡繁互轉（見[翻譯方式](#翻譯方式)）。
+- **繁簡獨立翻譯**：繁中與簡中都由三個 AI 模型各自從英文逐行翻譯，簡中採用中國大陸慣用語，不做機械簡繁互轉（見[翻譯方式](#翻譯方式)）。
 - **雙語合一、自動偵測**：可跟著作業系統選擇繁中或簡中，也可以手動指定語言或停用補丁，改用遊戲原本的語言。
+
+### 快捷鍵說明：小字比較
+
+同一段「選項 → 快捷鍵」說明，上方是官方簡中，下方是模組簡中。可以比較「按住 SHIFT」這行的筆畫與用詞。
+
+![官方簡中與 Defilade_zh 簡中的快捷鍵說明實拍，補丁的標題和內文筆畫較粗](docs/zh-cn-fonts.png)
+
+兩張原圖皆為 1512 × 850，同一台電腦、同一位置等比例裁切，未調整亮度、對比或銳利度。
 
 ### 官方簡中與補丁簡中：主選單與更新說明
 
@@ -27,27 +57,13 @@
 
 ![補丁簡中完整主選單，右側展開 v0.1.239 簡中更新說明](docs/zh-cn-menu-patch.png)
 
-### 快捷鍵說明：小字比較
-
-下圖是「選項 → 快捷鍵」的同一段說明，上方為官方簡中，下方為補丁簡中。兩者用詞也略有不同。
-
-![官方簡中與 Defilade_zh 簡中的快捷鍵說明實拍，補丁的標題和內文字畫較粗](docs/zh-cn-fonts.png)
-
-兩張原圖皆為 1512 × 850，同一台電腦、同一位置等比例裁切，未調整亮度、對比或銳利度。
-
 ---
 
 ## 安裝方式（Windows）
 
 ### 方式一：一行 PowerShell 指令（推薦）
 
-先關閉遊戲，開啟 PowerShell 貼上並執行：
-
-```powershell
-irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1 | iex
-```
-
-連不上 GitHub（例如中國大陸）時改用鏡像，效果相同：
+先關閉遊戲，在 PowerShell 執行[開頭的 Windows 指令](#一行安裝或更新)。連不上 GitHub 時改用鏡像：
 
 ```powershell
 irm https://defilade.minidoracat.com/install.ps1 | iex
@@ -111,13 +127,7 @@ disable_sentry = true   ; 啟用中文化時停用錯誤回報，避免將模組
 
 **Steam 正式版與試玩版（Apple Silicon）。** 正式版請用 v0.3.1 以上，並一起更新載入器和譯文。先前已在 Mac 從 Steam 啟動正式版並看到繁中主選單；v0.3.1 調整載入順序後做了 macOS 建置、簽章和安裝測試，未在 Mac 重跑遊戲。
 
-先關閉遊戲，開啟「終端機」貼上並執行：
-
-```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"
-```
-
-連不上 GitHub 時改用鏡像：
+先關閉遊戲，在「終端機」執行[開頭的 macOS 指令](#一行安裝或更新)。連不上 GitHub 時改用鏡像：
 
 ```bash
 /bin/bash -c "$(curl -fsSL https://defilade.minidoracat.com/install.sh)"
