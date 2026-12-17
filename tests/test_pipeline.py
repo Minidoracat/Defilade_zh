@@ -360,10 +360,20 @@ def sink_files() -> dict[Path, list[str]]:
     if not DUMPS[0].exists():
         pytest.skip("需要本機傾印")
     extra = set(SINKS["hooks"]) | set(SINKS["file_calls"])
-    return {
-        dump: sorted(set(gdc_const.scan_sink_files(dump, SINKS["calls"])) | {r for r in extra if (dump / r).exists()})
-        for dump in DUMPS
-    }
+    result = {}
+    for dump in DUMPS:
+        files = set(gdc_const.scan_sink_files(dump, SINKS["calls"]))
+        for rel in extra:
+            if not (dump / rel).exists():
+                continue
+            g = gdc_const.parse_gdc((dump / rel).read_bytes())
+            if rel in SINKS["file_calls"] and "_cut" in g.ids and "Dossier" not in g.ids:
+                # 試玩版裁空的戰役頁沒有任何文字呼叫，不產生覆蓋檔。
+                assert not gdc_const.patch_gdc_bytes((dump / rel).read_bytes(), rel, *_patch_args(rel))[1]
+                continue
+            files.add(rel)
+        result[dump] = sorted(files)
+    return result
 
 
 def test_sinks_files_match_dump_scan(sink_files: dict[Path, list[str]]) -> None:
@@ -479,6 +489,8 @@ func _init():
 # 三種退路（$TN 必譯組、多行逐行查、長段落切句查）：translator.gd 與 patterns.PatternSet.resolve 要給同樣結果
 FALLBACK_EXACT = {
     "TANK": "戰車",
+    "3 IN": "進場 3 人",
+    "2 ON TOP": "頂部 2 人",
     "OVER": "越過",
     "NEEDS A MEDIC": "需要醫護兵",
     "[color=#666]LINE TWO[/color]\n": "[color=#666]第二行[/color]\n",
@@ -488,12 +500,20 @@ FALLBACK_EXACT = {
     "Here at home. Still here. ": "還在家。",
 }
 FALLBACK_PATS = [
+    {"regex": r"^(.+)\nbattle time  (\d+:\d+)$", "replace": "$t1\n戰鬥時間  $2", "key": "battle"},
+    {"regex": r"^(.+)  (\d+) of (\d+) left$", "replace": "$t1  剩餘 $2 / $3", "key": "left"},
+    {"regex": r"^SQUAD (\d+)$", "replace": "第 $1 小隊", "key": "SQUAD"},
+    {"regex": r"^(\d+) IN · (\d+) ON TOP$", "replace": "車內 $1 人 · 車頂 $2 人", "key": "TOP"},
     {"regex": "^(\\d+) TYRES? BLOWN$", "replace": "爆胎 $1 個", "key": "BLOWN"},
     {"regex": "^([^,a-z]+), ([^a-z]+)$", "replace": "$T1，$T2", "contains": ", "},
     {"regex": "^(.*?) at (.*?)\\. (.*?)$", "replace": "$t1在$t2。$t3", "key": "at"},
     {"regex": "^(.*?)(.*?)Delta four\\.$", "replace": "$t1$t2丁四。", "key": "Delta"},
 ]
 FALLBACK_CASES = {
+    "SQUAD 1  22 of 40 left       SQUAD 2  1 of 30 left\nbattle time  12:04":
+        "第 1 小隊  剩餘 22 / 40       第 2 小隊  剩餘 1 / 30\n戰鬥時間  12:04",
+    "3 IN · 2 ON TOP": "車內 3 人 · 車頂 2 人",
+    "TANK · NEEDS A MEDIC": "戰車 · 需要醫護兵",
     "TANK, OVER": "戰車，越過",  # $TN 每段都要有譯文
     "TANK, NOPE": "",  # 有一段翻不到就整條不套
     # 逐行查：帶結尾換行的原字串也查得到，翻不到的行保留原文、空行不動
@@ -520,26 +540,27 @@ def test_translator_lookup_chain_patterns_wrap_and_misses(tmp_path: Path) -> Non
             "script\u0004NEEDS A MEDIC": "需要醫護兵",
             "script\u0004OVER": "越過",
             "script\u0004TANK": "戰車",
+            "%s joined": "%s 加入了",
+            "to %s": "發送給 %s",
+            "to your side": "傳給隊友",
+            "      reading back, PAGE DOWN for the newest": "      按 PAGE DOWN 回到最新",
+            "%s left": "%s 已離開",
             "scripts/ui/a.gdc\u0004OVER": "結束",
             "script\u0004LONG": "按 ESC 開啟「戰術選單」，並輸入代碼。",
             "script\u0004CLOCK": "剩下1,000人（約12:30）。",
             **{"script\u0004" + k: v for k, v in FALLBACK_EXACT.items()},
         }
     }
-    pats = [
-        {"regex": "^(\\d+) TYRES? BLOWN$", "replace": "爆胎 $1 個", "key": "BLOWN"},
-        {"regex": "^(.+) joined$", "replace": "$t1 加入了", "key": "joined"},
-        {"regex": "^([^,a-z]+), ([^a-z]+)$", "replace": "$T1，$T2", "contains": ", "},
-        {"regex": "^(.+) (\\d+)$", "replace": "$t1 $2"},
-        *FALLBACK_PATS[-2:],
-    ]
+    pats = [*FALLBACK_PATS, {"regex": "^(.+) (\\d+)$", "replace": "$t1 $2"}]
     (tmp_path / "m.json").write_text(json.dumps(bundle, ensure_ascii=False), encoding="utf-8")
     (tmp_path / "p.json").write_text(json.dumps(pats, ensure_ascii=False), encoding="utf-8")
     cases = [
         ["OPTIONS", ""], ["NEEDS A MEDIC", ""], ["OPTIONS", "scripts/ui/b.gdc"], ["OVER", "scripts/ui/a.gdc"],
         ["OVER", "scripts/ui/b.gdc"], ["3 TYRES BLOWN", "scripts/ui/b.gdc"], ["TANK 12", ""], ["NOPE 12", ""],
         ["UNKNOWN WORDS", "scripts/ui/b.gdc"], ["HELLO WORLD", "scripts/ui/a.gdc#w"], ["LONG", "scripts/ui/a.gdc#w"],
-        ["已是中文", "scripts/ui/b.gdc"], ["王小明 joined", "scripts/ui/b.gdc"], ["CLOCK", "scripts/ui/a.gdc#w"],
+        ["已是中文", "scripts/ui/b.gdc"], ["王小明 joined", "scripts/ui/chat_box.gdc"], ["CLOCK", "scripts/ui/a.gdc#w"],
+        ["TANK left", "scripts/ui/chat_box.gdc"], ["TANK left", "scripts/ui/b.gdc"],
+        ["to TANK      reading back, PAGE DOWN for the newest", ""], ["to your side      reading back, PAGE DOWN for the newest", ""],
         *[[s, "scripts/ui/b.gdc"] for s in FALLBACK_CASES],
     ]
     (tmp_path / "cases.json").write_text(json.dumps(cases, ensure_ascii=False), encoding="utf-8")
@@ -576,7 +597,11 @@ func _init():
     parts = got["LONG|scripts/ui/a.gdc#w"].split("\u200b")
     assert "".join(parts) == bundle["ui"]["script\u0004LONG"]
     assert "ESC " in parts and all(p[0] not in "，。、？！；：」』）》】" and not p.endswith("「") for p in parts)
-    assert got["王小明 joined|scripts/ui/b.gdc"] == "王小明 加入了"  # 中文玩家名＋英文模板照樣套
+    assert got["王小明 joined|scripts/ui/chat_box.gdc"] == "王小明 加入了"
+    assert got["TANK left|scripts/ui/chat_box.gdc"] == "TANK 已離開"
+    assert got["TANK left|scripts/ui/b.gdc"] == ""
+    assert got["to TANK      reading back, PAGE DOWN for the newest|"] == "發送給 TANK      按 PAGE DOWN 回到最新"
+    assert got["to your side      reading back, PAGE DOWN for the newest|"] == "傳給隊友      按 PAGE DOWN 回到最新"
     assert got["CLOCK|scripts/ui/a.gdc#w"].split("\u200b") == ["剩", "下", "1,000", "人", "（約", "12:30）。"]
     for src, want in FALLBACK_CASES.items():
         assert got[src + "|scripts/ui/b.gdc"] == want, src
@@ -601,14 +626,35 @@ def test_patcher_captions_split_clauses_keep_timing_and_rebuild_chunks(tmp_path:
     _run_gd_script(
         tmp_path,
         """extends SceneTree
+class Voice extends Node:
+	var line := "X05"
+	var words: Array
+	var chunks := [[0], [1]]
+	var duration := 3.25
 func _init():
 	var d := OS.get_environment("DZH_DIR")
 	var P = load(OS.get_environment("DZH_ROOT") + "/mod/defilade_zh/patcher.gd")
 	var inp: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(d + "/in.json"))
+	var trn = load(OS.get_environment("DZH_ROOT") + "/mod/defilade_zh/translator.gd").new()
+	trn.load_bundle(d + "/in.json", "")
+	var v := Voice.new()
+	v.words = inp.src
+	P.translate_tip(v, [], trn)
+	var original: bool = is_same(v.words, inp.src)
+	v.line = "TIP1"
+	v.words = inp.src.duplicate()
+	var seen: Array = P.translate_tip(v, [], trn)
+	var tip := [v.words, v.chunks, v.duration, is_same(P.translate_tip(v, seen, trn), seen)]
+	v.words = [{"w": "Unknown.", "t": 0.0, "d": 0.3}]
+	P.translate_tip(v, seen, trn)
+	tip.append(v.words[0].w)
+	tip.append(original)
+	v.free()
 	var ph := func(s: String) -> Dictionary: return {"words": [{"w": s, "t": 0.12, "d": 0.5}], "duration": 2.0}
 	var out := {
 		"cap": P.cjk_caption("看夠了。那棟房子後面有敵方步兵，正往這邊來。讓你的兵進壕溝。", inp.src),
 		"coach": JSON.parse_string(P.coach_lines_json(inp.lines, inp.base, inp.ui, ph, 0.55)),
+		"tip": tip,
 		"tut": JSON.parse_string(P._patch_tutorial_json(inp.tut, {"t.ogg": "趴下。快！"})),
 	}
 	var f := FileAccess.open(d + "/out.json", FileAccess.WRITE)
@@ -624,6 +670,7 @@ func _init():
     assert [w["w"] for w in cap["words"]] == ["看夠了。", "那棟房子後面有敵方步兵，", "正往這邊來。", "讓你的兵進壕溝。"]
     assert cap["words"][0]["t"] == 1.0 and cap["words"][-1]["t"] + cap["words"][-1]["d"] == pytest.approx(2.0, abs=0.02)
     assert cap["chunks"] == [[0, 1, 2], [3]]
+    assert out["tip"] == [[{"w": "趴下！", "t": 1.0, "d": 1.0}], [[0]], 3.25, True, "Unknown.", True]
     lines = out["coach"]["lines"]
     assert set(lines) == {"A", "C"}  # 沒有譯文的台詞不放，遊戲照舊用英文
     assert lines["A"] == {"duration": pytest.approx(1.45), "words": [{"w": "趴下！", "t": 0.12, "d": 0.5}]}
@@ -751,7 +798,7 @@ def test_auto_patterns_cover_plural_slots_numbers_and_skip_loose_templates() -> 
     # 字母緊接的 %s 也可能是以空白開頭的附註，不只是複數字尾
     assert run("30 IN   4 MAGS   2 NADES") == "30 發   4 個彈匣   2 枚手榴彈"
     assert run("30 IN   4 MAGS   2 NADES  SMOKE") == "30 發   4 個彈匣   2 枚手榴彈  煙霧彈"
-    assert run("王小明 joined") == "王小明 加入了"  # 中文玩家名＋英文模板照樣套
+    assert run("王小明 joined") is None  # 加入和離開只在聊天系統訊息套用，不是通用句型
     assert run("STATUS: ") == "狀態："  # 文字槽可以是空的
     assert run("已經是中文") is None
     # 遊戲把整句 to_upper() 再畫：大寫字面的變體也套得到，但排在原本就是大寫的條目之後

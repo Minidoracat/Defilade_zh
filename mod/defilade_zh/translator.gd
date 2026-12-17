@@ -140,9 +140,53 @@ func _get_plural_message(
 func _resolve(src: String, ctx: String) -> StringName:
 	if src == "":
 		return &""
+	# Language.as_word 的 kind 是原版術語分類；不讓通用 UI 詞或樣板先占用自繪詞。
+	if ctx != "" and not ctx.begins_with("scripts/") and ctx != "script" and not ctx.ends_with(WRAP_SUFFIX):
+		return StringName(exact_ctx.get(ctx + "\u0004" + src, ""))
+	if ctx == "scripts/ui/chat_box.gdc":
+		for suffix in [" left", " joined"]:
+			if src.ends_with(suffix) and src.length() > suffix.length():
+				var line := _exact("%s" + suffix, ctx)
+				if line != "":
+					return StringName(line.replace("%s", src.trim_suffix(suffix)))
+	if ctx == "" and src.begins_with("ON THE SCREEN NOW:  "):
+		var sides := src.trim_prefix("ON THE SCREEN NOW:  ").split("  against  ")
+		for i in sides.size():
+			var cut := sides[i].rfind(" ")
+			while cut > 0:
+				var team := sides[i].left(cut)
+				var side := _exact(team, ctx)
+				if side == "" and team.begins_with("SQUAD ") and team.substr(6).is_valid_int():
+					side = _translate_text(team, ctx, 1)
+				if side != "":
+					var officer := sides[i].substr(cut + 1)
+					var title := _exact(officer, ctx) if officer.begins_with("THE ") else ""
+					sides[i] = side + " " + (title if title != "" else officer)
+					break
+				cut = sides[i].rfind(" ", cut - 1)
+		return StringName(_exact("ON THE SCREEN NOW:  ", ctx) + "  VS  ".join(sides))
+	if ctx == "" and src.begins_with("to "):
+		const BACK := "      reading back, PAGE DOWN for the newest"
+		var audience := src.trim_suffix(BACK)
+		var hint := _exact(audience, ctx)
+		if hint == "":
+			hint = _exact("to %s", ctx).replace("%s", audience.trim_prefix("to "))
+		if hint != "":
+			return StringName(hint + (_exact(BACK, ctx) if audience != src else ""))
 	var wrap := ctx.ends_with(WRAP_SUFFIX)
 	var file_ctx := ctx.trim_suffix(WRAP_SUFFIX) if wrap else ctx
 	var out := _translate_text(src, file_ctx, 0)
+	if ctx == "scripts/ui/front_line_bar.gdc":
+		out = out.trim_suffix("。")
+		var who := src.find(": ")
+		if who > 0 and who <= 28:
+			var cut := out.find("：")
+			if cut > 0 and cut <= 28:
+				out = out.left(cut) + ": " + out.substr(cut + 1).strip_edges()
+	if out == "" and ctx == "scripts/ui/after_action.gdc" and (
+		src.begins_with("The attack on ") or src.begins_with("Take point ") or src.begins_with("Push ")
+	):
+		out = _translate_text(src.to_upper(), file_ctx, 0)
 	if out == "" and log_missing:
 		_record_miss(src, file_ctx)
 	if wrap:
@@ -175,6 +219,14 @@ func _translate_text(src: String, ctx: String, depth: int, segment := false) -> 
 		return hit
 	if src.contains("\u200b") or (_cjk_rx.search(src) != null and _word_rx.search(src) == null):
 		return hit
+	# 先讓外層 battle time 樣板取出戰果列；分欄不算樣板巢狀，保留 SQUAD n 的查表深度。
+	if depth <= 1 and src.ends_with(" left") and src.contains(" left       "):
+		var teams := src.split("       ")
+		for i in teams.size():
+			var line := _translate_text(teams[i], ctx, depth)
+			if line != "":
+				teams[i] = line
+		return "       ".join(teams)
 	# 先拼可完整翻譯的句子，避免「%s at %s. %s」等短樣板吞下整段教學。
 	if depth <= 1 and not src.contains("\n") and src.contains(" "):
 		var parts := _translate_sentences(src, ctx)
@@ -195,6 +247,22 @@ func _translate_text(src: String, ctx: String, depth: int, segment := false) -> 
 		var out := _apply_pattern(patterns[k], src, ctx, depth, segment)
 		if out != "":
 			return out
+	# 只有完整樣板全都沒中才拆欄，否則個別短詞會蓋掉整句的意思。
+	if depth <= 1 and src.contains(" · "):
+		const sep := " · "
+		var fields := src.split(sep)
+		var changed := false
+		for i in fields.size():
+			var part := fields[i].strip_edges()
+			var val := _translate_text(part, ctx, depth + 1) if part != "" else ""
+			if val != "":
+				fields[i] = fields[i].replace(part, val)
+				changed = true
+			elif part.length() > 1 and _word_rx.search(part) != null:
+				changed = false
+				break
+		if changed:
+			return sep.join(fields)
 	if depth == 0 and src.contains("\n"):
 		return _translate_lines(src, ctx)
 	return ""

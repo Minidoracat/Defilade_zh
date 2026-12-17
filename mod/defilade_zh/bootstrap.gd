@@ -121,8 +121,40 @@ func _ready() -> void:
 		TranslationServer.add_translation(_translator)
 		TranslationServer.set_locale(_lang)
 		get_tree().root.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_ALWAYS
+		get_tree().node_added.connect(_watch_display)
 		_queue_locale_check()
 	set_process(_log_missing)
+
+
+func _watch_display(node: Node) -> void:
+	if node.name == &"Voice" and node.get_script() != null and node.get_script().resource_path == "res://scripts/fx/coach_voice.gd":
+		_watch_tips(node)
+	elif node.name == &"MatchWaitCard":
+		_watch_names(node.get_parent())
+
+
+func _watch_tips(voice: Node) -> void:
+	var seen: Array = []
+	while is_instance_valid(voice) and voice.is_inside_tree() and _translator != null:
+		seen = _PATCHER_SCRIPT.translate_tip(voice, seen, _translator)
+		await get_tree().process_frame
+
+
+## 等待卡會重用列。只有尚未連線的保留席位要翻「a player」，其他列一律保留玩家名稱。
+func _watch_names(card: Node) -> void:
+	await card.ready
+	var rows: Variant = card.get("_list")
+	if rows is VBoxContainer:
+		rows.child_entered_tree.connect(func(row: Node) -> void:
+			if row is HBoxContainer and row.get_child_count() == 2:
+				var who := row.get_child(0) as Label
+				var state := row.get_child(1) as Label
+				who.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+				row.pre_sort_children.connect(func() -> void:
+					var vacant := state.text == "NOT CONNECTED YET" and who.text == "a player"
+					who.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_ALWAYS if vacant else Node.AUTO_TRANSLATE_MODE_DISABLED
+				)
+		)
 
 
 func _process(delta: float) -> void:

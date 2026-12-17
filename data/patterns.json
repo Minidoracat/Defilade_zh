@@ -1,5 +1,188 @@
 [
   {
+    "id": "perf_disabled_count",
+    "regex": "^SWITCHED OFF: (.+) · \\+(\\d+) MORE$",
+    "replace_zh_TW": "已關閉：$t1 · 另有 $2 項",
+    "replace_zh_CN": "已关闭：$t1 · 另有 $2 项",
+    "tests": {
+      "match": [
+        {
+          "in": "SWITCHED OFF: SHADOWS · +3 MORE",
+          "zh_TW": "已關閉：陰影 · 另有 3 項",
+          "zh_CN": "已关闭：阴影 · 另有 3 项"
+        }
+      ],
+      "no_match": [
+        "SHADOWS · +3 MORE",
+        "SWITCHED OFF: SHADOWS"
+      ]
+    },
+    "key": "SWITCHED"
+  },
+  {
+    "id": "clip_size_time",
+    "regex": "^(\\d+(?:\\.\\d+)? [MG]B  ·  )(.+)$",
+    "replace_zh_TW": "$1$T2",
+    "replace_zh_CN": "$1$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "42 MB  ·  just now",
+          "zh_TW": "42 MB  ·  剛剛",
+          "zh_CN": "42 MB  ·  刚刚"
+        },
+        {
+          "in": "1.2 GB  ·  3 hours ago",
+          "zh_TW": "1.2 GB  ·  3 小時前",
+          "zh_CN": "1.2 GB  ·  3 小时前"
+        }
+      ],
+      "no_match": [
+        "RED  ·  just now",
+        "42 MB"
+      ]
+    },
+    "contains": "B  ·  "
+  },
+  {
+    "id": "hunt_seat",
+    "regex": "^(BLUE|YELLOW|GREEN|CYAN|PURPLE|RED|WHITE|ORANGE|MAGENTA|GREY)(  |      )(you|AI|empty)((?:  |      )?)(\\d+(?: men)?)?$",
+    "replace_zh_TW": "$T1$2$t3$4$t5",
+    "replace_zh_CN": "$T1$2$t3$4$t5",
+    "tests": {
+      "match": [
+        {
+          "in": "BLUE      you      40 men"
+        },
+        {
+          "in": "RED  AI  24"
+        },
+        {
+          "in": "GREEN      empty"
+        }
+      ],
+      "no_match": [
+        "BLUE      Name      40 men",
+        "RED joined",
+        "RED YOU"
+      ]
+    },
+    "contains": "  "
+  },
+  {
+    "id": "reserve_vehicle",
+    "regex": "^(1) VEHICLE$",
+    "replace_zh_TW": "$1 輛載具",
+    "replace_zh_CN": "$1 辆载具",
+    "tests": {
+      "match": [
+        {
+          "in": "1 VEHICLE",
+          "zh_TW": "1 輛載具",
+          "zh_CN": "1 辆载具"
+        }
+      ],
+      "no_match": [
+        "ONE VEHICLE",
+        "1 VEHICLE HERE"
+      ]
+    },
+    "key": "VEHICLE"
+  },
+  {
+    "id": "reserve_drives",
+    "regex": "^(\\d+) VEHICLES? DRIVES? HERE$",
+    "replace_zh_TW": "$1 輛載具駛往此處",
+    "replace_zh_CN": "$1 辆载具驶往此处",
+    "tests": {
+      "match": [
+        {
+          "in": "1 VEHICLE DRIVES HERE",
+          "zh_TW": "1 輛載具駛往此處",
+          "zh_CN": "1 辆载具驶往此处"
+        },
+        {
+          "in": "2 VEHICLES DRIVE HERE",
+          "zh_TW": "2 輛載具駛往此處",
+          "zh_CN": "2 辆载具驶往此处"
+        }
+      ],
+      "no_match": [
+        "1 SOLDIER DRIVES HERE",
+        "2 VEHICLES HERE"
+      ]
+    },
+    "key": "HERE"
+  },
+  {
+    "id": "men_remaining",
+    "regex": "^(\\d+) (?:MEN|MAN) LEFT$",
+    "replace_zh_TW": "還剩 $1 人",
+    "replace_zh_CN": "还剩 $1 人",
+    "tests": {
+      "match": [
+        {
+          "in": "2 MEN LEFT",
+          "zh_TW": "還剩 2 人",
+          "zh_CN": "还剩 2 人"
+        }
+      ],
+      "no_match": [
+        "Bob LEFT",
+        "LEFT"
+      ]
+    },
+    "key": "LEFT"
+  },
+  {
+    "id": "aar_plan",
+    "regex": "^(A LOOK AT|RAID|ASSAULT|ARMOUR AT|AIR ASSAULT ON|ALL IN ON) ([A-Z0-9 \\-]+)$",
+    "replace_zh_TW": "$T1$T2",
+    "replace_zh_CN": "$T1$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "A LOOK AT POINT A",
+          "zh_TW": "偵察據點 A",
+          "zh_CN": "侦察据点 A"
+        },
+        {
+          "in": "ASSAULT THE FARM",
+          "zh_TW": "突擊農場",
+          "zh_CN": "突击农场"
+        }
+      ],
+      "no_match": [
+        "ASSAULT Bob",
+        "RAID",
+        "Bob THE FARM"
+      ]
+    },
+    "contains": " "
+  },
+  {
+    "id": "squad_contact_place",
+    "contains": "! ",
+    "regex": "^((?:FRONT|REAR)(?: LEFT| RIGHT)?|LEFT|RIGHT)! ([A-Z '’-]+)!$",
+    "replace_zh_TW": "$T1！$T2！",
+    "replace_zh_CN": "$T1！$T2！",
+    "tests": {
+      "match": [{"in": "FRONT LEFT! IN THE TRENCH!", "zh_TW": "左前方！在壕溝裡！", "zh_CN": "左前方！在战壕里！"}],
+      "no_match": ["Bob! IN THE TRENCH!", "FRONT LEFT!"]
+    }
+  },
+  {
+    "id": "squad_alternate_route",
+    "contains": "! ",
+    "regex": "^([A-Z '’-]+), (LEFT|RIGHT)! ([A-Z '’-]+)!$",
+    "replace_zh_TW": "$T1，$T2！$T3！",
+    "replace_zh_CN": "$T1，$T2！$T3！",
+    "tests": {
+      "match": [{"in": "SARGE, LEFT! USE THE WALLS!", "zh_TW": "班長，左側！貼牆掩護！", "zh_CN": "班长，左侧！贴墙掩护！"}],
+      "no_match": ["Bob, LEFT! USE THE WALLS!", "SARGE, LEFT!"]
+    }
+  },
+  {
     "id": "quick_match_search_count",
     "key": "FINDING",
     "regex": "^(FINDING (?:1V1|2V2)  ·  (?:ANY GAME|SKIRMISH RTS|FRONTLINES)  ·  (?:AUTO|NEARBY|WORLDWIDE)  ·  \\d+:\\d{2})(  ·  \\d+ searching)$",

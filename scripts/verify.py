@@ -375,10 +375,15 @@ def run_verify(root: Path = ROOT, allow_fuzzy: bool = False) -> tuple[list[str],
             for i, p in enumerate(ps.pats):
                 if not p.src:
                     continue
-                hit = ps.first_hit(p.sample, exact_by_lang[lang])
+                exact = exact_by_lang[lang]
+                hit = ps.first_hit(p.sample, exact)
                 if hit != i:
                     other = "沒有命中" if hit is None else f"先命中 {ps.pats[hit].src or ps.pats[hit].regex!r}"
                     fails.append(f"[自動樣板/{lang}] {p.src!r} 的樣本 {p.sample!r} {other}")
+                elif p.sample not in exact:
+                    expected = expand(p.replace, p.compiled.search(p.sample), lambda s: ps.resolve(s, exact, 1))
+                    if ps.resolve(p.sample, exact) != expected:
+                        fails.append(f"[自動樣板/{lang}] {p.src!r} 的樣本 {p.sample!r} 遭拆句或切欄誤譯")
 
     # 9. data/sinks.json：繪製呼叫表、切字函式掛鉤表、要修補的 .gdc 清單
     try:
@@ -398,7 +403,7 @@ def run_verify(root: Path = ROOT, allow_fuzzy: bool = False) -> tuple[list[str],
             if isinstance(files, list) and rel not in files:
                 fails.append(f"[sinks] hooks 的 {rel} 不在 files")
             for h in lst:
-                if not (isinstance(h, list) and len(h) == 3 and all(isinstance(x, str) and x for x in h[:2]) and h[2] in ("", "#w")):
+                if not (isinstance(h, list) and len(h) == 3 and all(isinstance(x, str) and x for x in h[:2]) and h[2] in ("", "#w", "#kind")):
                     fails.append(f"[sinks] {rel} 的掛鉤格式錯誤：{h!r}")
     # 逐檔呼叫表：遊戲自己的繪製包裝函式，讓不直接呼叫 draw_string 的檔用自己的 ctx 先翻；檔不在 files 就不會修補
     file_calls = sinks.get("file_calls", {})

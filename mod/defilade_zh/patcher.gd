@@ -6,7 +6,7 @@ extends RefCounted
 ## 不散布任何改過的遊戲腳本或資源；每次開機比對原檔雜湊，遊戲或譯文更新時自動重建。
 ## 與 scripts/gdc_const.py 的 patch_gdc_bytes 逐位元一致（比對解壓後的主體）。
 
-const PATCH_FORMAT := 5  # 修補演算法版本；改了演算法就加一，強制重建快取（rules_hash 另含本檔雜湊，忘了加也會重建）
+const PATCH_FORMAT := 6  # 修補演算法版本；改了演算法就加一，強制重建快取（rules_hash 另含本檔雜湊，忘了加也會重建）
 const RESTART_MSG := {
 	"zh_TW": "遊戲更新後，中文化有 %d 個腳本修補失敗。請重新啟動遊戲：這幾個腳本會改用原版，其他部分照常顯示中文。",
 	"zh_CN": "游戏更新后，中文化有 %d 个脚本修补失败。请重新启动游戏：这几个脚本会改用原版，其他部分照常显示中文。",
@@ -345,6 +345,19 @@ static func find_call_spans(g: Gdc, calls: Dictionary) -> PackedInt32Array:
 				break
 		if has_lambda:
 			continue
+		# 系統列與玩家原話同為 add_text(text)，只翻前一句是 push_color(HINT_COLOUR) 的系統列及固定標籤。
+		if (a >> 8) == g.ids.get("add_text", -1):
+			var system: bool = (i >= 6 and (toks[s * 2] & 0x7F) == TK_IDENTIFIER and (toks[s * 2] >> 8) == g.ids.get("text", -1)
+				and (toks[i * 2 - 12] & 0x7F) == TK_IDENTIFIER and (toks[i * 2 - 12] >> 8) == g.ids.get("push_color", -1)
+				and (toks[i * 2 - 8] & 0x7F) == TK_IDENTIFIER and (toks[i * 2 - 8] >> 8) == g.ids.get("HINT_COLOUR", -1))
+			if e != s + 1 or ((toks[s * 2] & 0x7F) != TK_CONSTANT and not system):
+				continue
+		# 在前線字幕佇列拆出說話者之前譯整句，不能包同檔其他非字串陣列。
+		if (a >> 8) == g.ids.get("append", -1) and not (
+			i >= 3 and (toks[i * 2 - 2] & 0x7F) == TK_PERIOD and (toks[i * 2 - 4] & 0x7F) == TK_IDENTIFIER
+			and (toks[i * 2 - 4] >> 8) == g.ids.get("_news", -1)
+		):
+			continue
 		spans.append(s)
 		spans.append(e)
 	return spans
@@ -395,6 +408,8 @@ static func find_hook_points(g: Gdc, hooks: Array) -> Array:
 			var close := _match_close(toks, i + 2)
 			if close < 0 or not _hook_param_ok(g, i + 2, close, p_id):
 				continue
+			if h[2] == "#kind" and not _hook_param_ok(g, i + 2, close, g.ids.get("kind", -1)):
+				continue
 			var colon := -1
 			var depth := 0
 			for j in range(close + 1, n):
@@ -433,7 +448,10 @@ static func patch_gdc_bytes(raw: PackedByteArray, ctx: String, calls: Dictionary
 	var ctx_const := _const(g, ctx)
 	var hook_at: Dictionary = {}
 	for p in points:
-		hook_at[p[0]] = [p[1], _const(g, ctx + String(p[2])) if String(p[2]) != "" else ctx_const]
+		if p[2] == "#kind":
+			hook_at[p[0]] = [p[1], _mk(TK_IDENTIFIER, g.ids["kind"])]
+		else:
+			hook_at[p[0]] = [p[1], _mk(TK_CONSTANT, _const(g, ctx + String(p[2])) if p[2] != "" else ctx_const)]
 	var opens: Dictionary = {}
 	var closes: Dictionary = {}
 	for i in range(0, spans.size(), 2):
@@ -458,12 +476,12 @@ static func patch_gdc_bytes(raw: PackedByteArray, ctx: String, calls: Dictionary
 		if hook_at.has(i):
 			# 與原本第一個敘述同一行、以分號隔開，不新增行表登記
 			var p_id: int = hook_at[i][0]
-			var c_id: int = hook_at[i][1]
+			var context_token: int = hook_at[i][1]
 			out.append_array(PackedInt32Array([
 				_mk(TK_IDENTIFIER, p_id), ln, _mk(TK_EQUAL), ln,
 				_mk(TK_IDENTIFIER, ts), ln, _mk(TK_PERIOD), ln, _mk(TK_IDENTIFIER, tr), ln,
 				_mk(TK_PAREN_OPEN), ln, _mk(TK_IDENTIFIER, p_id), ln, _mk(TK_COMMA), ln,
-				_mk(TK_CONSTANT, c_id), ln, _mk(TK_PAREN_CLOSE), ln, _mk(TK_SEMICOLON), ln,
+				context_token, ln, _mk(TK_PAREN_CLOSE), ln, _mk(TK_SEMICOLON), ln,
 			]))
 		for _o in int(opens.get(i, 0)):
 			for k in range(1, 8, 2):
@@ -552,6 +570,30 @@ static func cjk_caption(text: String, src_words: Array) -> Dictionary:
 	if not cur.is_empty():
 		chunks.append(cur)
 	return {"words": words, "chunks": chunks}
+
+
+## 即時提示不讀 lines.json。只在新的一句出現時換顯示陣列，播放時長、進度及語音代號仍由遊戲掌管。
+static func translate_tip(voice: Node, seen: Array, translator: Translation) -> Array:
+	var words: Variant = voice.get("words")
+	if not (words is Array) or is_same(words, seen):
+		return seen
+	if words.is_empty() or not String(voice.get("line")).begins_with("TIP") or not (voice.get("chunks") is Array):
+		return words
+	var parts := PackedStringArray()
+	for word in words:
+		if not (word is Dictionary) or not (word.get("w") is String):
+			return words
+		parts.append(word.w)
+	var en := " ".join(parts)
+	var zh := String(translator.call("_exact", en, COACH_CTX))
+	if zh == "" or zh == en:
+		return words
+	var cap := cjk_caption(zh, words)
+	if cap.words.is_empty():
+		return words
+	voice.set("words", cap.words)
+	voice.set("chunks", cap.chunks)
+	return cap.words
 
 
 ## 教學影片字幕只用於顯示（逐字亮起），換成中文分段不影響遊戲邏輯。chunks 是字的索引，要一起換。

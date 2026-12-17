@@ -222,6 +222,8 @@ FORCED_CALLS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\b_show_loading\s*\("), "ui"),  # 載入卡片的 Label
     (re.compile(r'\.call\(\s*"plate"|\bplate\(\s*"'), "script"),  # 教學提示牌 lesson_plate
     (re.compile(r"\bSupplyDropMark\.say\s*\("), "script"),  # 空投提示
+    (re.compile(r"\b(?:war\.say|_say_once|chat\.add_system)\s*\(|\bp\.say\s*="), "script"),
+    (re.compile(r'\bp\.act\("op_end",'), "script"),
 ]
 # 這些函式裡的字串會被畫出：town_word() 回傳給「%s UNHELD」組句；教學 _world()/world() 產生地圖標記的字
 DISPLAY_FUNCS: dict[str, set[str]] = {
@@ -237,6 +239,279 @@ DISPLAY_FUNCS: dict[str, set[str]] = {
     "scripts/core/match_seats.gd": {"nobody_word"},
     "scripts/units/recon_team.gd": {"status"},  # 戰場的 HIDDEN 與大廳的密碼篩選不同義
 }
+
+# 同檔還有模擬、除錯日誌、名稱表。只有以下函式的顯示文案及具名常數表可進譯庫。
+DISPLAY_BLOCKS: dict[str, str] = {
+    "ai/campaign_commander": "WAY_NAME",
+    "ai/campaign_hq": "NAMES _run stand_down",
+    "ai/campaign_lines": "RANK_NAME STAGE_NAME add_player_line work",
+    "ai/campaign_mind_care": "_sector_name",
+    "ai/campaign_mind_intent": "PHASES",
+    "ai/close_assault": "_prompt",
+    "ai/direct_control": "word",
+    "ai/front_assault": "_launch",
+    "ai/mech_squad": "load_text",
+    "ai/prisoner_pens": "_flush_freed _pay",
+    "ai/prisoner_walk": "arrive",
+    "ai/soldier_brain": "state_name status_word",
+    "ai/squad_drill": "word",
+    "logistics/army_cap": "WARN_BIG lobby_word words",
+    "logistics/campaign_air": "_lay_strip _over_target _strike strip_why_not",
+    "logistics/campaign_ambush": "_trucks hit_convoy",
+    "logistics/campaign_ammo": "order",
+    "logistics/campaign_artillery": "_follow _tick aim order set_will",
+    "logistics/campaign_depots": "taken",
+    "logistics/campaign_dispatch": "order",
+    "logistics/campaign_economy": "order",
+    "logistics/campaign_exchange": "_ai_order _cross answer order raided",
+    "logistics/campaign_generals": "RANK_RADIO RANK_WORD _fit_commander _order_budget _order_objective _order_stance _order_stretch _order_supreme _promote _promote_why _say_stance",
+    "logistics/campaign_groups": "order",
+    "logistics/campaign_intel": "order",
+    "logistics/campaign_logistics": "_free_pen why_not why_not_on_paint",
+    "logistics/campaign_morale": "_break _surrender order",
+    "logistics/campaign_night": "order",
+    "logistics/campaign_prisoners": "_freed_on_road _say_road_freed _say_train fold",
+    "logistics/campaign_radar": "_fix live",
+    "logistics/campaign_raids": "_at_pen _where order",
+    "logistics/campaign_rally": "order",
+    "logistics/campaign_recovery": "_shop _workshops",
+    "logistics/campaign_smoke": "order",
+    "logistics/campaign_supply_watch": "step",
+    "logistics/campaign_takes": "step",
+    "logistics/campaign_unit": "ORDER_NAME",
+    "logistics/campaign_victory": "_city_hold _concede _win order step",
+    "logistics/campaign_war": "_close_fights _free_held _reinforce order set_full_control",
+    "logistics/campaign_waypoints": "order",
+    "logistics/campaign_weather": "SEASONS",
+    "logistics/campaign_will": "step",
+    "logistics/capture_points": "_news ground_error",
+    "logistics/digger_book": "error",
+    "logistics/docks_visual": "_probe ground_error placement_error site_for",
+    "logistics/fob": "_tag_capture site_words",
+    "logistics/fob_house": "placement_error plan",
+    "logistics/front_apart": "link_error",
+    "logistics/front_cap": "words",
+    "logistics/front_drive_in": "send",
+    "logistics/front_fobs_anywhere": "war_why_not",
+    "logistics/front_lorry_supply": "ghost_words",
+    "logistics/front_morale": "_home _mins _rail",
+    "logistics/front_reserve": "add order",
+    "logistics/front_worth": "word_of",
+    "logistics/front_zones": "_read _say_turn battle_why_not ghost_words why_not why_not_on",
+    "logistics/host_room": "words",
+    "logistics/jdam_strike": "call_in why_not",
+    "logistics/jet_strike": "call_in why_not",
+    "logistics/napalm_strike": "call_in why_not",
+    "logistics/outpost_fight": "took",
+    "logistics/outpost_garrison": "ROLE_GIVES can_buy",
+    "logistics/outpost_link": "pick_why why_not",
+    "logistics/outpost_medics": "can_buy",
+    "logistics/outpost_runners": "can_buy",
+    "logistics/para_drop": "call_down",
+    "logistics/salvage": "_pay",
+    "logistics/shahed_strike": "call_in why_not",
+    "logistics/skirmish_cap": "waiting word",
+    "logistics/supply_net": "_on_town_taken",
+    "mission/mission_card": "_draw",
+    "mission/mission_system": "_judge run_then",
+    "modes/campaign": "deploy_reserve submit_from",
+    "modes/campaign_chase": "start",
+    "modes/campaign_fob_site": "blocked",
+    "modes/campaign_live_fobs": "_lose_destroyed",
+    "modes/campaign_live_split": "split",
+    "modes/campaign_news": "tick",
+    "modes/campaign_radar_ring": "warn",
+    "modes/city_assault": "HULLS_NO_TANK RULES UNITS_1214 rules",
+    "modes/defend": "KIND_NOTE RULE_NOTE _point_falls _theirs_of _tick_fight end_lines forfeit",
+    "modes/defend_arrive": "_come_on",
+    "modes/defend_cards": "squad_down teams",
+    "modes/defend_incoming": "way_word",
+    "modes/defend_setup": "map_line value",
+    "modes/front_collapse": "wanted",
+    "modes/front_defend": "_hq",
+    "modes/hunt": "buy_for hull_down men_down",
+    "modes/hunt_shop": "TEAMS _book order",
+    "modes/hunt_slots": "can_start",
+    "modes/infantry_mode": "RULES map_line",
+    "modes/royale": "_story _talk _tick_crates on_casualty take_healed turn",
+    "modes/royale_loot": "VERB order use_kit",
+    "modes/royale_pact": "ai_answer give offer",
+    "modes/royale_shop": "BOOK BOOK_MADE_OVER order",
+    "modes/royale_wounded": "order",
+    "modes/rts_lobby": "rows side_word summary",
+    "modes/sandbox_ground": "NOTE",
+    "modes/sandbox_lobby": "SEAT_NAME summary",
+    "modes/skirmish_sheet": "WORDS _price_row",
+    "modes/survival": "_tick_breach _tick_lost",
+    "units/atgm_site": "_in_trench find word",
+    "units/atgm_team": "refusal_on status",
+    "units/drone_operator": "status",
+    "units/loadout": "blocker",
+    "units/mortar_team": "refusal refusal_on status",
+    "units/service_record": "temperament",
+    "units/special_forces": "busy_words why_not",
+    "vehicles/bridge_layer": "_depot_words order_lay site_near status_words",
+    "vehicles/digger_work": "LAY_WORDS status_of status_words",
+    "vehicles/grad_launcher": "refusal stuck_note stuck_why",
+    "vehicles/heavy_artillery_launcher": "label refusal",
+    "vehicles/heli_barrage": "refusal",
+    "vehicles/heli_land": "word",
+    "vehicles/helicopter": "_show_rearm",
+    "vehicles/howitzer_launcher": "label order_note refusal",
+    "vehicles/kit_armour": "THREAT_NAME",
+    "vehicles/radar_truck": "placement_error",
+    "vehicles/scud_launcher": "label refusal",
+    "vehicles/tos_launcher": "refusal",
+    "vehicles/vehicle_crew": "status",
+    "weapons/ied_field": "place_error",
+    "weapons/mine_field": "call_in why_not",
+    "world/bunker": "GEOMETRIC _fit_n fit unpack",
+    "world/campaign_front": "set_bounds",
+    "world/hill_sites": "KIND_NAME",
+    "world/net_line": "why",
+    "world/sandbag_parapet": "fit",
+    "world/tank_pit": "placement_error",
+    "world/tower": "placement_error",
+    "world/trench": "dump_error nest_lip",
+    "world/trench_fit": "why_at",
+    "world/trench_runs": "lip_site",
+    "world/tunnel_entrance": "_cell_error trench_site",
+    "world/tunnel_exit": "error",
+    "world/tunnel_net": "fixture_error",
+    "core/boot_guard": "words",
+    "core/damaged_files": "words",
+    "core/hotkeys": "refusal key_text",
+    "core/replay_play": "banner state_words watch",
+    "core/card_memory": "note",
+    "core/early_access": "SUBTITLE",
+    "core/graphics_fallback": "note",
+    "core/kit_presets": "slot_name",
+    "core/late_seat": "check",
+    "core/lobby_games": "map_line map_name",
+    "core/lobby_host": "speeds_words",
+    "core/lost_card": "note",
+    "core/net_game": "_lobby_starting _menu_copy_invite _menu_copy_return _menu_host _menu_mode _on_client_left _refresh_menu _tick_overlay on_round_built",
+    "core/net_garrison": "WHY",
+    "core/net_post_runners": "WHY",
+    "core/perf_lab_switches": "missing",
+    "core/perf_loads": "ROWS busy missing reading_words why_not",
+    "core/perf_map_parts": "PARTS ROAD_WORDS busy count_words missing why_not",
+    "core/perf_map_pick": "note why_not",
+    "core/perf_zoom": "ROWS _check_done _check_tick _process reach_words why_not",
+    "core/replay_file": "head_of read",
+    "core/steam_join": "line",
+    "core/versus_leaver": "left",
+    "core/zoom_res": "up_word",
+    "ui/perf_overlay": "_place_off _text",
+    "ui/post_marks": "_gather",
+    "ui/rts_radar": "_draw_town_marks _fob_label",
+}
+for path, blocks in DISPLAY_BLOCKS.items():
+    DISPLAY_FUNCS.setdefault(f"scripts/{path}.gd", set()).update(blocks.split())
+
+# 在比較式、第二行或送入其他函式前已組好的少數顯示字串，不擴張到整個函式。
+DISPLAY_LITERALS: dict[str, set[str]] = {
+    "scripts/core/clip_cut.gd": {"A piece of Steam's recording ended short while the clip was being saved.",
+        "A piece of Steam's recording is not built as expected.",
+        "A piece of Steam's recording went while the clip was being saved.", "Steam had nothing recorded there.",
+        "Steam had nothing whole recorded there.", "Steam's recording has no clock.",
+        "Steam's recording has no picture header.", "Steam's recording is laid out in a way this cannot join yet.",
+        "The clip came out the wrong size.", "The clip could not be written.",
+    },
+    "scripts/core/clip_recorder.gd": {"CLIP NOT SENT  ·  %s", "CLIP SAVED  ·  IT GOES UP AFTER THE ONE BEFORE",
+        "CLIP SAVED  ·  IT GOES UP WHEN THE MATCH ENDS", "Defilade clip", "ON DEFILADE CLIPS  ·  %s",
+        "SAVING THE CLIP", "SAVING THE LAST CLIP  ·  ONE MOMENT", "SENDING TO DEFILADE CLIPS",
+        "SENDING TO DEFILADE CLIPS  ·  %d%%", "STEAM HAD NOTHING RECORDED FOR THAT",
+        "STEAM'S RECORDING COULD NOT BE READ", "THAT WAS TOO SHORT",
+        "THAT WAS TOO SHORT TO SAVE  ·  RECORD A LITTLE LONGER", "THE CLIP COULD NOT BE SAVED  ·  %s",
+    },
+    "scripts/core/clip_share.gd": {
+        "In an online match, share from the end screen. An upload now would slow everyone's game.",
+        "Steam did not sign this game in. Start it through Steam and try again.",
+        "That file could not be opened. Is it still being recorded?",
+        "The clip wall answered with something the game does not understand.",
+        "The clip wall could not be reached. Check the connection and try again.", "The clip wall said no (%d).",
+        "The game could not start the request.", "The link was not confirmed in time. Press SHARE A CLIP again.",
+        "The upload stopped part way. Try again.", "The wall does not know this game yet. Try again.",
+    },
+    "scripts/core/game.gd": {"%s ended the battle", "%s forfeited the match", "%s holds the field",
+        "%s left the match.",
+    },
+    "scripts/core/net.gd": {
+        " (Your router gives every connection its own port, so this may not work: Tailscale will.)",
+        " (still replaying the war so far, %d s after LIVE)",
+        " Is their game on the HOST page? Still trying ... (There is no RETURN CODE: the internet test servers did not answer this computer, so UDP may be blocked here.)",
+        " Their router may be keeping you out. Send them this RETURN CODE. They paste it on their HOST page under LET PLAYER IN:\n%s\nStill trying ...",
+        "Could not connect to %s",
+        "Could not reach %s in %d minutes. If they let you in with your RETURN CODE and it still did not work, one of the two routers will not allow it. Use Tailscale (both install it, then type their 100.x address).",
+        "Could not reach %s.",
+        "Could not reach the host over Steam in %d s. Ask them whether their game is up, then JOIN THE MATCH again.",
+        "If a player's CONNECT gets no answer, their screen gives them a RETURN CODE: paste it below and press LET PLAYER IN.",
+        "Internet: checking how players outside can reach you (a few seconds) ...",
+        "Internet: players outside can join you directly. A test packet from a stranger got in.",
+        "Internet: players outside may not get straight in.",
+        "Internet: the test servers did not answer over UDP. A firewall may be blocking the game.",
+        "Internet: your router did not open port %d (%s).",
+        "Internet: your router did not open port %d, and the test servers did not answer over UDP. A firewall may be blocking the game. Forward UDP %d here, or use Tailscale.",
+        "Internet: your router gives every connection its own port (symmetric NAT), so players outside will likely not get in. Use Tailscale, or forward UDP %d here.",
+        "Internet: your router opened port %d (not confirmed from outside).",
+        "Internet: your router opened port %d, but another router or your provider's shared address (%s) is in front of it.",
+        "Internet: your router opened port %d, but the test servers did not answer, so it is not confirmed from outside.",
+        "Internet: your router says port %d is open, but a test packet from outside was kept out (the router's firewall, or your provider).",
+        "Letting in %s, %d s. They keep their JOIN page open.",
+        "Letting in %s. They keep their JOIN page open; it connects by itself.", "Loading %s's map ...",
+        "No answer from %s yet (%d s).", "Press HOST first.", "Tailscale ",
+        "That is an invite code. Paste the RETURN CODE your player's screen shows (it starts RET).",
+        "That is not a RETURN CODE. They look like RET-XXXXX-XXXXX.", "The host closed the game.",
+        "The host stopped answering.",
+        "The macOS firewall blocks ALL incoming connections: System Settings > Network > Firewall > Options, turn off Block all incoming connections.",
+        "The macOS firewall blocks this game: System Settings > Network > Firewall > Options, set it to Allow incoming connections.",
+        "no network address found", "no router answered, UPnP may be off", "the router refused (UPnP error %d)",
+    },
+    "scripts/core/perf_lab.gd": {"acting", "animation", "bases", "blasts", "blood", "blood marks", "cover spots",
+        "craters", "danger", "decisions", "driving", "effects drawn", "guns", "helicopters",
+        "map pieces (walls, boxes)", "men down or dead", "men on their feet", "movement", "objects", "paths",
+        "plans", "poses", "scene nodes", "sheds", "shells and rockets", "sight", "sparks",
+        "their ticks' effects landing", "vehicles", "wrecks",
+    },
+    "scripts/core/perf_loads.gd": {"battle", "drawing"},
+    "scripts/core/perf_map_parts.gd": {"footpaths", "roads", "streets", "walkways"},
+    "scripts/core/play_log.gd": {"MARKED  ·  %s", "could not write %s", "no play log is being kept",
+        "what happened?   ENTER to save  ·  ESC to skip",
+    },
+    "scripts/core/quality.gd": {"OpenGL (compatibility)"},
+    "scripts/core/replay_play.gd": {" -- ANOTHER PROTOCOL, it may not read",
+        "PAUSE  SPACE      SPEED  ,  .      THEIR VIEW  V      MENU  ESC", "the match never began in it",
+    },
+    "scripts/ui/aar_story.gd": {"crews", "east", "eighth", "fifth", "first", "fourth", "hull", "hulls", "ninth",
+        "north", "prisoner", "prisoners", "second", "sections", "seventh", "sixth", "south", "squad", "squads",
+        "tenth", "third", "vehicle", "vehicles", "west",
+    },
+    "scripts/ui/chat_box.gd": {"everybody"},
+    "scripts/ui/hunt_page.gd": {"      another seat  ›", "YOUR ARMY   ·   %d of %d men   ·   %s of %s supply%s",
+        "black", "empty", "off", "on", "watching", "you",
+    },
+    "scripts/ui/perf_loads_page.gd": {
+        "Type how many, then ADD: they go down %s. Each row reads the frame once the work has settled. Loads stack, so several down at once is a combination.",
+        "cleared · ", "none", "off",
+    },
+    "scripts/ui/perf_map_page.gd": {
+        "Pick a map and LOAD it to run LOADS, SWITCHES and CHECK MY PC on it. TAKE AWAY takes a part out of the picture and reads the frame either side. The men still see and hit what is taken away.",
+        "same",
+    },
+    "scripts/ui/perf_zoom_page.gd": {
+        "Times each row's cut (your stop, or its last where it is as now) against the game as it is, by turns, at this camera, then every cut at once: about two minutes. Hold the camera still while it runs.",
+        "Zoom out past FROM ZOOM and drag a row to cut it there; each row reads what your move saved. TIME EACH CUT times them all. Only your screen changes, and closing PERFORMANCE puts everything back.",
+    },
+    "scripts/ui/ui_guide_spots.gd": {"LAUNCHER", "Sets off the charge you placed down here."},
+    "scripts/ui/aar_general.gd": {"%s to their line, then in first: to draw the fire.", "%s beside the first, round %s."},
+    "scripts/ui/after_action.gd": {", playing %s", "%s'S %s%s"},
+    "scripts/modes/campaign_news.gd": {"%s has fallen to the enemy."},
+    "scripts/units/drone_operator.gd": {"AIRBORNE"},
+    "scripts/fx/battle_shouts.gd": {"FLANKING LEFT", "FLANKING RIGHT"},
+    "scripts/modes/defend_plays.gd": {"FAR LEFT", "FAR RIGHT"},
+}
+
 FUNC_DECL_RE = re.compile(r"^(?:static\s+)?func\s+([A-Za-z0-9_]+)")
 
 # 一詞多義：在這些檔畫出時另用 msgctxt "script:<檔>" 的譯文（執行期查「畫這個字的檔」）
@@ -244,6 +519,10 @@ SPLIT_CTX: dict[str, set[str]] = {
     "OVER": {"scripts/weapons/scope_view.gd"},  # 彈道偏上；其他檔是「已結束」
     "FIRE": {"scripts/ui/trench_bar.gd"},  # 戰壕種類「射擊壕」；其他檔是「開火」（file_calls 讓它用自己的 ctx）
     "END": {"scripts/ui/royale_pact_panel.gd"},  # 解除同盟；熱鍵表保留鍵名
+    "FREE": {"scripts/ui/command_wheel.gd"},
+    "HOLD": {"scripts/ui/command_wheel.gd"},
+    "TRAIN": {"scripts/ui/campaign_base_panel.gd"},
+    "CLEAR": {"scripts/ui/perf_loads_page.gd"},
 }
 
 # ── 語句與字串內容過濾規則 ────────────────────────────────────────────────────
@@ -461,7 +740,7 @@ def _fold_string_concats(content: str) -> str:
     保留原行數（以換行補足）以免行號位移，且不觸碰三引號 \"\"\"...\"\"\" 區塊。
     """
     concat_re = re.compile(
-        r'(?<![&^"])"((?:\\.|[^"\\\n])*)"(?!")((?:[ \t]*\\?[ \t]*\n)*[ \t]*\+[ \t]*(?:\\?[ \t]*\n)*[ \t]*)"(?!")((?:\\.|[^"\\\n])*)"(?!")'
+        r'(?<![&^"])"((?:\\.|[^"\\\n])*)"(?!")((?:[ \t]*\\?[ \t]*\n)*[ \t]*\+[ \t]*(?:\\?[ \t]*\n)*[ \t]*)"(?!")((?:\\.|[^"\\\n])*)"(?!")(?!\s*\.join\()'
     )
     # 以三引號切分，偶數段為一般程式碼（執行摺疊），奇數段為三引號內容（原樣保留）
     parts = content.split('"""')
@@ -594,13 +873,14 @@ def classify_gd_file(
     slot_names = set(re.findall(r"\{([A-Z_]+)\}", content))
 
     # Control ui 腳本透過 TranslationServer 比對完整字串，因此需先摺疊常數 "+" 拼接
-    scanned = _iter_logical_lines(content, fold_concats=(default_layer == "ui"))
+    scanned = _iter_logical_lines(content, fold_concats=(default_layer == "ui" or rel_path.startswith("scripts/ui/perf_")))
 
     # 追蹤頂層 const 區塊名稱與括號深度（用於精準跳過人名表／只抽指定常數表）
     cur_const: str | None = None
     brace_depth = 0
     const_decl_re = re.compile(r"^(?:static\s+)?const\s+([A-Za-z0-9_]+)\s*[:=]")
     display_funcs = DISPLAY_FUNCS.get(rel_path, set())
+    literals = DISPLAY_LITERALS.get(rel_path, set())
     cur_func: str | None = None
     forced_open = 0
     forced_layer = "ui"
@@ -625,7 +905,52 @@ def classify_gd_file(
             cur_func = m_func.group(1) if m_func else None
         if rel_path == "scripts/ui/aar_general.gd" and cur_func == "compile":
             continue  # 戰報日誌的解析樣式，不是顯示文字
+        for text, _ in lits:
+            # 戰報在傳給前線字幕之前會改寫主詞、勝負和補給地點。
+            if (rel_path.startswith(("scripts/logistics/", "scripts/ai/")) and re.search(r"\brailheads?\b", text, re.I)
+                    and (cur_func in display_funcs or "war.say(" in raw_ln)):
+                hq = re.sub("railheads?", lambda m: "HQs" if m[0].lower().endswith("s") else "HQ", text, flags=re.I)
+                locs[hq].append((rel_path, str(lineno)))
+                uses[hq].add("script")
+            if "_win(" in raw_ln and rel_path in ("scripts/logistics/campaign_victory.gd", "scripts/logistics/campaign_will.gd"):
+                lost = text.replace("the enemy's", "our").replace("is ours", "is theirs").replace("the enemy has conceded", "we have conceded")
+                if lost != text:
+                    for reason in {lost, lost.replace("railhead", "HQ")}:
+                        locs[reason].append((rel_path, str(lineno)))
+                        uses[reason].add("script")
+            if text in ("hit", "ambushed", "prisoner", "prisoners", "train", "lorry") and rel_path.startswith("scripts/logistics/campaign_") and '" if ' in raw_ln:
+                locs[text].append((rel_path, str(lineno)))
+                uses[text].add("script")
+            if text in literals:
+                locs[text].append((rel_path, str(lineno)))
+                uses[text].add("ui" if rel_path == "scripts/units/drone_operator.gd" else "script")
+        if rel_path == "scripts/core/quick_match.gd" and cur_func == "start_words":
+            for text, _ in lits:
+                for part in text.splitlines() if "\n" in text else ():
+                    locs[part].append((rel_path, str(lineno)))
+                    uses[part].add("ui")
+                    if "%s's computer" in part:
+                        host_line = part.replace("%s", "the host")
+                        locs[host_line].append((rel_path, str(lineno)))
+                        uses[host_line].add("ui")
+        if rel_path == "scripts/ui/chat_box.gd" and '"everybody"' in raw_ln:
+            locs["to everybody"].append((rel_path, str(lineno)))
+            uses["to everybody"].add("ui")
+        if rel_path == "scripts/modes/defend_incoming.gd" and '"DOWN "' in raw_ln:
+            for direction in ("DOWN %s", "FROM THE %s", "%s AND %s"):
+                locs[direction].append((rel_path, str(lineno)))
+                uses[direction].add("script")
+        if rel_path == "scripts/ui/language.gd" and cur_func == "as_word" and raw_ln.startswith("static func"):
+            for word in ("LEFT", "LOST", "SQUAD", "SQUADS"):
+                locs[word].append((rel_path, str(lineno)))
+                uses[word].add("script:" + rel_path)
+        if rel_path == "scripts/ui/command_wheel.gd" and "StanceMenu.SHORT" in raw_ln:
+            for word in ("FREE", "HOLD"):
+                locs[word].append((rel_path, str(lineno)))
+                uses[word].add("script")
         m_call = next((layer for rx, layer in FORCED_CALLS if rx.search(raw_ln)), None)
+        if rel_path == "scripts/core/net.gd" and re.search(r"\b_(say|reject)\(", masked):
+            m_call = "ui"
         if m_call:
             forced_open = masked.count("(") - masked.count(")")
             forced = forced_layer = m_call
@@ -633,15 +958,17 @@ def classify_gd_file(
             forced_open += masked.count("(") - masked.count(")")
             forced = forced_layer
         else:
-            forced = "script" if cur_func in display_funcs else None
+            forced = "script" if cur_func in display_funcs or cur_const in display_funcs else None
         if forced and lits:
+            if not m_call and masked.lstrip().startswith(("if ", "elif ", "_problem(", "desc.append(", "else reason.replace(")):
+                continue
             if rel_path == "scripts/ai/defend_bridge.gd" and cur_func == "_word":
-                if masked.lstrip().startswith("if "):  # 狀態比較，不是通報內容
-                    continue
                 # 戰役無線電保留句點，前線字幕先去掉句點再轉大寫。
                 lits = lits + [(s[:-1], flag) for s, flag in lits if s.endswith(".")]
-            for text, _ in lits:
-                if not should_skip_literal(text, keep_lower=keep_lower):
+            for text, is_key in lits:
+                if is_key or NON_DISPLAY_LINE_RE.search(masked) or re.fullmatch(r"\w+\.\w+|F%d", text):
+                    continue
+                if not should_skip_literal(text, keep_lower=keep_lower or text in {"dug", "laid", " lost"}):
                     locs[text].append((rel_path, str(lineno)))
                     uses[text].add(forced)
             continue
@@ -716,7 +1043,9 @@ def classify_gd_file(
         # 常數不換、只在顯示端翻，「被邏輯用到」不再是排除理由；只用在邏輯的值要長得像顯示字才收。
         # 只當字典鍵用的小寫句（WAIT_WORDS、REASONS 的查表鍵）顯示的是表裡的值，不收。
         logic_only = bool(kinds) and kinds <= {"logic", "key"}
-        if "ui" in kinds:
+        if "script:" + rel_path in kinds:
+            items.append(ExtractedItem(text, "script:" + rel_path, locs[text]))
+        elif "ui" in kinds:
             items.append(ExtractedItem(text, "ui", locs[text]))
         elif "script" in kinds:
             items.append(ExtractedItem(text, "script", locs[text]))
@@ -1031,11 +1360,12 @@ def main() -> int:
         if decompiled_dir.exists():
             for gd in sorted(decompiled_dir.rglob("*.gd")):
                 rel = gd.relative_to(decompiled_dir).as_posix()
-                if rel in EXCLUDED_FILES:
+                selected = rel in DISPLAY_FUNCS or rel in DISPLAY_LITERALS or rel == "scripts/ui/language.gd"
+                if rel in EXCLUDED_FILES and not selected:
                     continue
                 content = gd.read_text(encoding="utf-8", errors="replace")
-                player = rel.startswith("scripts/ui/") or rel in NON_UI_PLAYER_FILES
-                if not (player or rel in DISPLAY_FUNCS or any(rx.search(content) for rx, _ in FORCED_CALLS)):
+                player = rel not in EXCLUDED_FILES and (rel.startswith("scripts/ui/") or rel in NON_UI_PLAYER_FILES)
+                if not (player or selected or any(rx.search(content) for rx, _ in FORCED_CALLS)):
                     continue
                 items, audit = classify_gd_file(rel, content, player_facing=player)
                 all_items.extend(items)

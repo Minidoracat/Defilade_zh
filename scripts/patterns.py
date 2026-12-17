@@ -27,7 +27,68 @@ _PLAYER_NAME_GROUP = {
     "%s starts the match when everybody is ready.": 1,
     "Ask %s for it.": 1,
     "%s Try again, or ask %s.": 2,
+    "%s paused the match": 1,
+    "%s is starting it again": 1,
+    "in this game: %s": 1,
+    "%s left. Still hosting. %s": 1,
+    "%s joined. Pick a map and they will come with you.": 1,
+    "%s is loading the map ...": 1,
+    "%s is in the match with you.": 1,
+    "Joined %s. Waiting for them to pick a map ...": 1,
+    "Connected to %s. Saying hello ...": 1,
+    "Connecting to %s ...": 1,
+    "Could not reach %s (%s)": 1,
+    "no such command: %s   (/help)": 1,
+    "%s left the match.": 1,
+    "%s left the match": 1,
+    "Could not reach %s.": 1,
+    "Could not connect to %s": 1,
+    "No answer from %s yet (%d s).": 1,
 }
+
+
+# 只把會由 HotkeyWords 改寫的鍵做成槽位；不能把一般文章裡的 A、B 或方向詞當鍵名。
+_HOTKEYS = {
+    "Z steps your squad": "Z V", "X throws smoke": "X C G", "Press Q and E": "Q E",
+    "Hold R and right": "R", "In the SANDBOX you pick": "SPACE", "REPLAYS on the main menu keeps": "SPACE",
+    "If something breaks": "L", "FOUND A BUG? PRESS L": "L", "Press R in a match": "R",
+    "R uses Steam": "R", "Steam starts recording": "R", "MAKE RALLY POINT  (R)": "R",
+    "Building for %s before": "B", "%d held. Drag": "DELETE", "Select some men and press CREATE": "Shift+S",
+    "PAUSE  SPACE      SPEED": "SPACE V",
+}
+_DIRECTION = r"(?:YOUR LEFT|YOUR RIGHT|THE MIDDLE|NORTH|SOUTH|EAST|WEST|(?:NORTH|SOUTH)-(?:EAST|WEST))"
+_HOTKEY_PREFIXES = tuple(_HOTKEYS)
+_SHORT_FORMATS = {"%s  %d M", "%s   %d M", "SQ %d   %s   %s", "SQ %d  %s", "%d OF %d%s", "%s  (%d v %d)", "%s · %d S"}
+# 只在指定句型吃掉英文助動詞，不能把獨立的 IS、WAS 等鍵翻成空白。
+_GRAMMAR = {
+    "%s: %d of ours %s held at %s -- sending %s to cut them loose.": (3, "is|are"),
+    "%s: %d of ours %s being walked back at %s -- sending %s after them.": (3, "is|are"),
+    "The Neutral's lists are in -- %d more of ours %s named held by them.": (2, "is|are"),
+    "%d of our men %s taken at %s.": (2, "was|were"),
+    "%s: %d of our men %s taken.": (3, "was|were"),
+    "%s on %s way up by lorry.": (2, "their|its"),
+}
+
+
+def _variants(po: polib.POFile):
+    for e in po:
+        if e.obsolete or "fuzzy" in e.flags or not e.msgstr or e.msgstr == e.msgid or "$" in e.msgstr:
+            continue
+        if e.msgctxt not in ("ui", "script") or e.msgid in ("%s left", "%s joined", "to %s"):
+            continue
+        yield e
+        if e.msgid.startswith(_HOTKEY_PREFIXES):
+            src, dst = e.msgid, e.msgstr
+            keys = next(v for k, v in _HOTKEYS.items() if src.startswith(k))
+            for i, key in enumerate(keys.split()):
+                rx = re.compile(r"(?<![A-Za-z])" + re.escape(key) + r"(?![A-Za-z])")
+                if rx.search(src) and len(rx.findall(src)) == len(rx.findall(dst)):
+                    src, dst = (rx.sub("{KEY%d}" % i, s) for s in (src, dst))
+            if src != e.msgid:
+                yield polib.POEntry(msgctxt=e.msgctxt, msgid=src, msgstr=dst)
+                if "comma and full stop" in src:
+                    yield polib.POEntry(msgctxt=e.msgctxt, msgid=src.replace("comma and full stop", "{KEY1} and {KEY2}"),
+                                        msgstr=re.sub("句點鍵|句号键", "{KEY2}", re.sub("逗號鍵|逗号键", "{KEY1}", dst)))
 
 
 @dataclass
@@ -101,11 +162,15 @@ def _tokenize(msgid: str, frag: bool = False) -> tuple[list[_Tok], int] | None:
             continue
         name = m.group(5)
         if name is not None:
+            key = bool(re.fullmatch(r"KEY\d+", name))
             if name in slots:
-                toks.append(_Tok(kind=TEXT, rx=f"\\{slots[name]}", group=slots[name], sample=f"Q{name}", slot=name))
+                toks.append(_Tok(kind=NUM if key else TEXT, rx=f"\\{slots[name]}", group=slots[name], sample="F8" if key else f"Q{name}", slot=name))
                 continue
             groups += 1
             slots[name] = groups
+            if key:
+                toks.append(_Tok(kind=NUM, rx=r"([A-Za-z0-9+().,;/\[\]'\- ]{1,32})", group=groups, sample="F8", slot=name))
+                continue
             toks.append(_Tok(kind=TEXT, rx="(.+?)", group=groups, sample=f"Q{name}", slot=name))
             continue
         width, prec, conv = m.group(2), m.group(3), m.group(4)
@@ -115,6 +180,24 @@ def _tokenize(msgid: str, frag: bool = False) -> tuple[list[_Tok], int] | None:
         pad = r"\s*" if width else ""
         prev = toks[-1].lit[-1:] if toks and not toks[-1].kind else ""
         if conv == "s":
+            grammar = _GRAMMAR.get(msgid)
+            if grammar and groups == grammar[0]:
+                toks.append(_Tok(kind=DROP, rx="(" + grammar[1] + ")", group=groups, sample=grammar[1].split("|")[0]))
+                continue
+            if msgid == "%s OF %s" or (msgid == "+%s%s/H" and groups == 1):
+                toks.append(_Tok(kind=NUM, rx=r"([\d,]+)", group=groups, sample="1,200"))
+                continue
+            # 多隊結算以七個空白分隔，各隊名稱本身也可能是 SQUAD 1。
+            if msgid == "%s  %d of %d left":
+                toks.append(_Tok(kind=TEXT, rx=r"(\S+(?: \S+)*)", group=groups, sample="BLUE"))
+                continue
+            if msgid == "GO %s":
+                toks.append(_Tok(kind=NUM, rx="([ABC])", group=groups, sample="A"))
+                continue
+            if msgid in ("DOWN %s", "%s AND %s"):
+                rest = f"(?: AND {_DIRECTION})?" if msgid == "DOWN %s" or groups == 2 else ""
+                toks.append(_Tok(kind=TEXT, rx=f"({_DIRECTION}{rest})", group=groups, sample="YOUR LEFT" if groups == 1 else "YOUR RIGHT"))
+                continue
             # 相鄰的 %s%s 是連續片段；把第一段當英文複數會吞掉第二段開頭的字母。
             if _LETTER.fullmatch(prev or "_") and not msgid.startswith("%s", pos):
                 if frag:
@@ -125,7 +208,8 @@ def _tokenize(msgid: str, frag: bool = False) -> tuple[list[_Tok], int] | None:
             elif (
                 prev == "="
                 or _PLAYER_NAME_GROUP.get(msgid) == groups
-                or msgid.startswith(("'S GAME", "'s game", "'s computer"), pos)
+                or msgid.startswith(("%s joined to watch: ", "Could not reach %s in ", "Could not connect to %s.", "Letting in %s", "Copied %s."))
+                or msgid.startswith(("'S GAME", "'s game", "'s computer", "'s map"), pos)
             ):
                 # BBCode 屬性值和玩家名稱原樣保留，不當成遊戲詞彙再翻。
                 toks.append(_Tok(kind=NUM, rx="(.+?)", group=groups, sample="#abc" if prev == "=" else "Player"))
@@ -182,7 +266,7 @@ def _replacement(msgstr: str, toks: list[_Tok]) -> str | None:
         if name is not None:
             if name not in slots:
                 return None
-            out.append(f"$t{slots[name]}")
+            out.append(("$" if re.fullmatch(r"KEY\d+", name) else "$t") + str(slots[name]))
             continue
         if k >= len(pct):
             return None
@@ -221,10 +305,8 @@ def auto_patterns(po: polib.POFile) -> list[Pattern]:
     """由 po 裡含佔位符、已翻譯的 ui／script 條目產生樣板，依字面長度由長到短排序（越具體越先試）。"""
     raw: list[tuple[int, str, list[_Tok], str, str]] = []
     seen: set[str] = set()
-    for e in po:
-        if e.obsolete or "fuzzy" in e.flags or not e.msgstr or e.msgstr == e.msgid or "$" in e.msgstr:
-            continue
-        if (e.msgctxt or "") not in ("ui", "script") or not PH_RE.search(e.msgid):
+    for e in _variants(po):
+        if not PH_RE.search(e.msgid):
             continue
         for frag in (False, True):
             parsed = _tokenize(e.msgid, frag)
@@ -239,7 +321,7 @@ def auto_patterns(po: polib.POFile) -> list[Pattern]:
             letters = len(_LETTER.findall(lit))
             has_text = any(t.kind == TEXT for t in toks)
             # 只有文字型佔位符而字面太短（「%s.」「{NAME}!」）會吃掉任何字串：跳過
-            if letters == 0 or (has_text and (letters < 2 or len(lit.replace(" ", "")) < 3)):
+            if letters == 0 or (has_text and (letters < 2 or len(lit.replace(" ", "")) < 3) and e.msgid not in _SHORT_FORMATS and e.msgid != "+%s%s/H"):
                 break
             repl = _replacement(e.msgstr, toks)
             if repl is None:
@@ -332,12 +414,29 @@ class PatternSet:
         hit = exact.get(src, "")
         if hit or depth > 2 or not src or skip_patterns(src):
             return hit
+        # 先讓外層 battle time 樣板取出戰果列；分欄不算樣板巢狀，保留 SQUAD n 的查表深度。
+        if depth <= 1 and src.endswith(" left") and " left       " in src:
+            return "       ".join(self.resolve(team, exact, depth) or team for team in src.split("       "))
         if depth <= 1 and "\n" not in src and " " in src and (parts := self._sentences(src, exact)):
             return parts
         for i, m in self._matches(src):
             out = expand(self.pats[i].replace, m, lambda s: self.resolve(s, exact, depth + 1), segment=segment)
             if out:
                 return out
+        if depth <= 1 and " · " in src:
+            sep = " · "
+            fields = src.split(sep)
+            changed = False
+            for i, field in enumerate(fields):
+                part = field.strip()
+                if part and (v := self.resolve(part, exact, depth + 1)):
+                    fields[i] = field.replace(part, v)
+                    changed = True
+                elif len(part) > 1 and WORD_RE.search(part):
+                    break
+            else:
+                if changed:
+                    return sep.join(fields)
         if depth == 0 and "\n" in src:
             lines = src.split("\n")
             done = [self.resolve(ln + "\n", exact, 1).removesuffix("\n") or self.resolve(ln, exact, 1) if ln else "" for ln in lines]

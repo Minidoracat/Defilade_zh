@@ -8,6 +8,24 @@
     "get_multiline_string_size": 0
   },
   "file_calls": {
+    "scripts/ui/perf_loads_page.gdc": {
+      "width": 1,
+      "words": 3
+    },
+    "scripts/ui/campaign_base_panel.gdc": {
+      "width": 1,
+      "words": 3
+    },
+    "scripts/ui/chat_box.gdc": {
+      "add_text": 0
+    },
+    "scripts/ui/command_wheel.gdc": {
+      "width": 1,
+      "words": 3
+    },
+    "scripts/ui/front_line_bar.gdc": {
+      "append": 0
+    },
     "scripts/ui/trench_bar.gdc": {
       "width": 1,
       "words": 3
@@ -42,6 +60,13 @@
         "#w"
       ]
     ],
+    "scripts/ui/console_look.gdc": [
+      [
+        "_foot_lines",
+        "word",
+        ""
+      ]
+    ],
     "scripts/ui/dossier.gdc": [
       [
         "fit",
@@ -73,6 +98,20 @@
         "_wrap",
         "s",
         "#w"
+      ]
+    ],
+    "scripts/ui/hq_caption.gdc": [
+      [
+        "say",
+        "s",
+        ""
+      ]
+    ],
+    "scripts/ui/language.gdc": [
+      [
+        "as_word",
+        "s",
+        "#kind"
       ]
     ],
     "scripts/ui/patch_notes_view.gdc": [
@@ -115,6 +154,20 @@
         ""
       ]
     ],
+    "scripts/ui/rts_sidebar.gdc": [
+      [
+        "_wrap_men",
+        "s",
+        ""
+      ]
+    ],
+    "scripts/ui/sandbox_build_panel.gdc": [
+      [
+        "_two_lines",
+        "s",
+        ""
+      ]
+    ],
     "scripts/ui/ui_guide.gdc": [
       [
         "_wrap",
@@ -148,6 +201,7 @@
     "scripts/ui/bubble_glass.gdc",
     "scripts/ui/build_ring.gdc",
     "scripts/ui/campaign_arrivals.gdc",
+    "scripts/ui/campaign_base_panel.gdc",
     "scripts/ui/campaign_counters.gdc",
     "scripts/ui/campaign_delivery.gdc",
     "scripts/ui/campaign_descent.gdc",
@@ -162,6 +216,7 @@
     "scripts/ui/campaign_map_words.gdc",
     "scripts/ui/campaign_note.gdc",
     "scripts/ui/campaign_table.gdc",
+    "scripts/ui/chat_box.gdc",
     "scripts/ui/coach.gdc",
     "scripts/ui/command.gdc",
     "scripts/ui/command_wheel.gdc",
@@ -171,6 +226,7 @@
     "scripts/ui/dossier.gdc",
     "scripts/ui/end_face.gdc",
     "scripts/ui/floor_view.gdc",
+    "scripts/ui/front_line_bar.gdc",
     "scripts/ui/hand_font.gdc",
     "scripts/ui/high_command_alerts.gdc",
     "scripts/ui/hotkey_board.gdc",
@@ -180,6 +236,7 @@
     "scripts/ui/jdam_aim.gdc",
     "scripts/ui/jet_aim.gdc",
     "scripts/ui/key_tips.gdc",
+    "scripts/ui/language.gdc",
     "scripts/ui/lobby_parts.gdc",
     "scripts/ui/map_pencil.gdc",
     "scripts/ui/map_ping.gdc",
@@ -196,6 +253,8 @@
     "scripts/ui/report_guide.gdc",
     "scripts/ui/royale_pact_panel.gdc",
     "scripts/ui/rts_radar.gdc",
+    "scripts/ui/rts_sidebar.gdc",
+    "scripts/ui/sandbox_build_panel.gdc",
     "scripts/ui/shahed_aim.gdc",
     "scripts/ui/site_tags.gdc",
     "scripts/ui/speech_bubbles.gdc",

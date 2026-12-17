@@ -345,6 +345,18 @@ def find_call_spans(g: Gdc, calls: dict[str, int]) -> list[tuple[int, int]]:
         s, e = args[k]
         if s >= e or any(_ttype(toks[j]) == TK_FUNC for j in range(s, e)):
             continue
+        if g.ids[_tdata(t)] == "add_text":
+            # 系統列與玩家原話同為 add_text(text)，只翻前一句是 push_color(HINT_COLOUR) 的系統列及固定標籤。
+            system = (i >= 6 and _ttype(toks[s]) == TK_IDENTIFIER and g.ids[_tdata(toks[s])] == "text"
+                      and _ttype(toks[i - 6]) == TK_IDENTIFIER and g.ids[_tdata(toks[i - 6])] == "push_color"
+                      and _ttype(toks[i - 4]) == TK_IDENTIFIER and g.ids[_tdata(toks[i - 4])] == "HINT_COLOUR")
+            if e != s + 1 or (_ttype(toks[s]) != TK_CONSTANT and not system):
+                continue
+        if g.ids[_tdata(t)] == "append" and not (
+            i >= 3 and _ttype(toks[i - 1]) == TK_PERIOD and _ttype(toks[i - 2]) == TK_IDENTIFIER
+            and g.ids[_tdata(toks[i - 2])] == "_news"
+        ):
+            continue  # 只有前線的字幕佇列是字串；其他陣列是卡片或座標。
         spans.append((s, e))
     return spans
 
@@ -415,6 +427,9 @@ def find_hook_points(g: Gdc, hooks: list[tuple[str, str, str]]) -> tuple[list[tu
             if not param_ok:
                 skipped.append(f"{fn}: 參數 {param} 的型別不是 String，掛上翻譯會編譯失敗")
                 continue
+            if suffix == "#kind" and ("kind" not in g.ids or not _hook_param_ok(g, i + 2, close, g.ids.index("kind"))):
+                skipped.append(f"{fn}: 沒有可用的 kind 語境參數")
+                continue
             points.append((colon + 1, p_id, suffix))
             found += 1
         if not found and not any(s.startswith(f"{fn}:") for s in skipped):
@@ -446,7 +461,10 @@ def patch_gdc_bytes(
     ctx_const = _const(g, ctx)
     hook_at: dict[int, tuple[int, int]] = {}
     for k, p_id, suffix in points:
-        hook_at[k] = (p_id, _const(g, ctx + suffix) if suffix else ctx_const)
+        if suffix == "#kind":
+            hook_at[k] = (p_id, _mk(TK_IDENTIFIER, g.ids.index("kind")))
+        else:
+            hook_at[k] = (p_id, _mk(TK_CONSTANT, _const(g, ctx + suffix) if suffix else ctx_const))
     opens: dict[int, int] = {}
     closes: dict[int, int] = {}
     for s, e in spans:
@@ -468,12 +486,12 @@ def patch_gdc_bytes(
         ln = toks[i][1]
         if i in hook_at:
             # 與原本第一個敘述同一行、以分號隔開，不新增行表登記
-            p_id, c_id = hook_at[i]
+            p_id, context_token = hook_at[i]
             out += [
                 [_mk(TK_IDENTIFIER, p_id), ln], [_mk(TK_EQUAL), ln],
                 [_mk(TK_IDENTIFIER, ts), ln], [_mk(TK_PERIOD), ln], [_mk(TK_IDENTIFIER, tr), ln],
                 [_mk(TK_PAREN_OPEN), ln], [_mk(TK_IDENTIFIER, p_id), ln], [_mk(TK_COMMA), ln],
-                [_mk(TK_CONSTANT, c_id), ln], [_mk(TK_PAREN_CLOSE), ln], [_mk(TK_SEMICOLON), ln],
+                [context_token, ln], [_mk(TK_PAREN_CLOSE), ln], [_mk(TK_SEMICOLON), ln],
             ]
         for _ in range(opens.get(i, 0)):
             out += [[_mk(TK_IDENTIFIER, ts), ln], [_mk(TK_PERIOD), ln], [_mk(TK_IDENTIFIER, tr), ln], [_mk(TK_PAREN_OPEN), ln]]

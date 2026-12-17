@@ -105,7 +105,15 @@ def compile_lang_bundle(root: Path, lang: str) -> tuple[dict, list[dict]]:
             ui[e.msgid] = e.msgstr
             continue
         if ctx.startswith("script:"):
-            ui[_gdc_rel(ctx[len("script:") :]) + "\u0004" + e.msgid] = e.msgstr
+            file = _gdc_rel(ctx[len("script:") :])
+            if file == "scripts/ui/language.gdc":
+                file = {"LEFT": "time", "LOST": "staff", "SQUAD": "net", "SQUADS": "net"}[e.msgid]
+            elif file == "scripts/ui/campaign_base_panel.gdc" and e.msgid == "TRAIN":
+                for key in ("cmp_base_train", "cmp_drawer"):
+                    ui[key + "\u0004TRAIN"] = e.msgstr
+            elif file == "scripts/ui/command_wheel.gdc":
+                ui["order\u0004" + e.msgid] = e.msgstr
+            ui[file + "\u0004" + e.msgid] = e.msgstr
             continue
         files = set()
         for file_path, line_or_key in e.occurrences:
@@ -120,6 +128,11 @@ def compile_lang_bundle(root: Path, lang: str) -> tuple[dict, list[dict]]:
         if files == {TUTORIAL_JSON}:
             continue
         ui["script\u0004" + e.msgid] = e.msgstr
+        if e.msgid == "TRAIN":
+            ui["rail\u0004TRAIN"] = e.msgstr
+            ui["cmp_train\u0004TRAIN"] = e.msgstr
+        if "scripts/ui/aar_general.gd" in files and e.msgid.isupper() and (" " in e.msgid or e.msgid == "H-HOUR") and "%" not in e.msgid:
+            ui.setdefault("scripts/ui/after_action.gdc\u0004" + e.msgid.capitalize(), e.msgstr)
         # 戰役單位名在卡片、無線電等處以 to_upper() 顯示
         if any(f.startswith("Assets/Campaign/book/") for f in files) and e.msgid.upper() != e.msgid:
             ui.setdefault("script\u0004" + e.msgid.upper(), e.msgstr.upper())
@@ -133,6 +146,9 @@ def compile_lang_bundle(root: Path, lang: str) -> tuple[dict, list[dict]]:
             ui.setdefault(ctx + sep + up, v)
 
     add_aar_aliases(ui, "script\u0004", "scripts/ui/after_action.gdc\u0004")
+    paused = ui.get("script\u0004%s paused the match")
+    if paused and "a player" in ui:
+        ui["scripts/ui/chat_box.gdc\u0004a player paused the match"] = paused.replace("%s", ui["a player"])
     raw_pats = json.loads((root / "data" / "patterns.json").read_text(encoding="utf-8"))
     pats = [p.bundle() for p in runtime_patterns(raw_pats, lang, po)]
     sinks = json.loads((root / "data" / "sinks.json").read_text(encoding="utf-8"))
