@@ -368,6 +368,23 @@
     }
   },
   {
+    "id": "fpv_pilot_status",
+    "prefix": "FPV  ",
+    "regex": "^FPV  (MOVING TO POST|SETTING UP|AIRBORNE|PACKING UP|READY)$",
+    "replace_zh_TW": "FPV  $T1",
+    "replace_zh_CN": "FPV  $T1",
+    "tests": {
+      "match": [
+        {
+          "in": "FPV  AIRBORNE",
+          "zh_TW": "FPV  飛行中",
+          "zh_CN": "FPV  飞行中"
+        }
+      ],
+      "no_match": ["FPV  JONES", "FPV  JOHN SMITH"]
+    }
+  },
+  {
     "id": "graphics_renderer_note",
     "prefix": "the men think, see and shoot",
     "contains": "Renderer:",

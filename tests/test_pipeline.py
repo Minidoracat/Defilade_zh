@@ -166,6 +166,23 @@ def test_extract_update_card_matches_visible_headings_and_teaser() -> None:
     }
 
 
+def test_wiki_uses_visible_headings_items_and_card_names_not_page_or_lookup_keys() -> None:
+    src = r'''
+const CHAPTERS := [
+    {"title": "FIELD GUIDE", "text": "at  a base\n- keep  this\n\nnext\n* nobody here\n• use this"},
+]
+const CARDS := {
+    "1|FIELD GUIDE|at a base": {"keys": ["INTERNAL"], "sides": [["WEST", "FIELD HOSPITAL", 100, "res://card.png"]]},
+}
+'''
+    items, _ = extract_mod.classify_gd_file("scripts/ui/wiki/wiki_words.gd", src)
+    assert {(i.msgctxt, i.msgid) for i in items} == {
+        ("ui", text) for text in (
+            "FIELD GUIDE", "AT A BASE", "keep this", "NEXT", "nobody here", "use this", "WEST", "FIELD HOSPITAL",
+        )
+    }
+
+
 def test_extract_lobby_display_fragments_and_status_only() -> None:
     gd = """
 func enter_words():
@@ -752,6 +769,8 @@ def test_auto_patterns_cover_plural_slots_numbers_and_skip_loose_templates() -> 
         ("%d IN   %d MAGS   %d NADES%s", "%d 發   %d 個彈匣   %d 枚手榴彈%s"),
         ("%s joined", "%s 加入了"),
         ("STATUS: %s", "狀態：%s"),
+        ("R+RIGHT-CLICK", "R+滑鼠右鍵"),
+        ("behind your vehicles: they reverse. R twice", "在載具後方按一下即可倒車。連按兩下 R"),
         ("%s has lost its last base", "%s 已失去最後一座基地"),
         ("%s JOINED THE SQUAD", "%s 歸隊"),
         ("%s joined the squad", "%s 加入小隊"),
@@ -782,6 +801,8 @@ def test_auto_patterns_cover_plural_slots_numbers_and_skip_loose_templates() -> 
     assert run("1.5 M") == "1.5 公尺" and run("12 M") == "12 公尺"  # 有小數的先試，整數不被搶
     assert run("[color=#c33]JONES DOWN[/color]") == "[color=#c33]瓊斯 倒地[/color]"  # BBCode 屬性值不翻
     assert run("ANYTHING.") is None  # 「%s.」會吃掉任何句子，不產生樣板
+    assert run("F8+RIGHT-CLICK") == "F8+滑鼠右鍵"
+    assert run("behind your vehicles: they reverse. F8 twice") == "在載具後方按一下即可倒車。連按兩下 F8"
     assert run("RED · LEFT'S GAME · 35 MS") == "紅方 · LEFT 的遊戲 · 35 毫秒"
     assert run("RED'S GAME IS NOT RESPONDING · 5 S") == "RED 的遊戲沒有回應 · 5 秒"
     assert run("RED's computer") == "RED 的電腦"

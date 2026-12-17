@@ -37,6 +37,7 @@ BYTECODE = "4.7.0"  # gdre_tools 反編譯用的 GDScript 位元組碼版本；�
 # 純開發者除錯、效能實驗室、贊助者名單、引擎日誌與網路測試腳本（不翻譯）
 EXCLUDED_FILES: set[str] = {
     "scripts/ai/bridge_head.gd",  # 狀態與診斷理由；玩家通報在 defend_bridge._word
+    "scripts/core/net_stop_test.gd",
     "scripts/ui/dev_panel.gd",
     "scripts/ui/explosion_panel.gd",
     "scripts/ui/ui_panel.gd",
@@ -164,11 +165,14 @@ CONTROL_UI_FILES: set[str] = {
     "scripts/ui/zone_ring.gd",
     "scripts/ui/auto_battler_page.gd",
     "scripts/ui/lobby_parts.gd",
+    "scripts/ui/wiki/wiki_words.gd",
+    "scripts/ui/wiki/wiki_page.gd",
 }
 
 # 特定檔案中應整塊跳過的常數名稱（隨機西式人名庫、內部狀態名、音效設定表、試玩版比對鍵）
 SKIP_CONST_BLOCKS: dict[str, set[str]] = {
     "scripts/units/veterancy.gd": {"FIRST", "LAST", "PATRONYMIC"},
+    "scripts/ui/wiki/wiki_words.gd": {"LIVE", "PICTURES", "POINTERS"},
     "scripts/ai/squad_talk.gd": {"NAMES", "REST", "ROPE_PRIO"},
     "scripts/ai/interrogation.gd": {"STAGE_NAME"},
     "scripts/core/demo_front.gd": {"LOOK_NAME", "OPEN_MODES", "FIRST_OPEN", "REPLAY_MARK", "GENERAL"},
@@ -235,6 +239,7 @@ DISPLAY_FUNCS: dict[str, set[str]] = {
     "scripts/core/early_access.gd": {"foot"},  # 正式版選單頁尾，版本由遊戲代入
     "scripts/core/net_game.gd": {"_status_words"},  # 多人狀態列的長版、短版與等待提示
     "scripts/core/net_lobby.gd": {"host", "join", "_on_created", "enter_words", "can_start"},
+    "scripts/core/watch_seat.gd": {"LINE", "ROW", "row_words"},
     "scripts/core/lobby_host.gd": {"busy_words", "mirror", "ack_due", "loading_words", "wait_words"},
     "scripts/core/match_seats.gd": {"nobody_word"},
     "scripts/units/recon_team.gd": {"status"},  # 戰場的 HIDDEN 與大廳的密碼篩選不同義
@@ -864,6 +869,10 @@ def classify_gd_file(
     uses: dict[str, set[str]] = defaultdict(set)
     locs: dict[str, list[tuple[str, str]]] = defaultdict(list)
     content = _flatten_triple_quotes(content)
+    wiki_words = rel_path == "scripts/ui/wiki/wiki_words.gd"
+    if wiki_words:
+        # 卡片只顯示陣營、名稱與生產地；keys 是查表用的單位代號。
+        content = re.sub(r'"keys"\s*:\s*\[[^\]\n]*\]', "", content)
     default_layer = _file_default_layer(rel_path, content) if player_facing else None
     skip_consts = SKIP_CONST_BLOCKS.get(rel_path, set())
     # 不在玩家檔清單、只為了 DISPLAY_FUNCS 進來的檔：只收強制顯示的行
@@ -905,6 +914,19 @@ def classify_gd_file(
             cur_func = m_func.group(1) if m_func else None
         if rel_path == "scripts/ui/aar_general.gd" and cur_func == "compile":
             continue  # 戰報日誌的解析樣式，不是顯示文字
+        if rel_path == "scripts/ui/wiki/wiki_page.gd" and masked.lstrip().startswith(
+            ("return w.get(", "return _baked(", "name = ", "if ResourceLoader.load_threaded_request(")
+        ):
+            continue  # 常數名稱、節點名稱與資源型別
+        if wiki_words and cur_const == "CHAPTERS":
+            # 頁面標題原樣顯示，內文和公告共用 PatchNotes.parse，從不顯示整頁字串。
+            for text, is_key in lits:
+                if not is_key:
+                    for line, heading in _display_blocks(text):
+                        word = line.upper() if heading else line
+                        locs[word].append((rel_path, str(lineno)))
+                        uses[word].add("ui")
+            lits = []
         for text, _ in lits:
             # 戰報在傳給前線字幕之前會改寫主詞、勝負和補給地點。
             if (rel_path.startswith(("scripts/logistics/", "scripts/ai/")) and re.search(r"\brailheads?\b", text, re.I)
@@ -1100,6 +1122,22 @@ def extract_credit_heads(rel_path: str, src: str) -> list[ExtractedItem]:
     return [ExtractedItem(t, "ui", [(rel_path, "")]) for t in dict.fromkeys(heads + [unescape_gd_string(t) for t in texts])]
 
 
+def _display_blocks(text: str):
+    """按 PatchNotes.parse 拆成（顯示文字，是否為清單標題）。"""
+    marks = ("- ", "* ", "• ")
+    lines = []
+    for raw in text.splitlines():
+        line = re.sub(r":[a-z0-9_+-]+:", "", raw).strip()
+        lines.append("" if line.startswith("@") else re.sub(" +", " ", line))
+    for i, line in enumerate(lines):
+        if not line:
+            continue
+        if line.startswith(marks):
+            yield line[2:].strip(), False
+        else:
+            yield line, i + 1 < len(lines) and lines[i + 1].startswith(marks)
+
+
 def extract_patch_notes(rel: str, src: str) -> list[ExtractedItem]:
     """只抽更新頁與首頁卡片顯示的文字，不收版本識別、標記和內嵌 JSON。"""
     baked = re.search(r'^const BAKED\s*:?\s*=\s*(".*")\s*$', src, re.M)
@@ -1109,24 +1147,17 @@ def extract_patch_notes(rel: str, src: str) -> list[ExtractedItem]:
     if not entries:
         return []
     months = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
-    marks = ("- ", "* ", "• ")
     items = []
     ref = [(rel, str(src.count("\n", 0, baked.start()) + 1))]
     for entry in json.loads(entries):
         _, month, day = map(int, entry["date"].split("-"))
         items.append(ExtractedItem(f"{day} {months[month - 1]}", "ui", ref))
-        lines = []
-        for raw in entry["text"].splitlines():
-            line = re.sub(r":[a-z0-9_+-]+:", "", raw).strip()
-            lines.append("" if line.startswith("@") else re.sub(" +", " ", line))
         labels = []
         first = ""
-        for i, line in enumerate(lines):
-            if not line or line in (f"v{entry['version']}", entry["date"]):
+        for line, heading in _display_blocks(entry["text"]):
+            if line in (f"v{entry['version']}", entry["date"]):
                 continue
-            if line.startswith(marks):
-                line = line[2:].strip()
-            elif i + 1 < len(lines) and lines[i + 1].startswith(marks):
+            if heading:
                 if not line.lower().startswith(("still ", "known issue")) and line.lower() != "not done yet":
                     labels.append(line)
                 line = line.upper()

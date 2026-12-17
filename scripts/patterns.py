@@ -55,6 +55,7 @@ _HOTKEYS = {
     "R uses Steam": "R", "Steam starts recording": "R", "MAKE RALLY POINT  (R)": "R",
     "Building for %s before": "B", "%d held. Drag": "DELETE", "Select some men and press CREATE": "Shift+S",
     "PAUSE  SPACE      SPEED": "SPACE V",
+    "R+RIGHT-CLICK": "R", "behind your vehicles: they reverse": "R",
 }
 _DIRECTION = r"(?:YOUR LEFT|YOUR RIGHT|THE MIDDLE|NORTH|SOUTH|EAST|WEST|(?:NORTH|SOUTH)-(?:EAST|WEST))"
 _HOTKEY_PREFIXES = tuple(_HOTKEYS)
