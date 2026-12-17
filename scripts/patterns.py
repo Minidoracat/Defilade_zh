@@ -21,6 +21,13 @@ SEG_RE = re.compile(r"[.!?;:][ \t\n\r\f\v]+")  # translator.gd _seg_rx
 _LETTER = re.compile(r"[A-Za-z]")
 
 TEXT, NUM, DROP = "text", "num", "drop"
+_PLAYER_NAME_GROUP = {
+    "Waiting for %s to be ready.": 1,
+    "%s left the lobby. Press START again.": 1,
+    "%s starts the match when everybody is ready.": 1,
+    "Ask %s for it.": 1,
+    "%s Try again, or ask %s.": 2,
+}
 
 
 @dataclass
@@ -115,8 +122,12 @@ def _tokenize(msgid: str, frag: bool = False) -> tuple[list[_Tok], int] | None:
                 else:
                     # 「TYRE%s」「LORR%s」：%s 是英文複數字尾（S、IES、Y），譯文不需要
                     toks.append(_Tok(kind=DROP, rx="([A-Za-z]{0,3})", group=groups, sample="s"))
-            elif prev == "=" or msgid.startswith("'S GAME", pos):
-                # BBCode 屬性值和房主名稱原樣保留，不當成遊戲詞彙再翻。
+            elif (
+                prev == "="
+                or _PLAYER_NAME_GROUP.get(msgid) == groups
+                or msgid.startswith(("'S GAME", "'s game", "'s computer"), pos)
+            ):
+                # BBCode 屬性值和玩家名稱原樣保留，不當成遊戲詞彙再翻。
                 toks.append(_Tok(kind=NUM, rx="(.+?)", group=groups, sample="#abc" if prev == "=" else "Player"))
             else:
                 # 片段可能是空字串（「%s」接在句尾、狀態沒有附註時）

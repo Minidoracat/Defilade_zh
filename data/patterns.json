@@ -1,5 +1,135 @@
 [
   {
+    "id": "quick_match_search_count",
+    "key": "FINDING",
+    "regex": "^(FINDING (?:1V1|2V2)  ·  (?:ANY GAME|SKIRMISH RTS|FRONTLINES)  ·  (?:AUTO|NEARBY|WORLDWIDE)  ·  \\d+:\\d{2})(  ·  \\d+ searching)$",
+    "replace_zh_TW": "$T1$T2",
+    "replace_zh_CN": "$T1$T2",
+    "tests": {
+      "match": [
+        {"in": "FINDING 2V2  ·  SKIRMISH RTS  ·  WORLDWIDE  ·  11:37  ·  12 searching", "zh_TW": "配對中 2V2  ·  遭遇戰 RTS  ·  全球  ·  11:37  ·  12 人搜尋中", "zh_CN": "正在匹配 2V2  ·  遭遇战 RTS  ·  全球  ·  11:37  ·  12 人匹配中"}
+      ],
+      "no_match": ["FINDING 1V1  ·  ANY GAME  ·  AUTO  ·  0:05", "FINDING Bob  ·  2 searching"]
+    }
+  },
+  {
+    "id": "quick_match_clock",
+    "contains": "     ",
+    "regex": "^(\\d+:\\d{2}     )(.+?)((?:     \\d+ searching)?)$",
+    "replace_zh_TW": "$1$T2$t3",
+    "replace_zh_CN": "$1$T2$t3",
+    "tests": {
+      "match": [
+        {"in": "0:09     Looking for a 1v1 on Steam ...", "zh_TW": "0:09     正在 Steam 上尋找 1v1……", "zh_CN": "0:09     正在 Steam 上搜索 1v1……"},
+        {"in": "12:09     In a room: waiting for 1 more player ...     3 searching", "zh_TW": "12:09     已進入房間，還在等 1 名玩家……     3 人搜尋中", "zh_CN": "12:09     已进入房间，还在等待 1 名玩家……     3 人匹配中"},
+        {"in": "3:36     In a room: waiting for 2 more players ...     2 searching", "zh_TW": "3:36     已進入房間，還在等 2 名玩家……     2 人搜尋中", "zh_CN": "3:36     已进入房间，还在等待 2 名玩家……     2 人匹配中"}
+      ],
+      "no_match": ["0:09  Opening a room ...", "Player     2 searching"]
+    }
+  },
+  {
+    "id": "quick_match_choice",
+    "contains": "  ·  ",
+    "regex": "^(1V1|2V2)  ·  (ANY GAME|SKIRMISH RTS|FRONTLINES)$",
+    "replace_zh_TW": "$1  ·  $T2",
+    "replace_zh_CN": "$1  ·  $T2",
+    "tests": {
+      "match": [
+        {"in": "1V1  ·  ANY GAME", "zh_TW": "1V1  ·  不限模式", "zh_CN": "1V1  ·  不限模式"},
+        {"in": "2V2  ·  FRONTLINES", "zh_TW": "2V2  ·  前線戰役", "zh_CN": "2V2  ·  前线战役"}
+      ],
+      "no_match": ["1V1  ·  Alice", "2v2  ·  CLASSIC"]
+    }
+  },
+  {
+    "id": "quick_match_again",
+    "key": "AGAIN",
+    "regex": "^(PLAY AGAIN  )(1V1|2V2)$",
+    "replace_zh_TW": "$T1$2",
+    "replace_zh_CN": "$T1$2",
+    "tests": {
+      "match": [
+        {"in": "PLAY AGAIN  1V1", "zh_TW": "再玩一場  1V1", "zh_CN": "再来一局  1V1"}
+      ],
+      "no_match": ["PLAY AGAIN  Bob", "PLAY AGAIN"]
+    }
+  },
+  {
+    "id": "lobby_occupancy",
+    "key": "in",
+    "regex": "^(PvP|CO-OP)   ·   (\\d+(?: of \\d+)? in)$",
+    "replace_zh_TW": "$T1   ·   $T2",
+    "replace_zh_CN": "$T1   ·   $T2",
+    "tests": {
+      "match": [
+        {"in": "CO-OP   ·   1 of 2 in", "zh_TW": "合作   ·   1/2 人已加入", "zh_CN": "合作   ·   1/2 人已加入"},
+        {"in": "PvP   ·   2 in", "zh_TW": "玩家對戰   ·   2 人已加入", "zh_CN": "玩家对战   ·   2 人已加入"}
+      ],
+      "no_match": ["RED   ·   3 in", "CO-OP   ·   1 of 2"]
+    }
+  },
+  {
+    "id": "lobby_password",
+    "key": "password",
+    "regex": "^((?:(?:PvP|CO-OP)   ·   )?\\d+ of \\d+ in)   ·   (password)$",
+    "replace_zh_TW": "$T1   ·   $T2",
+    "replace_zh_CN": "$T1   ·   $T2",
+    "tests": {
+      "match": [
+        {"in": "PvP   ·   2 of 4 in   ·   password", "zh_TW": "玩家對戰   ·   2/4 人已加入   ·   密碼", "zh_CN": "玩家对战   ·   2/4 人已加入   ·   密码"},
+        {"in": "2 of 4 in   ·   password", "zh_TW": "2/4 人已加入   ·   密碼", "zh_CN": "2/4 人已加入   ·   密码"}
+      ],
+      "no_match": ["Alice   ·   password", "4 of 4 in"]
+    }
+  },
+  {
+    "id": "lobby_second_side",
+    "key": "II",
+    "regex": "^(WEST|EAST) II$",
+    "replace_zh_TW": "$T1 II",
+    "replace_zh_CN": "$T1 II",
+    "tests": {
+      "match": [{"in": "EAST II", "zh_TW": "東方 II", "zh_CN": "东方 II"}],
+      "no_match": ["PLAYER II", "WEST III"]
+    }
+  },
+  {
+    "id": "lobby_two_sides",
+    "key": "and",
+    "regex": "^(WEST|EAST|REBELS|MILITIA)( II)? and (WEST|EAST|REBELS|MILITIA)( II)?$",
+    "replace_zh_TW": "$T1$2、$T3$4",
+    "replace_zh_CN": "$T1$2、$T3$4",
+    "tests": {
+      "match": [{"in": "WEST and EAST", "zh_TW": "西方、東方", "zh_CN": "西方、东方"}],
+      "no_match": ["Alice and Bob", "WEST and Player"]
+    }
+  },
+  {
+    "id": "lobby_three_sides",
+    "key": "and",
+    "regex": "^(WEST|EAST|REBELS|MILITIA)( II)? and (WEST|EAST|REBELS|MILITIA)( II)? and (WEST|EAST|REBELS|MILITIA)( II)?$",
+    "replace_zh_TW": "$T1$2、$T3$4、$T5$6",
+    "replace_zh_CN": "$T1$2、$T3$4、$T5$6",
+    "tests": {
+      "match": [{"in": "WEST II and EAST and REBELS", "zh_TW": "西方 II、東方、叛軍", "zh_CN": "西方 II、东方、叛军"}],
+      "no_match": ["WEST and EAST", "A and B and C"]
+    }
+  },
+  {
+    "id": "lobby_more_sides",
+    "key": "and",
+    "regex": "^((?:[A-Z]+(?: II)? and ){1,2}[A-Z]+(?: II)?) and ([A-Z]+(?: II)? and [A-Z]+(?: II)?)$",
+    "replace_zh_TW": "$T1、$T2",
+    "replace_zh_CN": "$T1、$T2",
+    "tests": {
+      "match": [
+        {"in": "EAST and REBELS and WEST II and EAST II", "zh_TW": "東方、叛軍、西方 II、東方 II", "zh_CN": "东方、叛军、西方 II、东方 II"},
+        {"in": "WEST and EAST and REBELS and WEST II and MILITIA", "zh_TW": "西方、東方、叛軍、西方 II、民兵", "zh_CN": "西方、东方、叛军、西方 II、民兵"}
+      ],
+      "no_match": ["WEST and EAST and REBELS", "Alice and Bob and Charlie and Dave"]
+    }
+  },
+  {
     "id": "seats_summary",
     "contains": "  ·  ",
     "regex": "^(\\d+(?:v\\d+)+)  ·  (ECHELON|CLASSIC|\\d+ BOTS)$",

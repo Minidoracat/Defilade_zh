@@ -166,6 +166,20 @@ def test_extract_update_card_matches_visible_headings_and_teaser() -> None:
     }
 
 
+def test_extract_lobby_display_fragments_and_status_only() -> None:
+    gd = """
+func enter_words():
+    return "That game is full."
+func query():
+    return "list-other"
+"""
+    items, _ = extract_mod.classify_gd_file("scripts/core/net_lobby.gd", gd, player_facing=False)
+    assert [i.msgid for i in items] == ["That game is full."]
+    assert extract_mod.looks_displayed("%d of %d in")
+    assert extract_mod.looks_displayed("%s's computer")
+    assert not extract_mod.looks_displayed("%d of %d internal")
+
+
 def test_extract_classifies_logic_ui_script_and_skips_string_names() -> None:
     gd = """
 extends Node
@@ -697,6 +711,11 @@ def test_auto_patterns_cover_plural_slots_numbers_and_skip_loose_templates() -> 
         ("Next%s%s.", "下一步%s%s。"),
         ("%s · %s'S GAME · %d MS", "%s · %s 的遊戲 · %d 毫秒"),
         ("%s'S GAME IS NOT RESPONDING · %d S", "%s 的遊戲沒有回應 · %d 秒"),
+        ("%s's computer", "%s 的電腦"),
+        ("Waiting for %s to be ready.", "等待 %s 就緒。"),
+        ("%s left the lobby. Press START again.", "%s 已離開大廳。請再按一次「開始」。"),
+        ("%s Try again, or ask %s.", "%s 請再試一次，或詢問 %s。"),
+        ("%s. %s's game, %d ms", "%s。%s 的對戰，%d 毫秒"),
         ("%s. Open %s", "%s。開啟%s"),
         (". Open %s", "。打開%s"),
     ]:
@@ -718,6 +737,13 @@ def test_auto_patterns_cover_plural_slots_numbers_and_skip_loose_templates() -> 
     assert run("ANYTHING.") is None  # 「%s.」會吃掉任何句子，不產生樣板
     assert run("RED · LEFT'S GAME · 35 MS") == "紅方 · LEFT 的遊戲 · 35 毫秒"
     assert run("RED'S GAME IS NOT RESPONDING · 5 S") == "RED 的遊戲沒有回應 · 5 秒"
+    assert run("RED's computer") == "RED 的電腦"
+    assert run("Waiting for RED to be ready.") == "等待 RED 就緒。"
+    assert ps.resolve("RED left the lobby. Press START again.", lookup) == "RED 已離開大廳。請再按一次「開始」。"
+    assert ps.resolve("Wrong password. Try again, or ask RED.", lookup | {"Wrong password.": "密碼錯誤。"}) == (
+        "密碼錯誤。 請再試一次，或詢問 RED。"
+    )
+    assert run("LEFT. RED's game, 5 ms") == "左。RED 的對戰，5 毫秒"
     assert run("NextABC.") == "下一步ABC。"
     assert run("Next.") == "下一步。"
     assert run(". Open RED") == "。打開紅方"

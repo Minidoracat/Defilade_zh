@@ -114,6 +114,9 @@ NON_UI_PLAYER_FILES: dict[str, str] = {
     "scripts/core/faction.gd": "ui",
     "scripts/core/quality.gd": "ui",
     "scripts/core/game.gd": "ui",
+    "scripts/core/quick_match.gd": "ui",
+    "scripts/core/lobby_door.gd": "ui",
+    "scripts/core/build_order.gd": "script",
     "scripts/core/steam_gate.gd": "ui",
     "scripts/fx/hq_voice.gd": "script",
     # 跨檔資料來源：名稱表被其他檔組句後畫出（在顯示端翻）
@@ -177,6 +180,7 @@ ONLY_CONST_BLOCKS: dict[str, set[str]] = {
     "scripts/fx/hq_voice.gd": {"WORDS"},
     "scripts/core/quality.gd": {"PRESET_NAME"},
     "scripts/core/game.gd": {"CLEANUP_NAME"},
+    "scripts/core/lobby_door.gd": {"WORDS_KICKED", "WORDS_WRONG", "HELLO_KICKED", "HELLO_LOCKED"},
     "scripts/logistics/ai_supply.gd": {"LABEL", "LABEL_SIDE", "NOTE"},
     "scripts/world/campaign_front.gd": {"SIZE_NAME"},
     "scripts/world/capital.gd": {"WORD"},
@@ -228,6 +232,10 @@ DISPLAY_FUNCS: dict[str, set[str]] = {
     "scripts/core/game.gd": {"rts_defeat_reason"},  # 勝負橫幅第二行（to_upper() 後畫出）
     "scripts/core/early_access.gd": {"foot"},  # 正式版選單頁尾，版本由遊戲代入
     "scripts/core/net_game.gd": {"_status_words"},  # 多人狀態列的長版、短版與等待提示
+    "scripts/core/net_lobby.gd": {"host", "join", "_on_created", "enter_words", "can_start"},
+    "scripts/core/lobby_host.gd": {"busy_words", "mirror", "ack_due", "loading_words", "wait_words"},
+    "scripts/core/match_seats.gd": {"nobody_word"},
+    "scripts/units/recon_team.gd": {"status"},  # 戰場的 HIDDEN 與大廳的密碼篩選不同義
 }
 FUNC_DECL_RE = re.compile(r"^(?:static\s+)?func\s+([A-Za-z0-9_]+)")
 
@@ -317,6 +325,7 @@ SKIP_VALUE_RE = re.compile(
     r"|[a-z][a-z0-9_]*:[a-z0-9_:]*"  # 屬性／標記路徑如 color:a, keys:camera
     r"|[A-Z]{1,3}[0-9]{2,4}"  # 音效／台詞代碼如 BS001, HC059, T01, F01, T16
     r"|SQ_[A-Z0-9_]+"  # 編隊代碼如 SQ_RIFLES
+    r"|v%d\.%d\.%d"  # 遊戲版號本身不是譯文
     r"|[0-9a-fA-F]{6}"  # 6 碼色碼如 e6194b
     r"|[0-9\s.,:/%+\-xX×·—–•()\[\]{}<>#*|~§]+"
     r"|%(?:\d+\$)?[-+0 #]*(?:\d+)?(?:\.\d+)?[sdifuxX%]"
@@ -346,6 +355,9 @@ _PH_OR_TAG_RE = re.compile(r"%[-+0]*\d*(?:\.\d+)?[sdif]|\{[A-Za-z_]+\}|\[/?[a-z]
 
 def looks_displayed(text: str) -> bool:
     s = text.strip()
+    # 大廳組句中的小寫片段夾在條件式或欄位查詢裡，不能放寬到所有格式字串。
+    if s in ("%d of %d in", "%s's computer"):
+        return True
     return bool(DISPLAY_CAPS_RE.match(_PH_OR_TAG_RE.sub("", s)) or DISPLAY_SENTENCE_RE.match(s))
 
 
