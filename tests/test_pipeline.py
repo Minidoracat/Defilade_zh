@@ -130,6 +130,32 @@ def test_extract_language_keys_only_after_both_editions(tmp_path: Path, monkeypa
         extract_mod.main()
 
 
+def test_extract_credit_descriptions_without_names_or_licences() -> None:
+    src = r'''
+const VOICES := [
+    ["Studio", "narrator"],
+]
+const EAST_VOICES: = [
+    ["Studio", ""],
+    ["A\nB", "voice direction"],
+]
+const WORKS := [
+    ["Designer", "Sample Font, the menu type"],
+    ["Studio", "Sample Animation Pack"],
+    ["Author", "the map"],
+]
+const COMPONENTS := [
+    ["Sample (in Toolkit)", "2026 Studio", "MIT"],
+    ["Toolkit", "2026 Studio", "BSD"],
+]
+'''
+    items = extract_mod.extract_credit_heads("credits_roll.gd", src)
+    assert {(item.msgctxt, item.msgid) for item in items} == {
+        ("ui", "narrator"), ("ui", "voice direction"), ("ui", "Sample Font, the menu type"),
+        ("ui", "the map"), ("ui", "Sample (in Toolkit)"),
+    }
+
+
 def test_extract_update_card_matches_visible_headings_and_teaser() -> None:
     text = "v0.2\n2026-12-04\n@internal\nnew\n- :ok:  Labels now wrap.\nknown issues\n* A gap.\nfixes\n• A typo."
     raw = json.dumps([{"version": "0.2", "date": "2026-12-04", "text": text}], ensure_ascii=False)

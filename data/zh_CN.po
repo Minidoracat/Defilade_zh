@@ -57661,6 +57661,122 @@ msgid ""
 "you brings a bridge tank, lays its own bridge and comes over it"
 msgstr "进攻部队现在会带上架桥坦克。要是这一波敌军找不到过河的路，就会出动架桥坦克，自己架桥过河。"
 
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "the KA-52"
+msgstr "KA-52"
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "ActorCore motion capture"
+msgstr "ActorCore 动作捕捉"
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "Caveat (the handwriting)"
+msgstr "Caveat（手写字体）"
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "Caveat, with the Caveat Project Authors"
+msgstr "Caveat，与 Caveat Project Authors 共同制作"
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "Crashpad (in the Sentry SDK for Windows)"
+msgstr "Crashpad（包含在 Windows 版 Sentry SDK 中）"
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "GP Garcia, Chris Ridenour and contributors"
+msgstr "GP Garcia、Chris Ridenour 及其他贡献者"
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "Inter (the menus' type)"
+msgstr "Inter（菜单字体）"
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "Inter, with the Inter Project Authors"
+msgstr "Inter，与 Inter Project Authors 共同制作"
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid ""
+"Juan Linietsky, Ariel Manzur and the Godot contributors (godotengine.org)"
+msgstr "Juan Linietsky、Ariel Manzur 及 Godot 贡献者（godotengine.org）"
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "Noto Sans SC (the Chinese type)"
+msgstr "Noto Sans SC（中文字体）"
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "Noto Sans SC, the Chinese type"
+msgstr "Noto Sans SC，中文字体"
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "Permanent Marker (the marker writing)"
+msgstr "Permanent Marker（马克笔字体）"
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "audio engineering"
+msgstr "音频工程"
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "casting assistance"
+msgstr "选角协助"
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "mini_chromium (in Crashpad)"
+msgstr "mini_chromium（包含在 Crashpad 中）"
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "project manager; dialogue editing, VO supervision"
+msgstr "项目经理；对白剪辑、配音监制"
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "recording studio"
+msgstr "录音棚"
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "sdStar5 (the flags' star)"
+msgstr "sdStar5（旗帜上的星形图案）"
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "sentry-native and sentry-cocoa (in the Sentry SDK)"
+msgstr "sentry-native 和 sentry-cocoa（包含在 Sentry SDK 中）"
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "the East's high command, in English"
+msgstr "东方阵营最高指挥部（英语）"
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "the East's soldiers, in Russian"
+msgstr "东方士兵（俄语）"
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "voice direction"
+msgstr "配音指导"
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "zlib (in Crashpad)"
+msgstr "zlib（包含在 Crashpad 中）"
+
 #~ msgctxt "script"
 #~ msgid ""
 #~ "frontlines, the ai commander, frontlines, fobs, frontlines, the war table"

@@ -741,16 +741,21 @@ def extract_campaign_book_json(rel_path: str, data: object) -> list[ExtractedIte
 
 def extract_credit_heads(rel_path: str, src: str) -> list[ExtractedItem]:
     """credits_roll.gd 被整檔排除（名單、作品名不翻），只收 credits_page 會原樣畫出的說明文字：
-    WORKS 的 "head"（_section 轉大寫）、"foot" 與 CC_BY_FOOT（_foot），
-    VOICES 每列的角色與 WORKS 每列小寫開頭的用途說明（_row 第二格；大寫開頭的是作品或套件名）。"""
+    區段標題與頁尾、配音職務、作品用途及第三方元件名稱附帶的說明。"""
     heads = [unescape_gd_string(h).upper() for h in CREDIT_HEAD_RE.findall(src)]
     heads += [h.upper() for h in re.findall(r'const \w+_HEAD\s*:?\s*=\s*"([^"]+)"', src)]
     texts = re.findall(r"(?:\"foot\"\s*:|const CC_BY_FOOT\s*:?\s*=)\s*\"((?:\\.|[^\"\\])*)\"", src)
-    m = re.search(r"const VOICES\s*:?\s*=\s*\[(.*?)\n\]", src, re.S)
-    texts += CREDIT_ROLE_RE.findall(m.group(1)) if m else []
-    m = re.search(r"const WORKS\s*:?\s*=\s*\[(.*?)\n\]", src, re.S)
-    # 小寫開頭或「專名's」開頭（FRONTLINES' war table…）的是用途說明；其他大寫開頭的是作品或套件名
-    texts += [r for r in CREDIT_ROLE_RE.findall(m.group(1)) if r[:1].islower() or re.match(r"[A-Z]+'s? [a-z]", r)] if m else []
+    for name, block in re.findall(r"^const ((?:\w+_)?VOICES|WORKS|COMPONENTS)\s*:?\s*=\s*\[(.*?)^\]", src, re.M | re.S):
+        if name == "COMPONENTS":
+            # _part 只把第一欄當標題；版權與授權條款保留原文。
+            texts.extend(re.findall(r'^\s*\[\s*"([^"\n]+ \((?:in|the) [^"\n]+\))"\s*,', block, re.M))
+        elif name == "WORKS":
+            # 第二欄可能是作品名；只收用途說明及帶有說明的專名。
+            for role in CREDIT_ROLE_RE.findall(block):
+                if role[:1].islower() or re.search(r"^[A-Z]+'s? [a-z]|, (?:with|the) |\bcontributors\b| motion capture$", role):
+                    texts.append(role)
+        else:
+            texts.extend(role for role in CREDIT_ROLE_RE.findall(block) if role)
     return [ExtractedItem(t, "ui", [(rel_path, "")]) for t in dict.fromkeys(heads + [unescape_gd_string(t) for t in texts])]
 
 

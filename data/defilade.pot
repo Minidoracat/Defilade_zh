@@ -48514,6 +48514,11 @@ msgstr ""
 
 #: scripts/ui/credits_roll.gd
 msgctxt "ui"
+msgid "ActorCore motion capture"
+msgstr ""
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
 msgid ""
 "Also from Sketchfab: Console Art Cybernetic, vertexmonster, davidtsoenyane, "
 "Mathias De Potter, Noah, Sousinho, zekson3d, Luka Feric, mohamedhussien, "
@@ -48524,6 +48529,21 @@ msgstr ""
 #: scripts/ui/credits_roll.gd
 msgctxt "ui"
 msgid "CHINESE TRANSLATION"
+msgstr ""
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "Caveat (the handwriting)"
+msgstr ""
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "Caveat, with the Caveat Project Authors"
+msgstr ""
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "Crashpad (in the Sentry SDK for Windows)"
 msgstr ""
 
 #: scripts/ui/credits_roll.gd
@@ -48551,12 +48571,48 @@ msgstr ""
 
 #: scripts/ui/credits_roll.gd
 msgctxt "ui"
+msgid "GP Garcia, Chris Ridenour and contributors"
+msgstr ""
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "Inter (the menus' type)"
+msgstr ""
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "Inter, with the Inter Project Authors"
+msgstr ""
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid ""
+"Juan Linietsky, Ariel Manzur and the Godot contributors (godotengine.org)"
+msgstr ""
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
 msgid "LOGO DESIGN"
 msgstr ""
 
 #: scripts/ui/credits_roll.gd
 msgctxt "ui"
 msgid "MODELS"
+msgstr ""
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "Noto Sans SC (the Chinese type)"
+msgstr ""
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "Noto Sans SC, the Chinese type"
+msgstr ""
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "Permanent Marker (the marker writing)"
 msgstr ""
 
 #: scripts/ui/credits_roll.gd
@@ -48599,6 +48655,16 @@ msgstr ""
 
 #: scripts/ui/credits_roll.gd
 msgctxt "ui"
+msgid "audio engineering"
+msgstr ""
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "casting assistance"
+msgstr ""
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
 msgid "ground, walls, rooms, rubble, trees and rocks"
 msgstr ""
 
@@ -48609,7 +48675,32 @@ msgstr ""
 
 #: scripts/ui/credits_roll.gd
 msgctxt "ui"
+msgid "mini_chromium (in Crashpad)"
+msgstr ""
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "project manager; dialogue editing, VO supervision"
+msgstr ""
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "recording studio"
+msgstr ""
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
 msgid "roads, walls and floors"
+msgstr ""
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "sdStar5 (the flags' star)"
+msgstr ""
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "sentry-native and sentry-cocoa (in the Sentry SDK)"
 msgstr ""
 
 #: scripts/ui/credits_roll.gd
@@ -48647,6 +48738,21 @@ msgctxt "ui"
 msgid ""
 "the C-RAM's Phalanx (public domain; its appearance implies no endorsement by"
 " the U.S. Department of War)"
+msgstr ""
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "the East's high command, in English"
+msgstr ""
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "the East's soldiers, in Russian"
+msgstr ""
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "the KA-52"
 msgstr ""
 
 #: scripts/ui/credits_roll.gd
@@ -48806,6 +48912,16 @@ msgstr ""
 #: scripts/ui/credits_roll.gd
 msgctxt "ui"
 msgid "the wind (Pixabay)"
+msgstr ""
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "voice direction"
+msgstr ""
+
+#: scripts/ui/credits_roll.gd
+msgctxt "ui"
+msgid "zlib (in Crashpad)"
 msgstr ""
 
 #: scripts/ui/defend_page.gd:102 scripts/ui/menu.gd:42
