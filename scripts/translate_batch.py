@@ -1,4 +1,4 @@
-"""多模型逐行翻譯批次工具（支援 Opus 5.5、Neon、GPT-6.2 Astra 分批翻譯、歧異比對與回寫 .po）。
+"""三模型逐行翻譯批次工具：匯出、比對與回寫 .po。初譯與裁定由外部執行器呼叫模型。
 
 用法：
   # 1. 匯出未翻譯或 fuzzy 條目成批次 TSV（自動附上命中的雙欄術語）
@@ -22,6 +22,7 @@ from pathlib import Path
 import polib
 
 ROOT = Path(__file__).resolve().parent.parent
+ASTRA_MODEL = "openai-codex/gpt-6.3-astra"
 MODELS = ("opus", "neon", "astra")
 LANGS = (("zh_TW", "TW"), ("zh_CN", "CN"))
 
@@ -128,6 +129,7 @@ def cmd_export(args: argparse.Namespace) -> int:
         written += 1
 
     print(f"[✓] 已匯出 {len(pending)} 條待翻譯項目 → {written} 個批次檔（{args.out}）")
+    print(f"Astra 初譯與匿名裁定（含重跑）只用 {ASTRA_MODEL}，請逐批核對實際模型。")
     return 0
 
 
@@ -238,7 +240,7 @@ def main() -> int:
     p_exp.add_argument("--all", action="store_true", help="包含已翻譯條目一起匯出（供全量校對）")
     p_exp.set_defaults(func=cmd_export)
 
-    p_diff = sub.add_parser("diff", help="比對 Opus 5.5 / Neon / GPT-6.2 Astra 三份翻譯結果")
+    p_diff = sub.add_parser("diff", help=f"比對 Opus 5.5、Neon、{ASTRA_MODEL} 三份翻譯結果")
     p_diff.add_argument("--opus", type=Path, required=True)
     p_diff.add_argument("--neon", type=Path, required=True)
     p_diff.add_argument("--astra", type=Path, required=True)

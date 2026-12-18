@@ -86,19 +86,21 @@
 
 ## 4. 三模型逐行翻譯與校對流程
 
-全量翻譯與遊戲改版補譯一律採用 **Opus 5.5 + Neon + GPT-6.2 Astra** 三模型逐行翻譯與交叉比對流程：
+**Astra 固定使用 GPT-6.3 Astra**。全量翻譯、改版補譯、退回重翻和匿名裁定都適用。初譯和裁定共用 `scripts/translate_batch.py` 的 `ASTRA_MODEL`，不要從舊批次複製模型參數，也不要用可能變動的角色別名。
+
+`translate_batch.py` 只處理 TSV，不會呼叫模型。派工時用 `uv run python -c "from scripts.translate_batch import ASTRA_MODEL; print(ASTRA_MODEL)"` 取得完整模型 ID，明確指定給執行器。每批交給下一步前，核對執行紀錄中的實際模型 ID；若不符、無法確認或指定模型不可用，停止該批，不改用其他版本。恢復後用指定模型重跑受影響的步驟。TSV 的 `astra` 欄名不能證明模型版本。
 
 1. **傾印與抽取**：
    - 執行 `uv run scripts/dump.py` 與 `uv run scripts/extract.py` 產出最新 `data/defilade.pot` 並同步至 `data/zh_TW.po`、`data/zh_CN.po`。
 2. **分批匯出**：
    - 執行 `uv run scripts/translate_batch.py export --batch-size 120 --out temp/batches`，每批自動帶入腳本來源位置與命中的雙欄術語。
 3. **三模型獨立逐行翻譯**：
-   - 同一批次分別交給 **Opus 5.5**、**Neon**、**GPT-6.2 Astra**，各自依本指南與 `glossary/terms.tsv` 填寫 `zh_TW` 與 `zh_CN`，互不參考初稿。每列附上字串在遊戲腳本中的出處，譯者依語境判斷它是按鈕、句子片段還是拼接用的詞。
+   - 同一批次分別交給 **Opus 5.5**、**Neon**、**Astra**，各自依本指南與 `glossary/terms.tsv` 填寫 `zh_TW` 與 `zh_CN`，互不參考初稿。每列附上字串在遊戲腳本中的出處，譯者依語境判斷它是按鈕、句子片段還是拼接用的詞。
    - 不是給玩家看的字串（鍵值、色碼、檔名、除錯輸出）照抄原文；msgstr 與 msgid 相同時執行期不會替換，畫面照舊顯示原文。
    - 每份譯文交裁定前先過機械檢查：佔位符種類與順序、`{name}`、BBCode、換行數、前後空白必須和原文相同，並套用 `glossary/locale.tsv` 的禁用詞。不過就退回重翻。repo 沒有附這一步的工具，照 `verify.py` 的規則自行檢查；merge 後 `verify.py` 會用同一組規則再查一次。
 4. **交叉比對與裁定**：
    - 執行 `uv run scripts/translate_batch.py diff --opus ... --neon ... --astra ... --out temp/batches/batch_NNN_diff.tsv`。任一模型漏翻的列標 `MISSING`、指令結束碼 1：缺的模型補翻後重跑 diff，不交裁定。
-   - 三份一致的格子，diff 已經填進定案欄 `zh_TW`／`zh_CN`。有歧異的格子交給裁定者：候選譯文不標模型名稱並隨機排序（diff 檔的欄名看得到模型，交給裁定者前要自行去名、打亂；這一步沒有檢查），裁定者選一份或改寫；改寫的版本同樣要過機械檢查。裁定結果直接填進 diff 檔的定案欄空格。
+   - 三份一致的格子，diff 已經填進定案欄 `zh_TW`／`zh_CN`。有歧異時，先隱去模型名稱並隨機打亂候選順序，再另開不含初譯紀錄的 Astra 對話選譯或改寫。不要直接交出含模型欄名的 diff 檔，以免暴露候選來源。改寫的譯文同樣要過機械檢查，再將裁定結果填進定案欄空格。
 5. **全域一致性檢查**：
    - 說明文字引用的介面名稱（原文裡的大寫詞組，例如 `TRAIN MEDEVAC`、`SANDBOX`）必須和該按鈕或頁面的譯名相同。
    - 執行時會拼接的句子（`+`、`%` 格式化、陣列挑詞再組句），要把片段的譯文實際組出幾種句子來讀，修正語序、量詞重複與多餘空白。
