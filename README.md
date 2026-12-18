@@ -26,7 +26,9 @@ irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1 |
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)"
 ```
 
-之後可用同一行指令更新、切換語言或移除。安裝工具不再尋找試玩版；要移除試玩版裡的舊中文化，直接刪掉試玩版資料夾裡的 `hid.dll` 與 `defilade_zh/`，或執行下列指令：
+之後可用同一行指令更新、切換語言或移除。
+
+安裝工具不再尋找試玩版。要移除試玩版裡的舊中文化，請執行下列指令。Windows 也可以直接刪掉試玩版資料夾裡的 `hid.dll` 與 `defilade_zh/`；macOS 要手動刪除的項目見[安裝方式（macOS）](#安裝方式macos)。
 
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1))) -GameDir "<試玩版資料夾>" -Uninstall
