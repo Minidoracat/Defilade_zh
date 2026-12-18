@@ -506,6 +506,9 @@ FALLBACK_EXACT = {
     "POINT": "據點",
     "Winter": "冬季",
     "WINTER": "寒冬",
+    "Epsilon five.": "戊五。",
+    "  Zeta has none.": "  己沒有。",
+    "MOVE UP": "向上移動",
 }
 FALLBACK_PATS = [
     {"regex": r"^(.+)\nbattle time  (\d+:\d+)$", "replace": "$t1\n戰鬥時間  $2", "key": "battle"},
@@ -521,6 +524,7 @@ FALLBACK_PATS = [
     {"regex": "^POINT (.+)$", "replace": "據點 $t1", "key": "POINT"},
     {"regex": "^(.+)   (\\d+) MEN$", "replace": "$t1   $2 人", "key": "MEN"},
     {"regex": "^Put down a (.+)$", "replace": "擊倒 $t1", "key": "Put"},
+    {"regex": "^([A-Z ]+) is on (.+)\\.$", "replace": "$t1 綁定 $t2。", "key": "on"},
 ]
 FALLBACK_CASES = {
     "SQUAD 1  22 of 40 left       SQUAD 2  1 of 30 left\nbattle time  12:04":
@@ -551,6 +555,13 @@ FALLBACK_CASES = {
     "you   40 men": "",  # 轉大寫那一趟不能吐出遊戲沒顯示過的 YOU
     "Raid the farm\nnope\ntank": "突襲農場\nnope\n戰車",
     "Winter · tank": "冬季 · 戰車",  # 每層先查原大小寫：只差大小寫的詞條譯文可能不同
+    # 兩格空白開頭的 msgid：句間空白借回來查，前一段去掉段尾空白；一格或三格都不借中
+    "Epsilon five.  Zeta has none.": "戊五。  己沒有。",
+    "Epsilon five. Zeta has none.": "",
+    "Epsilon five.   Zeta has none.": "",
+    # 切句段內的 $tN：按鍵名 W 沒有連續英文字母可照留，CTRL 這種英文字翻不到就整句不套
+    "Epsilon five. MOVE UP is on W.": "戊五。 向上移動 綁定 W。",
+    "Epsilon five. MOVE UP is on CTRL.": "",
 }
 
 

@@ -136,7 +136,7 @@
   },
   {
     "id": "aar_plan",
-    "regex": "^(A LOOK AT|RAID|ASSAULT|ARMOUR AT|AIR ASSAULT ON|ALL IN ON) ([A-Z0-9 \\-]+)$",
+    "regex": "^(A LOOK AT|RAID|ASSAULT|ARMOUR AT|AIR ASSAULT ON|ALL IN ON) ([A-Z0-9 ,\\-]+)$",
     "replace_zh_TW": "$T1$T2",
     "replace_zh_CN": "$T1$T2",
     "tests": {
@@ -150,6 +150,16 @@
           "in": "ASSAULT THE FARM",
           "zh_TW": "突擊農場",
           "zh_CN": "突击农场"
+        },
+        {
+          "in": "RAID THEIR STRUCTURE",
+          "zh_TW": "突襲敵方建築",
+          "zh_CN": "突袭敌方建筑"
+        },
+        {
+          "in": "ALL IN ON THEIR GUNS, 3 CREWS",
+          "zh_TW": "全力進攻敵方火砲，3 個砲班",
+          "zh_CN": "全力进攻敌方火炮，3 个炮班"
         }
       ],
       "no_match": [
@@ -159,6 +169,198 @@
       ]
     },
     "contains": " "
+  },
+  {
+    "id": "defend_wave_in_down",
+    "contains": " IS IN  ·  DOWN ",
+    "regex": "^(WAVE \\d+|THE LAST WAVE)( IS IN)  ·  DOWN (.+)$",
+    "replace_zh_TW": "$T1$T2  ·  沿$T3",
+    "replace_zh_CN": "$T1$T2  ·  沿$T3",
+    "tests": {
+      "match": [
+        {
+          "in": "WAVE 3 IS IN  ·  DOWN YOUR LEFT",
+          "zh_TW": "第 3 波 已投入戰鬥  ·  沿你的左側",
+          "zh_CN": "第 3 波 已投入战斗  ·  沿你的左侧"
+        },
+        {
+          "in": "THE LAST WAVE IS IN  ·  DOWN YOUR RIGHT AND THE MIDDLE",
+          "zh_TW": "最後一波 已投入戰鬥  ·  沿你的右側與中路",
+          "zh_CN": "最后一波 已投入战斗  ·  沿你的右侧和中路"
+        }
+      ],
+      "no_match": [
+        "WAVE 3 IS IN  ·  ALONG THE WHOLE LINE"
+      ]
+    }
+  },
+  {
+    "id": "defend_wave_in",
+    "contains": " IS IN",
+    "regex": "^(WAVE \\d+|THE LAST WAVE)( IS IN)((?:  ·  (?!DOWN ).+)?)$",
+    "replace_zh_TW": "$T1$T2$t3",
+    "replace_zh_CN": "$T1$T2$t3",
+    "tests": {
+      "match": [
+        {
+          "in": "WAVE 3 IS IN  ·  ALONG THE WHOLE LINE",
+          "zh_TW": "第 3 波 已投入戰鬥  ·  沿整條戰線",
+          "zh_CN": "第 3 波 已投入战斗  ·  沿整条战线"
+        },
+        {
+          "in": "WAVE 3 IS IN",
+          "zh_TW": "第 3 波 已投入戰鬥",
+          "zh_CN": "第 3 波 已投入战斗"
+        },
+        {
+          "in": "THE LAST WAVE IS IN",
+          "zh_TW": "最後一波 已投入戰鬥",
+          "zh_CN": "最后一波 已投入战斗"
+        }
+      ],
+      "no_match": [
+        "WAVE IS IN",
+        "WAVE 3 IS IN  ·  DOWN YOUR LEFT"
+      ]
+    }
+  },
+  {
+    "id": "hotkeys_get3",
+    "contains": " GET ",
+    "regex": "^([^,]+), ([^,]+) AND (.+) GET ((?:CTRL\\+)?(?:ALT\\+)?(?:SHIFT\\+)?(?:MOUSE \\d+|KEYPAD (?:ENTER|\\S)|PAGE (?:UP|DOWN)|F\\d{1,2}|ESC|TAB|BACKSPACE|ENTER|INSERT|DELETE|HOME|END|LEFT|UP|RIGHT|DOWN|SHIFT|CTRL|ALT|CMD|SPACE|CAPS|\\S))\\.$",
+    "replace_zh_TW": "$T1、$T2與$T3 改用 $4。",
+    "replace_zh_CN": "$T1、$T2和$T3 改用 $4。",
+    "tests": {
+      "match": [
+        {
+          "in": "MOVE UP, MOVE DOWN AND LOOK UP GET CTRL+W.",
+          "zh_TW": "向上移動、向下移動與查看上層 改用 CTRL+W。",
+          "zh_CN": "向上移动、向下移动和查看上层 改用 CTRL+W。"
+        }
+      ],
+      "no_match": [
+        "MOVE UP, MOVE DOWN AND LOOK UP GET THE REST."
+      ]
+    }
+  },
+  {
+    "id": "hotkeys_get2",
+    "contains": " GET ",
+    "regex": "^(.+) AND (.+) GET ((?:CTRL\\+)?(?:ALT\\+)?(?:SHIFT\\+)?(?:MOUSE \\d+|KEYPAD (?:ENTER|\\S)|PAGE (?:UP|DOWN)|F\\d{1,2}|ESC|TAB|BACKSPACE|ENTER|INSERT|DELETE|HOME|END|LEFT|UP|RIGHT|DOWN|SHIFT|CTRL|ALT|CMD|SPACE|CAPS|\\S))\\.$",
+    "replace_zh_TW": "$T1與$T2 改用 $3。",
+    "replace_zh_CN": "$T1和$T2 改用 $3。",
+    "tests": {
+      "match": [
+        {
+          "in": "MOVE UP AND MOVE DOWN GET MOUSE 4.",
+          "zh_TW": "向上移動與向下移動 改用 MOUSE 4。",
+          "zh_CN": "向上移动和向下移动 改用 MOUSE 4。"
+        }
+      ],
+      "no_match": [
+        "BOB AND ALICE GET A NEW SQUAD."
+      ]
+    }
+  },
+  {
+    "id": "hotkeys_gets1",
+    "contains": " GETS ",
+    "regex": "^(.+) GETS ((?:CTRL\\+)?(?:ALT\\+)?(?:SHIFT\\+)?(?:MOUSE \\d+|KEYPAD (?:ENTER|\\S)|PAGE (?:UP|DOWN)|F\\d{1,2}|ESC|TAB|BACKSPACE|ENTER|INSERT|DELETE|HOME|END|LEFT|UP|RIGHT|DOWN|SHIFT|CTRL|ALT|CMD|SPACE|CAPS|\\S))\\.$",
+    "replace_zh_TW": "$T1 改用 $2。",
+    "replace_zh_CN": "$T1 改用 $2。",
+    "tests": {
+      "match": [
+        {
+          "in": "HOLD HIS BREATH GETS DOWN.",
+          "zh_TW": "屏住呼吸 改用 DOWN。",
+          "zh_CN": "屏住呼吸 改用 DOWN。"
+        }
+      ],
+      "no_match": [
+        "NOBODY GETS IN UNTIL LET PLAYER IN."
+      ]
+    }
+  },
+  {
+    "id": "faction_line",
+    "contains": " WITH ",
+    "regex": "^(REGULARS IN (?:DIGITAL )?CAMOUFLAGE|IRREGULARS) (WITH .+)$",
+    "replace_zh_TW": "$T1，$T2",
+    "replace_zh_CN": "$T1，$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "REGULARS IN CAMOUFLAGE WITH THE T-90 AND BMP",
+          "zh_TW": "身穿迷彩服的正規軍，配備 T-90 與 BMP",
+          "zh_CN": "身穿迷彩服的正规军，装备 T-90 和 BMP"
+        }
+      ],
+      "no_match": [
+        "IRREGULARS"
+      ]
+    }
+  },
+  {
+    "id": "city_map_tail",
+    "contains": " all round it.",
+    "regex": "^( A river runs down (?:one|each) side of it\\.)?( The sea all round it\\.| Cliffs all round it\\.)( Medium is all city and may lag on slower computers\\.)?$",
+    "replace_zh_TW": "$t1$T2$t3",
+    "replace_zh_CN": "$t1$T2$t3",
+    "tests": {
+      "match": [
+        {
+          "in": " A river runs down one side of it. The sea all round it.",
+          "zh_TW": " 一側有河流經。 四面環海。",
+          "zh_CN": " 一侧有河流经过。 四面环海。"
+        },
+        {
+          "in": " Cliffs all round it. Medium is all city and may lag on slower computers.",
+          "zh_TW": " 四周都是懸崖。 中型地圖全是市區，較慢的電腦可能會卡頓。",
+          "zh_CN": " 四周都是悬崖。 中型地图全是城区，配置较低的电脑可能会卡顿。"
+        }
+      ],
+      "no_match": [
+        " A river runs down one side of it."
+      ]
+    }
+  },
+  {
+    "id": "city_map_tail_river",
+    "contains": " Medium is all city",
+    "regex": "^( A river runs down (?:one|each) side of it\\.)( Medium is all city and may lag on slower computers\\.)$",
+    "replace_zh_TW": "$T1$T2",
+    "replace_zh_CN": "$T1$T2",
+    "tests": {
+      "match": [
+        {
+          "in": " A river runs down each side of it. Medium is all city and may lag on slower computers.",
+          "zh_TW": " 兩側各有一條河流經。 中型地圖全是市區，較慢的電腦可能會卡頓。",
+          "zh_CN": " 两侧各有一条河。 中型地图全是城区，配置较低的电脑可能会卡顿。"
+        }
+      ],
+      "no_match": [
+        " Medium is all city and may lag on slower computers."
+      ]
+    }
+  },
+  {
+    "id": "exchange_price_why",
+    "contains": ", AND WE ARE SHORT OF MEN",
+    "regex": "^(THEY HOLD MORE OF OURS)(, AND WE ARE SHORT OF MEN)$",
+    "replace_zh_TW": "$T1$T2",
+    "replace_zh_CN": "$T1$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "THEY HOLD MORE OF OURS, AND WE ARE SHORT OF MEN",
+          "zh_TW": "他們手上的我方戰俘較多，而且我方兵力不足",
+          "zh_CN": "他们手里的我方战俘更多，而且我方兵力不足"
+        }
+      ],
+      "no_match": [
+        "THEY HOLD MORE OF OURS"
+      ]
+    }
   },
   {
     "id": "squad_contact_place",
@@ -733,6 +935,45 @@
     }
   },
   {
+    "id": "aar_say_build",
+    "prefix": "“Nothing I can win yet",
+    "regex": "^“(Nothing I can win yet, so I am building up\\.) The best there is: (a look at|a raid on|an assault on|an armoured attack on|an air assault on|a combined attack on) (.+?)\\. (.+)”$",
+    "replace_zh_TW": "「$T1目前最好的方案是：$T2 $t3。$T4」",
+    "replace_zh_CN": "“$T1目前最好的方案是：$T2 $t3。$T4”",
+    "tests": {
+      "match": [
+        {
+          "in": "“Nothing I can win yet, so I am building up. The best there is: a raid on point A. Odds 1.2 to 1, want 1.4.”",
+          "zh_TW": "「眼下沒有能拿下的目標，我先蓄積兵力。目前最好的方案是：襲擊 據點 A。兵力比為 1.2 比 1，目標為 1.4。」",
+          "zh_CN": "“眼下没有能拿下的目标，我先积蓄兵力。目前最好的方案是：袭击 据点 A。兵力比 1.2 比 1，期望达到 1.4。”"
+        }
+      ],
+      "no_match": [
+        "“Nothing I can win yet, so I am building up.”"
+      ]
+    }
+  },
+  {
+    "id": "aar_say_gather",
+    "key": "gathering",
+    "prefix": "“",
+    "regex": "^“(A look at|A raid on|An assault on|An armoured attack on|An air assault on|A combined attack on) (.+?): (.+), (\\d+ m[ae]n), gathering here\\. (Nobody holds it\\.|They hold it with \\d+\\.)”$",
+    "replace_zh_TW": "「$T1 $t2：$T3，$T4，正在此集結。$T5」",
+    "replace_zh_CN": "“$T1 $t2：$T3，$T4，正在此集结。$T5”",
+    "tests": {
+      "match": [
+        {
+          "in": "“A raid on point A: 2 sections, 1 tank, 16 men, gathering here. Nobody holds it.”",
+          "zh_TW": "「襲擊 據點 A：2 個步兵班、1 輛戰車，16 人，正在此集結。無人據守。」",
+          "zh_CN": "“袭击 据点 A：2 个步兵班、1 辆坦克，16 人，正在此集结。无人据守。”"
+        }
+      ],
+      "no_match": [
+        "“A raid on point A.”"
+      ]
+    }
+  },
+  {
     "id": "nickname_quotes",
     "prefix": "“",
     "regex": "^“([^“”]+)”$",
@@ -878,6 +1119,2253 @@
       "no_match": [
         "A  THE FARMS",
         "AB  THE FARM"
+      ]
+    }
+  },
+  {
+    "id": "crash_airframe",
+    "key": "Walked",
+    "regex": "^Walked away from an? (.+) crash$",
+    "replace_zh_TW": "從 $t1 墜機中生還",
+    "replace_zh_CN": "从 $t1 坠机中生还",
+    "tests": {
+      "match": [
+        {
+          "in": "Walked away from a Hind crash",
+          "zh_TW": "從 雌鹿 墜機中生還",
+          "zh_CN": "从 雌鹿 坠机中生还"
+        }
+      ],
+      "no_match": [
+        "Walked away from a wreck"
+      ]
+    }
+  },
+  {
+    "id": "board_plate",
+    "key": "SEATS",
+    "regex": "^BOARD (\\d+)  (\\d+) / (\\d+) SEATS$",
+    "replace_zh_TW": "登乘 $1 人  座位 $2 / $3",
+    "replace_zh_CN": "登乘 $1 人  座位 $2 / $3",
+    "tests": {
+      "match": [
+        {
+          "in": "BOARD 4  2 / 8 SEATS",
+          "zh_TW": "登乘 4 人  座位 2 / 8",
+          "zh_CN": "登乘 4 人  座位 2 / 8"
+        }
+      ],
+      "no_match": [
+        "BOARD 4, 2 / 8 SEATS"
+      ]
+    }
+  },
+  {
+    "id": "board_plate_heli",
+    "key": "SEATS",
+    "regex": "^BOARD (\\d+)  (\\d+) / (\\d+) SEATS   (LANDED|ROPES DOWN TO THEM)$",
+    "replace_zh_TW": "登乘 $1 人  座位 $2 / $3   $T4",
+    "replace_zh_CN": "登乘 $1 人  座位 $2 / $3   $T4",
+    "tests": {
+      "match": [
+        {
+          "in": "BOARD 4  2 / 8 SEATS   LANDED",
+          "zh_TW": "登乘 4 人  座位 2 / 8   已降落",
+          "zh_CN": "登乘 4 人  座位 2 / 8   已降落"
+        },
+        {
+          "in": "BOARD 1  7 / 8 SEATS   ROPES DOWN TO THEM",
+          "zh_TW": "登乘 1 人  座位 7 / 8   放下繩索接人",
+          "zh_CN": "登乘 1 人  座位 7 / 8   放下绳索接人"
+        }
+      ],
+      "no_match": [
+        "BOARD 4  2 / 8 SEATS   HOVERING"
+      ]
+    }
+  },
+  {
+    "id": "on_top_plate",
+    "key": "PLACES",
+    "regex": "^ON TOP (\\d+)  (\\d+) / (\\d+) PLACES(   ROCKET RACK \\d+ / \\d+)?$",
+    "replace_zh_TW": "車頂 $1 人  $2 / $3 位$t4",
+    "replace_zh_CN": "车顶 $1 人  $2 / $3 位$t4",
+    "tests": {
+      "match": [
+        {
+          "in": "ON TOP 2  1 / 4 PLACES",
+          "zh_TW": "車頂 2 人  1 / 4 位",
+          "zh_CN": "车顶 2 人  1 / 4 位"
+        },
+        {
+          "in": "ON TOP 2  1 / 4 PLACES   ROCKET RACK 3 / 6",
+          "zh_TW": "車頂 2 人  1 / 4 位   火箭彈架 3 / 6",
+          "zh_CN": "车顶 2 人  1 / 4 位   火箭弹架 3 / 6"
+        }
+      ],
+      "no_match": [
+        "ON TOP 2, 1 / 4 PLACES"
+      ]
+    }
+  },
+  {
+    "id": "side_out",
+    "key": "OUT",
+    "regex": "^(.+)  (OUT)$",
+    "replace_zh_TW": "$T1  $T2",
+    "replace_zh_CN": "$T1  $T2",
+    "tests": {
+      "match": [
+        {
+          "in": "BLUE  OUT",
+          "zh_TW": "藍方  出局",
+          "zh_CN": "蓝方  出局"
+        }
+      ],
+      "no_match": [
+        "BLUE OUT"
+      ]
+    }
+  },
+  {
+    "id": "airfield_grid",
+    "regex": "^(AIRFIELD|STRIP) ([A-Z]{1,2}\\d{1,2})$",
+    "replace_zh_TW": "$T1 $2",
+    "replace_zh_CN": "$T1 $2",
+    "tests": {
+      "match": [
+        {
+          "in": "AIRFIELD A1",
+          "zh_TW": "機場 A1",
+          "zh_CN": "机场 A1"
+        },
+        {
+          "in": "STRIP B2",
+          "zh_TW": "簡易跑道 B2",
+          "zh_CN": "简易跑道 B2"
+        }
+      ],
+      "no_match": [
+        "AIRFIELD BEING LAID"
+      ]
+    }
+  },
+  {
+    "id": "fob_progress",
+    "contains": "%, ",
+    "regex": "^(\\d+%), (\\d+ MEN|1 MAN)(  \\(FULL\\))?$",
+    "replace_zh_TW": "$1，$T2$t3",
+    "replace_zh_CN": "$1，$T2$t3",
+    "tests": {
+      "match": [
+        {
+          "in": "45%, 1 MAN",
+          "zh_TW": "45%，1 人",
+          "zh_CN": "45%，1 人"
+        },
+        {
+          "in": "45%, 4 MEN  (FULL)",
+          "zh_TW": "45%，4 人  （已滿）",
+          "zh_CN": "45%，4 人  （已满）"
+        }
+      ],
+      "no_match": [
+        "45%, 4 MEN, 2"
+      ]
+    }
+  },
+  {
+    "id": "fob_progress_idle",
+    "key": "NOBODY",
+    "regex": "^(\\d+%), NOBODY ON IT$",
+    "replace_zh_TW": "$1，無人施工",
+    "replace_zh_CN": "$1，无人施工",
+    "tests": {
+      "match": [
+        {
+          "in": "45%, NOBODY ON IT",
+          "zh_TW": "45%，無人施工",
+          "zh_CN": "45%，无人施工"
+        }
+      ],
+      "no_match": [
+        "NOBODY ON IT"
+      ]
+    }
+  },
+  {
+    "id": "hosting_mode",
+    "key": "HOSTING",
+    "regex": "^(HOSTING  )(VERSUS: you against them, one side each|CO-OP: you and them against the AI)$",
+    "replace_zh_TW": "$T1$T2",
+    "replace_zh_CN": "$T1$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "HOSTING  VERSUS: you against them, one side each",
+          "zh_TW": "已建立房間  對戰：你與對方各自指揮一方交鋒",
+          "zh_CN": "已创建房间  对战：你与对方各自指挥一方交战"
+        },
+        {
+          "in": "HOSTING  CO-OP: you and them against the AI",
+          "zh_TW": "已建立房間  合作：你與對方聯手對抗 AI",
+          "zh_CN": "已创建房间  合作：你与对方联手对抗 AI"
+        }
+      ],
+      "no_match": [
+        "HOSTING"
+      ]
+    }
+  },
+  {
+    "id": "invite_code",
+    "key": "Invite",
+    "regex": "^(Invite code:  )(\\S+)(  \\(a Tailscale address: only for a player on your tailnet\\))?$",
+    "replace_zh_TW": "$T1$2$t3",
+    "replace_zh_CN": "$T1$2$t3",
+    "tests": {
+      "match": [
+        {
+          "in": "Invite code:  DFL-ABCDE-12345",
+          "zh_TW": "邀請碼：  DFL-ABCDE-12345",
+          "zh_CN": "邀请码：  DFL-ABCDE-12345"
+        },
+        {
+          "in": "Invite code:  100.64.1.2:7777  (a Tailscale address: only for a player on your tailnet)",
+          "zh_TW": "邀請碼：  100.64.1.2:7777  （Tailscale 位址：僅限同一個 tailnet 的玩家使用）",
+          "zh_CN": "邀请码：  100.64.1.2:7777  （Tailscale 地址：仅供同一 tailnet 内的玩家使用）"
+        }
+      ],
+      "no_match": [
+        "Invite code:"
+      ]
+    }
+  },
+  {
+    "id": "promoted_rank",
+    "key": "Promoted",
+    "regex": "^(Promoted to )(.+)$",
+    "replace_zh_TW": "$T1$t2",
+    "replace_zh_CN": "$T1$t2",
+    "tests": {
+      "match": [
+        {
+          "in": "Promoted to STAFF SERGEANT",
+          "zh_TW": "晉升為 上士",
+          "zh_CN": "晋升为 上士"
+        }
+      ],
+      "no_match": [
+        "Promoted"
+      ]
+    }
+  },
+  {
+    "id": "campaign_end_stats",
+    "key": "killed",
+    "regex": "^(day \\d+  ·  \\d+:\\d+)((?:      (?:towns|flags) \\d+ / \\d+)?)(\\nkilled \\d+ / \\d+      hulls lost \\d+ / \\d+      prisoners taken \\d+ / \\d+)$",
+    "replace_zh_TW": "$T1$t2$T3",
+    "replace_zh_CN": "$T1$t2$T3",
+    "tests": {
+      "match": [
+        {
+          "in": "day 3  ·  14:20      towns 4 / 6\nkilled 120 / 95      hulls lost 8 / 12      prisoners taken 15 / 4",
+          "zh_TW": "第 3 天  ·  14:20      城鎮 4 / 6\n陣亡 120 / 95      損失車輛 8 / 12      俘虜敵軍 15 / 4",
+          "zh_CN": "第 3 天  ·  14:20      城镇 4 / 6\n阵亡 120 / 95      损失车辆 8 / 12      俘虏敌军 15 / 4"
+        },
+        {
+          "in": "day 1  ·  09:05\nkilled 40 / 55      hulls lost 2 / 4      prisoners taken 3 / 1",
+          "zh_TW": "第 1 天  ·  09:05\n陣亡 40 / 55      損失車輛 2 / 4      俘虜敵軍 3 / 1",
+          "zh_CN": "第 1 天  ·  09:05\n阵亡 40 / 55      损失车辆 2 / 4      俘虏敌军 3 / 1"
+        }
+      ],
+      "no_match": [
+        "day 1  ·  09:05"
+      ]
+    }
+  },
+  {
+    "id": "workshop_fitted",
+    "prefix": "ON    ",
+    "regex": "^(ON    )(\\d+(?:\\.\\d+)? t   \\d+)$",
+    "replace_zh_TW": "$T1$2",
+    "replace_zh_CN": "$T1$2",
+    "tests": {
+      "match": [
+        {
+          "in": "ON    1.5 t   120",
+          "zh_TW": "開啟    1.5 t   120",
+          "zh_CN": "开启    1.5 t   120"
+        }
+      ],
+      "no_match": [
+        "ON    THE ROAD"
+      ]
+    }
+  },
+  {
+    "id": "defend_seat_men",
+    "key": "men",
+    "regex": "^(you|AI)(   \\d+ men)$",
+    "replace_zh_TW": "$T1$T2",
+    "replace_zh_CN": "$T1$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "you   40 men",
+          "zh_TW": "你   40 人",
+          "zh_CN": "你   40 人"
+        },
+        {
+          "in": "AI   40 men",
+          "zh_TW": "AI   40 人",
+          "zh_CN": "AI   40 人"
+        }
+      ],
+      "no_match": [
+        "empty   40 men"
+      ]
+    }
+  },
+  {
+    "id": "hunt_roster_west",
+    "prefix": "WEST  ",
+    "regex": "^WEST  (?:(YOU|AI|A PLAYER)|([^ ·].*))$",
+    "replace_zh_TW": "西方  $t1$2",
+    "replace_zh_CN": "西方  $t1$2",
+    "tests": {
+      "match": [
+        {
+          "in": "WEST  GHOST",
+          "zh_TW": "西方  GHOST",
+          "zh_CN": "西方  GHOST"
+        },
+        {
+          "in": "WEST  YOU",
+          "zh_TW": "西方  你",
+          "zh_CN": "西方  你"
+        }
+      ],
+      "no_match": [
+        "WEST YOU",
+        "WEST   ·   AI"
+      ]
+    }
+  },
+  {
+    "id": "hunt_roster_east",
+    "prefix": "EAST  ",
+    "regex": "^EAST  (?:(YOU|AI|A PLAYER)|([^ ·].*))$",
+    "replace_zh_TW": "東方  $t1$2",
+    "replace_zh_CN": "东方  $t1$2",
+    "tests": {
+      "match": [
+        {
+          "in": "EAST  A PLAYER",
+          "zh_TW": "東方  一名玩家",
+          "zh_CN": "东方  一名玩家"
+        }
+      ],
+      "no_match": [
+        "EAST   ·   AI"
+      ]
+    }
+  },
+  {
+    "id": "hunt_roster_name",
+    "regex": "^(TEAM \\d+|DEFENDERS|ATTACKERS)  (?:(YOU|AI|A PLAYER)|([^ ·].*))$",
+    "replace_zh_TW": "$T1  $t2$3",
+    "replace_zh_CN": "$T1  $t2$3",
+    "tests": {
+      "match": [
+        {
+          "in": "DEFENDERS  YOU",
+          "zh_TW": "守軍  你",
+          "zh_CN": "守军  你"
+        },
+        {
+          "in": "TEAM 2  SNIPER",
+          "zh_TW": "隊伍 2  SNIPER",
+          "zh_CN": "队伍 2  SNIPER"
+        }
+      ],
+      "no_match": [
+        "TEAM 2 YOU",
+        "TEAM 2   ·   AI"
+      ]
+    }
+  },
+  {
+    "id": "royale_ally",
+    "key": "ALLY",
+    "regex": "^(\\d+)  (ALLY)$",
+    "replace_zh_TW": "$1  $T2",
+    "replace_zh_CN": "$1  $T2",
+    "tests": {
+      "match": [
+        {
+          "in": "1  ALLY",
+          "zh_TW": "1  盟友",
+          "zh_CN": "1  盟友"
+        }
+      ],
+      "no_match": [
+        "ALLY"
+      ]
+    }
+  },
+  {
+    "id": "aar_side_role",
+    "regex": "^(WEST|EAST|REBELS)'S (MOVES|GENERAL)((?:   ·   .+)?)$",
+    "replace_zh_TW": "$T1的$T2$t3",
+    "replace_zh_CN": "$T1的$T2$t3",
+    "tests": {
+      "match": [
+        {
+          "in": "REBELS'S MOVES",
+          "zh_TW": "叛軍的動向",
+          "zh_CN": "叛军的动向"
+        },
+        {
+          "in": "REBELS'S GENERAL   ·   ECHELON",
+          "zh_TW": "叛軍的將軍   ·   梯隊",
+          "zh_CN": "叛军的将军   ·   梯队"
+        },
+        {
+          "in": "WEST'S GENERAL   ·   ECHELON",
+          "zh_TW": "西方的將軍   ·   梯隊",
+          "zh_CN": "西方的将军   ·   梯队"
+        }
+      ],
+      "no_match": [
+        "WEST'S GUNS"
+      ]
+    }
+  },
+  {
+    "id": "campaign_phase_clock",
+    "regex": "^([A-Z]+)(   H \\d{2}:\\d{2})$",
+    "replace_zh_TW": "$T1$2",
+    "replace_zh_CN": "$T1$2",
+    "tests": {
+      "match": [
+        {
+          "in": "BARRAGE   H 06:00",
+          "zh_TW": "彈幕砲擊   H 06:00",
+          "zh_CN": "弹幕炮击   H 06:00"
+        }
+      ],
+      "no_match": [
+        "BARRAGE H 06:00"
+      ]
+    }
+  },
+  {
+    "id": "campaign_airfield_state",
+    "regex": "^(AIRFIELD|STRIP)( LOST| BEING LAID|  AIR \\d+%)$",
+    "replace_zh_TW": "$T1$T2",
+    "replace_zh_CN": "$T1$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "AIRFIELD BEING LAID",
+          "zh_TW": "機場 佈設中",
+          "zh_CN": "机场 布设中"
+        },
+        {
+          "in": "STRIP LOST",
+          "zh_TW": "簡易跑道 已損失",
+          "zh_CN": "简易跑道 已损失"
+        },
+        {
+          "in": "AIRFIELD  AIR 40%",
+          "zh_TW": "機場  空中 40%",
+          "zh_CN": "机场  空中 40%"
+        }
+      ],
+      "no_match": [
+        "AIRFIELD"
+      ]
+    }
+  },
+  {
+    "id": "campaign_gun_reach",
+    "key": "REACH",
+    "regex": "^(REACH )(\\d+(?:\\.\\d)? KM)$",
+    "replace_zh_TW": "$T1$T2",
+    "replace_zh_CN": "$T1$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "REACH 7.5 KM",
+          "zh_TW": "射程 7.5 公里",
+          "zh_CN": "射程 7.5 公里"
+        },
+        {
+          "in": "REACH 12 KM",
+          "zh_TW": "射程 12 公里",
+          "zh_CN": "射程 12 公里"
+        }
+      ],
+      "no_match": [
+        "REACH"
+      ]
+    }
+  },
+  {
+    "id": "campaign_clock_tag",
+    "regex": "^(WORKSHOP  |SINCE )(\\d{1,2}:\\d{2})$",
+    "replace_zh_TW": "$T1$2",
+    "replace_zh_CN": "$T1$2",
+    "tests": {
+      "match": [
+        {
+          "in": "WORKSHOP  3:05",
+          "zh_TW": "維修廠  3:05",
+          "zh_CN": "修理厂  3:05"
+        },
+        {
+          "in": "SINCE 06:30",
+          "zh_TW": "自 06:30",
+          "zh_CN": "自 06:30"
+        }
+      ],
+      "no_match": [
+        "SINCE DAWN"
+      ]
+    }
+  },
+  {
+    "id": "campaign_unit_halted",
+    "key": "forward",
+    "regex": "^(.+: cannot go forward, )(out of ammunition\\.|too shaken\\.)$",
+    "replace_zh_TW": "$T1$T2",
+    "replace_zh_CN": "$T1$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "1st Rifles: cannot go forward, too shaken.",
+          "zh_TW": "1st Rifles：無法推進， 士氣動搖。",
+          "zh_CN": "1st Rifles：无法推进， 士气动摇。"
+        }
+      ],
+      "no_match": [
+        "1st Rifles: cannot go forward, "
+      ]
+    }
+  },
+  {
+    "id": "exchange_crossing_refused",
+    "regex": "^(THE CROSSING THROUGH THE NEUTRAL -- )(.+?)(; NO EXCHANGE: )(.+)\\.$",
+    "replace_zh_TW": "$T1$T2$T3$T4。",
+    "replace_zh_CN": "$T1$T2$T3$T4。",
+    "tests": {
+      "match": [
+        {
+          "in": "THE CROSSING THROUGH THE NEUTRAL -- 2 OF OURS HOME; NO EXCHANGE: THEY WANT MORE FOR THE MEN WE ASKED.",
+          "zh_TW": "經中立方交接： 接回我方 2 人；未換俘： 我方點名要換的人，對方要求更多籌碼。",
+          "zh_CN": "经中立方交接： 接回我方 2 人；未换俘： 对方要价更高才肯交出我们要的人。"
+        }
+      ],
+      "no_match": [
+        "THE CROSSING THROUGH THE NEUTRAL -- "
+      ]
+    }
+  },
+  {
+    "id": "exchange_crossing_line",
+    "regex": "^(THE CROSSING THROUGH THE NEUTRAL -- |NO EXCHANGE AT THE CROSSING -- )([^;]+)\\.$",
+    "replace_zh_TW": "$T1$T2。",
+    "replace_zh_CN": "$T1$T2。",
+    "tests": {
+      "match": [
+        {
+          "in": "THE CROSSING THROUGH THE NEUTRAL -- 2 OF OURS HOME, 3 OF THEIRS SENT BACK.",
+          "zh_TW": "經中立方交接： 接回我方 2 人，遣返敵方 3 人。",
+          "zh_CN": "经中立方交接： 接回我方 2 人，遣返敌方 3 人。"
+        },
+        {
+          "in": "NO EXCHANGE AT THE CROSSING -- THEY WANT MORE FOR THE MEN WE ASKED.",
+          "zh_TW": "交接點未交換戰俘： 我方點名要換的人，對方要求更多籌碼。",
+          "zh_CN": "交接点未进行换俘： 对方要价更高才肯交出我们要的人。"
+        }
+      ],
+      "no_match": [
+        "NO EXCHANGE AT THE CROSSING -- "
+      ]
+    }
+  },
+  {
+    "id": "exchange_parts4",
+    "regex": "^(\\d+ OF (?:OURS HOME|THEIRS SENT BACK|OUR WOUNDED HOME FREE|THEIR WOUNDED SENT BACK)), (\\d+ OF (?:OURS HOME|THEIRS SENT BACK|OUR WOUNDED HOME FREE|THEIR WOUNDED SENT BACK)), (\\d+ OF (?:OURS HOME|THEIRS SENT BACK|OUR WOUNDED HOME FREE|THEIR WOUNDED SENT BACK)), (\\d+ OF (?:OURS HOME|THEIRS SENT BACK|OUR WOUNDED HOME FREE|THEIR WOUNDED SENT BACK))$",
+    "replace_zh_TW": "$T1，$T2，$T3，$T4",
+    "replace_zh_CN": "$T1，$T2，$T3，$T4",
+    "tests": {
+      "match": [
+        {
+          "in": "2 OF OURS HOME, 3 OF THEIRS SENT BACK, 1 OF OUR WOUNDED HOME FREE, 4 OF THEIR WOUNDED SENT BACK",
+          "zh_TW": "接回我方 2 人，遣返敵方 3 人，我方 1 名傷兵無條件獲釋歸隊，遣返敵方 4 名傷兵",
+          "zh_CN": "接回我方 2 人，遣返敌方 3 人，我方 1 名伤员无条件获释归来，遣返敌方 4 名伤员"
+        }
+      ],
+      "no_match": [
+        "2 OF OURS HOME, 3 OF THEIRS SENT BACK"
+      ]
+    }
+  },
+  {
+    "id": "exchange_parts3",
+    "regex": "^(\\d+ OF (?:OURS HOME|THEIRS SENT BACK|OUR WOUNDED HOME FREE|THEIR WOUNDED SENT BACK)), (\\d+ OF (?:OURS HOME|THEIRS SENT BACK|OUR WOUNDED HOME FREE|THEIR WOUNDED SENT BACK)), (\\d+ OF (?:OURS HOME|THEIRS SENT BACK|OUR WOUNDED HOME FREE|THEIR WOUNDED SENT BACK))$",
+    "replace_zh_TW": "$T1，$T2，$T3",
+    "replace_zh_CN": "$T1，$T2，$T3",
+    "tests": {
+      "match": [
+        {
+          "in": "2 OF OURS HOME, 3 OF THEIRS SENT BACK, 1 OF OUR WOUNDED HOME FREE",
+          "zh_TW": "接回我方 2 人，遣返敵方 3 人，我方 1 名傷兵無條件獲釋歸隊",
+          "zh_CN": "接回我方 2 人，遣返敌方 3 人，我方 1 名伤员无条件获释归来"
+        }
+      ],
+      "no_match": [
+        "2 OF OURS HOME, 3 OF THEIRS SENT BACK"
+      ]
+    }
+  },
+  {
+    "id": "exchange_parts2",
+    "regex": "^(\\d+ OF (?:OURS HOME|THEIRS SENT BACK|OUR WOUNDED HOME FREE|THEIR WOUNDED SENT BACK)), (\\d+ OF (?:OURS HOME|THEIRS SENT BACK|OUR WOUNDED HOME FREE|THEIR WOUNDED SENT BACK))$",
+    "replace_zh_TW": "$T1，$T2",
+    "replace_zh_CN": "$T1，$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "2 OF OURS HOME, 3 OF THEIRS SENT BACK",
+          "zh_TW": "接回我方 2 人，遣返敵方 3 人",
+          "zh_CN": "接回我方 2 人，遣返敌方 3 人"
+        }
+      ],
+      "no_match": [
+        "2 of ours home"
+      ]
+    }
+  },
+  {
+    "id": "campaign_train_eta",
+    "regex": "^(ON THE NEXT TRAIN IN |IN )(\\d+ MIN|\\d+ H \\d{2}|--)$",
+    "replace_zh_TW": "$T1$t2",
+    "replace_zh_CN": "$T1$t2",
+    "tests": {
+      "match": [
+        {
+          "in": "ON THE NEXT TRAIN IN 12 MIN",
+          "zh_TW": "搭下一班列車抵達，還有 12 分鐘",
+          "zh_CN": "乘下一班列车抵达，还需 12 分钟"
+        },
+        {
+          "in": "IN 1 H 05",
+          "zh_TW": "剩餘 1 小時 05 分",
+          "zh_CN": "剩余 1 小时 05 分"
+        }
+      ],
+      "no_match": [
+        "IN THE FIELD"
+      ]
+    }
+  },
+  {
+    "id": "campaign_walking_to",
+    "key": "WALKING",
+    "prefix": "WALKING TO ",
+    "regex": "^(WALKING TO )(.+)$",
+    "replace_zh_TW": "$T1$t2",
+    "replace_zh_CN": "$T1$t2",
+    "tests": {
+      "match": [
+        {
+          "in": "WALKING TO KOVEL",
+          "zh_TW": "步行前往 KOVEL",
+          "zh_CN": "步行前往 KOVEL"
+        }
+      ],
+      "no_match": [
+        "WALKING TO "
+      ]
+    }
+  },
+  {
+    "id": "perf_ground_row",
+    "key": "Ground",
+    "prefix": "Ground: a click steps it round. ",
+    "regex": "^Ground: a click steps it round\\. (.+)$",
+    "replace_zh_TW": "地形：點擊可循環切換。$t1",
+    "replace_zh_CN": "地形：点击可循环切换。$t1",
+    "tests": {
+      "match": [
+        {
+          "in": "Ground: a click steps it round. Soviet city",
+          "zh_TW": "地形：點擊可循環切換。蘇聯城市",
+          "zh_CN": "地形：点击可循环切换。苏联城市"
+        }
+      ],
+      "no_match": [
+        "Ground: a click steps it round."
+      ]
+    }
+  },
+  {
+    "id": "battle_setup_map",
+    "key": "setting",
+    "prefix": "setting up the battle: ",
+    "regex": "^setting up the battle: (light|standard|heavy) on (.+) \\.\\.\\.$",
+    "replace_zh_TW": "正在準備戰鬥：$T1，$T2…",
+    "replace_zh_CN": "正在准备战斗：$T1，$T2…",
+    "tests": {
+      "match": [
+        {
+          "in": "setting up the battle: standard on soviet city ...",
+          "zh_TW": "正在準備戰鬥：標準，蘇聯城市…",
+          "zh_CN": "正在准备战斗：标准，苏联城市…"
+        }
+      ],
+      "no_match": [
+        "setting up the battle: standard ..."
+      ]
+    }
+  },
+  {
+    "id": "perf_builds",
+    "key": "Builds",
+    "prefix": "Builds ",
+    "regex": "^Builds (.+?) (as a skirmish against the general|with PERFORMANCE's battle on it, \\d+ men and \\d+ tanks a side), with your graphics, and opens this page on it((?:\\. The last map took \\d+ s)?)\\.$",
+    "replace_zh_TW": "依照你的顯示設定建立 $T1 $T2，並在該地圖上開啟此頁面$t3。",
+    "replace_zh_CN": "按你的画面设置生成 $T1 $T2，并在该地图上打开此页面$t3。",
+    "tests": {
+      "match": [
+        {
+          "in": "Builds soviet city as a skirmish against the general, with your graphics, and opens this page on it. The last map took 12 s.",
+          "zh_TW": "依照你的顯示設定建立 蘇聯城市 與將軍進行遭遇戰，並在該地圖上開啟此頁面。上一張地圖耗時 12 秒。",
+          "zh_CN": "按你的画面设置生成 苏联城市 与将军进行遭遇战，并在该地图上打开此页面。上一张地图耗时 12 秒。"
+        }
+      ],
+      "no_match": [
+        "Builds soviet city."
+      ]
+    }
+  },
+  {
+    "id": "perf_reading",
+    "key": "FPS",
+    "regex": "^(cleared · )?(\\d+ → \\d+ FPS · )(same|[+−-]\\d+\\.\\d ms)((?: · (?:battle|drawing|GPU) [+−-]\\d+\\.\\d ms)*)( · the battle moved)?$",
+    "replace_zh_TW": "$t1$2$t3$t4$t5",
+    "replace_zh_CN": "$t1$2$t3$t4$t5",
+    "tests": {
+      "match": [
+        {
+          "in": "cleared · 60 → 72 FPS · −2.1 ms · battle −1.0 ms · drawing +0.5 ms · the battle moved",
+          "zh_TW": "已清除 · 60 → 72 FPS · −2.1 ms · 戰鬥 −1.0 ms · 繪製 +0.5 ms · 戰況有變",
+          "zh_CN": "已清除 · 60 → 72 FPS · −2.1 ms · 战斗 −1.0 ms · 绘制 +0.5 ms · 战况有变"
+        },
+        {
+          "in": "60 → 60 FPS · same",
+          "zh_TW": "60 → 60 FPS · 相同",
+          "zh_CN": "60 → 60 FPS · 相同"
+        }
+      ],
+      "no_match": [
+        "60 FPS"
+      ]
+    }
+  },
+  {
+    "id": "perf_reading_part",
+    "regex": "^(battle|drawing|GPU) ([+−-]\\d+\\.\\d ms)$",
+    "replace_zh_TW": "$T1 $2",
+    "replace_zh_CN": "$T1 $2",
+    "tests": {
+      "match": [
+        {
+          "in": "drawing +0.5 ms",
+          "zh_TW": "繪製 +0.5 ms",
+          "zh_CN": "绘制 +0.5 ms"
+        }
+      ],
+      "no_match": [
+        "battle"
+      ]
+    }
+  },
+  {
+    "id": "perf_map_note_code",
+    "key": "Code",
+    "regex": "^(.+)\\. Code ([0-9A-Z-]+)\\.((?: LOAD leaves this battle, as QUIT TO MAIN MENU does\\.)?)$",
+    "replace_zh_TW": "$T1。代碼： $2。$t3",
+    "replace_zh_CN": "$T1。代码： $2。$t3",
+    "tests": {
+      "match": [
+        {
+          "in": "Winter · 1.5 km · 1 city · 4 towns · 1 river. Code W1-1234.",
+          "zh_TW": "冬季 · 1.5 公里 · 1 座城市 · 4 座城鎮 · 1 條河流。代碼： W1-1234。",
+          "zh_CN": "冬季 · 1.5 公里 · 1 座城市 · 4 座城镇 · 1 条河流。代码： W1-1234。"
+        }
+      ],
+      "no_match": [
+        "Code W1-1234."
+      ]
+    }
+  },
+  {
+    "id": "perf_zoom_now",
+    "key": "Now",
+    "contains": " Now: ",
+    "regex": "^(.+\\.) Now: (.+)\\.$",
+    "replace_zh_TW": "$T1目前：$T2。",
+    "replace_zh_CN": "$T1当前：$T2。",
+    "tests": {
+      "match": [
+        {
+          "in": "No vehicle or wreck casts into the sun's shadow. Now: 45 pieces out of the sun's shadow.",
+          "zh_TW": "載具與殘骸都不投射日照陰影。目前：45 個物件不再投射日照陰影。",
+          "zh_CN": "载具和残骸均不投射日照阴影。当前：45 个物件不再投射日照阴影。"
+        }
+      ],
+      "no_match": [
+        "Now: 45 pieces."
+      ]
+    }
+  },
+  {
+    "id": "perf_runs_of",
+    "key": "of",
+    "regex": "^(\\d+\\.\\d) of (\\d+(?:\\.\\d)?)$",
+    "replace_zh_TW": "$1 / $2",
+    "replace_zh_CN": "$1 / $2",
+    "tests": {
+      "match": [
+        {
+          "in": "4.5 of 10",
+          "zh_TW": "4.5 / 10",
+          "zh_CN": "4.5 / 10"
+        }
+      ],
+      "no_match": [
+        "4 of ours",
+        "7 of 7"
+      ]
+    }
+  },
+  {
+    "id": "perf_chip",
+    "key": "PERFORMANCE",
+    "prefix": "PERFORMANCE",
+    "regex": "^(PERFORMANCE(?: · \\d+ OFF)?)((?: · (?:MAP|LOADS|ZOOM))+)$",
+    "replace_zh_TW": "$T1$t2",
+    "replace_zh_CN": "$T1$t2",
+    "tests": {
+      "match": [
+        {
+          "in": "PERFORMANCE · 2 OFF · MAP",
+          "zh_TW": "效能 · 已關閉 2 項 · 地圖",
+          "zh_CN": "性能 · 已关闭 2 项 · 地图"
+        }
+      ],
+      "no_match": [
+        "PERFORMANCE · 7 OFF"
+      ]
+    }
+  },
+  {
+    "id": "lobby_ground_value",
+    "regex": "^(MAP GENERATOR|INFANTRY CITY|SOVIET CITY|INDUSTRIAL TOWN|THE CAPITAL|REALISTIC AUTUMN|DESERT RIVER|DESERT|EASTERN FRONT VILLAGE)(   )(.+)$",
+    "replace_zh_TW": "$T1$2$t3",
+    "replace_zh_CN": "$T1$2$t3",
+    "tests": {
+      "match": [
+        {
+          "in": "SOVIET CITY   1.5 KM",
+          "zh_TW": "蘇聯城市   1.5 公里",
+          "zh_CN": "苏联城市   1.5 公里"
+        }
+      ],
+      "no_match": [
+        "SOVIET CITY"
+      ]
+    }
+  },
+  {
+    "id": "lobby_runs_on_auto",
+    "key": "AUTO",
+    "prefix": "AUTO  ·  ",
+    "regex": "^(AUTO  ·  )(?:(YOU)|(.+))$",
+    "replace_zh_TW": "$T1$t2$3",
+    "replace_zh_CN": "$T1$t2$3",
+    "tests": {
+      "match": [
+        {
+          "in": "AUTO  ·  SNIPER",
+          "zh_TW": "自動  ·  SNIPER",
+          "zh_CN": "自动  ·  SNIPER"
+        },
+        {
+          "in": "AUTO  ·  YOU",
+          "zh_TW": "自動  ·  你",
+          "zh_CN": "自动  ·  你"
+        }
+      ],
+      "no_match": [
+        "AUTO"
+      ]
+    }
+  },
+  {
+    "id": "lobby_army_cap",
+    "regex": "^(\\d+ total|Unlimited armies)\\. (Large armies can lower FPS and slow the battle\\.)$",
+    "replace_zh_TW": "$T1。$T2",
+    "replace_zh_CN": "$T1。$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "120 total. Large armies can lower FPS and slow the battle.",
+          "zh_TW": "共 120。部隊規模過大可能會降低 FPS，拖慢戰鬥速度。",
+          "zh_CN": "共 120。部队规模过大可能会降低 FPS，导致战斗变慢。"
+        }
+      ],
+      "no_match": [
+        "120 total."
+      ]
+    }
+  },
+  {
+    "id": "aar_men_hulls",
+    "key": "men",
+    "regex": "^(\\d+) men and (\\d+) hulls?$",
+    "replace_zh_TW": "$1 人和 $2 輛載具",
+    "replace_zh_CN": "$1 人和 $2 辆载具",
+    "tests": {
+      "match": [
+        {
+          "in": "16 men and 2 hulls",
+          "zh_TW": "16 人和 2 輛載具",
+          "zh_CN": "16 人和 2 辆载具"
+        }
+      ],
+      "no_match": [
+        "16 men"
+      ]
+    }
+  },
+  {
+    "id": "aar_sent",
+    "key": "general",
+    "prefix": "Our general sent ",
+    "regex": "^Our general sent (\\d+ men(?: and \\d+ hulls?)?)((?: from [^.]+?)?)((?: against [^.]+?)?)\\.$",
+    "replace_zh_TW": "我方將軍$t2派出了 $T1$t3。",
+    "replace_zh_CN": "我方将军$t2派出了 $T1$t3。",
+    "tests": {
+      "match": [
+        {
+          "in": "Our general sent 16 men and 2 hulls from our base against their base.",
+          "zh_TW": "我方將軍從我方基地派出了 16 人和 2 輛載具，進攻敵方基地。",
+          "zh_CN": "我方将军从我方基地派出了 16 人和 2 辆载具，进攻敌方基地。"
+        },
+        {
+          "in": "Our general sent 8 men from north-east of B against A.",
+          "zh_TW": "我方將軍從據點 B 的東北方派出了 8 人，進攻據點 A。",
+          "zh_CN": "我方将军从据点 B 的东北方派出了 8 人，进攻据点 A。"
+        }
+      ],
+      "no_match": [
+        "Our general sent 8 men"
+      ]
+    }
+  },
+  {
+    "id": "aar_massed_at_at",
+    "prefix": "They massed ",
+    "regex": "^They massed (\\d+ men(?: and \\d+ hulls?)?) at ([A-Z]) and attacked at ([A-Z])\\.$",
+    "replace_zh_TW": "敵軍在據點 $2 集結了 $T1，在據點 $3 發動攻擊。",
+    "replace_zh_CN": "敌军在据点 $2 集结了 $T1，在据点 $3 发起进攻。",
+    "tests": {
+      "match": [
+        {
+          "in": "They massed 9 men at B and attacked at A.",
+          "zh_TW": "敵軍在據點 B 集結了 9 人，在據點 A 發動攻擊。",
+          "zh_CN": "敌军在据点 B 集结了 9 人，在据点 A 发起进攻。"
+        }
+      ],
+      "no_match": [
+        "They massed 9 men at B and attacked."
+      ]
+    }
+  },
+  {
+    "id": "aar_massed_at",
+    "prefix": "They massed ",
+    "regex": "^They massed (\\d+ men(?: and \\d+ hulls?)?) at ([A-Z]) and attacked((?: [^.]+?)?)\\.$",
+    "replace_zh_TW": "敵軍在據點 $2 集結了 $T1，$t3發動攻擊。",
+    "replace_zh_CN": "敌军在据点 $2 集结了 $T1，$t3发起进攻。",
+    "tests": {
+      "match": [
+        {
+          "in": "They massed 9 men and 2 hulls at B and attacked.",
+          "zh_TW": "敵軍在據點 B 集結了 9 人和 2 輛載具，發動攻擊。",
+          "zh_CN": "敌军在据点 B 集结了 9 人和 2 辆载具，发起进攻。"
+        }
+      ],
+      "no_match": [
+        "They massed 9 men near B and attacked."
+      ]
+    }
+  },
+  {
+    "id": "aar_massed_to_at",
+    "prefix": "They massed ",
+    "regex": "^They massed (\\d+ men(?: and \\d+ hulls?)?)((?: [^.]+?)?) and attacked at ([A-Z])\\.$",
+    "replace_zh_TW": "敵軍$t2集結了 $T1，在據點 $3 發動攻擊。",
+    "replace_zh_CN": "敌军$t2集结了 $T1，在据点 $3 发起进攻。",
+    "tests": {
+      "match": [
+        {
+          "in": "They massed 16 men and 1 hull at their base and attacked at A.",
+          "zh_TW": "敵軍在敵方基地集結了 16 人和 1 輛載具，在據點 A 發動攻擊。",
+          "zh_CN": "敌军在敌方基地集结了 16 人和 1 辆载具，在据点 A 发起进攻。"
+        }
+      ],
+      "no_match": [
+        "They massed 16 men at their base and attacked."
+      ]
+    }
+  },
+  {
+    "id": "aar_massed",
+    "key": "massed",
+    "prefix": "They massed ",
+    "regex": "^They massed (\\d+ men(?: and \\d+ hulls?)?)((?: [^.]+?)?) and attacked((?: [^.]+?)?)\\.$",
+    "replace_zh_TW": "敵軍$t2集結了 $T1，$t3發動攻擊。",
+    "replace_zh_CN": "敌军$t2集结了 $T1，$t3发起进攻。",
+    "tests": {
+      "match": [
+        {
+          "in": "They massed 9 men near C and attacked.",
+          "zh_TW": "敵軍在據點 C 附近集結了 9 人，發動攻擊。",
+          "zh_CN": "敌军在据点 C 附近集结了 9 人，发起进攻。"
+        }
+      ],
+      "no_match": [
+        "They massed 9 men."
+      ]
+    }
+  },
+  {
+    "id": "aar_from_point",
+    "prefix": " from ",
+    "regex": "^ from ([A-Z])$",
+    "replace_zh_TW": "從據點 $1 ",
+    "replace_zh_CN": "从据点 $1 ",
+    "tests": {
+      "match": [
+        {
+          "in": " from B",
+          "zh_TW": "從據點 B ",
+          "zh_CN": "从据点 B "
+        }
+      ],
+      "no_match": [
+        " from Bob"
+      ]
+    }
+  },
+  {
+    "id": "aar_from_place",
+    "prefix": " from ",
+    "regex": "^ from (our base|their base|near [A-Z]|(?:north|north-east|east|south-east|south|south-west|west|north-west) of [A-Z])$",
+    "replace_zh_TW": "從$T1",
+    "replace_zh_CN": "从$T1",
+    "tests": {
+      "match": [
+        {
+          "in": " from their base",
+          "zh_TW": "從敵方基地",
+          "zh_CN": "从敌方基地"
+        }
+      ],
+      "no_match": [
+        " from the north"
+      ]
+    }
+  },
+  {
+    "id": "aar_against_point",
+    "prefix": " against ",
+    "regex": "^ against ([A-Z])$",
+    "replace_zh_TW": "，進攻據點 $1",
+    "replace_zh_CN": "，进攻据点 $1",
+    "tests": {
+      "match": [
+        {
+          "in": " against A",
+          "zh_TW": "，進攻據點 A",
+          "zh_CN": "，进攻据点 A"
+        }
+      ],
+      "no_match": [
+        " against Alice"
+      ]
+    }
+  },
+  {
+    "id": "aar_against_place",
+    "prefix": " against ",
+    "regex": "^ against (our base|their base|near [A-Z]|(?:north|north-east|east|south-east|south|south-west|west|north-west) of [A-Z])$",
+    "replace_zh_TW": "，進攻$T1",
+    "replace_zh_CN": "，进攻$T1",
+    "tests": {
+      "match": [
+        {
+          "in": " against near C",
+          "zh_TW": "，進攻據點 C 附近",
+          "zh_CN": "，进攻据点 C 附近"
+        }
+      ],
+      "no_match": [
+        " against the odds"
+      ]
+    }
+  },
+  {
+    "id": "aar_at_point",
+    "prefix": " at ",
+    "regex": "^ at ([A-Z])$",
+    "replace_zh_TW": "在據點 $1",
+    "replace_zh_CN": "在据点 $1",
+    "tests": {
+      "match": [
+        {
+          "in": " at A",
+          "zh_TW": "在據點 A",
+          "zh_CN": "在据点 A"
+        }
+      ],
+      "no_match": [
+        " at Alice"
+      ]
+    }
+  },
+  {
+    "id": "aar_at_base",
+    "key": "base",
+    "regex": "^ (at (?:our|their) base)$",
+    "replace_zh_TW": "$T1",
+    "replace_zh_CN": "$T1",
+    "tests": {
+      "match": [
+        {
+          "in": " at their base",
+          "zh_TW": "在敵方基地",
+          "zh_CN": "在敌方基地"
+        }
+      ],
+      "no_match": [
+        "at their base"
+      ]
+    }
+  },
+  {
+    "id": "aar_near_point_sp",
+    "prefix": " near ",
+    "regex": "^ near ([A-Z])$",
+    "replace_zh_TW": "在據點 $1 附近",
+    "replace_zh_CN": "在据点 $1 附近",
+    "tests": {
+      "match": [
+        {
+          "in": " near A",
+          "zh_TW": "在據點 A 附近",
+          "zh_CN": "在据点 A 附近"
+        }
+      ],
+      "no_match": [
+        " near Bob"
+      ]
+    }
+  },
+  {
+    "id": "aar_dir_point_sp",
+    "regex": "^ (north|north-east|east|south-east|south|south-west|west|north-west) of ([A-Z])$",
+    "replace_zh_TW": "在據點 $2 的$T1方",
+    "replace_zh_CN": "在据点 $2 的$T1方",
+    "tests": {
+      "match": [
+        {
+          "in": " south-west of D",
+          "zh_TW": "在據點 D 的西南方",
+          "zh_CN": "在据点 D 的西南方"
+        }
+      ],
+      "no_match": [
+        " south-west of Dover"
+      ]
+    }
+  },
+  {
+    "id": "aar_near_place_sp",
+    "regex": "^ (in square [A-Z][0-9]+)$",
+    "replace_zh_TW": "在$T1",
+    "replace_zh_CN": "在$T1",
+    "tests": {
+      "match": [
+        {
+          "in": " in square C4",
+          "zh_TW": "在C4 方格",
+          "zh_CN": "在C4 方格"
+        }
+      ],
+      "no_match": [
+        " near Bob"
+      ]
+    }
+  },
+  {
+    "id": "aar_near_place_comma",
+    "prefix": ", near ",
+    "regex": "^, near ([A-Z])$",
+    "replace_zh_TW": "，在據點 $1 附近",
+    "replace_zh_CN": "，在据点 $1 附近",
+    "tests": {
+      "match": [
+        {
+          "in": ", near A",
+          "zh_TW": "，在據點 A 附近",
+          "zh_CN": "，在据点 A 附近"
+        }
+      ],
+      "no_match": [
+        ", near Bob"
+      ]
+    }
+  },
+  {
+    "id": "aar_at_point_comma",
+    "prefix": ", at ",
+    "regex": "^, at ([A-Z])$",
+    "replace_zh_TW": "，在據點 $1",
+    "replace_zh_CN": "，在据点 $1",
+    "tests": {
+      "match": [
+        {
+          "in": ", at B",
+          "zh_TW": "，在據點 B",
+          "zh_CN": "，在据点 B"
+        }
+      ],
+      "no_match": [
+        ", at Bob"
+      ]
+    }
+  },
+  {
+    "id": "aar_base_comma",
+    "prefix": ", at ",
+    "regex": "^, (at (?:our|their) base)$",
+    "replace_zh_TW": "，$T1",
+    "replace_zh_CN": "，$T1",
+    "tests": {
+      "match": [
+        {
+          "in": ", at our base",
+          "zh_TW": "，在我方基地",
+          "zh_CN": "，在我方基地"
+        }
+      ],
+      "no_match": [
+        ", at our bases"
+      ]
+    }
+  },
+  {
+    "id": "aar_dir_point_comma",
+    "prefix": ", ",
+    "regex": "^, (north|north-east|east|south-east|south|south-west|west|north-west) of ([A-Z])$",
+    "replace_zh_TW": "，在據點 $2 的$T1方",
+    "replace_zh_CN": "，在据点 $2 的$T1方",
+    "tests": {
+      "match": [
+        {
+          "in": ", north-east of B",
+          "zh_TW": "，在據點 B 的東北方",
+          "zh_CN": "，在据点 B 的东北方"
+        }
+      ],
+      "no_match": [
+        ", north of Bob"
+      ]
+    }
+  },
+  {
+    "id": "aar_our_base",
+    "regex": "^our base$",
+    "replace_zh_TW": "我方基地",
+    "replace_zh_CN": "我方基地",
+    "tests": {
+      "match": [
+        {
+          "in": "our base",
+          "zh_TW": "我方基地",
+          "zh_CN": "我方基地"
+        }
+      ],
+      "no_match": [
+        "our bases"
+      ]
+    }
+  },
+  {
+    "id": "aar_near_point",
+    "regex": "^near ([A-Z])$",
+    "replace_zh_TW": "據點 $1 附近",
+    "replace_zh_CN": "据点 $1 附近",
+    "tests": {
+      "match": [
+        {
+          "in": "near C",
+          "zh_TW": "據點 C 附近",
+          "zh_CN": "据点 C 附近"
+        }
+      ],
+      "no_match": [
+        "near Cairo"
+      ]
+    }
+  },
+  {
+    "id": "aar_dir_point",
+    "regex": "^(north|north-east|east|south-east|south|south-west|west|north-west) of ([A-Z])$",
+    "replace_zh_TW": "據點 $2 的$T1方",
+    "replace_zh_CN": "据点 $2 的$T1方",
+    "tests": {
+      "match": [
+        {
+          "in": "north-east of B",
+          "zh_TW": "據點 B 的東北方",
+          "zh_CN": "据点 B 的东北方"
+        }
+      ],
+      "no_match": [
+        "north of Bob"
+      ]
+    }
+  },
+  {
+    "id": "aar_square",
+    "regex": "^in square ([A-Z][0-9]+)$",
+    "replace_zh_TW": "$1 方格",
+    "replace_zh_CN": "$1 方格",
+    "tests": {
+      "match": [
+        {
+          "in": "in square C4",
+          "zh_TW": "C4 方格",
+          "zh_CN": "C4 方格"
+        }
+      ],
+      "no_match": [
+        "in square brackets"
+      ]
+    }
+  },
+  {
+    "id": "aar_start",
+    "key": "began",
+    "prefix": "We began with ",
+    "regex": "^We began with (\\d+) men((?: and [^.]+)?)\\. They began with (\\d+)((?: and [^.]+)?)\\.$",
+    "replace_zh_TW": "開戰時，我方有 $1 人$t2，敵方有 $3 人$t4。",
+    "replace_zh_CN": "开战时，我方有 $1 人$t2，敌方有 $3 人$t4。",
+    "tests": {
+      "match": [
+        {
+          "in": "We began with 24 men and 2 tanks. They began with 30 and a Hind and 2 lorries.",
+          "zh_TW": "開戰時，我方有 24 人和 2 輛戰車，敵方有 30 人和 一架雌鹿及2 輛卡車。",
+          "zh_CN": "开战时，我方有 24 人和 2 辆坦克，敌方有 30 人和 一架雌鹿及2 辆卡车。"
+        },
+        {
+          "in": "We began with 24 men and a tank, 2 M2A3s and an AH-64. They began with 30 and 6 vehicles, 2 T-90s and a Hind among them.",
+          "zh_TW": "開戰時，我方有 24 人和 一輛戰車、2 輛 M2A3及一架AH-64，敵方有 30 人和 6 輛載具，其中有2 輛 T-90及一架雌鹿。",
+          "zh_CN": "开战时，我方有 24 人和 一辆坦克、2 辆 M2A3及一架AH-64，敌方有 30 人和 6 辆载具，其中有2 辆 T-90及一架雌鹿。"
+        }
+      ],
+      "no_match": [
+        "We began with 24 men."
+      ]
+    }
+  },
+  {
+    "id": "aar_hulls_big4",
+    "prefix": " and ",
+    "regex": "^ and (\\d+) vehicles, ((?:an? |\\d+ )[^,]+), ((?:an? |\\d+ )[^,]+), ((?:an? |\\d+ )[^,]+?) and ((?:an? |\\d+ )[^,]+?) among them$",
+    "replace_zh_TW": "和 $1 輛載具，其中有$T2、$T3、$T4及$T5",
+    "replace_zh_CN": "和 $1 辆载具，其中有$T2、$T3、$T4及$T5",
+    "tests": {
+      "match": [
+        {
+          "in": " and 9 vehicles, a tank, 2 T-90s, a T-72 and a Hind among them",
+          "zh_TW": "和 9 輛載具，其中有一輛戰車、2 輛 T-90、一輛 T-72及一架雌鹿",
+          "zh_CN": "和 9 辆载具，其中有一辆坦克、2 辆 T-90、一辆 T-72及一架雌鹿"
+        }
+      ],
+      "no_match": [
+        " and 9 vehicles, a tank, 2 T-90s and a Hind among them"
+      ]
+    }
+  },
+  {
+    "id": "aar_hulls_big3",
+    "prefix": " and ",
+    "regex": "^ and (\\d+) vehicles, ((?:an? |\\d+ )[^,]+), ((?:an? |\\d+ )[^,]+?) and ((?:an? |\\d+ )[^,]+?) among them$",
+    "replace_zh_TW": "和 $1 輛載具，其中有$T2、$T3及$T4",
+    "replace_zh_CN": "和 $1 辆载具，其中有$T2、$T3及$T4",
+    "tests": {
+      "match": [
+        {
+          "in": " and 7 vehicles, a tank, 2 T-90s and a Hind among them",
+          "zh_TW": "和 7 輛載具，其中有一輛戰車、2 輛 T-90及一架雌鹿",
+          "zh_CN": "和 7 辆载具，其中有一辆坦克、2 辆 T-90及一架雌鹿"
+        }
+      ],
+      "no_match": [
+        " and 7 vehicles"
+      ]
+    }
+  },
+  {
+    "id": "aar_hulls_big2",
+    "prefix": " and ",
+    "regex": "^ and (\\d+) vehicles, ((?:an? |\\d+ )[^,]+?) and ((?:an? |\\d+ )[^,]+?) among them$",
+    "replace_zh_TW": "和 $1 輛載具，其中有$T2及$T3",
+    "replace_zh_CN": "和 $1 辆载具，其中有$T2及$T3",
+    "tests": {
+      "match": [
+        {
+          "in": " and 6 vehicles, 2 T-90s and a Hind among them",
+          "zh_TW": "和 6 輛載具，其中有2 輛 T-90及一架雌鹿",
+          "zh_CN": "和 6 辆载具，其中有2 辆 T-90及一架雌鹿"
+        }
+      ],
+      "no_match": [
+        " and 6 vehicles"
+      ]
+    }
+  },
+  {
+    "id": "aar_hulls_big1",
+    "prefix": " and ",
+    "regex": "^ and (\\d+) vehicles, ((?:an? |\\d+ )[^,]+?) among them$",
+    "replace_zh_TW": "和 $1 輛載具，其中有$T2",
+    "replace_zh_CN": "和 $1 辆载具，其中有$T2",
+    "tests": {
+      "match": [
+        {
+          "in": " and 5 vehicles, 2 T-90s among them",
+          "zh_TW": "和 5 輛載具，其中有2 輛 T-90",
+          "zh_CN": "和 5 辆载具，其中有2 辆 T-90"
+        }
+      ],
+      "no_match": [
+        " and 5 vehicles"
+      ]
+    }
+  },
+  {
+    "id": "aar_hulls_list3",
+    "prefix": " and ",
+    "regex": "^ and ((?:an? |\\d+ )[^,]+), ((?:an? |\\d+ )[^,]+?) and ((?:an? |\\d+ )[^,]+)$",
+    "replace_zh_TW": "和 $T1、$T2及$T3",
+    "replace_zh_CN": "和 $T1、$T2及$T3",
+    "tests": {
+      "match": [
+        {
+          "in": " and a tank, 2 M2A3s and an AH-64",
+          "zh_TW": "和 一輛戰車、2 輛 M2A3及一架AH-64",
+          "zh_CN": "和 一辆坦克、2 辆 M2A3及一架AH-64"
+        }
+      ],
+      "no_match": [
+        " and a tank"
+      ]
+    }
+  },
+  {
+    "id": "aar_hulls_list2",
+    "prefix": " and ",
+    "regex": "^ and ((?:an? |\\d+ )[^,]+?) and ((?:an? |\\d+ )[^,]+)$",
+    "replace_zh_TW": "和 $T1及$T2",
+    "replace_zh_CN": "和 $T1及$T2",
+    "tests": {
+      "match": [
+        {
+          "in": " and a Hind and 2 lorries",
+          "zh_TW": "和 一架雌鹿及2 輛卡車",
+          "zh_CN": "和 一架雌鹿及2 辆卡车"
+        }
+      ],
+      "no_match": [
+        " and a Hind"
+      ]
+    }
+  },
+  {
+    "id": "aar_hulls_list1",
+    "prefix": " and ",
+    "regex": "^ and ((?:an? |\\d+ )(?!(?:hull|vehicle)s?$)[^,]+)$",
+    "replace_zh_TW": "和 $T1",
+    "replace_zh_CN": "和 $T1",
+    "tests": {
+      "match": [
+        {
+          "in": " and 2 tanks",
+          "zh_TW": "和 2 輛戰車",
+          "zh_CN": "和 2 辆坦克"
+        }
+      ],
+      "no_match": [
+        " and then",
+        " and 7 hulls",
+        " and 7 vehicles"
+      ]
+    }
+  },
+  {
+    "id": "aar_role_vehicle",
+    "regex": "^(\\d+) (technical|carrier)s?$",
+    "replace_zh_TW": "$1 輛$T2",
+    "replace_zh_CN": "$1 辆$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "2 carriers",
+          "zh_TW": "2 輛運兵車",
+          "zh_CN": "2 辆运兵车"
+        }
+      ],
+      "no_match": [
+        "2 tanks"
+      ]
+    }
+  },
+  {
+    "id": "aar_role_team",
+    "regex": "^(\\d+) (section|mortar|drone team|battery)s?$",
+    "replace_zh_TW": "$1 個$T2",
+    "replace_zh_CN": "$1 个$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "2 sections",
+          "zh_TW": "2 個步兵班",
+          "zh_CN": "2 个步兵班"
+        },
+        {
+          "in": "2 batterys",
+          "zh_TW": "2 個砲兵連",
+          "zh_CN": "2 个炮兵连"
+        }
+      ],
+      "no_match": [
+        "2 sectionals"
+      ]
+    }
+  },
+  {
+    "id": "aar_role_aircraft",
+    "regex": "^(\\d+) (aircraft)s?$",
+    "replace_zh_TW": "$1 架$T2",
+    "replace_zh_CN": "$1 架$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "1 aircraft",
+          "zh_TW": "1 架飛機",
+          "zh_CN": "1 架飞机"
+        }
+      ],
+      "no_match": [
+        "aircraft"
+      ]
+    }
+  },
+  {
+    "id": "aar_hull_one",
+    "regex": "^an? (tank|utility vehicle|lorry|Grad|technical|ammo truck|radar truck|air defence vehicle|bridge tank|digger|land drone|Scud|Katyusha)$",
+    "replace_zh_TW": "一輛$T1",
+    "replace_zh_CN": "一辆$T1",
+    "tests": {
+      "match": [
+        {
+          "in": "a digger",
+          "zh_TW": "一輛挖土機",
+          "zh_CN": "一辆挖掘机"
+        }
+      ],
+      "no_match": [
+        "a pilot"
+      ]
+    }
+  },
+  {
+    "id": "aar_hull_many",
+    "regex": "^(\\d+) (utility vehicle|Grad|ammo truck|radar truck|air defence vehicle|bridge tank|digger|land drone|Scud|Katyusha)s$",
+    "replace_zh_TW": "$1 輛$T2",
+    "replace_zh_CN": "$1 辆$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "3 ammo trucks",
+          "zh_TW": "3 輛彈藥車",
+          "zh_CN": "3 辆弹药车"
+        }
+      ],
+      "no_match": [
+        "3 pilots"
+      ]
+    }
+  },
+  {
+    "id": "aar_hull_lorries",
+    "regex": "^(\\d+) lorries$",
+    "replace_zh_TW": "$1 輛卡車",
+    "replace_zh_CN": "$1 辆卡车",
+    "tests": {
+      "match": [
+        {
+          "in": "2 lorries",
+          "zh_TW": "2 輛卡車",
+          "zh_CN": "2 辆卡车"
+        }
+      ],
+      "no_match": [
+        "2 lorry"
+      ]
+    }
+  },
+  {
+    "id": "aar_hull_code_one",
+    "regex": "^an? (2S35|2A7V|BMP-3|M2A3|T-90M|T-90|TOS-1A|M1130|BTR-80|MRAP|4x4|T-72|M1A2)$",
+    "replace_zh_TW": "一輛 $1",
+    "replace_zh_CN": "一辆 $1",
+    "tests": {
+      "match": [
+        {
+          "in": "a M2A3",
+          "zh_TW": "一輛 M2A3",
+          "zh_CN": "一辆 M2A3"
+        }
+      ],
+      "no_match": [
+        "a M2"
+      ]
+    }
+  },
+  {
+    "id": "aar_hull_code_many",
+    "regex": "^(\\d+) (2S35|2A7V|BMP-3|M2A3|T-90M|T-90|TOS-1A|M1130|BTR-80|MRAP|4x4|T-72|M1A2)s$",
+    "replace_zh_TW": "$1 輛 $2",
+    "replace_zh_CN": "$1 辆 $2",
+    "tests": {
+      "match": [
+        {
+          "in": "2 T-90s",
+          "zh_TW": "2 輛 T-90",
+          "zh_CN": "2 辆 T-90"
+        }
+      ],
+      "no_match": [
+        "2 T-90"
+      ]
+    }
+  },
+  {
+    "id": "aar_hull_air_one",
+    "regex": "^an? (Hind|AH-64|UH-60|KA-52)$",
+    "replace_zh_TW": "一架$T1",
+    "replace_zh_CN": "一架$T1",
+    "tests": {
+      "match": [
+        {
+          "in": "a Hind",
+          "zh_TW": "一架雌鹿",
+          "zh_CN": "一架雌鹿"
+        }
+      ],
+      "no_match": [
+        "a Hinds"
+      ]
+    }
+  },
+  {
+    "id": "aar_hull_air_many",
+    "regex": "^(\\d+) (Hind|AH-64|UH-60|KA-52)s$",
+    "replace_zh_TW": "$1 架$T2",
+    "replace_zh_CN": "$1 架$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "2 AH-64s",
+          "zh_TW": "2 架AH-64",
+          "zh_CN": "2 架AH-64"
+        }
+      ],
+      "no_match": [
+        "2 AH-64"
+      ]
+    }
+  },
+  {
+    "id": "aar_hull_gun",
+    "regex": "^(\\d+) (M119 Howitzer)s$",
+    "replace_zh_TW": "$1 門$T2",
+    "replace_zh_CN": "$1 门$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "2 M119 Howitzers",
+          "zh_TW": "2 門M119 榴彈砲",
+          "zh_CN": "2 门M119 榴弹炮"
+        }
+      ],
+      "no_match": [
+        "M119 Howitzer"
+      ]
+    }
+  },
+  {
+    "id": "aar_hull_gun_one",
+    "regex": "^an? (M119 Howitzer)$",
+    "replace_zh_TW": "一門$T1",
+    "replace_zh_CN": "一门$T1",
+    "tests": {
+      "match": [
+        {
+          "in": "an M119 Howitzer",
+          "zh_TW": "一門M119 榴彈砲",
+          "zh_CN": "一门M119 榴弹炮"
+        }
+      ],
+      "no_match": [
+        "M119 Howitzer"
+      ]
+    }
+  },
+  {
+    "id": "aar_gather_body",
+    "key": "Gather",
+    "regex": "^(.+), (\\d+ m[ae]n)\\. Gather here\\.$",
+    "replace_zh_TW": "$T1，$T2。在此集結。",
+    "replace_zh_CN": "$T1，$T2。在此集结。",
+    "tests": {
+      "match": [
+        {
+          "in": "2 sections, 1 tank, 16 men. Gather here.",
+          "zh_TW": "2 個步兵班、1 輛戰車，16 人。在此集結。",
+          "zh_CN": "2 个步兵班、1 辆坦克，16 人。在此集结。"
+        }
+      ],
+      "no_match": [
+        "16 men. Gather here."
+      ]
+    }
+  },
+  {
+    "id": "aar_roles5",
+    "regex": "^(\\d+ (?:section|technical|tank|carrier|mortar|drone team|battery|aircraft)s?), (\\d+ (?:section|technical|tank|carrier|mortar|drone team|battery|aircraft)s?), (\\d+ (?:section|technical|tank|carrier|mortar|drone team|battery|aircraft)s?), (\\d+ (?:section|technical|tank|carrier|mortar|drone team|battery|aircraft)s?), (\\d+ (?:section|technical|tank|carrier|mortar|drone team|battery|aircraft)s?)$",
+    "replace_zh_TW": "$T1、$T2、$T3、$T4、$T5",
+    "replace_zh_CN": "$T1、$T2、$T3、$T4、$T5",
+    "tests": {
+      "match": [
+        {
+          "in": "2 sections, 1 technical, 1 tank, 1 mortar, 1 aircraft",
+          "zh_TW": "2 個步兵班、1 輛武裝皮卡、1 輛戰車、1 個迫擊砲、1 架飛機",
+          "zh_CN": "2 个步兵班、1 辆武装皮卡、1 辆坦克、1 个迫击炮、1 架飞机"
+        }
+      ],
+      "no_match": [
+        "2 sections, 1 tank, 1 mortar, 1 aircraft"
+      ]
+    }
+  },
+  {
+    "id": "aar_roles4",
+    "regex": "^(\\d+ (?:section|technical|tank|carrier|mortar|drone team|battery|aircraft)s?), (\\d+ (?:section|technical|tank|carrier|mortar|drone team|battery|aircraft)s?), (\\d+ (?:section|technical|tank|carrier|mortar|drone team|battery|aircraft)s?), (\\d+ (?:section|technical|tank|carrier|mortar|drone team|battery|aircraft)s?)$",
+    "replace_zh_TW": "$T1、$T2、$T3、$T4",
+    "replace_zh_CN": "$T1、$T2、$T3、$T4",
+    "tests": {
+      "match": [
+        {
+          "in": "2 sections, 1 tank, 1 mortar, 1 aircraft",
+          "zh_TW": "2 個步兵班、1 輛戰車、1 個迫擊砲、1 架飛機",
+          "zh_CN": "2 个步兵班、1 辆坦克、1 个迫击炮、1 架飞机"
+        }
+      ],
+      "no_match": [
+        "2 sections, 1 tank"
+      ]
+    }
+  },
+  {
+    "id": "aar_roles3",
+    "regex": "^(\\d+ (?:section|technical|tank|carrier|mortar|drone team|battery|aircraft)s?), (\\d+ (?:section|technical|tank|carrier|mortar|drone team|battery|aircraft)s?), (\\d+ (?:section|technical|tank|carrier|mortar|drone team|battery|aircraft)s?)$",
+    "replace_zh_TW": "$T1、$T2、$T3",
+    "replace_zh_CN": "$T1、$T2、$T3",
+    "tests": {
+      "match": [
+        {
+          "in": "2 sections, 1 tank, 1 mortar",
+          "zh_TW": "2 個步兵班、1 輛戰車、1 個迫擊砲",
+          "zh_CN": "2 个步兵班、1 辆坦克、1 个迫击炮"
+        }
+      ],
+      "no_match": [
+        "2 sections, 1 tank"
+      ]
+    }
+  },
+  {
+    "id": "aar_roles2",
+    "regex": "^(\\d+ (?:section|technical|tank|carrier|mortar|drone team|battery|aircraft)s?), (\\d+ (?:section|technical|tank|carrier|mortar|drone team|battery|aircraft)s?)$",
+    "replace_zh_TW": "$T1、$T2",
+    "replace_zh_CN": "$T1、$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "2 sections, 1 tank",
+          "zh_TW": "2 個步兵班、1 輛戰車",
+          "zh_CN": "2 个步兵班、1 辆坦克"
+        }
+      ],
+      "no_match": [
+        "2 sections"
+      ]
+    }
+  },
+  {
+    "id": "aar_promo_head_their_made",
+    "key": "made",
+    "prefix": "Their ",
+    "regex": "^Their ([^ ,]+(?: [^ ,]+)?) made ([A-Z][A-Za-z ]*)$",
+    "replace_zh_TW": "敵方 $1 獲任命為$T2",
+    "replace_zh_CN": "敌方 $1 被任命为$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "Their Smith made Sergeant",
+          "zh_TW": "敵方 Smith 獲任命為中士",
+          "zh_CN": "敌方 Smith 被任命为中士"
+        }
+      ],
+      "no_match": [
+        "Their Smith made"
+      ]
+    }
+  },
+  {
+    "id": "aar_promo_head_their_rose",
+    "key": "rose",
+    "prefix": "Their ",
+    "regex": "^Their ([^ ,]+(?: [^ ,]+)?) (rose to) ([A-Z][A-Za-z ]*)$",
+    "replace_zh_TW": "敵方 $1 $T2$T3",
+    "replace_zh_CN": "敌方 $1 $T2$T3",
+    "tests": {
+      "match": [
+        {
+          "in": "Their Ali rose to Veteran",
+          "zh_TW": "敵方 Ali 晉升為老兵",
+          "zh_CN": "敌方 Ali 晋升为老兵"
+        }
+      ],
+      "no_match": [
+        "Their Ali rose to"
+      ]
+    }
+  },
+  {
+    "id": "aar_promo_head_made",
+    "key": "made",
+    "regex": "^([^ ,]+(?: [^ ,]+)?) made ([A-Z][A-Za-z ]*)$",
+    "replace_zh_TW": "$1 獲任命為$T2",
+    "replace_zh_CN": "$1 被任命为$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "Smith made Staff Sergeant",
+          "zh_TW": "Smith 獲任命為上士",
+          "zh_CN": "Smith 被任命为上士"
+        }
+      ],
+      "no_match": [
+        "Smith made it"
+      ]
+    }
+  },
+  {
+    "id": "aar_promo_head_rose",
+    "key": "rose",
+    "regex": "^([^ ,]+(?: [^ ,]+)?) (rose to) ([A-Z][A-Za-z ]*)$",
+    "replace_zh_TW": "$1 $T2$T3",
+    "replace_zh_CN": "$1 $T2$T3",
+    "tests": {
+      "match": [
+        {
+          "in": "Ali rose to Veteran",
+          "zh_TW": "Ali 晉升為老兵",
+          "zh_CN": "Ali 晋升为老兵"
+        }
+      ],
+      "no_match": [
+        "Ali rose to it"
+      ]
+    }
+  },
+  {
+    "id": "aar_promo_how_destroyed",
+    "prefix": ", for ",
+    "regex": "^, for (an? .+) destroyed$",
+    "replace_zh_TW": "，因摧毀 $T1",
+    "replace_zh_CN": "，因摧毁 $T1",
+    "tests": {
+      "match": [
+        {
+          "in": ", for an AH-64 destroyed",
+          "zh_TW": "，因摧毀 一架AH-64",
+          "zh_CN": "，因摧毁 一架AH-64"
+        }
+      ],
+      "no_match": [
+        ", for 2 tanks destroyed"
+      ]
+    }
+  },
+  {
+    "id": "aar_promo_how_brought",
+    "prefix": ", for bringing ",
+    "regex": "^, for bringing (.+ .+) back$",
+    "replace_zh_TW": "，因救回 $T1",
+    "replace_zh_CN": "，因救回 $T1",
+    "tests": {
+      "match": [
+        {
+          "in": ", for bringing SGT Jones back",
+          "zh_TW": "，因救回 中士 Jones",
+          "zh_CN": "，因救回 中士 Jones"
+        }
+      ],
+      "no_match": [
+        ", for bringing Jones back"
+      ]
+    }
+  },
+  {
+    "id": "aar_promo_how",
+    "prefix": ", ",
+    "regex": "^, ((?:for|when) .+)$",
+    "replace_zh_TW": "，$T1",
+    "replace_zh_CN": "，$T1",
+    "tests": {
+      "match": [
+        {
+          "in": ", for putting a man down",
+          "zh_TW": "，因擊倒一名敵人",
+          "zh_CN": "，因击倒一名敌人"
+        }
+      ],
+      "no_match": [
+        "for putting a man down"
+      ]
+    }
+  },
+  {
+    "id": "aar_promo_how_nth",
+    "key": "his",
+    "prefix": "for his ",
+    "regex": "^for his (second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth) man down$",
+    "replace_zh_TW": "因擊倒$T1名敵人",
+    "replace_zh_CN": "因击倒$T1名敌人",
+    "tests": {
+      "match": [
+        {
+          "in": "for his third man down",
+          "zh_TW": "因擊倒第三名敵人",
+          "zh_CN": "因击倒第三名敌人"
+        }
+      ],
+      "no_match": [
+        "for his 11th man down"
+      ]
+    }
+  },
+  {
+    "id": "aar_promo_line_made",
+    "key": "Made",
+    "prefix": "Made ",
+    "regex": "^Made ([A-Z][A-Za-z ]*?) at (\\d+:\\d\\d(?::\\d\\d)?)((?: (?:at|near|in square) [^,]+| [a-z-]+ of [^,]+)?)((?:, (?:for|when) .+)?)$",
+    "replace_zh_TW": "於 $2$t3$t4，獲任命為$T1",
+    "replace_zh_CN": "于 $2$t3$t4，被任命为$T1",
+    "tests": {
+      "match": [
+        {
+          "in": "Made Corporal at 01:25 in square C4, for his third man down",
+          "zh_TW": "於 01:25在C4 方格，因擊倒第三名敵人，獲任命為下士",
+          "zh_CN": "于 01:25在C4 方格，因击倒第三名敌人，被任命为下士"
+        }
+      ],
+      "no_match": [
+        "Made Corporal"
+      ]
+    }
+  },
+  {
+    "id": "aar_promo_line_rose",
+    "key": "Rose",
+    "prefix": "Rose to ",
+    "regex": "^(Rose to) ([A-Z][A-Za-z ]*?) at (\\d+:\\d\\d(?::\\d\\d)?)((?: (?:at|near|in square) [^,]+| [a-z-]+ of [^,]+)?)((?:, (?:for|when) .+)?)$",
+    "replace_zh_TW": "於 $3$t4$t5，$T1$T2",
+    "replace_zh_CN": "于 $3$t4$t5，$T1$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "Rose to Veteran at 12:30 near A",
+          "zh_TW": "於 12:30在據點 A 附近，晉升為老兵",
+          "zh_CN": "于 12:30在据点 A 附近，晋升为老兵"
+        }
+      ],
+      "no_match": [
+        "Rose to Veteran"
+      ]
+    }
+  },
+  {
+    "id": "aar_promo_body_theirs",
+    "key": "theirs",
+    "prefix": "One of theirs, ",
+    "regex": "^One of theirs, (.+?) ([^ ,]+), (was made|rose to) ([A-Z][A-Za-z ]*?) at (\\d+:\\d\\d(?::\\d\\d)?)((?: (?:at|near|in square) [^,]+| [a-z-]+ of [^,]+)?)((?:, (?:for|when) .+)?)\\.$",
+    "replace_zh_TW": "敵方一員，$t1 $2，於 $5$t6$t7，$T3$T4。",
+    "replace_zh_CN": "敌方一员，$t1 $2，于 $5$t6$t7，$T3$T4。",
+    "tests": {
+      "match": [
+        {
+          "in": "One of theirs, SGT Smith, was made Staff Sergeant at 12:30 near A, for putting a man down.",
+          "zh_TW": "敵方一員，中士 Smith，於 12:30在據點 A 附近，因擊倒一名敵人，獲任命為上士。",
+          "zh_CN": "敌方一员，中士 Smith，于 12:30在据点 A 附近，因击倒一名敌人，被任命为上士。"
+        }
+      ],
+      "no_match": [
+        "One of theirs, SGT Smith, was made Staff Sergeant."
+      ]
+    }
+  },
+  {
+    "id": "aar_promo_body",
+    "contains": " at ",
+    "regex": "^(.+?) ([^ ,]+) (was made|rose to) ([A-Z][A-Za-z ]*?) at (\\d+:\\d\\d(?::\\d\\d)?)((?: (?:at|near|in square) [^,]+| [a-z-]+ of [^,]+)?)((?:, (?:for|when) .+)?)\\.$",
+    "replace_zh_TW": "$t1 $2 於 $5$t6$t7，$T3$T4。",
+    "replace_zh_CN": "$t1 $2 于 $5$t6$t7，$T3$T4。",
+    "tests": {
+      "match": [
+        {
+          "in": "JR SGT Smith was made Sergeant at 1:02:30 at our base, for a tank destroyed.",
+          "zh_TW": "下士 Smith 於 1:02:30在我方基地，因摧毀 一輛戰車，獲任命為中士。",
+          "zh_CN": "下士 Smith 于 1:02:30在我方基地，因摧毁 一辆坦克，被任命为中士。"
+        }
+      ],
+      "no_match": [
+        "JR SGT Smith was made Sergeant."
+      ]
+    }
+  },
+  {
+    "id": "aar_promo_after_story",
+    "contains": " for it.",
+    "regex": "^(.+\\.) ((?:He|[^ ,]+) (?:was made|rose to) [A-Z][A-Za-z ]*? for it\\.)$",
+    "replace_zh_TW": "$T1$T2",
+    "replace_zh_CN": "$T1$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "CPL Smith took a man prisoner. Smith was made Sergeant for it.",
+          "zh_TW": "下士 Smith 俘虜了 一名士兵。Smith 因此獲任命為中士。",
+          "zh_CN": "下士 Smith 俘虏了 一名士兵。Smith 因此被任命为中士。"
+        },
+        {
+          "in": "CPL Smith destroyed a tank from 300 m, near A. Smith was made Sergeant for it.",
+          "zh_TW": "下士 Smith 摧毀了 一輛戰車，距離 300 公尺，在據點 A 附近。Smith 因此獲任命為中士。",
+          "zh_CN": "下士 Smith 摧毁了 一辆坦克，距离 300 米，在据点 A 附近。Smith 因此被任命为中士。"
+        },
+        {
+          "in": "Fighter Ahmad put down 3 men in 12 seconds near A. Ahmad rose to Hardened for it.",
+          "zh_TW": "Fighter Ahmad 擊倒 3 人，只用了 12 秒在據點 A 附近。Ahmad 因此晉升為悍兵。",
+          "zh_CN": "Fighter Ahmad 击倒了 3 人，仅用 12 秒在据点 A 附近。Ahmad 因此晋升为悍兵。"
+        }
+      ],
+      "no_match": [
+        "Smith was made Sergeant for it."
+      ]
+    }
+  },
+  {
+    "id": "aar_promo_tail_he",
+    "key": "He",
+    "regex": "^He (was made|rose to) ([A-Z][A-Za-z ]*?) for it\\.$",
+    "replace_zh_TW": "他因此$T1$T2。",
+    "replace_zh_CN": "他因此$T1$T2。",
+    "tests": {
+      "match": [
+        {
+          "in": "He was made Corporal for it.",
+          "zh_TW": "他因此獲任命為下士。",
+          "zh_CN": "他因此被任命为下士。"
+        }
+      ],
+      "no_match": [
+        "He was made Corporal."
+      ]
+    }
+  },
+  {
+    "id": "aar_promo_tail",
+    "key": "it",
+    "regex": "^([^ ,]+) (was made|rose to) ([A-Z][A-Za-z ]*?) for it\\.$",
+    "replace_zh_TW": "$1 因此$T2$T3。",
+    "replace_zh_CN": "$1 因此$T2$T3。",
+    "tests": {
+      "match": [
+        {
+          "in": "Smith was made Corporal for it.",
+          "zh_TW": "Smith 因此獲任命為下士。",
+          "zh_CN": "Smith 因此被任命为下士。"
+        }
+      ],
+      "no_match": [
+        "Smith was made Corporal."
+      ]
+    }
+  },
+  {
+    "id": "aar_end_card",
+    "key": "lost",
+    "regex": "^(.+)\\. (We lost [^.]+\\.) (They lost [^.]+\\.)$",
+    "replace_zh_TW": "$T1。$T2$T3",
+    "replace_zh_CN": "$T1。$T2$T3",
+    "tests": {
+      "match": [
+        {
+          "in": "Blue has lost its last base. We lost 12 men and 2 vehicles. They lost 1 man.",
+          "zh_TW": "藍方 已失去最後一座基地。我方損失了 12 人和 2 輛載具。敵方損失了 1 人。",
+          "zh_CN": "蓝方 已失去最后一座基地。我方损失了 12 人和 2 辆载具。敌方损失了 1 人。"
+        },
+        {
+          "in": "The defenders win: the last wave is beaten. We lost nobody. They lost 3 men and 1 vehicle.",
+          "zh_TW": "守軍 獲勝：已擊退最後一波攻勢。我方無人陣亡。敵方損失了 3 人和 1 輛載具。",
+          "zh_CN": "守军 获胜：已击退最后一波进攻。我方无人阵亡。敌方损失了 3 人和 1 辆载具。"
+        }
+      ],
+      "no_match": [
+        "We lost 12 men. They lost 1 man."
+      ]
+    }
+  },
+  {
+    "id": "aar_lost_men_vehicles",
+    "key": "lost",
+    "regex": "^We lost (\\d+) (?:man|men) and (\\d+) vehicles?\\.$",
+    "replace_zh_TW": "我方損失了 $1 人和 $2 輛載具。",
+    "replace_zh_CN": "我方损失了 $1 人和 $2 辆载具。",
+    "tests": {
+      "match": [
+        {
+          "in": "We lost 12 men and 2 vehicles.",
+          "zh_TW": "我方損失了 12 人和 2 輛載具。",
+          "zh_CN": "我方损失了 12 人和 2 辆载具。"
+        }
+      ],
+      "no_match": [
+        "We lost nobody."
+      ]
+    }
+  },
+  {
+    "id": "aar_lost_men",
+    "key": "lost",
+    "regex": "^We lost (\\d+) (?:man|men)\\.$",
+    "replace_zh_TW": "我方損失了 $1 人。",
+    "replace_zh_CN": "我方损失了 $1 人。",
+    "tests": {
+      "match": [
+        {
+          "in": "We lost 1 man.",
+          "zh_TW": "我方損失了 1 人。",
+          "zh_CN": "我方损失了 1 人。"
+        }
+      ],
+      "no_match": [
+        "We lost nobody."
+      ]
+    }
+  },
+  {
+    "id": "aar_they_lost_men_vehicles",
+    "key": "lost",
+    "regex": "^They lost (\\d+) (?:man|men) and (\\d+) vehicles?\\.$",
+    "replace_zh_TW": "敵方損失了 $1 人和 $2 輛載具。",
+    "replace_zh_CN": "敌方损失了 $1 人和 $2 辆载具。",
+    "tests": {
+      "match": [
+        {
+          "in": "They lost 3 men and 1 vehicle.",
+          "zh_TW": "敵方損失了 3 人和 1 輛載具。",
+          "zh_CN": "敌方损失了 3 人和 1 辆载具。"
+        }
+      ],
+      "no_match": [
+        "They lost nobody."
+      ]
+    }
+  },
+  {
+    "id": "aar_they_lost_men",
+    "key": "lost",
+    "regex": "^They lost (\\d+) (?:man|men)\\.$",
+    "replace_zh_TW": "敵方損失了 $1 人。",
+    "replace_zh_CN": "敌方损失了 $1 人。",
+    "tests": {
+      "match": [
+        {
+          "in": "They lost 24 men.",
+          "zh_TW": "敵方損失了 24 人。",
+          "zh_CN": "敌方损失了 24 人。"
+        }
+      ],
+      "no_match": [
+        "They lost nobody."
+      ]
+    }
+  },
+  {
+    "id": "morale_delta",
+    "last": true,
+    "regex": "^(.+) ([+-]\\d+(?:\\.\\d)?)$",
+    "replace_zh_TW": "$T1 $2",
+    "replace_zh_CN": "$T1 $2",
+    "tests": {
+      "match": [
+        {
+          "in": "TRAIN IN +2",
+          "zh_TW": "列車抵達 +2",
+          "zh_CN": "列车抵达 +2"
+        },
+        {
+          "in": "RIFLE SQUAD LOST -0.5",
+          "zh_TW": "失去 步槍班 -0.5",
+          "zh_CN": "失去 步枪班 -0.5"
+        }
+      ],
+      "no_match": [
+        "TRAIN IN"
       ]
     }
   }

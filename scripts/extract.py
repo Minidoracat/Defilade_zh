@@ -128,8 +128,8 @@ NON_UI_PLAYER_FILES: dict[str, str] = {
     "scripts/modes/first_battle.gd": "script",
     "scripts/core/load_slices.gd": "ui",
     "scripts/ai/field_order.gd": "script",
-    # rts_brain／rts_force／rts_economy／rts_commander 不收：只流進 SkirmishLab 的將領思路面板，
-    # 內容是 AI 診斷格式（sup=%.0f%s bases=%d…）
+    # rts_brain／rts_force／rts_economy／rts_commander 整檔不收：大多只流進 SkirmishLab 的將領思路面板，
+    # 內容是 AI 診斷格式（sup=%.0f%s bases=%d…）；戰報目標詞與投降理由改由 DISPLAY_LITERALS 逐條收
 }
 
 # 明確為純 Control 顯示的 scripts/ui/ 檔案（其內全部顯示字串一律走 TranslationServer ui 層）
@@ -248,7 +248,7 @@ DISPLAY_FUNCS: dict[str, set[str]] = {
 # 同檔還有模擬、除錯日誌、名稱表。只有以下函式的顯示文案及具名常數表可進譯庫。
 DISPLAY_BLOCKS: dict[str, str] = {
     "ai/campaign_commander": "WAY_NAME",
-    "ai/campaign_hq": "NAMES _run stand_down",
+    "ai/campaign_hq": "NAMES PHASE_NAME _run stand_down",
     "ai/campaign_lines": "RANK_NAME STAGE_NAME add_player_line work",
     "ai/campaign_mind_care": "_sector_name",
     "ai/campaign_mind_intent": "PHASES",
@@ -268,7 +268,7 @@ DISPLAY_BLOCKS: dict[str, str] = {
     "logistics/campaign_depots": "taken",
     "logistics/campaign_dispatch": "order",
     "logistics/campaign_economy": "order",
-    "logistics/campaign_exchange": "_ai_order _cross answer order raided",
+    "logistics/campaign_exchange": "_ai_order _cross _price answer order raided",
     "logistics/campaign_generals": "RANK_RADIO RANK_WORD _fit_commander _order_budget _order_objective _order_stance _order_stretch _order_supreme _promote _promote_why _say_stance",
     "logistics/campaign_groups": "order",
     "logistics/campaign_intel": "order",
@@ -516,6 +516,34 @@ DISPLAY_LITERALS: dict[str, set[str]] = {
     "scripts/units/drone_operator.gd": {"AIRBORNE"},
     "scripts/fx/battle_shouts.gd": {"FLANKING LEFT", "FLANKING RIGHT"},
     "scripts/modes/defend_plays.gd": {"FAR LEFT", "FAR RIGHT"},
+    "scripts/logistics/rts_commander.gd": {"%s surrendered: nothing left to fight with"},  # 投降理由，進勝負橫幅與戰報
+    "scripts/logistics/front_morale.gd": {"FOB LOST", "ENEMY FOB GONE"},  # 士氣增減的理由
+    # 戰報目標詞（RtsForce._tname，座標由 AarGeneral 去掉）；其餘的 their %s、point %s 已有大寫樣板
+    "scripts/logistics/rts_force.gd": {"their structure", "their gate", "a sweep of their ground", "where they were seen",
+        "their guns, %d crews"},
+    # MapGen.summary 與 InfantryMode.map_line 接上的城市產生器欄位
+    "scripts/world/city_gen.gd": {"a river", "two rivers", "a few parks", "parks", "parks everywhere", "works on its flanks",
+        "big works on its flanks", "few houses round it", "houses round it", "old towns all round it"},
+    "scripts/world/infantry_city.gd": {", the sea all round it", ", cliffs all round it"},
+}
+
+# 遊戲畫出前才改寫（取代、切段、轉大寫）的字串，原始碼裡沒有字面：該行含錨點時一併收這些衍生 msgid。
+DERIVED_TEXTS: dict[str, list[tuple[str, tuple[str, ...], str]]] = {
+    # ThreeSides.said_reason：出局理由去掉隊名和 has／have 再轉大寫，ITS 依身分換成 YOUR／THEIR
+    "scripts/modes/three_sides.gd": [("static func said_reason", (
+        "LOST ITS LAST BASE", "LOST YOUR LAST BASE", "LOST THEIR LAST BASE", "NO INFANTRY LEFT AND NO BASE",
+        "RUN OUT OF TICKETS", "NO BASE AND NOBODY LEFT", "SURRENDERED: NOTHING LEFT TO FIGHT WITH"), "script")],
+    # TesterMenu.set_net_state 在正式版把 your tester 換成 the other player
+    "scripts/core/net_game.gd": [("Send it to your tester", (
+        "Copied %s. Send it to the other player; they paste it on their JOIN page.",), "script")],
+    # LobbyPage 只取 RtsLobby.rows 的「X   ·   值」前段，改成首字大寫的 Control 標籤
+    "scripts/modes/rts_lobby.gd": [('"EMPTY SEATS   ·   %s"', ("EMPTY SEATS",), "ui")],
+    # MapGen.summary 以 " · " 接上海岸欄位；分欄翻譯時是不帶 " · " 的短語
+    "scripts/world/infantry_city.gd": [("const RING_SUMMARY", ("by the sea", "walled by cliffs"), "script")],
+    # HotkeysPage 換鍵提示 "%s %s %s." 中間填 get／gets
+    "scripts/ui/hotkeys_page.gd": [('"get" if others.size() > 1 else "gets"', ("%s gets %s.", "%s get %s."), "script")],
+    # AarStory._a(HULL_WORD) 拼出的車種：沒有原大小寫的條目會轉大寫查到 A LORRY（base_worth 的「每輛卡車」）
+    "scripts/ui/aar_story.gd": [('"TRUCK": "lorry"', ("a lorry",), "script")],
 }
 
 FUNC_DECL_RE = re.compile(r"^(?:static\s+)?func\s+([A-Za-z0-9_]+)")
@@ -891,6 +919,18 @@ def classify_gd_file(
     const_decl_re = re.compile(r"^(?:static\s+)?const\s+([A-Za-z0-9_]+)\s*[:=]")
     display_funcs = DISPLAY_FUNCS.get(rel_path, set())
     literals = DISPLAY_LITERALS.get(rel_path, set())
+    derived = DERIVED_TEXTS.get(rel_path, [])
+    # FrontLorrySupply.hq() 在戰役把 railhead 改寫成 HQ 再畫：收呼叫它的函式與常數表裡的字（不收 _warm_fonts 這類）
+    hq_funcs: set[str | None] = set()
+    func_name: str | None = None
+    for ln in content.splitlines():
+        if ln[:1] not in (" ", "\t", ""):
+            m_hq = FUNC_DECL_RE.match(ln)
+            func_name = m_hq.group(1) if m_hq else None
+        if 'front_lorry_supply.gd").hq(' in ln:
+            hq_funcs.add(func_name)
+    hq_texts: set[str] = set()
+    derived_hit: set[str] = set()
     cur_func: str | None = None
     forced_open = 0
     forced_layer = "ui"
@@ -956,6 +996,22 @@ def classify_gd_file(
                         host_line = part.replace("%s", "the host")
                         locs[host_line].append((rel_path, str(lineno)))
                         uses[host_line].add("ui")
+        if hq_funcs and (cur_const is not None or cur_func in hq_funcs):
+            hq_texts.update(text for text, _ in lits)
+        for anchor, texts, layer in derived:
+            if anchor in raw_ln:
+                derived_hit.add(anchor)
+                for text in texts:
+                    locs[text].append((rel_path, str(lineno)))
+                    uses[text].add(layer)
+        if rel_path == "scripts/core/faction.gd" and cur_const == "NOTE":
+            # CampaignPage 把陣營說明轉大寫、去句點，在 " WITH " 前斷成兩行畫出
+            for text, _ in lits:
+                note = text.upper().removesuffix(".")
+                cut = note.find(" WITH ")
+                for part in (note,) if cut < 0 else (note[:cut], note[cut + 1 :]):
+                    locs[part].append((rel_path, str(lineno)))
+                    uses[part].add("script")
         if rel_path == "scripts/ui/chat_box.gd" and '"everybody"' in raw_ln:
             locs["to everybody"].append((rel_path, str(lineno)))
             uses["to everybody"].add("ui")
@@ -991,7 +1047,8 @@ def classify_gd_file(
             for text, is_key in lits:
                 if is_key or NON_DISPLAY_LINE_RE.search(masked) or re.fullmatch(r"\w+\.\w+|F%d", text):
                     continue
-                if not should_skip_literal(text, keep_lower=keep_lower or text in {"dug", "laid", " lost"}):
+                if not should_skip_literal(text, keep_lower=keep_lower or text in {
+                        "dug", "laid", " lost", "assembling", "exploiting", "consolidating", "nowhere"}):
                     locs[text].append((rel_path, str(lineno)))
                     uses[text].add(forced)
             continue
@@ -1057,6 +1114,16 @@ def classify_gd_file(
 
         if cur_const is not None and brace_depth <= 0 and not masked.rstrip().endswith(("\\", ",", "[", "{", "(")):
             cur_const = None
+
+    for anchor, _, _ in derived:
+        if anchor not in derived_hit:  # 遊戲改版改了寫法：衍生 msgid 會無聲消失
+            print(f"[WARN] {rel_path} 找不到 DERIVED_TEXTS 錨點 {anchor!r}", file=sys.stderr)
+    for text in hq_texts:
+        shown = uses.get(text, set()) & {"ui", "script"}
+        if shown and re.search(r"railheads?", text, re.I):
+            hq = re.sub("railheads?", lambda m: "HQs" if m[0].lower().endswith("s") else "HQ", text, flags=re.I)
+            locs[hq].extend(locs[text])
+            uses[hq].update(shown)
 
     items: list[ExtractedItem] = []
     audit: list[tuple[str, str, int, str]] = []
@@ -1391,7 +1458,7 @@ def main() -> int:
         if decompiled_dir.exists():
             for gd in sorted(decompiled_dir.rglob("*.gd")):
                 rel = gd.relative_to(decompiled_dir).as_posix()
-                selected = rel in DISPLAY_FUNCS or rel in DISPLAY_LITERALS or rel == "scripts/ui/language.gd"
+                selected = rel in DISPLAY_FUNCS or rel in DISPLAY_LITERALS or rel in DERIVED_TEXTS or rel == "scripts/ui/language.gd"
                 if rel in EXCLUDED_FILES and not selected:
                     continue
                 content = gd.read_text(encoding="utf-8", errors="replace")

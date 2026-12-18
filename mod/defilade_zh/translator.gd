@@ -50,7 +50,7 @@ func _init() -> void:
 	_seg_rx = RegEx.new()
 	_seg_rx.compile("[.!?;:][ \\t\\n\\r\\f\\v]+")
 	_word2_rx = RegEx.new()
-	_word2_rx.compile("[A-Za-z]{2}")
+	_word2_rx.compile("[A-Za-z]{2}|\\d [A-Za-z]")
 
 
 func load_bundle(messages_path: String, patterns_path: String) -> bool:
@@ -336,8 +336,19 @@ func _translate_sentences(src: String, ctx: String) -> String:
 				t = _translate_text(core, ctx, 2, true)
 				if t != "":
 					t += seg.substr(core.length())
+			# msgid 以兩格空白開頭（"  %s has no key now."）時，句間空白被切在前一段尾：借回來查，前一段就去掉段尾空白。
+			# 單一空白開頭的多半是整句模板的後半（" An open seat …"），交給後面的整句樣板。
+			var k := cuts[i]
+			while t == "" and k > 0 and " \t\n\r\f\v".contains(src[k - 1]):
+				k -= 1
+			var borrowed := false
+			if t == "" and k < cuts[i] - 1:
+				t = _translate_text(src.substr(k, cuts[i] - k) + core, ctx, 2, true)
+				borrowed = t != ""
+				if borrowed:
+					t += seg.substr(core.length())
 			if t != "":
-				best[j] = best[i] + t
+				best[j] = (String(best[i]).rstrip(" \t\n\r\f\v") if borrowed else String(best[i])) + t
 				break
 	return best.get(cuts.size() - 1, "")
 
@@ -382,8 +393,8 @@ func _apply_pattern(pat: Dictionary, src: String, ctx: String, depth: int, segme
 		var tk := "$t%d" % i
 		if out.contains(tk):
 			var t := _translate_any_case(grp, ctx, depth + 1)
-			# 試切段落時，不能把未譯片段當成成功的斷點；轉大寫那一趟也不能留下轉大寫的英文。
-			if t == "" and grp != "" and (segment or (_upper and _word2_rx.search(grp) != null)):
+			# 試切段落時，不能把未譯的英文當成成功的斷點；轉大寫那一趟也不能留下轉大寫的英文（W、F1 等按鍵名照留）。
+			if t == "" and grp != "" and (segment or _upper) and _word2_rx.search(grp) != null:
 				return ""
 			if t == "" and log_missing and not _upper:
 				_record_miss(grp, ctx)

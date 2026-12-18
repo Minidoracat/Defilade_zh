@@ -33278,7 +33278,7 @@ msgstr " 驻守"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid " IS IN"
-msgstr " 已加入"
+msgstr " 已投入战斗"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -33851,7 +33851,7 @@ msgctxt "script"
 msgid ""
 "%s. One big city, %.1f km across: towers and malls in the middle, works on "
 "the flanks, old towns at the edges%s."
-msgstr "%s。一座宽 %.1f 公里的大城市：市中心有高楼和商场，两侧是工厂，边缘是老城区%s。"
+msgstr "%s。一座宽 %.1f 公里的大城市：市中心有高楼和商场，两侧是工业区，边缘是老城区%s。"
 
 #: scripts/modes/defend_setup.gd:274
 msgctxt "script"
@@ -45969,12 +45969,14 @@ msgctxt "script"
 msgid "WAVE %d"
 msgstr "第 %d 波"
 
-#: scripts/ui/defend_front_plate.gd:144
+#: scripts/ui/defend_front_plate.gd:144 scripts/ui/front_line_bar.gd:265
+#: scripts/ui/front_line_bar.gd:424
 msgctxt "script"
 msgid "OUR HQ FALLS"
 msgstr "我方指挥部失守"
 
-#: scripts/ui/defend_front_plate.gd:144
+#: scripts/ui/defend_front_plate.gd:144 scripts/ui/front_line_bar.gd:267
+#: scripts/ui/front_line_bar.gd:426
 msgctxt "script"
 msgid "THEIR HQ FALLS"
 msgstr "敌方指挥部失守"
@@ -57471,7 +57473,7 @@ msgstr "%s在途中溃散，对%s的突袭已取消。"
 #: scripts/logistics/campaign_raids.gd:166
 msgctxt "script"
 msgid "their base"
-msgstr "敌军基地"
+msgstr "敌方基地"
 
 #: scripts/logistics/campaign_raids.gd:166
 msgctxt "script"
@@ -59025,7 +59027,7 @@ msgstr " 中型地图全是城区，配置较低的电脑可能会卡顿。"
 #: scripts/modes/infantry_mode.gd:212
 msgctxt "script"
 msgid "no works"
-msgstr "无工事"
+msgstr "无工业区"
 
 #: scripts/modes/infantry_mode.gd:47
 msgctxt "script"
@@ -69178,6 +69180,264 @@ msgstr "命中两枚 RPG 火箭弹即可击落任一款直升机；每架每次�
 msgctxt "ui"
 msgid "two rockets bring it down"
 msgstr "2 枚火箭弹即可将其击落。"
+
+#: scripts/ai/campaign_hq.gd:36
+msgctxt "script"
+msgid "assembling"
+msgstr "集结"
+
+#: scripts/ai/campaign_hq.gd:36
+msgctxt "script"
+msgid "consolidating"
+msgstr "巩固阵地"
+
+#: scripts/ai/campaign_hq.gd:36
+msgctxt "script"
+msgid "exploiting"
+msgstr "扩大战果"
+
+#: scripts/core/faction.gd:73
+msgctxt "script"
+msgid "REGULARS IN CAMOUFLAGE"
+msgstr "身穿迷彩服的正规军"
+
+#: scripts/core/faction.gd:73
+msgctxt "script"
+msgid "WITH THE 2A7V, APC AND M2A3"
+msgstr "装备 2A7V、装甲运兵车和 M2A3"
+
+#: scripts/core/faction.gd:74
+msgctxt "script"
+msgid "REGULARS IN DIGITAL CAMOUFLAGE"
+msgstr "身穿数码迷彩服的正规军"
+
+#: scripts/core/faction.gd:74
+msgctxt "script"
+msgid "WITH THE T-90 AND BMP"
+msgstr "装备 T-90 和 BMP"
+
+#: scripts/core/faction.gd:75
+msgctxt "script"
+msgid "IRREGULARS"
+msgstr "非正规军"
+
+#: scripts/core/faction.gd:75
+msgctxt "script"
+msgid "WITH A BURIED VEHICLE FACTORY. THE ONLY SIDE THAT DIGS TUNNELS"
+msgstr "拥有地下车辆工厂，是唯一能挖掘地道的阵营"
+
+#: scripts/core/net_game.gd:3600
+msgctxt "script"
+msgid ""
+"Copied %s. Send it to the other player; they paste it on their JOIN page."
+msgstr "已复制联机代码 %s。发给另一名玩家，让对方粘贴到“加入”页面。"
+
+#: scripts/logistics/campaign_artillery.gd:218
+#: scripts/logistics/campaign_artillery.gd:257
+#: scripts/logistics/campaign_waypoints.gd:39
+msgctxt "script"
+msgid "nowhere"
+msgstr "未指定目标位置"
+
+#: scripts/logistics/campaign_exchange.gd:148
+msgctxt "script"
+msgid "they hold more of ours"
+msgstr "他们手里的我方战俘更多"
+
+#: scripts/logistics/campaign_exchange.gd:152
+msgctxt "script"
+msgid ", and we are short of men"
+msgstr "，而且我方兵力不足"
+
+#: scripts/logistics/campaign_exchange.gd:152
+msgctxt "script"
+msgid "they know we are short of men"
+msgstr "他们知道我方兵力不足"
+
+#: scripts/logistics/front_morale.gd:330
+msgctxt "script"
+msgid "FOB LOST"
+msgstr "FOB 失守"
+
+#: scripts/logistics/front_morale.gd:331
+msgctxt "script"
+msgid "ENEMY FOB GONE"
+msgstr "摧毁敌军 FOB"
+
+#: scripts/logistics/rts_commander.gd:936
+msgctxt "script"
+msgid "%s surrendered: nothing left to fight with"
+msgstr "%s 投降：已无力再战"
+
+#: scripts/logistics/rts_force.gd:1877 scripts/logistics/rts_force.gd:1883
+msgctxt "script"
+msgid "their structure"
+msgstr "敌方建筑"
+
+#: scripts/logistics/rts_force.gd:1885
+msgctxt "script"
+msgid "their gate"
+msgstr "敌方大门"
+
+#: scripts/logistics/rts_force.gd:1887
+msgctxt "script"
+msgid "a sweep of their ground"
+msgstr "扫荡敌方领地"
+
+#: scripts/logistics/rts_force.gd:1889
+msgctxt "script"
+msgid "where they were seen"
+msgstr "发现敌军的位置"
+
+#: scripts/logistics/rts_force.gd:1895
+msgctxt "script"
+msgid "their guns, %d crews"
+msgstr "敌方火炮，%d 个炮班"
+
+#: scripts/modes/campaign_end.gd:18
+msgctxt "script"
+msgid "THE ENEMY'S HQ IS OURS"
+msgstr "我军已夺取敌方指挥部"
+
+#: scripts/modes/campaign_end.gd:18
+msgctxt "script"
+msgid "YOUR HQ HAS FALLEN"
+msgstr "我方指挥部失守"
+
+#: scripts/modes/three_sides.gd:162
+msgctxt "script"
+msgid "LOST ITS LAST BASE"
+msgstr "最后一座基地失守"
+
+#: scripts/modes/three_sides.gd:162
+msgctxt "script"
+msgid "LOST THEIR LAST BASE"
+msgstr "最后一座基地失守"
+
+#: scripts/modes/three_sides.gd:162
+msgctxt "script"
+msgid "LOST YOUR LAST BASE"
+msgstr "最后一座基地失守"
+
+#: scripts/modes/three_sides.gd:162
+msgctxt "script"
+msgid "NO BASE AND NOBODY LEFT"
+msgstr "基地尽失，全军覆没"
+
+#: scripts/modes/three_sides.gd:162
+msgctxt "script"
+msgid "NO INFANTRY LEFT AND NO BASE"
+msgstr "步兵全灭，基地尽失"
+
+#: scripts/modes/three_sides.gd:162
+msgctxt "script"
+msgid "RUN OUT OF TICKETS"
+msgstr "兵力点数耗尽"
+
+#: scripts/modes/three_sides.gd:162
+msgctxt "script"
+msgid "SURRENDERED: NOTHING LEFT TO FIGHT WITH"
+msgstr "投降：已无力再战"
+
+#: scripts/ui/campaign_map_pens.gd:91
+msgctxt "script"
+msgid "TO THE HQ IN %s"
+msgstr "%s 后抵达指挥部"
+
+#: scripts/ui/campaign_top_bar.gd:598
+msgctxt "script"
+msgid "NO TRAIN UNTIL THE HQ IS OURS"
+msgstr "控制指挥部后才会有列车到达"
+
+#: scripts/ui/hotkeys_page.gd:1111
+msgctxt "script"
+msgid "%s get %s."
+msgstr "%s 改用 %s。"
+
+#: scripts/ui/hotkeys_page.gd:1111
+msgctxt "script"
+msgid "%s gets %s."
+msgstr "%s 改用 %s。"
+
+#: scripts/world/city_gen.gd:140
+msgctxt "script"
+msgid "a river"
+msgstr "一条河"
+
+#: scripts/world/city_gen.gd:140
+msgctxt "script"
+msgid "two rivers"
+msgstr "两条河"
+
+#: scripts/world/city_gen.gd:44
+msgctxt "script"
+msgid "a few parks"
+msgstr "几座公园"
+
+#: scripts/world/city_gen.gd:44
+msgctxt "script"
+msgid "parks"
+msgstr "多座公园"
+
+#: scripts/world/city_gen.gd:44
+msgctxt "script"
+msgid "parks everywhere"
+msgstr "公园随处可见"
+
+#: scripts/world/city_gen.gd:45
+msgctxt "script"
+msgid "big works on its flanks"
+msgstr "两侧有大型工业区"
+
+#: scripts/world/city_gen.gd:45
+msgctxt "script"
+msgid "works on its flanks"
+msgstr "两侧有工业区"
+
+#: scripts/world/city_gen.gd:46
+msgctxt "script"
+msgid "few houses round it"
+msgstr "周边民房稀少"
+
+#: scripts/world/city_gen.gd:46
+msgctxt "script"
+msgid "houses round it"
+msgstr "周边有民房"
+
+#: scripts/world/city_gen.gd:46
+msgctxt "script"
+msgid "old towns all round it"
+msgstr "四周遍布老城区"
+
+#: scripts/world/infantry_city.gd:106
+msgctxt "script"
+msgid "by the sea"
+msgstr "临海"
+
+#: scripts/world/infantry_city.gd:106
+msgctxt "script"
+msgid "walled by cliffs"
+msgstr "悬崖环绕"
+
+#: scripts/world/infantry_city.gd:107
+msgctxt "script"
+msgid ", cliffs all round it"
+msgstr "，四周都是悬崖"
+
+#: scripts/world/infantry_city.gd:107
+msgctxt "script"
+msgid ", the sea all round it"
+msgstr "，四面环海"
+
+#: scripts/modes/rts_lobby.gd:429
+msgctxt "ui"
+msgid "EMPTY SEATS"
+msgstr "空位"
+
+#: scripts/ui/aar_story.gd:43
+msgctxt "script"
+msgid "a lorry"
+msgstr "一辆卡车"
 
 #~ msgctxt "ui"
 #~ msgid "the men think, see and shoot the same at every preset. Renderer: "

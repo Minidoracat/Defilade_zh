@@ -12306,6 +12306,21 @@ msgid ""
 "Front command: the enemy is massing at %s -- reserves to meet him, dig in."
 msgstr ""
 
+#: scripts/ai/campaign_hq.gd:36
+msgctxt "script"
+msgid "assembling"
+msgstr ""
+
+#: scripts/ai/campaign_hq.gd:36
+msgctxt "script"
+msgid "consolidating"
+msgstr ""
+
+#: scripts/ai/campaign_hq.gd:36
+msgctxt "script"
+msgid "exploiting"
+msgstr ""
+
 #: scripts/ai/campaign_hq.gd:37
 msgctxt "script"
 msgid "ANVIL"
@@ -18745,6 +18760,36 @@ msgctxt "script"
 msgid "EARLY ACCESS · %s · © 2026 RBGames"
 msgstr ""
 
+#: scripts/core/faction.gd:73
+msgctxt "script"
+msgid "REGULARS IN CAMOUFLAGE"
+msgstr ""
+
+#: scripts/core/faction.gd:73
+msgctxt "script"
+msgid "WITH THE 2A7V, APC AND M2A3"
+msgstr ""
+
+#: scripts/core/faction.gd:74
+msgctxt "script"
+msgid "REGULARS IN DIGITAL CAMOUFLAGE"
+msgstr ""
+
+#: scripts/core/faction.gd:74
+msgctxt "script"
+msgid "WITH THE T-90 AND BMP"
+msgstr ""
+
+#: scripts/core/faction.gd:75
+msgctxt "script"
+msgid "IRREGULARS"
+msgstr ""
+
+#: scripts/core/faction.gd:75
+msgctxt "script"
+msgid "WITH A BURIED VEHICLE FACTORY. THE ONLY SIDE THAT DIGS TUNNELS"
+msgstr ""
+
 #: scripts/core/game.gd:23269
 msgctxt "script"
 msgid "%s ended the battle"
@@ -19291,6 +19336,12 @@ msgstr ""
 #: scripts/core/net_game.gd:3589
 msgctxt "script"
 msgid "VERSUS is one against one, and %d players are with you."
+msgstr ""
+
+#: scripts/core/net_game.gd:3600
+msgctxt "script"
+msgid ""
+"Copied %s. Send it to the other player; they paste it on their JOIN page."
 msgstr ""
 
 #: scripts/core/net_game.gd:3600
@@ -21596,6 +21647,13 @@ msgctxt "script"
 msgid "no guns"
 msgstr ""
 
+#: scripts/logistics/campaign_artillery.gd:218
+#: scripts/logistics/campaign_artillery.gd:257
+#: scripts/logistics/campaign_waypoints.gd:39
+msgctxt "script"
+msgid "nowhere"
+msgstr ""
+
 #: scripts/logistics/campaign_artillery.gd:241
 #: scripts/logistics/campaign_dispatch.gd:93
 #: scripts/logistics/campaign_economy.gd:668
@@ -21806,6 +21864,21 @@ msgstr ""
 #: scripts/logistics/campaign_exchange.gd:134
 msgctxt "script"
 msgid "The Neutral's lists are in -- %d more of ours %s named held by them."
+msgstr ""
+
+#: scripts/logistics/campaign_exchange.gd:148
+msgctxt "script"
+msgid "they hold more of ours"
+msgstr ""
+
+#: scripts/logistics/campaign_exchange.gd:152
+msgctxt "script"
+msgid ", and we are short of men"
+msgstr ""
+
+#: scripts/logistics/campaign_exchange.gd:152
+msgctxt "script"
+msgid "they know we are short of men"
 msgstr ""
 
 #: scripts/logistics/campaign_exchange.gd:299
@@ -23545,6 +23618,16 @@ msgstr ""
 #: scripts/logistics/front_lorry_supply.gd:316
 msgctxt "script"
 msgid "  ·  TOWN +%d%%"
+msgstr ""
+
+#: scripts/logistics/front_morale.gd:330
+msgctxt "script"
+msgid "FOB LOST"
+msgstr ""
+
+#: scripts/logistics/front_morale.gd:331
+msgctxt "script"
+msgid "ENEMY FOB GONE"
 msgstr ""
 
 #: scripts/logistics/front_morale.gd:341 scripts/logistics/front_morale.gd:365
@@ -25513,6 +25596,36 @@ msgctxt "script"
 msgid "NO MEN TO SEND"
 msgstr ""
 
+#: scripts/logistics/rts_commander.gd:936
+msgctxt "script"
+msgid "%s surrendered: nothing left to fight with"
+msgstr ""
+
+#: scripts/logistics/rts_force.gd:1877 scripts/logistics/rts_force.gd:1883
+msgctxt "script"
+msgid "their structure"
+msgstr ""
+
+#: scripts/logistics/rts_force.gd:1885
+msgctxt "script"
+msgid "their gate"
+msgstr ""
+
+#: scripts/logistics/rts_force.gd:1887
+msgctxt "script"
+msgid "a sweep of their ground"
+msgstr ""
+
+#: scripts/logistics/rts_force.gd:1889
+msgctxt "script"
+msgid "where they were seen"
+msgstr ""
+
+#: scripts/logistics/rts_force.gd:1895
+msgctxt "script"
+msgid "their guns, %d crews"
+msgstr ""
+
 #: scripts/logistics/salvage.gd:220
 msgctxt "script"
 msgid "SALVAGED"
@@ -25790,7 +25903,17 @@ msgstr ""
 
 #: scripts/modes/campaign_end.gd:18
 msgctxt "script"
+msgid "THE ENEMY'S HQ IS OURS"
+msgstr ""
+
+#: scripts/modes/campaign_end.gd:18
+msgctxt "script"
 msgid "THE ENEMY'S RAILHEAD IS OURS"
+msgstr ""
+
+#: scripts/modes/campaign_end.gd:18
+msgctxt "script"
+msgid "YOUR HQ HAS FALLEN"
 msgstr ""
 
 #: scripts/modes/campaign_end.gd:18
@@ -28374,6 +28497,41 @@ msgctxt "script"
 msgid "RESUME"
 msgstr ""
 
+#: scripts/modes/three_sides.gd:162
+msgctxt "script"
+msgid "LOST ITS LAST BASE"
+msgstr ""
+
+#: scripts/modes/three_sides.gd:162
+msgctxt "script"
+msgid "LOST THEIR LAST BASE"
+msgstr ""
+
+#: scripts/modes/three_sides.gd:162
+msgctxt "script"
+msgid "LOST YOUR LAST BASE"
+msgstr ""
+
+#: scripts/modes/three_sides.gd:162
+msgctxt "script"
+msgid "NO BASE AND NOBODY LEFT"
+msgstr ""
+
+#: scripts/modes/three_sides.gd:162
+msgctxt "script"
+msgid "NO INFANTRY LEFT AND NO BASE"
+msgstr ""
+
+#: scripts/modes/three_sides.gd:162
+msgctxt "script"
+msgid "RUN OUT OF TICKETS"
+msgstr ""
+
+#: scripts/modes/three_sides.gd:162
+msgctxt "script"
+msgid "SURRENDERED: NOTHING LEFT TO FIGHT WITH"
+msgstr ""
+
 #: scripts/ui/aar_general.gd:145
 msgctxt "script"
 msgid "THE ATTACK ON %s"
@@ -29592,6 +29750,11 @@ msgstr ""
 #: scripts/vehicles/vehicle.gd:168 scripts/vehicles/vehicle.gd:170
 msgctxt "script"
 msgid "UTILITY VEHICLE"
+msgstr ""
+
+#: scripts/ui/aar_story.gd:43
+msgctxt "script"
+msgid "a lorry"
 msgstr ""
 
 #: scripts/ui/aar_story.gd:43
@@ -31112,6 +31275,11 @@ msgstr ""
 
 #: scripts/ui/campaign_map_pens.gd:91
 msgctxt "script"
+msgid "TO THE HQ IN %s"
+msgstr ""
+
+#: scripts/ui/campaign_map_pens.gd:91
+msgctxt "script"
 msgid "TO THE RAILHEAD IN %s"
 msgstr ""
 
@@ -32348,6 +32516,11 @@ msgstr ""
 #: scripts/ui/campaign_top_bar.gd:391 scripts/ui/campaign_top_bar.gd:594
 msgctxt "script"
 msgid "%d OURS"
+msgstr ""
+
+#: scripts/ui/campaign_top_bar.gd:598
+msgctxt "script"
+msgid "NO TRAIN UNTIL THE HQ IS OURS"
 msgstr ""
 
 #: scripts/ui/campaign_top_bar.gd:599
@@ -34511,12 +34684,14 @@ msgctxt "script"
 msgid "WAVE %d"
 msgstr ""
 
-#: scripts/ui/defend_front_plate.gd:144
+#: scripts/ui/defend_front_plate.gd:144 scripts/ui/front_line_bar.gd:265
+#: scripts/ui/front_line_bar.gd:424
 msgctxt "script"
 msgid "OUR HQ FALLS"
 msgstr ""
 
-#: scripts/ui/defend_front_plate.gd:144
+#: scripts/ui/defend_front_plate.gd:144 scripts/ui/front_line_bar.gd:267
+#: scripts/ui/front_line_bar.gd:426
 msgctxt "script"
 msgid "THEIR HQ FALLS"
 msgstr ""
@@ -35483,6 +35658,16 @@ msgstr ""
 #: scripts/ui/hotkeys_page.gd:1111
 msgctxt "script"
 msgid "%s %s %s."
+msgstr ""
+
+#: scripts/ui/hotkeys_page.gd:1111
+msgctxt "script"
+msgid "%s get %s."
+msgstr ""
+
+#: scripts/ui/hotkeys_page.gd:1111
+msgctxt "script"
+msgid "%s gets %s."
 msgstr ""
 
 #: scripts/ui/hotkeys_page.gd:1113
@@ -47862,6 +48047,56 @@ msgctxt "script"
 msgid "every general holds at least a column"
 msgstr ""
 
+#: scripts/world/city_gen.gd:140
+msgctxt "script"
+msgid "a river"
+msgstr ""
+
+#: scripts/world/city_gen.gd:140
+msgctxt "script"
+msgid "two rivers"
+msgstr ""
+
+#: scripts/world/city_gen.gd:44
+msgctxt "script"
+msgid "a few parks"
+msgstr ""
+
+#: scripts/world/city_gen.gd:44
+msgctxt "script"
+msgid "parks"
+msgstr ""
+
+#: scripts/world/city_gen.gd:44
+msgctxt "script"
+msgid "parks everywhere"
+msgstr ""
+
+#: scripts/world/city_gen.gd:45
+msgctxt "script"
+msgid "big works on its flanks"
+msgstr ""
+
+#: scripts/world/city_gen.gd:45
+msgctxt "script"
+msgid "works on its flanks"
+msgstr ""
+
+#: scripts/world/city_gen.gd:46
+msgctxt "script"
+msgid "few houses round it"
+msgstr ""
+
+#: scripts/world/city_gen.gd:46
+msgctxt "script"
+msgid "houses round it"
+msgstr ""
+
+#: scripts/world/city_gen.gd:46
+msgctxt "script"
+msgid "old towns all round it"
+msgstr ""
+
 #: scripts/world/conquest_sites.gd:200
 msgctxt "script"
 msgid " %s(%d,%d)%.2f"
@@ -47918,6 +48153,26 @@ msgstr ""
 #: scripts/world/hill_sites.gd:34
 msgctxt "script"
 msgid "high place"
+msgstr ""
+
+#: scripts/world/infantry_city.gd:106
+msgctxt "script"
+msgid "by the sea"
+msgstr ""
+
+#: scripts/world/infantry_city.gd:106
+msgctxt "script"
+msgid "walled by cliffs"
+msgstr ""
+
+#: scripts/world/infantry_city.gd:107
+msgctxt "script"
+msgid ", cliffs all round it"
+msgstr ""
+
+#: scripts/world/infantry_city.gd:107
+msgctxt "script"
+msgid ", the sea all round it"
 msgstr ""
 
 #: scripts/world/net_line.gd:567
@@ -53717,6 +53972,11 @@ msgstr ""
 #: scripts/modes/royale_loot.gd:28
 msgctxt "ui"
 msgid "REPAIR KIT"
+msgstr ""
+
+#: scripts/modes/rts_lobby.gd:429
+msgctxt "ui"
+msgid "EMPTY SEATS"
 msgstr ""
 
 #: scripts/modes/sandbox_goals.gd:40

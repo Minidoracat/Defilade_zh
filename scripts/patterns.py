@@ -19,7 +19,7 @@ WORD_RE = re.compile(r"[A-Za-z][A-Za-z']*")  # translator.gd _word_rx
 CJK_RE = re.compile("[\u2e80-\u9fff\uff00-\uffef\u200b]")  # translator.gd _cjk_rx
 SEG_RE = re.compile(r"[.!?;:][ \t\n\r\f\v]+")  # translator.gd _seg_rx
 _LETTER = re.compile(r"[A-Za-z]")
-_WORD2 = re.compile(r"[A-Za-z]{2}")  # translator.gd _word2_rx
+_WORD2 = re.compile(r"[A-Za-z]{2}|\d [A-Za-z]")  # translator.gd _word2_rx；「3 M」「2 H 05」這類單位也算要翻的字
 
 TEXT, NUM, DROP = "text", "num", "drop"
 _PLAYER_NAME_GROUP = {
@@ -45,6 +45,24 @@ _PLAYER_NAME_GROUP = {
     "Could not reach %s.": 1,
     "Could not connect to %s": 1,
     "No answer from %s yet (%d s).": 1,
+}
+# HotkeysPage 的鍵名（HOTKEYS.text：CTRL+W、MOUSE 4、DOWN）照原樣，當詞條翻會變「倒地」或讓整句不套。
+# 只認得出鍵名的形狀，避免「%s gets %s.」這類短模板套進一般英文句。
+KEY_NAME_RX = (r"((?:CTRL\+)?(?:ALT\+)?(?:SHIFT\+)?(?:MOUSE \d+|KEYPAD (?:ENTER|\S)|PAGE (?:UP|DOWN)|F\d{1,2}|ESC|TAB|BACKSPACE"
+               r"|ENTER|INSERT|DELETE|HOME|END|LEFT|UP|RIGHT|DOWN|SHIFT|CTRL|ALT|CMD|SPACE|CAPS|\S))")
+_KEY_NAME_GROUP = {
+    "%s is on %s.": 2,
+    "  %s is on %s.": 2,
+    "%s is on %s already.": 2,
+    "%s is back on %s.": 2,
+    "%s gets %s.": 2,
+    "%s get %s.": 2,
+    "No swap: %s cannot have %s.": 2,
+    "%s: now click the command to put on it.": 1,
+    "%s is %s. Click another command to put it there.": 1,
+    "%s IS TAKEN": 1,
+    "%s is the key of %s. Put %s on it?": 1,
+    "DEFAULT: %s": 1,
 }
 
 
@@ -129,7 +147,7 @@ def skip_patterns(src: str) -> bool:
 
 def expand(replace: str, m: re.Match, lookup, *, segment: bool = False, strict: bool = False) -> str | None:
     """套用 replace：$tN 查 lookup（dict 或函式；查不到用原文），$TN 查不到就整條不套（回傳 None），$N 原樣代入。
-    segment（試切段落）或 strict（整串轉大寫那一趟，組含英文單字）時，$tN 查不到也整條不套。
+    segment（試切段落）或 strict（整串轉大寫那一趟）時，$tN 查不到又含英文單字（不是 W、F1 這種按鍵名）也整條不套。
     組號由大到小避免 $1 吃掉 $12。"""
     get = lookup if callable(lookup) else (lambda s: lookup.get(s, ""))
     out = replace
@@ -137,7 +155,7 @@ def expand(replace: str, m: re.Match, lookup, *, segment: bool = False, strict: 
         grp = m.group(gi) or ""
         if f"$t{gi}" in out:
             translated = get(grp)
-            if grp and not translated and (segment or (strict and _WORD2.search(grp))):
+            if grp and not translated and (segment or strict) and _WORD2.search(grp):
                 return None
             out = out.replace(f"$t{gi}", translated or grp)
         if f"$T{gi}" in out:
@@ -196,6 +214,9 @@ def _tokenize(msgid: str, frag: bool = False) -> tuple[list[_Tok], int] | None:
                 continue
             if msgid == "GO %s":
                 toks.append(_Tok(kind=NUM, rx="([ABC])", group=groups, sample="A"))
+                continue
+            if _KEY_NAME_GROUP.get(msgid) == groups:
+                toks.append(_Tok(kind=NUM, rx=KEY_NAME_RX, group=groups, sample="CTRL+W"))
                 continue
             if msgid in ("DOWN %s", "%s AND %s"):
                 rest = f"(?: AND {_DIRECTION})?" if msgid == "DOWN %s" or groups == 2 else ""
@@ -512,7 +533,12 @@ class PatternSet:
                 core = seg.rstrip(" \t\n\r\f\v")
                 if not t and core != seg and (t := self._resolve(core, exact, 2, segment=True)):
                     t += seg[len(core) :]
+                lead = cuts[i] - len(src[: cuts[i]].rstrip(" \t\n\r\f\v"))
+                borrowed = False
+                if not t and lead >= 2 and (t := self._resolve(src[cuts[i] - lead : cuts[i]] + core, exact, 2, segment=True)):
+                    t += seg[len(core) :]
+                    borrowed = True
                 if t:
-                    best[j] = best[i] + t
+                    best[j] = (best[i].rstrip(" \t\n\r\f\v") if borrowed else best[i]) + t
                     break
         return best.get(len(cuts) - 1, "")

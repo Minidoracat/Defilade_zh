@@ -131,12 +131,26 @@ def compile_lang_bundle(root: Path, lang: str) -> tuple[dict, list[dict]]:
         if e.msgid == "TRAIN":
             ui["rail\u0004TRAIN"] = e.msgstr
             ui["cmp_train\u0004TRAIN"] = e.msgstr
-        # 戰役單位名在卡片、無線電等處以 to_upper() 顯示
-        if any(f.startswith("Assets/Campaign/book/") for f in files) and e.msgid.upper() != e.msgid:
-            ui.setdefault("script\u0004" + e.msgid.upper(), e.msgstr.upper())
+        # 戰役單位名在卡片、無線電等處以 to_upper() 顯示；士氣理由（FrontWorth.word_of）另削掉複數 S 再接 LOST
+        if any(f.startswith("Assets/Campaign/book/") for f in files):
+            up = e.msgid.upper()
+            if up != e.msgid:
+                ui.setdefault("script\u0004" + up, e.msgstr.upper())
+            if up.endswith("S") and not up.endswith("SS"):
+                ui.setdefault("script\u0004" + up[:-1], e.msgstr.upper())
 
     add_case_aliases(ui)
     add_aar_aliases(ui, "script\u0004", "scripts/ui/after_action.gdc\u0004")
+    # 戰報的 WEST／EAST 是陣營名（ui 層「西方」），script 層同字是方位「西」；狩獵 HUD 經 Dossier 畫字，改由 hunt_roster_* 樣板處理
+    for side in ("WEST", "EAST"):
+        if side in ui:
+            ui.setdefault("scripts/ui/after_action.gdc\u0004" + side, ui[side])
+    # 瞄準鏡把 RELOADING 逐字打出（word.substr(0, letters)）：英文前綴按比例對到譯文前綴
+    scope = "scripts/weapons/scope_view.gdc\u0004"
+    reload_zh = ui.get(scope + "RELOADING") or ui.get("script\u0004RELOADING")
+    if reload_zh:
+        for k in range(1, len("RELOADING")):
+            ui.setdefault(scope + "RELOADING"[:k], reload_zh[: -(-k * len(reload_zh) // len("RELOADING"))])
     paused = ui.get("script\u0004%s paused the match")
     if paused and "a player" in ui:
         ui["scripts/ui/chat_box.gdc\u0004a player paused the match"] = paused.replace("%s", ui["a player"])
