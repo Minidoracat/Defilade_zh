@@ -26,7 +26,7 @@ from pathlib import Path
 
 import polib
 
-from patterns import PatternSet, add_aar_aliases, expand, runtime_patterns
+from patterns import PatternSet, add_aar_aliases, add_case_aliases, expand, runtime_patterns
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -185,6 +185,7 @@ def run_verify(root: Path = ROOT, allow_fuzzy: bool = False) -> tuple[list[str],
         for lang, m in (("zh_TW", tw_map), ("zh_CN", cn_map))
     }
     for exact in exact_by_lang.values():
+        add_case_aliases(exact)
         add_aar_aliases(exact)
 
     only_tw = set(tw_map) - set(cn_map)

@@ -462,6 +462,16 @@
           "in": "building a SMALL mission -- this takes longer ...",
           "zh_TW": "正在建立小型任務——需要較長時間…",
           "zh_CN": "正在生成小型任务——需要较长时间…"
+        },
+        {
+          "in": "building a medium mission -- this takes longer ...",
+          "zh_TW": "正在建立中型任務——需要較長時間…",
+          "zh_CN": "正在生成中型任务——需要较长时间…"
+        },
+        {
+          "in": "building an extra large mission -- this takes longer ...",
+          "zh_TW": "正在建立特大任務——需要較長時間…",
+          "zh_CN": "正在生成特大任务——需要较长时间…"
         }
       ],
       "no_match": [
@@ -620,6 +630,28 @@
       "no_match": [
         "Contact, moving",
         "CONTACT MOVING"
+      ]
+    }
+  },
+  {
+    "id": "aar_their_target",
+    "key": "THEIR",
+    "last": true,
+    "regex": "^THEIR (.+)$",
+    "replace_zh_TW": "敵方$T1",
+    "replace_zh_CN": "敌方$T1",
+    "tests": {
+      "match": [
+        {
+          "in": "THEIR BARRACKS",
+          "zh_TW": "敵方兵營",
+          "zh_CN": "敌方兵营"
+        }
+      ],
+      "no_match": [
+        "THEIR",
+        "THEIRS BARRACKS",
+        "their barracks"
       ]
     }
   },

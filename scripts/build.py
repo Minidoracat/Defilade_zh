@@ -14,7 +14,7 @@ from pathlib import Path
 
 import polib
 
-from patterns import add_aar_aliases, runtime_patterns
+from patterns import add_aar_aliases, add_case_aliases, runtime_patterns
 from verify import run_verify
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -131,20 +131,11 @@ def compile_lang_bundle(root: Path, lang: str) -> tuple[dict, list[dict]]:
         if e.msgid == "TRAIN":
             ui["rail\u0004TRAIN"] = e.msgstr
             ui["cmp_train\u0004TRAIN"] = e.msgstr
-        if "scripts/ui/aar_general.gd" in files and e.msgid.isupper() and (" " in e.msgid or e.msgid == "H-HOUR") and "%" not in e.msgid:
-            ui.setdefault("scripts/ui/after_action.gdc\u0004" + e.msgid.capitalize(), e.msgstr)
         # 戰役單位名在卡片、無線電等處以 to_upper() 顯示
         if any(f.startswith("Assets/Campaign/book/") for f in files) and e.msgid.upper() != e.msgid:
             ui.setdefault("script\u0004" + e.msgid.upper(), e.msgstr.upper())
 
-    # 遊戲常把字串 to_upper() 再畫：沒有同名大寫條目時，大寫原文也查得到同一則譯文
-    # （Control 先查 ui 再查 script，所以 ui 的別名不蓋過已有的 script 大寫條目）
-    for k, v in list(ui.items()):
-        ctx, sep, mid = k.rpartition("\u0004")
-        up = mid.upper()
-        if up != mid and not (not sep and "script\u0004" + up in ui):
-            ui.setdefault(ctx + sep + up, v)
-
+    add_case_aliases(ui)
     add_aar_aliases(ui, "script\u0004", "scripts/ui/after_action.gdc\u0004")
     paused = ui.get("script\u0004%s paused the match")
     if paused and "a player" in ui:

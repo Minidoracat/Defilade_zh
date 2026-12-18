@@ -12,6 +12,12 @@ const WRAP_SUFFIX := "#w"
 const NO_START := "，。、？！；：」』）》】.,?!:;…—–·%％)]}”’"
 const NO_END := "「『（《【([{“‘"
 const WORD_CHARS := "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_./+-',:"
+const CHAT_CTX := "scripts/ui/chat_box.gdc"     # 玩家打的字：不做大小寫回退
+# 製作名單頁用 Label 顯示的人名（credits_page.gd 的 _names、_row）：類別 -> 常數名
+const CREDIT_NAMES := {
+	&"CreditsPatrons": ["NAMES"],
+	&"CreditsRoll": ["TRAILER", "ZH_TRANSLATORS", "LEAD_BACKER", "LEAD_TESTERS", "PLAYTESTERS", "LOGO", "KOFI"],
+}
 
 var exact_default: Dictionary = {}       # msgid -> msgstr（ui）
 var exact_ctx: Dictionary = {}           # "ctx\u0004msgid" -> msgstr（script 與逐檔 scripts/<檔>.gdc）
@@ -29,6 +35,8 @@ var _skip_rx: RegEx = null
 var _cjk_rx: RegEx = null
 var _word_rx: RegEx = null
 var _seg_rx: RegEx = null
+var _word2_rx: RegEx = null
+var _upper := false                      # 正在試整串轉大寫：$tN 組翻不到又含英文單字就不套
 
 
 func _init() -> void:
@@ -41,6 +49,8 @@ func _init() -> void:
 	_word_rx.compile("[A-Za-z][A-Za-z']*")
 	_seg_rx = RegEx.new()
 	_seg_rx.compile("[.!?;:][ \\t\\n\\r\\f\\v]+")
+	_word2_rx = RegEx.new()
+	_word2_rx.compile("[A-Za-z]{2}")
 
 
 func load_bundle(messages_path: String, patterns_path: String) -> bool:
@@ -101,7 +111,26 @@ func load_bundle(messages_path: String, patterns_path: String) -> bool:
 					if not _pat_by_key.has(key):
 						_pat_by_key[key] = []
 					_pat_by_key[key].append(idx)
+	_keep_credit_names()
 	return true
+
+
+## 製作名單的人名原樣顯示：原大小寫查不到的名字登記成原文，就不會被大小寫回退翻成詞條（贊助者 no → 零、Sam → SAM）。
+## 讀遊戲自己的常數，repo 不存名單；遊戲改版找不到類別或常數時略過。
+func _keep_credit_names() -> void:
+	for c in ProjectSettings.get_global_class_list():
+		var keys: Variant = CREDIT_NAMES.get(c["class"])
+		if keys == null:
+			continue
+		var s := load(c["path"]) as Script
+		if s == null:
+			continue
+		var consts := s.get_script_constant_map()
+		for k in keys:
+			var v: Variant = consts.get(k)
+			for n in (v if v is Array else [v]):
+				if n is String and n != "" and _exact(n, "") == "":
+					exact_default[n] = n
 
 
 func _get_message(src_message: StringName, context: StringName) -> StringName:
@@ -143,7 +172,7 @@ func _resolve(src: String, ctx: String) -> StringName:
 	# Language.as_word 的 kind 是原版術語分類；不讓通用 UI 詞或樣板先占用自繪詞。
 	if ctx != "" and not ctx.begins_with("scripts/") and ctx != "script" and not ctx.ends_with(WRAP_SUFFIX):
 		return StringName(exact_ctx.get(ctx + "\u0004" + src, ""))
-	if ctx == "scripts/ui/chat_box.gdc":
+	if ctx == CHAT_CTX:
 		for suffix in [" left", " joined"]:
 			if src.ends_with(suffix) and src.length() > suffix.length():
 				var line := _exact("%s" + suffix, ctx)
@@ -175,7 +204,7 @@ func _resolve(src: String, ctx: String) -> StringName:
 			return StringName(hint + (_exact(BACK, ctx) if audience != src else ""))
 	var wrap := ctx.ends_with(WRAP_SUFFIX)
 	var file_ctx := ctx.trim_suffix(WRAP_SUFFIX) if wrap else ctx
-	var out := _translate_text(src, file_ctx, 0)
+	var out := _translate_any_case(src, file_ctx, 0)
 	if ctx == "scripts/ui/front_line_bar.gdc":
 		out = out.trim_suffix("。")
 		var who := src.find(": ")
@@ -183,10 +212,6 @@ func _resolve(src: String, ctx: String) -> StringName:
 			var cut := out.find("：")
 			if cut > 0 and cut <= 28:
 				out = out.left(cut) + ": " + out.substr(cut + 1).strip_edges()
-	if out == "" and ctx == "scripts/ui/after_action.gdc" and (
-		src.begins_with("The attack on ") or src.begins_with("Take point ") or src.begins_with("Push ")
-	):
-		out = _translate_text(src.to_upper(), file_ctx, 0)
 	if out == "" and log_missing:
 		_record_miss(src, file_ctx)
 	if wrap:
@@ -210,11 +235,32 @@ func _exact(src: String, ctx: String) -> String:
 	return String(exact_default.get(src, ""))
 
 
+## 遊戲常把詞句 to_lower()、capitalize() 或句首大寫後再畫：原大小寫翻不到時整串轉大寫再試一次
+## （建置時每條譯文都有大寫別名，capitalize 拆開的連字號／數字也存成大寫鍵）。轉大寫那一趟不能吐出
+## 遊戲沒顯示過的大寫英文，所以 $tN 組翻不到又含英文單字時整條樣板不套（scripts/patterns.py PatternSet.resolve 同步）。
+func _translate_any_case(src: String, ctx: String, depth: int) -> String:
+	var out := _translate_text(src, ctx, depth)
+	if out != "" or _upper or ctx == CHAT_CTX:
+		return out
+	var up := src.to_upper()
+	if up == src:
+		return ""
+	_upper = true
+	out = _translate_text(up, ctx, depth)
+	_upper = false
+	return out
+
+
 ## 回傳譯文；沒有譯文回傳 ""。樣板 replace 裡的 $tN 表示第 N 組再翻一次（翻不到就用原文），
 ## $TN 也是再翻一次，但翻不到就整條樣板不套、改試下一條（scripts/patterns.py expand 同步）。
 ## 含 U+200B，或含中文而沒有英文單字時不試樣板（scripts/patterns.py skip_patterns 同步）：中文玩家名＋英文模板照試。
 func _translate_text(src: String, ctx: String, depth: int, segment := false) -> String:
 	var hit := _exact(src, ctx)
+	# 每層先查原大小寫：有 130 組 msgid 只差大小寫而譯文不同（Winter 冬季、WINTER 寒冬）。
+	if hit == "" and ctx != CHAT_CTX:
+		var up := src.to_upper()
+		if up != src:
+			hit = _exact(up, ctx)
 	if hit != "" or depth > 2 or patterns.is_empty():
 		return hit
 	if src.contains("\u200b") or (_cjk_rx.search(src) != null and _word_rx.search(src) == null):
@@ -263,7 +309,7 @@ func _translate_text(src: String, ctx: String, depth: int, segment := false) -> 
 				break
 		if changed:
 			return sep.join(fields)
-	if depth == 0 and src.contains("\n"):
+	if depth == 0 and not _upper and src.contains("\n"):
 		return _translate_lines(src, ctx)
 	return ""
 
@@ -307,7 +353,7 @@ func _translate_lines(src: String, ctx: String) -> String:
 			continue
 		var t := _translate_text(ln + "\n", ctx, 1).trim_suffix("\n")
 		if t == "":
-			t = _translate_text(ln, ctx, 1)
+			t = _translate_any_case(ln, ctx, 1)
 		if t != "":
 			lines[i] = t
 		else:
@@ -335,16 +381,16 @@ func _apply_pattern(pat: Dictionary, src: String, ctx: String, depth: int, segme
 		var grp := m.get_string(i)
 		var tk := "$t%d" % i
 		if out.contains(tk):
-			var t := _translate_text(grp, ctx, depth + 1)
-			# 試切段落時，不能把未譯片段當成成功的斷點。
-			if segment and grp != "" and t == "":
+			var t := _translate_any_case(grp, ctx, depth + 1)
+			# 試切段落時，不能把未譯片段當成成功的斷點；轉大寫那一趟也不能留下轉大寫的英文。
+			if t == "" and grp != "" and (segment or (_upper and _word2_rx.search(grp) != null)):
 				return ""
-			if t == "" and log_missing:
+			if t == "" and log_missing and not _upper:
 				_record_miss(grp, ctx)
 			out = out.replace(tk, t if t != "" else grp)
 		var rk := "$T%d" % i
 		if out.contains(rk):
-			var r := _translate_text(grp, ctx, depth + 1)
+			var r := _translate_any_case(grp, ctx, depth + 1)
 			if r == "":
 				return ""
 			out = out.replace(rk, r)

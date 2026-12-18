@@ -501,6 +501,11 @@ FALLBACK_EXACT = {
     "Gamma three.": "丙三。",
     "Look at the top. ": "看上方。",
     "Here at home. Still here. ": "還在家。",
+    "THE FARM": "農場",
+    "RAID": "突襲",
+    "POINT": "據點",
+    "Winter": "冬季",
+    "WINTER": "寒冬",
 }
 FALLBACK_PATS = [
     {"regex": r"^(.+)\nbattle time  (\d+:\d+)$", "replace": "$t1\n戰鬥時間  $2", "key": "battle"},
@@ -511,6 +516,11 @@ FALLBACK_PATS = [
     {"regex": "^([^,a-z]+), ([^a-z]+)$", "replace": "$T1，$T2", "contains": ", "},
     {"regex": "^(.*?) at (.*?)\\. (.*?)$", "replace": "$t1在$t2。$t3", "key": "at"},
     {"regex": "^(.*?)(.*?)Delta four\\.$", "replace": "$t1$t2丁四。", "key": "Delta"},
+    {"regex": "^building a (.+) mission$", "replace": "建立$t1任務", "key": "mission"},
+    {"regex": "^(RAID) (.+)$", "replace": "$T1$T2", "key": "RAID"},
+    {"regex": "^POINT (.+)$", "replace": "據點 $t1", "key": "POINT"},
+    {"regex": "^(.+)   (\\d+) MEN$", "replace": "$t1   $2 人", "key": "MEN"},
+    {"regex": "^Put down a (.+)$", "replace": "擊倒 $t1", "key": "Put"},
 ]
 FALLBACK_CASES = {
     "SQUAD 1  22 of 40 left       SQUAD 2  1 of 30 left\nbattle time  12:04":
@@ -527,6 +537,20 @@ FALLBACK_CASES = {
     "TANK at X. Y": "戰車在X。Y",
     "Alpha one. Beta two. Gamma three. Delta four.": "甲一。乙二。丙三。 丁四。",  # %s%s 的 $t 組也切句；段尾空白補回
     "Alpha one. Nope two.": "",  # 有一段翻不到就整段不翻
+    # 遊戲 to_lower()／句首大寫過的字：原大小寫翻不到就整串或該組轉大寫再查
+    "tank": "戰車",
+    "building a tank mission": "建立戰車任務",
+    "building a nope mission": "建立nope任務",  # 翻不到用原文（不轉大寫）
+    "Put down a tank": "擊倒 戰車",
+    "Put down a point b": "擊倒 據點 B",
+    "Put down a nope": "擊倒 nope",
+    "Raid the farm": "突襲農場",
+    "Raid point A": "突襲據點 A",
+    "TANK   40 MEN": "戰車   40 人",
+    "NOPE   40 MEN": "NOPE   40 人",
+    "you   40 men": "",  # 轉大寫那一趟不能吐出遊戲沒顯示過的 YOU
+    "Raid the farm\nnope\ntank": "突襲農場\nnope\n戰車",
+    "Winter · tank": "冬季 · 戰車",  # 每層先查原大小寫：只差大小寫的詞條譯文可能不同
 }
 
 
@@ -562,7 +586,7 @@ def test_translator_lookup_chain_patterns_wrap_and_misses(tmp_path: Path) -> Non
         ["OVER", "scripts/ui/b.gdc"], ["3 TYRES BLOWN", "scripts/ui/b.gdc"], ["TANK 12", ""], ["NOPE 12", ""],
         ["UNKNOWN WORDS", "scripts/ui/b.gdc"], ["HELLO WORLD", "scripts/ui/a.gdc#w"], ["LONG", "scripts/ui/a.gdc#w"],
         ["已是中文", "scripts/ui/b.gdc"], ["王小明 joined", "scripts/ui/chat_box.gdc"], ["CLOCK", "scripts/ui/a.gdc#w"],
-        ["TANK left", "scripts/ui/chat_box.gdc"], ["TANK left", "scripts/ui/b.gdc"],
+        ["TANK left", "scripts/ui/chat_box.gdc"], ["TANK left", "scripts/ui/b.gdc"], ["tank", "scripts/ui/chat_box.gdc"],
         ["to TANK      reading back, PAGE DOWN for the newest", ""], ["to your side      reading back, PAGE DOWN for the newest", ""],
         *[[s, "scripts/ui/b.gdc"] for s in FALLBACK_CASES],
     ]
@@ -603,6 +627,7 @@ func _init():
     assert got["王小明 joined|scripts/ui/chat_box.gdc"] == "王小明 加入了"
     assert got["TANK left|scripts/ui/chat_box.gdc"] == "TANK 已離開"
     assert got["TANK left|scripts/ui/b.gdc"] == ""
+    assert got["tank|scripts/ui/chat_box.gdc"] == ""  # 玩家打的字不做大小寫回退
     assert got["to TANK      reading back, PAGE DOWN for the newest|"] == "發送給 TANK      按 PAGE DOWN 回到最新"
     assert got["to your side      reading back, PAGE DOWN for the newest|"] == "傳給隊友      按 PAGE DOWN 回到最新"
     assert got["CLOCK|scripts/ui/a.gdc#w"].split("\u200b") == ["剩", "下", "1,000", "人", "（約", "12:30）。"]
@@ -613,6 +638,51 @@ func _init():
     assert "1\tscripts/ui/b.gdc\tUNKNOWN WORDS" in misses
     assert "1\tscripts/ui/b.gdc\t[b]HEAD[/b]" in misses  # 只記沒翻到的那一行
     assert not any("已是中文" in m or "OVER" in m or "TYRES" in m for m in misses)
+
+
+def test_case_aliases_cover_capitalize_and_keep_existing() -> None:
+    words = {
+        "script\u0004KA-52": "KA-52",
+        "script\u0004MaxxPro": "MaxxPro 防地雷車",
+        "script\u0004 IS IN": "已進場",
+        "script\u0004AH-64 %s": "AH-64 %s",
+        "script\u0004TOS-1A": "TOS-1A",
+        "script\u0004Tos 1a": "甲",  # 原文就是這種大小寫的條目，優先於 capitalize 別名
+        "script\u0004Winter": "冬季",
+        "script\u0004WINTER": "寒冬",
+    }
+    patterns_mod.add_case_aliases(words)
+    assert words["script\u0004KA 52"] == "KA-52"
+    assert words["script\u0004MAXXPRO"] == words["script\u0004MAXX PRO"] == "MaxxPro 防地雷車"
+    assert words["script\u0004TOS 1A"] == "甲"
+    assert "script\u0004IS IN" not in words and "script\u0004AH 64 %S" not in words
+    assert words["script\u0004WINTER"] == "寒冬"
+
+
+@pytest.mark.skipif(not GDRE_EXE.exists(), reason="需要 gdre_tools（內建 Godot）執行 String.capitalize")
+def test_godot_capitalize_matches_engine(tmp_path: Path) -> None:
+    # capitalize 別名靠 Python 重寫的引擎函式；寫錯了遊戲畫的 Tos 1a、Ah 64 就查不到
+    words = sorted({k.rpartition("\u0004")[2] for k in build_mod.compile_lang_bundle(ROOT, "zh_TW")[0]["ui"]})
+    words = [w for w in words if "%" not in w and len(w) <= 40 and " ".join(w.split()) == w]
+    (tmp_path / "in.json").write_text(json.dumps(words, ensure_ascii=False), encoding="utf-8")
+    _run_gd_script(
+        tmp_path,
+        """extends SceneTree
+func _init():
+	var d := OS.get_environment("DZH_DIR")
+	var out := []
+	for w in JSON.parse_string(FileAccess.get_file_as_string(d + "/in.json")):
+		out.append(String(w).capitalize())
+	var f := FileAccess.open(d + "/out.json", FileAccess.WRITE)
+	f.store_string(JSON.stringify(out))
+	f.close()
+	quit()
+""",
+        {"DZH_DIR": tmp_path.as_posix()},
+    )
+    got = json.loads((tmp_path / "out.json").read_text(encoding="utf-8"))
+    assert len(words) > 5000 and "TOS-1A" in words
+    assert [(w, patterns_mod.godot_capitalize(w), g) for w, g in zip(words, got) if patterns_mod.godot_capitalize(w) != g] == []
 
 
 @pytest.mark.skipif(not GDRE_EXE.exists(), reason="需要 gdre_tools（內建 Godot）執行 patcher.gd")

@@ -11,7 +11,7 @@
 - `data/defilade.pot`：由 `scripts/extract.py` 從遊戲原文自動產出的共用範本（勿手動改寫）。
 - `data/zh_TW.po`：**台灣繁體中文**譯文（唯一真相來源）。
 - `data/zh_CN.po`：**中國簡體中文**譯文（唯一真相來源）。
-- `data/patterns.json`：手寫的正則樣板，每條規則須同時包含 `replace_zh_TW`、`replace_zh_CN` 與正反測資。`replace` 裡 `$N` 代入第 N 組原文，`$tN` 把第 N 組再翻一次（翻不到用原文），`$TN` 也再翻一次但翻不到就整條不套。`"last": true` 的樣板排在自動樣板之後，只在具體模板都沒中時才試。一般含佔位符的條目（`%d MEN LOW`、`%d TYRE%s BLOWN`、`{NAME} IS DOWN`）不必手寫：`scripts/patterns.py` 在建置與驗證時從 `.po` 自動產生樣板，`verify.py` 會確認每條自動樣板都命中自己、沒有被別條搶先。
+- `data/patterns.json`：手寫的正則樣板，每條規則須同時包含 `replace_zh_TW`、`replace_zh_CN` 與正反測資。`replace` 裡 `$N` 代入第 N 組原文，`$tN` 把第 N 組再翻一次（翻不到用原文；遊戲 `.to_lower()`、`.capitalize()` 過的詞會自動轉大寫再查，例如 `building a medium mission`），`$TN` 也再翻一次但翻不到就整條不套。`"last": true` 的樣板排在自動樣板之後，只在具體模板都沒中時才試。一般含佔位符的條目（`%d MEN LOW`、`%d TYRE%s BLOWN`、`{NAME} IS DOWN`）不必手寫：`scripts/patterns.py` 在建置與驗證時從 `.po` 自動產生樣板，`verify.py` 會確認每條自動樣板都命中自己、沒有被別條搶先。
 - `data/sinks.json`：自繪文字的翻譯點（繪製呼叫、逐檔呼叫、切字函式掛鉤、要修補的 `.gdc` 清單），清單由 `scripts/extract.py` 掃描更新。
 - `glossary/terms.tsv`：雙欄軍事與介面術語表（`en | zh_TW | zh_CN | status | note`）。
 - `glossary/locale.tsv`：兩岸用語隔離與防誤用檢查表（`lang | banned | suggest | allow_if_contains | note`）。
