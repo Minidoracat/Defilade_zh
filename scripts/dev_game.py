@@ -23,10 +23,10 @@ from game_paths import find_game_installs, is_our_hid_dll
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def resolve_game_dir(arg: Path | None, target: str) -> Path:
+def resolve_game_dir(arg: Path | None) -> Path:
     if arg:
         return arg
-    installs = find_game_installs(target)
+    installs = find_game_installs()
     if not installs:
         raise SystemExit("找不到 Defilade 安裝目錄，請以 --game-dir 指定。")
     return installs[0].path
@@ -36,7 +36,6 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Defilade_zh 開發部署與還原工具")
     ap.add_argument("action", choices=["up", "down", "status", "probe"])
     ap.add_argument("--lang", choices=["auto", "zh_TW", "zh_CN", "en"], default="auto")
-    ap.add_argument("--target", choices=["all", "demo", "full"], default="demo")
     ap.add_argument("--game-dir", type=Path)
     ap.add_argument("--log-missing", action="store_true")
     ap.add_argument("--probe", type=Path, help="probe：在已部署的遊戲裡以 headless 執行的探針腳本（.gd，需有 run(host)）")
@@ -44,7 +43,7 @@ def main() -> int:
     ap.add_argument("--timeout", type=int, default=180)
     args = ap.parse_args()
 
-    game_dir = resolve_game_dir(args.game_dir, args.target)
+    game_dir = resolve_game_dir(args.game_dir)
     dst_dll = game_dir / "hid.dll"
     dst_mod = game_dir / "defilade_zh"
 

@@ -1,7 +1,7 @@
 """本機遊戲更新分析：Steam 更新完後傾印、反編譯、抽取，和基準比對，判斷要補譯還是要改程式，結果交給 game-watch workflow 開 issue。
 
 排程（Windows 工作排程每 15 分鐘）：.venv\\Scripts\\pythonw.exe scripts\\game_watch.py tick
-手動：uv run scripts/game_watch.py run --target demo [--force] [--no-post]
+手動：uv run scripts/game_watch.py run [--force] [--no-post]
 每個 build 的結果放 temp/watch/<appid>/<buildid>/（傾印、反編譯、pot、facts.json、report.md，只留本機）。
 基準是 data/game_builds.json 記的 build：裝的正好是那一版時安靜分析一次存成基準，不發 issue。
 """
@@ -43,6 +43,7 @@ GAME_VARS = {
     "scripts/ui/menu_style.gdc": ("_fonts",),
     "scripts/weapons/fpv_pilot.gdc": ("current", "_font"),
     "scripts/ui/tester_menu.gdc": ("TesterMenu", "_mark", "_main_page"),
+    "scripts/ui/language.gdc": ("current", "use"),
 }
 MAX_TRIES = 3
 KEEP_LATEST = 2
@@ -142,9 +143,8 @@ def run_selfcheck(game_dir: Path, work: Path) -> dict:
     return {"target": target, "files": bundle["sinks"]["files"], "result": parse_selfcheck(text)}
 
 
-def gdc_facts(dump_dir: Path, hooks: dict[str, list], others: list[Path] = (), file_calls: dict[str, dict] | None = None) -> dict:
-    """整包 .gdc 的雜湊、讀不懂的檔、含 split(" ") 的函式、用到的其他文字繪製 API、切字掛鉤與逐檔呼叫的檔不見與對不上、模組讀的遊戲變數不見。
-    others 是另一版的傾印：sinks.json 兩版共用，只在另一版才有的檔不算不見。"""
+def gdc_facts(dump_dir: Path, hooks: dict[str, list], file_calls: dict[str, dict] | None = None) -> dict:
+    """整包 .gdc 的雜湊、讀不懂的檔、含 split(" ") 的函式、用到的其他文字繪製 API、切字掛鉤與逐檔呼叫的檔不見與對不上、模組讀的遊戲變數不見。"""
     hashes: dict[str, str] = {}
     parse_fail: list[str] = []
     split_funcs: list[str] = []
@@ -162,25 +162,18 @@ def gdc_facts(dump_dir: Path, hooks: dict[str, list], others: list[Path] = (), f
             continue
         split_funcs += [f"{rel}:{fn}" for fn in gdc_const.split_space_funcs(g)]
         text_apis += [f"{rel}:{n}" for n in TEXT_APIS if n in g.ids]
-        required = GAME_VARS.get(rel, ())
-        if rel == "scripts/ui/language.gdc":  # 試玩版沒有原生語言選單
-            required = ("current", "use")
-        game_vars += [f"{rel}: 找不到 {n}" for n in required if n not in g.ids]
+        game_vars += [f"{rel}: 找不到 {n}" for n in GAME_VARS.get(rel, ()) if n not in g.ids]
         calls = gdc_const.SINK_CALLS
         if rel in hooks or rel in (file_calls or {}) or (any(n in g.ids for n in calls) and gdc_const.find_call_spans(g, calls)):
             patchable.append(rel)
-    game_vars += [
-        f"{rel}: 檔案不見了" for rel in GAME_VARS
-        if rel not in hashes and not any((o / rel).exists() for o in others)
-    ]
+    game_vars += [f"{rel}: 檔案不見了" for rel in GAME_VARS if rel not in hashes]
     hook_missing: list[str] = []
     hook_skips: list[str] = []
     file_calls = file_calls or {}
     for rel in sorted(set(hooks) | set(file_calls)):
         p = dump_dir / rel
         if not p.exists():
-            if not any((o / rel).exists() for o in others):
-                hook_missing.append(rel)
+            hook_missing.append(rel)
             continue
         try:
             g = gdc_const.parse_gdc(p.read_bytes())
@@ -217,7 +210,7 @@ def _out_of_scope(rel_gdc: str) -> bool:
 
 def text_checks(
     repo_pot: polib.POFile, new_pot: polib.POFile, new_audit: Path, new_dump: Path,
-    new_facts: dict, base: Path | None, complete: bool,
+    new_facts: dict, base: Path | None,
 ) -> tuple[list[Check], list[str]]:
     """回傳 (檢查結果, 新增原文全文)。全文只寫進本機 report.md，公開的 issue 只列各來源檔的條數。"""
     repo_keys, new_keys = _pot_keys(repo_pot), _pot_keys(new_pot)
@@ -254,11 +247,8 @@ def text_checks(
     else:
         checks.append(Check("抽取範圍外的新檔", None, "略過：沒有基準傾印"))
 
-    if complete:
-        removed = len(repo_keys - new_keys)
-        checks.append(Check("移除的原文（參考）", True, f"{removed} 條：發版前 extract 會標成過時，不需要另外處理"))
-    else:
-        checks.append(Check("移除的原文（參考）", None, "略過：另一版沒有基準，比不出來"))
+    removed = len(repo_keys - new_keys)
+    checks.append(Check("移除的原文（參考）", True, f"{removed} 條：發版前 extract 會標成過時，不需要另外處理"))
     return checks, added_text
 
 
@@ -279,10 +269,9 @@ def lost_sources(repo_pot: polib.POFile, new_pot: polib.POFile, dump_dir: Path) 
 
 def code_checks(
     repo_sinks: dict, new_sinks: dict, new_facts: dict, base_facts: dict | None,
-    engine: str | None, selfcheck: dict, lost: list[str], complete: bool,
+    engine: str | None, selfcheck: dict, lost: list[str],
 ) -> list[Check]:
-    # 另一版沒有基準傾印時，只在另一版才有的修補檔看起來像「不見了」「少了」，不能算
-    hooks_bad = ([f"{r}: 檔案不見了" for r in new_facts["hook_missing"]] if complete else []) + new_facts["hook_skips"]
+    hooks_bad = [f"{r}: 檔案不見了" for r in new_facts["hook_missing"]] + new_facts["hook_skips"]
     checks = [
         Check("遊戲引擎版本", engine == build.GODOT_TAG,
               f"遊戲 {engine or '（log 裡找不到）'}，中文斷行資料對應 {build.GODOT_TAG}"),
@@ -295,7 +284,7 @@ def code_checks(
               new_facts["game_vars"]),
     ]
     repo_files, new_files = set(repo_sinks["files"]), set(new_sinks["files"])
-    gone = sorted(repo_files - new_files) if complete else []
+    gone = sorted(repo_files - new_files)
     diff = [f"+ {f}" for f in sorted(new_files - repo_files)] + [f"− {f}" for f in gone]
     checks.append(Check("要修補的檔案清單", not diff,
                         f"多 {len(new_files - repo_files)}、少 {len(gone)}（多的是新的自繪介面）", diff))
@@ -343,18 +332,13 @@ def _clip(body: str) -> str:
 
 def render(
     name: str, appid: str, buildid: str, base_label: str, engine: str | None,
-    text: list[Check], code: list[Check], changed_sinks: list[str], extract_cmd: str, complete: bool,
+    text: list[Check], code: list[Check], changed_sinks: list[str], extract_cmd: str,
 ) -> dict:
     head = f"比對基準：{base_label}；新版：{name} build {buildid}。"
     text_md = None
     if any(c.ok is False for c in text):
         text_md = _clip("\n".join([
             head + "數字相對 repo 目前的 pot，會累計；同一個遊戲較舊的補譯 issue 可以一起關。",
-            *([] if complete else [
-                "",
-                "> ⚠ 另一版沒有基準傾印：下面的 extract 指令只含這一版，照跑會把另一版獨有的原文標成過時。"
-                "先在有另一版的電腦跑 `game_watch.py run` 補傾印，再把兩組 `--dump-dir`／`--decompiled-dir` 一起帶上。",
-            ]),
             "",
             _table(text),
             "",
@@ -401,7 +385,7 @@ def failure_report(appid: str, buildid: str, stage: str, msg: str, tries: int) -
         f"```\n{msg[-3000:]}\n```",
         "",
         "可能是遊戲更新讓載入器（hid.dll 攔截點）、bootstrap 的傾印模式或 gdre_tools 失效。",
-        f"修好後重跑：`uv run scripts/game_watch.py run --target {'full' if appid == '5246700' else 'demo'} --force`",
+        "修好後重跑：`uv run scripts/game_watch.py run --force`",
     ])
     return {"appid": appid, "buildid": buildid, "summary": f"本機分析在「{stage}」連續失敗 {tries} 次。",
             "text": None, "code": _clip(body)}
@@ -426,11 +410,10 @@ def work_dir(appid: str, buildid: str) -> Path:
 
 
 def pick_base(appid: str, builds: dict) -> tuple[Path, str] | None:
-    """自己 appid 已支援的那版優先，沒有就用另一個 appid 的（正式版第一次出現時用試玩版）。"""
-    for a in [appid] + [x for x in builds if x != appid]:
-        b = builds[a]["buildid"]
-        if b and (work_dir(a, b) / "facts.json").exists():
-            return work_dir(a, b), f"{builds[a]['name']} build {b}"
+    """data/game_builds.json 記的已支援那版；本機還沒分析過它就沒有基準。"""
+    b = builds[appid]["buildid"]
+    if b and (work_dir(appid, b) / "facts.json").exists():
+        return work_dir(appid, b), f"{builds[appid]['name']} build {b}"
     return None
 
 
@@ -443,21 +426,20 @@ def _step(stage: str, fn, *args, **kw):
         raise AnalysisError(stage, f"{type(e).__name__}: {e}") from e
 
 
-def _run_extract(work: Path, pairs: list[tuple[Path, Path]]) -> str:
+def _run_extract(work: Path) -> str:
+    dump_dir, decompiled = work / "dump", work / "decompiled"
     cmd = [
         sys.executable, str(ROOT / "scripts" / "extract.py"), "--skip-decompile", "--no-merge",
         "--pot", str(work / "defilade.pot"), "--audit", str(work / "audit.tsv"), "--sinks-out", str(work / "sinks.json"),
+        "--dump-dir", str(dump_dir), "--decompiled-dir", str(decompiled),
     ]
-    for d, c in pairs:
-        cmd += ["--dump-dir", str(d), "--decompiled-dir", str(c)]
     r = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace",
                        env=os.environ | {"PYTHONUTF8": "1"}, creationflags=NO_WINDOW)
     (work / "extract.log").write_text(r.stdout + r.stderr, encoding="utf-8")
     if r.returncode:
         raise RuntimeError((r.stderr or r.stdout).strip()[-2000:])
-    shown = " ".join(f"--dump-dir {d.relative_to(ROOT).as_posix()} --decompiled-dir {c.relative_to(ROOT).as_posix()}"
-                     for d, c in pairs)
-    return f"uv run scripts/extract.py --skip-decompile {shown}"
+    return (f"uv run scripts/extract.py --skip-decompile --dump-dir {dump_dir.relative_to(ROOT).as_posix()}"
+            f" --decompiled-dir {decompiled.relative_to(ROOT).as_posix()}")
 
 
 def analyze(appid: str, game_dir: Path, buildid: str, builds: dict) -> dict:
@@ -466,18 +448,10 @@ def analyze(appid: str, game_dir: Path, buildid: str, builds: dict) -> dict:
     _step("傾印", dump.run_dump, game_dir, work / "dump", log_dir=work)
     engine = engine_version((work / "dump_run.log").read_text(encoding="utf-8", errors="replace"))
     _step("反編譯", extract.decompile_dump, work / "dump", work / "decompiled", GDRE, extract.BYTECODE)
-
-    # 兩版共用一份譯文：抽取時併上另一個 appid 的基準，「新增原文」才不會把另一版獨有的算進來
-    pairs = [(work / "dump", work / "decompiled")]
-    other = next((a for a in builds if a != appid), None)
-    other_b = builds[other]["buildid"] if other else None
-    if other_b and (work_dir(other, other_b) / "decompiled").exists():
-        pairs.append((work_dir(other, other_b) / "dump", work_dir(other, other_b) / "decompiled"))
-    complete = all(a == appid or builds[a]["buildid"] is None or len(pairs) == 2 for a in builds)
-    extract_cmd = _step("抽取", _run_extract, work, pairs)
+    extract_cmd = _step("抽取", _run_extract, work)
 
     repo_sinks = json.loads((ROOT / "data" / "sinks.json").read_text(encoding="utf-8"))
-    facts = _step("比對", gdc_facts, work / "dump", repo_sinks["hooks"], [d for d, _ in pairs[1:]], repo_sinks.get("file_calls", {}))
+    facts = _step("比對", gdc_facts, work / "dump", repo_sinks["hooks"], repo_sinks.get("file_calls", {}))
     (work / "facts.json").write_text(json.dumps(facts, ensure_ascii=False), encoding="utf-8")
     selfcheck = _step("自檢", run_selfcheck, game_dir, work)
 
@@ -485,15 +459,15 @@ def analyze(appid: str, game_dir: Path, buildid: str, builds: dict) -> dict:
     base_dir, base_label = base if base else (None, "無基準")
     base_facts = json.loads((base_dir / "facts.json").read_text(encoding="utf-8")) if base_dir else None
     repo_pot, new_pot = polib.pofile(str(ROOT / "data" / "defilade.pot")), polib.pofile(str(work / "defilade.pot"))
-    text, added_text = text_checks(repo_pot, new_pot, work / "audit.tsv", work / "dump", facts, base_dir, complete)
+    text, added_text = text_checks(repo_pot, new_pot, work / "audit.tsv", work / "dump", facts, base_dir)
     new_sinks = json.loads((work / "sinks.json").read_text(encoding="utf-8"))
     code = code_checks(repo_sinks, new_sinks, facts, base_facts, engine, selfcheck,
-                       lost_sources(repo_pot, new_pot, work / "dump"), complete)
+                       lost_sources(repo_pot, new_pot, work / "dump"))
     changed = sorted(
         f for f in repo_sinks["files"]
         if base_facts and f in base_facts["hashes"] and base_facts["hashes"][f] != facts["hashes"].get(f)
     )
-    report = render(builds[appid]["name"], appid, buildid, base_label, engine, text, code, changed, extract_cmd, complete)
+    report = render(builds[appid]["name"], appid, buildid, base_label, engine, text, code, changed, extract_cmd)
     full = [f"# {builds[appid]['name']} build {buildid}", "", report["summary"], "",
             "## 文本", "", _table(text), "", "## 程式", "", _table(code), "", "## 新增原文全文", ""]
     (work / "report.md").write_text("\n".join(full + added_text) + "\n", encoding="utf-8")
@@ -603,7 +577,7 @@ def tick() -> int:
     if lock is None or game_running():
         return 0  # 上一輪或手動分析還在跑；遊戲開著時不分析
     builds = load_builds()
-    for inst in find_game_installs("all"):
+    for inst in find_game_installs():
         try:
             process(inst, builds)
         except Exception as e:  # noqa: BLE001 — pythonw 沒有 stderr，不寫進 log 就是靜默失敗；另一個安裝照常處理
@@ -617,7 +591,6 @@ def main() -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("tick", help="排程用：有更新完的新 build 就分析並送出報告")
     r = sub.add_parser("run", help="手動分析目前安裝的版本")
-    r.add_argument("--target", choices=["demo", "full"], default="demo")
     r.add_argument("--force", action="store_true", help="刪掉這一版的舊結果重新分析")
     r.add_argument("--no-post", action="store_true", help="這次不送出報告（新 build 的結果下一輪排程仍會送出）")
     args = ap.parse_args()
@@ -634,7 +607,7 @@ def main() -> int:
     if lock is None:
         print("[ERROR] 排程或另一個 run 正在分析，等它跑完再試（見 temp/watch/watch.log）。", file=sys.stderr)
         return 1
-    installs = find_game_installs(args.target)
+    installs = find_game_installs()
     if not installs:
         print("[ERROR] 找不到遊戲安裝目錄。", file=sys.stderr)
         return 1

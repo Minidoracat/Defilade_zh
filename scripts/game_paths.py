@@ -1,4 +1,4 @@
-"""Steam 遊戲路徑定位工具（支援 Defilade Demo 5592220 與正式版 5246700）。"""
+"""Steam 遊戲路徑定位工具（Defilade 正式版 5246700；試玩版已下架，不再支援）。"""
 from __future__ import annotations
 
 import os
@@ -7,10 +7,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-APP_IDS: tuple[tuple[int, str], ...] = (
-    (5246700, "Defilade"),
-    (5592220, "Defilade Demo"),
-)
+APP_ID = 5246700
 
 
 @dataclass(frozen=True)
@@ -66,32 +63,25 @@ def _parse_libraryfolders(vdf_path: Path) -> list[Path]:
     return out
 
 
-def find_game_installs(target: str = "all") -> list[GameInstall]:
+def find_game_installs() -> list[GameInstall]:
     """尋找 Steam 已安裝的 Defilade 目錄，優先使用 DEFILADE_DIR 環境變數。"""
     env_dir = os.environ.get("DEFILADE_DIR", "").strip()
     if env_dir:
         p = Path(env_dir)
         return [GameInstall(0, p.name, p)]
 
-    wanted = APP_IDS
-    if target.lower() == "demo":
-        wanted = ((5592220, "Defilade Demo"),)
-    elif target.lower() == "full":
-        wanted = ((5246700, "Defilade"),)
-
     found: list[GameInstall] = []
     for lib in _steam_roots():
-        for app_id, label in wanted:
-            acf = lib / "steamapps" / f"appmanifest_{app_id}.acf"
-            if not acf.exists():
-                continue
-            raw = acf.read_text(encoding="utf-8", errors="replace")
-            m = re.search(r'"installdir"\s+"([^"]+)"', raw)
-            if not m:
-                continue
-            install_dir = lib / "steamapps" / "common" / m.group(1)
-            if install_dir.exists():
-                found.append(GameInstall(app_id, label, install_dir))
+        acf = lib / "steamapps" / f"appmanifest_{APP_ID}.acf"
+        if not acf.exists():
+            continue
+        raw = acf.read_text(encoding="utf-8", errors="replace")
+        m = re.search(r'"installdir"\s+"([^"]+)"', raw)
+        if not m:
+            continue
+        install_dir = lib / "steamapps" / "common" / m.group(1)
+        if install_dir.exists():
+            found.append(GameInstall(APP_ID, "Defilade", install_dir))
     return found
 
 

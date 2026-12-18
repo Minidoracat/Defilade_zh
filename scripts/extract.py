@@ -128,8 +128,8 @@ NON_UI_PLAYER_FILES: dict[str, str] = {
     "scripts/modes/first_battle.gd": "script",
     "scripts/core/load_slices.gd": "ui",
     "scripts/ai/field_order.gd": "script",
-    # rts_brain／rts_force／rts_economy／rts_commander 不收：只流進 SkirmishLab 的將領思路面板
-    # （試玩版已裁掉，skirmish_lab.gd 為 [demo-cut]），內容是 AI 診斷格式（sup=%.0f%s bases=%d…）
+    # rts_brain／rts_force／rts_economy／rts_commander 不收：只流進 SkirmishLab 的將領思路面板，
+    # 內容是 AI 診斷格式（sup=%.0f%s bases=%d…）
 }
 
 # 明確為純 Control 顯示的 scripts/ui/ 檔案（其內全部顯示字串一律走 TranslationServer ui 層）
@@ -169,7 +169,7 @@ CONTROL_UI_FILES: set[str] = {
     "scripts/ui/wiki/wiki_page.gd",
 }
 
-# 特定檔案中應整塊跳過的常數名稱（隨機西式人名庫、內部狀態名、音效設定表、試玩版比對鍵）
+# 特定檔案中應整塊跳過的常數名稱（隨機西式人名庫、內部狀態名、音效設定表、demo_front 的比對鍵）
 SKIP_CONST_BLOCKS: dict[str, set[str]] = {
     "scripts/units/veterancy.gd": {"FIRST", "LAST", "PATRONYMIC"},
     "scripts/ui/wiki/wiki_words.gd": {"LIVE", "PICTURES", "POINTERS"},
@@ -441,6 +441,7 @@ DISPLAY_LITERALS: dict[str, set[str]] = {
     },
     "scripts/core/game.gd": {"%s ended the battle", "%s forfeited the match", "%s holds the field",
         "%s left the match.",
+        "joining the mission ...",  # 寫在 if 開頭的續行，強制呼叫的續行規則抽不到
     },
     "scripts/core/net.gd": {
         " (Your router gives every connection its own port, so this may not work: Tailscale will.)",
@@ -1348,7 +1349,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="反編譯並分類抽取 Defilade 原文，更新 .pot 與繁簡 .po")
     ap.add_argument(
         "--dump-dir", type=Path, action="append",
-        help="可重複：試玩版與正式版各給一個，和 --decompiled-dir 依序配對（預設 temp/dump）",
+        help="可重複，和 --decompiled-dir 依序配對，抽出的原文取聯集（預設 temp/dump）",
     )
     ap.add_argument("--decompiled-dir", type=Path, action="append", help="可重複（預設 temp/decompiled）")
     ap.add_argument(
@@ -1364,7 +1365,6 @@ def main() -> int:
     ap.add_argument("--sinks-out", type=Path, help="算出的修補清單一律寫到這裡（預設：有變動才更新 data/sinks.json）")
     args = ap.parse_args()
 
-    # 試玩版與正式版共用同一份譯文：兩版都要抽，只抽一版會把另一版獨有的原文標成過時，建置時就漏翻
     dumps: list[Path] = args.dump_dir or [ROOT / "temp" / "dump"]
     decomps: list[Path] = args.decompiled_dir or [ROOT / "temp" / "decompiled"]
     if len(dumps) != len(decomps):
@@ -1376,7 +1376,7 @@ def main() -> int:
         return 1
 
     all_items: list[ExtractedItem] = []
-    all_audit: set[tuple[str, str, int, str]] = set()  # 兩版相同的行只記一次
+    all_audit: set[tuple[str, str, int, str]] = set()  # 多組傾印相同的行只記一次
     sinks_path = ROOT / "data" / "sinks.json"
     sinks = json.loads(sinks_path.read_text(encoding="utf-8"))
     sink_files: set[str] = set()
@@ -1404,7 +1404,7 @@ def main() -> int:
 
         if not dump_dir.exists():
             continue
-        # 要修補的 .gdc：含繪製／量測呼叫的檔，加上切字函式掛鉤檔（兩版取聯集；修補時遊戲裡沒有的檔會跳過）
+        # 要修補的 .gdc：含繪製／量測呼叫的檔，加上切字函式掛鉤檔（多組傾印取聯集；修補時遊戲裡沒有的檔會跳過）
         sink_files |= set(scan_sink_files(dump_dir, sinks["calls"]))
 
         lang_file = dump_dir / lang_path
@@ -1452,7 +1452,7 @@ def main() -> int:
         if credits_roll.exists():
             all_items.extend(extract_credit_heads("scripts/ui/credits_roll.gd", credits_roll.read_text(encoding="utf-8", errors="replace")))
 
-    # 兩版掃完才補漏，避免蓋過原有的 ui／script 語境。{DIR}=... 只顯示等號後的文字。
+    # 全部傾印掃完才補漏，避免蓋過原有的 ui／script 語境。{DIR}=... 只顯示等號後的文字。
     if lang_keys:
         seen = {it.msgid for it in all_items}
         for key in sorted(lang_keys):

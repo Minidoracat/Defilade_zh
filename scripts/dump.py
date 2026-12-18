@@ -126,7 +126,6 @@ def run_dump(game_dir: Path, out: Path, timeout: int = 90, log_dir: Path = ROOT 
 def main() -> int:
     ap = argparse.ArgumentParser(description="以 headless 模式傾印遊戲文字與腳本資源到本機 temp/dump")
     ap.add_argument("--game-dir", type=Path, help="手動指定 Defilade 安裝目錄")
-    ap.add_argument("--target", choices=["all", "demo", "full"], default="demo")
     ap.add_argument("--out", type=Path, default=ROOT / "temp" / "dump")
     ap.add_argument("--timeout", type=int, default=90)
     args = ap.parse_args()
@@ -134,7 +133,7 @@ def main() -> int:
     if args.game_dir:
         game_dir = args.game_dir
     else:
-        installs = find_game_installs(args.target)
+        installs = find_game_installs()
         if not installs:
             print("[ERROR] 找不到 Defilade 安裝目錄，請使用 --game-dir 指定。", file=sys.stderr)
             return 1

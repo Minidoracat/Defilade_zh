@@ -142,7 +142,7 @@ def hub_body(builds: dict, appid: str, buildid: str, updated: int, source: str) 
         "",
         "維護者電腦上的 Steam 更新完後會自動分析，結果留言在這裡；需要補譯或改程式時另開 issue 連回這裡，都不需要就留言後關閉。",
         "",
-        "手動分析：`uv run scripts/game_watch.py run --target demo`（正式版用 `--target full`）",
+        "手動分析：`uv run scripts/game_watch.py run`",
     ])
 
 

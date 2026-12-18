@@ -31,14 +31,6 @@ body:
       options:
         - 繁體中文
         - 简体中文
-  - type: dropdown
-    id: game
-    attributes:
-      label: 遊戲版本 / 游戏版本
-      description: 選填。
-      options:
-        - 正式版（Defilade）
-        - 試玩版（Defilade Demo）
   - type: input
     id: version
     attributes:

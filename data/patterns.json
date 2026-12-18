@@ -327,27 +327,6 @@
     }
   },
   {
-    "id": "demo_footer",
-    "prefix": "DEMO · ",
-    "contains": "RBGames",
-    "regex": "^DEMO · (v[0-9.]+\\s+build\\s+.+?) · © (20[0-9]{2} RBGames)$",
-    "replace_zh_TW": "試玩版 · $1 · © $2",
-    "replace_zh_CN": "试玩版 · $1 · © $2",
-    "tests": {
-      "match": [
-        {
-          "in": "DEMO · v0.1.212  build 04 Dec 06:23 · © 2026 RBGames",
-          "zh_TW": "試玩版 · v0.1.212  build 04 Dec 06:23 · © 2026 RBGames",
-          "zh_CN": "试玩版 · v0.1.212  build 04 Dec 06:23 · © 2026 RBGames"
-        }
-      ],
-      "no_match": [
-        "DEMO_PLAYER_NAME",
-        "Player said DEMO · hi"
-      ]
-    }
-  },
-  {
     "id": "menu_hint_bar",
     "prefix": "↑↓ choose",
     "contains": "F11",

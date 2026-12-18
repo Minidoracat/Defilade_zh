@@ -104,13 +104,13 @@ def _make_mini_repo(tmp_path: Path, tw_entries: list[polib.POEntry], cn_entries:
     return tmp_path
 
 
-def test_extract_language_keys_only_after_both_editions(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_extract_language_keys_only_after_all_dumps(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     lang = tmp_path / "full/Assets/lang/zh_CN.json"
     lang.parent.mkdir(parents=True)
     lang.write_text(json.dumps({"messages": dict.fromkeys(
         ["OPTIONS", "Map %s", "{DIR}=FRONT LEFT", "{SIDE}=FRONT LEFT", "   "], "不可匯入"
     )}), encoding="utf-8")
-    menu = tmp_path / "demo/scripts/ui/tester_menu.gd"
+    menu = tmp_path / "other/scripts/ui/tester_menu.gd"
     menu.parent.mkdir(parents=True)
     menu.write_text('func open():\n\tbutton.text = "OPTIONS"\n', encoding="utf-8")
     pot = tmp_path / "combined.pot"
@@ -118,7 +118,7 @@ def test_extract_language_keys_only_after_both_editions(tmp_path: Path, monkeypa
         "extract.py", "--skip-decompile", "--no-merge", "--pot", str(pot),
         "--audit", str(tmp_path / "audit.tsv"), "--sinks-out", str(tmp_path / "sinks.json"),
         "--dump-dir", str(tmp_path / "full"), "--decompiled-dir", str(tmp_path / "full"),
-        "--dump-dir", str(tmp_path / "demo"), "--decompiled-dir", str(tmp_path / "demo"),
+        "--dump-dir", str(tmp_path / "other"), "--decompiled-dir", str(tmp_path / "other"),
     ])
     assert extract_mod.main() == 0
     assert {(e.msgctxt, e.msgid) for e in polib.pofile(str(pot))} == {
@@ -380,34 +380,20 @@ def sink_files() -> dict[Path, list[str]]:
     result = {}
     for dump in DUMPS:
         files = set(gdc_const.scan_sink_files(dump, SINKS["calls"]))
-        for rel in extra:
-            if not (dump / rel).exists():
-                continue
-            g = gdc_const.parse_gdc((dump / rel).read_bytes())
-            if rel in SINKS["file_calls"] and "_cut" in g.ids and "Dossier" not in g.ids:
-                # 試玩版裁空的戰役頁沒有任何文字呼叫，不產生覆蓋檔。
-                assert not gdc_const.patch_gdc_bytes((dump / rel).read_bytes(), rel, *_patch_args(rel))[1]
-                continue
-            files.add(rel)
-        result[dump] = sorted(files)
+        result[dump] = sorted(files | {rel for rel in extra if (dump / rel).exists()})
     return result
 
 
 def test_sinks_files_match_dump_scan(sink_files: dict[Path, list[str]]) -> None:
     assert SINKS["calls"] == gdc_const.SINK_CALLS
-    found = set().union(*sink_files.values())
-    assert found <= set(SINKS["files"])
-    if len(sink_files) == 2:
-        assert sorted(found) == SINKS["files"]
+    assert sorted(set().union(*sink_files.values())) == SINKS["files"]
     # 逐檔呼叫的函式名打錯時，同檔其他呼叫照包、兩份修補器同錯也一致，只有這裡抓得到（量一種字、畫另一種字）
     for dump, files in sink_files.items():
         for rel, hooks in SINKS["hooks"].items():
             wrap = {fn for fn, _, ctx in hooks if ctx == "#w"}
             if wrap and rel in files:
                 g = gdc_const.parse_gdc((dump / rel).read_bytes())
-                # Demo 有保留函式簽名、只回傳 _cut 且不繪字的佔位頁。
-                if "_cut" not in g.ids or gdc_const.find_call_spans(g, SINKS["calls"]):
-                    assert wrap <= set(gdc_const.split_space_funcs(g)), rel
+                assert wrap <= set(gdc_const.split_space_funcs(g)), rel
         for rel, own in SINKS["file_calls"].items():
             if rel in files:
                 g = gdc_const.parse_gdc((dump / rel).read_bytes())
@@ -1155,7 +1141,7 @@ def test_install_ps1_cached_launcher(tmp_path: Path, installer_site, shell: str)
         pytest.skip(f"需要 {shell}")
     base, files, hits = installer_site
     path = "/api/scripts/install.ps1"
-    game = tmp_path / "Demo game"
+    game = tmp_path / "My game"
     game.mkdir()
     (game / "Defilade.exe").touch()
 
@@ -1337,24 +1323,25 @@ Set-Content -Path '{game / "hid.dll"}' -Value defilade_zh_loader_version
     )
     lines = [ln for ln in out.stdout.splitlines() if ln[:2] in ("1=", "2=", "3=", "4=")]
     assert lines == ['1=lang = "zh_CN"', '2=lang = "zh_CN"|check_update = false', "3=refused", "4=Defilade.exe"], out.stdout + out.stderr
-    assert cache.exists()  # 手動指定目錄，無法排除另一版仍在使用
+    assert cache.exists()  # 手動指定目錄，無法排除其他安裝仍在使用
 
 
 @pytest.fixture
 def windows_menu(tmp_path: Path):
     if not shutil.which("powershell"):
         pytest.skip("需要 Windows PowerShell")
+    # 兩個 Steam 遊戲庫各裝一份正式版，選單要先挑一份
     steam, external = tmp_path / "steam", tmp_path / "External Drive"
-    demo = steam / "steamapps" / "common" / "Defilade Demo"
-    full = external / "steamapps" / "common" / "Defilade"
-    for game, app_id in ((demo, 5592220), (full, 5246700)):
+    full = steam / "steamapps" / "common" / "Defilade"
+    other = external / "steamapps" / "common" / "Defilade"
+    for game in (full, other):
         game.mkdir(parents=True)
         (game / "Defilade.exe").touch()
-        (game.parents[1] / f"appmanifest_{app_id}.acf").write_text(f'"installdir" "{game.name}"', encoding="utf-8")
+        (game.parents[1] / "appmanifest_5246700.acf").write_text('"installdir" "Defilade"', encoding="utf-8")
     (steam / "steamapps" / "libraryfolders.vdf").write_text(
         f'"path" "{steam}"\n"path" "{external}"\n', encoding="utf-8")
     driver = tmp_path / "menu.ps1"
-    driver.write_text(f"""param([string]$Target = 'All', [string]$Lang = '', [switch]$Uninstall, [string]$Online = '')
+    driver.write_text(f"""param([string]$Target = 'All', [string]$GameDir = '', [string]$Lang = '', [switch]$Uninstall, [string]$Online = '')
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $env:APPDATA = '{tmp_path / "appdata"}'
@@ -1374,7 +1361,7 @@ function Invoke-RestMethod {{
 }}
 $zip = if ($Online) {{ '' }} else {{ '{tmp_path / "pkg.zip"}' }}
 $code = [IO.File]::ReadAllText('{ROOT / "scripts" / "install.ps1"}')
-& ([scriptblock]::Create($code)) -ZipPath $zip -Target $Target -Lang $Lang -Uninstall:$Uninstall
+& ([scriptblock]::Create($code)) -ZipPath $zip -Target $Target -GameDir $GameDir -Lang $Lang -Uninstall:$Uninstall
 """, encoding="utf-8-sig")
 
     def menu(keys: str, *args: str) -> str:
@@ -1383,12 +1370,12 @@ $code = [IO.File]::ReadAllText('{ROOT / "scripts" / "install.ps1"}')
         assert out.returncode == 0, out.stdout + out.stderr
         return out.stdout
 
-    return menu, demo, full
+    return menu, full, other
 
 
 def test_install_ps1_menu_versions_and_paths(windows_menu) -> None:
-    menu, demo, full = windows_menu
-    for game, version in ((full, "v0.9.9"), (demo, "v0.10.0")):
+    menu, full, other = windows_menu
+    for game, version in ((full, "v0.9.9"), (other, "v0.10.0")):
         (game / "hid.dll").write_bytes(b"defilade_zh_loader_version")
         mod = game / "defilade_zh"
         mod.mkdir()
@@ -1402,29 +1389,25 @@ def test_install_ps1_menu_versions_and_paths(windows_menu) -> None:
     assert "Latest patch: v0.10.0" in out and "Installed v0.9.9  New version available" in out
     assert "補丁最新版：v0.10.0" in out and "补丁最新版：v0.10.0" in out
     assert "已安裝 v0.9.9  有新版" in out and "已安装 v0.10.0  已是最新版" in out
-    assert "补丁语言：繁体中文" in out and str(full) not in out and str(demo) not in out
+    assert "补丁语言：繁体中文" in out and str(full) in out and str(other) in out
 
-    again = demo.with_name("Defilade")
-    again.mkdir()
-    (again / "Defilade.exe").touch()
-    (again.parents[1] / "appmanifest_5246700.acf").write_text('"installdir" "Defilade"')
-    out = menu("Q\n", "-Online", "v0.10.0")
-    assert str(again) in out and str(full) in out and str(demo) not in out
-    out = menu("L\n1\n1\nT\n2\nQ\n", "-Online", "v0.10.0")
+    (other / "hid.dll").unlink()
+    shutil.rmtree(other / "defilade_zh")
+    out = menu("L\n1\n2\nT\n1\nQ\n", "-Online", "v0.10.0")
     assert "[1] 安裝中文化 v0.10.0" in out and "[1] 更新到 v0.10.0" in out
     assert out.count("Looking up...") == 1 and "先選 [2] 再選 [4]" in out
 
-    out = menu("L\n1\n1\nR\nL\n2\n1\n\nQ\n", "-Online", "down,v0.9.0", "-Target", "Demo")
+    out = menu("L\n1\n1\nR\nL\n2\n1\n\nQ\n", "-Online", "down,v0.9.0", "-GameDir", str(full))
     assert out.count("Looking up...") == 2 and "[R] 重新查詢" in out
     offline = out.rsplit("無法查詢補丁最新版。", 1)[-1].split("正在查詢補丁最新版", 1)[0]
     assert "[1]" not in offline and "[2] 切換補丁語言" in offline and "可用按鍵" in offline
     assert "本地版本较新" in out and "可能会降级" in out and "更新到" not in out
-    assert (demo / "defilade_zh/VERSION").read_text() == "v0.10.0"
+    assert (full / "defilade_zh/VERSION").read_text() == "v0.9.9"
 
-    (demo / "defilade_zh/VERSION").write_text("v0.10.0-dev")
-    out = menu("L\n1\n1\n\nQ\n", "-Online", "v0.10.0", "-Target", "Demo")
+    (full / "defilade_zh/VERSION").write_text("v0.10.0-dev")
+    out = menu("L\n1\n1\n\nQ\n", "-Online", "v0.10.0", "-GameDir", str(full))
     assert "v0.10.0-dev  版本不明" in out and "可能會降版" in out
-    out = menu("L\n1\nQ\n", "-Online", "v0.0.1", "-Target", "Demo")
+    out = menu("L\n1\nQ\n", "-Online", "v0.0.1", "-GameDir", str(full))
     last = out.rsplit("Defilade 中文化安裝工具", 1)[-1]
     assert "缺少安裝檔" in last and "[1]" not in last and "[R]" in last
 
@@ -1432,7 +1415,7 @@ def test_install_ps1_menu_versions_and_paths(windows_menu) -> None:
 def test_install_ps1_menu_selects_one_game_across_libraries(tmp_path: Path, windows_menu) -> None:
     import zipfile
 
-    menu, demo, full = windows_menu
+    menu, full, other = windows_menu
     cache = tmp_path / "appdata" / "Godot" / "app_userdata" / "Defilade" / "defilade_zh"
     cache.mkdir(parents=True)
     (cache / "update_skip").write_bytes(b"v1")
@@ -1442,18 +1425,18 @@ def test_install_ps1_menu_selects_one_game_across_libraries(tmp_path: Path, wind
         zf.writestr("defilade_zh/config.cfg", 'lang = "auto"\n')
         zf.writestr("defilade_zh/VERSION", "v2")
 
-    menu("", "-Target", "Demo", "-Lang", "zh_CN")
-    assert (demo / "defilade_zh/config.cfg").read_text().strip() == 'lang = "zh_CN"'
+    menu("", "-GameDir", str(other), "-Lang", "zh_CN")
+    assert (other / "defilade_zh/config.cfg").read_text().strip() == 'lang = "zh_CN"'
     assert not (full / "defilade_zh").exists()
-    # 重選正式版，初裝後更新、取消移除，再切回 Demo 停用補丁。
+    # 重選第一份，初裝後更新、取消移除，再切回第二份停用補丁。
     out = menu("L\n3\n2\nT\n1\n1\n0\n1\n2\n\n1\ny\n\n3\n\n\nT\n2\n2\n4\n\nQ\n")
     assert "Looking up..." not in out and "This could downgrade" in out
-    assert "[1] Full game" in out and "[2] Defilade Demo" in out and "No patch needed" in out
+    assert "[1] Full game" in out and "[2] Full game" in out and "No patch needed" in out
     assert f"Remove the patch and its settings from Full game  {full}" in out
     assert (full / "defilade_zh/config.cfg").read_text().strip() == 'lang = "zh_TW"', out
-    assert (demo / "defilade_zh/config.cfg").read_text().strip() == 'lang = "en"', out
+    assert (other / "defilade_zh/config.cfg").read_text().strip() == 'lang = "en"', out
     menu("2\n3\ny\n\nQ\n")
-    assert not (demo / "hid.dll").exists() and not (demo / "defilade_zh").exists()
+    assert not (other / "hid.dll").exists() and not (other / "defilade_zh").exists()
     assert (full / "defilade_zh/config.cfg").read_text().strip() == 'lang = "zh_TW"'
     assert (cache / "update_skip").read_bytes() == b"v1"
     menu("", "-Target", "Full", "-Uninstall")
@@ -1553,8 +1536,8 @@ def test_mod_in_game_never_touches_player_install(tmp_path: Path) -> None:
 def test_steam_build_parsing_and_issue_markers() -> None:
     assert game_watch.read_manifest('"buildid"\t\t"27136715"\n"StateFlags"\t\t"4"') == ("27136715", True)
     assert game_watch.read_manifest('"StateFlags" "1026"\n"buildid" "27136716"') == ("27136716", False)
-    demo = {"status": "success", "data": {"1": {"depots": {"branches": {"public": {"buildid": "27136715", "timeupdated": "9"}}}}}}
-    assert steam_watch.parse_api(demo, "1") == ("27136715", 9)
+    api = {"status": "success", "data": {"1": {"depots": {"branches": {"public": {"buildid": "27136715", "timeupdated": "9"}}}}}}
+    assert steam_watch.parse_api(api, "1") == ("27136715", 9)
     assert steam_watch.parse_api({"status": "success", "data": {"2": {"common": {}}}}, "2") is None  # 還沒上市
     info = (
         'AppID : 1, change number : 5\n"depots" { "11" { "manifests" { "public" { "gid" "777" } } }\n'
@@ -1589,15 +1572,12 @@ def test_game_watch_code_checks_flag_breaking_changes(tmp_path: Path) -> None:
     facts = game_watch.gdc_facts(dump_dir, sinks["hooks"])
     assert facts["parse_fail"] == ["scripts/ui/v.gdc", "scripts/ui/z.gdc"]  # 版本不對、zstd 壞掉都不能讓分析整個失敗
     assert facts["hook_missing"] == ["scripts/ui/coach.gdc"]
-    other = tmp_path / "other" / "scripts" / "ui"
-    other.mkdir(parents=True)
-    (other / "coach.gdc").write_bytes(wrap)
-    assert game_watch.gdc_facts(dump_dir, sinks["hooks"], [tmp_path / "other"])["hook_missing"] == []  # 另一版才有的檔
     assert facts["game_vars"] == [f"{r}: 檔案不見了" for r in game_watch.GAME_VARS]
     (dump_dir / "scripts" / "weapons").mkdir()
     (dump_dir / "scripts" / "weapons" / "fpv_pilot.gdc").write_bytes(_mk_gdc(["current"], [], [(I, 0, 1)], {0: (1, 1)}))
     (dump_dir / "scripts" / "ui" / "menu_style.gdc").write_bytes(_mk_gdc(["_fonts"], [], [(I, 0, 1)], {0: (1, 1)}))
     (dump_dir / "scripts" / "ui" / "tester_menu.gdc").write_bytes(_mk_gdc(["TesterMenu", "_mark"], [], [(I, 0, 1)], {0: (1, 1)}))
+    (dump_dir / "scripts" / "ui" / "language.gdc").write_bytes(_mk_gdc(["current", "use"], [], [(I, 0, 1)], {0: (1, 1)}))
     assert game_watch.gdc_facts(dump_dir, sinks["hooks"])["game_vars"] == [
         "scripts/ui/tester_menu.gdc: 找不到 _main_page", "scripts/weapons/fpv_pilot.gdc: 找不到 _font",
     ]
@@ -1611,10 +1591,10 @@ def test_game_watch_code_checks_flag_breaking_changes(tmp_path: Path) -> None:
     # 應檢兩檔卻只載一檔是異常；安裝包本來就只有一檔時則不是。
     for boot, ok in [(dict(sc, files=both["files"]), False), (sc, True)]:
         checks = game_watch.code_checks(both, both, dict(facts, patchable=both["files"]),
-                                        None, build_mod.GODOT_TAG, boot, [], True)
+                                        None, build_mod.GODOT_TAG, boot, [])
         assert next(c for c in checks if c.name == "掛上中文化後的自檢").ok is ok
 
-    fresh = {c.name: c.ok for c in game_watch.code_checks(sinks, sinks, facts, None, build_mod.GODOT_TAG, sc, [], True)}
+    fresh = {c.name: c.ok for c in game_watch.code_checks(sinks, sinks, facts, None, build_mod.GODOT_TAG, sc, [])}
     assert fresh == {
         "遊戲引擎版本": True, ".gdc 格式": False, "切字函式掛鉤": False, "模組讀的遊戲變數": False, "要修補的檔案清單": True,
         "抽不到原文的來源檔": True, "新的自繪換行函式": None, "修補器沒處理的文字繪製 API": False, "掛上中文化後的自檢": True,
@@ -1623,7 +1603,7 @@ def test_game_watch_code_checks_flag_breaking_changes(tmp_path: Path) -> None:
     moved = {"files": ["scripts/ui/w.gdc", "scripts/ui/new.gdc"], "hooks": sinks["hooks"]}
     lost = ["Assets/Audio/radio/lines/lines.json"]
     checks = {c.name: c for c in game_watch.code_checks(
-        sinks, moved, facts, base, "4.8-stable", dict(sc, result=(40, 2, ["a.gdc", "b.gdc"])), lost, True
+        sinks, moved, facts, base, "4.8-stable", dict(sc, result=(40, 2, ["a.gdc", "b.gdc"])), lost
     )}
     assert checks["新的自繪換行函式"].items == ["scripts/ui/w.gdc:wrap"]
     assert checks["要修補的檔案清單"].items == ["+ scripts/ui/new.gdc"]
@@ -1631,12 +1611,10 @@ def test_game_watch_code_checks_flag_breaking_changes(tmp_path: Path) -> None:
     assert not checks["遊戲引擎版本"].ok and checks["掛上中文化後的自檢"].items == ["a.gdc", "b.gdc"]
     assert checks["切字函式掛鉤"].items == ["scripts/ui/coach.gdc: 檔案不見了"] and checks["抽不到原文的來源檔"].items == lost
 
-    # 另一版沒有基準傾印：只在另一版才有的修補檔看起來不見了、少了，不能報
+    # 修補檔少了、掛鉤檔不見了都要報
     shrunk = {"files": [], "hooks": sinks["hooks"]}
-    partial = {c.name: c.ok for c in game_watch.code_checks(sinks, shrunk, facts, None, build_mod.GODOT_TAG, sc, [], False)}
-    assert partial["切字函式掛鉤"] and partial["要修補的檔案清單"]
-    full = {c.name: c.ok for c in game_watch.code_checks(sinks, shrunk, facts, None, build_mod.GODOT_TAG, sc, [], True)}
-    assert not full["切字函式掛鉤"] and not full["要修補的檔案清單"]
+    gone = {c.name: c.ok for c in game_watch.code_checks(sinks, shrunk, facts, None, build_mod.GODOT_TAG, sc, [])}
+    assert not gone["切字函式掛鉤"] and not gone["要修補的檔案清單"]
 
 
 def test_game_watch_text_checks_and_log_parsing(tmp_path: Path) -> None:
@@ -1646,11 +1624,11 @@ def test_game_watch_text_checks_and_log_parsing(tmp_path: Path) -> None:
     new.append(polib.POEntry(msgctxt="script", msgid="NEW LINE", occurrences=[("scripts/ui/x.gd", "3")]))
     audit = tmp_path / "audit.tsv"
     audit.write_text("file\tkind\tline\ttext\nscripts/ui/x.gd\tunknown\t9\tmaybe\n", encoding="utf-8")
-    checks, added = game_watch.text_checks(repo, new, audit, tmp_path, {"hashes": {}}, None, complete=False)
+    checks, added = game_watch.text_checks(repo, new, audit, tmp_path, {"hashes": {}}, None)
     by = {c.name: c for c in checks}
     assert not by["新增原文"].ok and by["新增原文"].items == ["scripts/ui/x.gd：1 條"] and added == ["[script] 'NEW LINE'"]
     assert not by["新的待分類字串"].ok
-    assert by["抽取範圍外的新檔"].ok is None and by["移除的原文（參考）"].ok is None
+    assert by["抽取範圍外的新檔"].ok is None and by["移除的原文（參考）"].detail.startswith("0 條")
 
     ok_log = "Godot Engine v4.7.1.stable.defilade_mt7v.a13 (2026)\n[Defilade_zh] 腳本自檢 40 檔，失敗 0，12198 ms\n"
     bad_log = "[Defilade_zh] 腳本自檢 40 檔，失敗 2，900 ms\nWARNING: [Defilade_zh] 修補後無法編譯，下次開機改用原版: a.gdc, b.gdc\n"
@@ -1659,7 +1637,7 @@ def test_game_watch_text_checks_and_log_parsing(tmp_path: Path) -> None:
     assert game_watch.parse_selfcheck(bad_log) == (40, 2, ["a.gdc", "b.gdc"])
     assert game_watch.parse_selfcheck("Godot Engine v4.7.1.stable\n") is None
 
-    game = Path("C:/Program Files (x86)/Steam/steamapps/common/Defilade Demo")
+    game = Path("C:/Program Files (x86)/Steam/steamapps/common/Defilade")
     leaky = f"{ROOT}\\temp\\watch 失敗；{game}\\hid.dll；{Path.home()}\\x"
     clean = game_watch.sanitize(leaky, game)
     assert clean == "<repo>\\temp\\watch 失敗；<game>\\hid.dll；<home>\\x"
@@ -1693,7 +1671,7 @@ def test_game_watch_text_checks_against_base_and_lost_sources(tmp_path: Path) ->
         "hashes": {p.relative_to(new_dump).as_posix(): "h" for p in new_dump.rglob("*.gdc")},
         "parse_fail": ["scripts/sim/broken.gdc"],
     }
-    checks, _ = game_watch.text_checks(repo, new, audit, new_dump, facts, base, complete=True)
+    checks, _ = game_watch.text_checks(repo, new, audit, new_dump, facts, base)
     by = {c.name: c for c in checks}
     assert by["新的待分類字串"].detail.startswith("1 條")  # 基準已經有的不算
     assert by["抽取範圍外的新檔"].items == ["scripts/sim/new_ai.gdc：1 個像顯示文字的字串"]
@@ -1746,11 +1724,11 @@ class _FakeGh:
 def test_post_report_issue_lifecycle(monkeypatch: pytest.MonkeyPatch) -> None:
     fake = _FakeGh()
     monkeypatch.setattr(steam_watch, "gh", fake)
-    monkeypatch.setattr(steam_watch, "load_builds", lambda: {"5592220": {"name": "試玩版", "buildid": "100"},
-                                                            "5246700": {"name": "正式版", "buildid": None}})
+    monkeypatch.setattr(steam_watch, "load_builds", lambda: {"5246700": {"name": "正式版", "buildid": "100"},
+                                                            "1": {"name": "未上市", "buildid": None}})
 
     def post(bid: str, text: str | None, code: str | None) -> None:
-        steam_watch.post_report({"appid": "5592220", "buildid": bid, "summary": f"摘要 {text} {code}",
+        steam_watch.post_report({"appid": "5246700", "buildid": bid, "summary": f"摘要 {text} {code}",
                                  "text": text, "code": code}, False)
 
     def state() -> dict[int, tuple[str, int]]:
@@ -1776,20 +1754,20 @@ def test_post_report_issue_lifecycle(monkeypatch: pytest.MonkeyPatch) -> None:
     post("400", None, None)  # 重送不會把它關回去
     assert state()[7] == ("open", 1)
 
-    # 已經支援過的版本查不到公開分支：來源出錯，要讓 job 失敗；還沒上市的正式版查不到是正常的
+    # 已經支援過的版本查不到公開分支：來源出錯，要讓 job 失敗；還沒上市的查不到是正常的
     monkeypatch.setattr(steam_watch, "fetch_api", lambda appid: None)
     with pytest.raises(RuntimeError):
         steam_watch.detect("api", "", True)
-    monkeypatch.setattr(steam_watch, "fetch_api", lambda appid: ("100", 0) if appid == "5592220" else None)
+    monkeypatch.setattr(steam_watch, "fetch_api", lambda appid: ("100", 0) if appid == "5246700" else None)
     assert steam_watch.detect("api", "", True) == 0
 
 
 def test_game_watch_process_retries_and_resends(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(game_watch, "WATCH", tmp_path / "watch")
-    man = tmp_path / "appmanifest_5592220.acf"
+    man = tmp_path / "appmanifest_5246700.acf"
     monkeypatch.setattr(game_watch, "manifest_of", lambda inst: man)
-    inst = game_watch.GameInstall(5592220, "試玩版", tmp_path / "game")
-    builds = {"5592220": {"name": "試玩版", "buildid": "100"}}
+    inst = game_watch.GameInstall(5246700, "正式版", tmp_path / "game")
+    builds = {"5246700": {"name": "正式版", "buildid": "100"}}
     sent: list[dict] = []
     tries = {"n": 0}
 
@@ -1820,7 +1798,7 @@ def test_game_watch_process_retries_and_resends(tmp_path: Path, monkeypatch: pyt
 
     steam("300")
     monkeypatch.setattr(game_watch, "analyze", bump)
-    assert game_watch.process(inst, builds) is None and not game_watch.work_dir("5592220", "300").exists()
+    assert game_watch.process(inst, builds) is None and not game_watch.work_dir("5246700", "300").exists()
 
     def down(rep: dict, game: Path) -> None:
         raise RuntimeError("gh 斷線")

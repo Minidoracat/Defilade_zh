@@ -5,9 +5,9 @@
 #
 # 不顯示選單，直接安裝或更新（省略 --lang 時保留原本的語言設定；改成 --uninstall 則是移除）：
 #
-#   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)" _ --target demo --no-menu --lang zh_TW
+#   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.sh)" _ --no-menu --lang zh_TW
 #
-# 其他參數：--target all|demo|full、--game-dir <遊戲資料夾或 .app>、--zip <下載好的安裝檔，或 Safari 自動解開的資料夾>、--repo <owner/name>
+# 其他參數：--game-dir <遊戲資料夾或 .app>、--zip <下載好的安裝檔，或 Safari 自動解開的資料夾>、--repo <owner/name>
 # 只用 macOS 內建的指令：python3、strings、otool 在沒裝 Xcode 指令列工具的 Mac 上會跳出安裝提示。
 # 寫成 macOS 內建的 bash 3.2 能跑的語法（不用關聯陣列、${x,,}、mapfile）。
 set -u
@@ -25,7 +25,6 @@ MIRROR=""
 LANG_ARG=""
 NO_MENU=0
 UNINSTALL=0
-TARGET="all"
 GAME_DIR=""
 ZIP_PATH=""
 
@@ -45,9 +44,6 @@ t() {
         en.title) s="Defilade Chinese localization installer" ;;
         tw.full | cn.full) s="正式版" ;;
         en.full) s="Full game" ;;
-        tw.demo) s="試玩版" ;;
-        cn.demo) s="试玩版" ;;
-        en.demo) s="Defilade Demo" ;;
         tw.custom) s="指定目錄" ;;
         cn.custom) s="指定目录" ;;
         en.custom) s="Selected folder" ;;
@@ -63,9 +59,9 @@ t() {
         tw.native_cn) s="正式版內建簡中，免裝補丁。在 Options > Language 選「简体中文」。" ;;
         cn.native_cn) s="正式版自带简体中文，无需安装补丁。在 Options > Language 选择“简体中文”。" ;;
         en.native_cn) s="Select 简体中文 in Options > Language. No patch needed." ;;
-        tw.demo_only) s="macOS %s 僅支援試玩版。正式版請下載 v0.3.1 或更新版。" ;;
-        cn.demo_only) s="macOS %s 仅支持试玩版。正式版请下载 v0.3.1 或更新版本。" ;;
-        en.demo_only) s="macOS %s supports the demo only. For the full game, download v0.3.1 or later." ;;
+        tw.old_zip) s="macOS %s 不支援正式版。請下載 v0.3.1 或更新版。" ;;
+        cn.old_zip) s="macOS %s 不支持正式版。请下载 v0.3.1 或更新版本。" ;;
+        en.old_zip) s="macOS %s does not support the full game. Download v0.3.1 or later." ;;
         tw.not_installed) s="尚未安裝中文化" ;;
         cn.not_installed) s="尚未安装汉化补丁" ;;
         en.not_installed) s="Not installed" ;;
@@ -151,9 +147,9 @@ t() {
         tw.running) s="Defilade 正在執行，請先關閉遊戲。" ;;
         cn.running) s="Defilade 正在运行，请先关闭游戏。" ;;
         en.running) s="Defilade is running. Close the game first." ;;
-        tw.not_found) s="在 Steam 遊戲庫找不到 Defilade（試玩版或正式版）。請用 --game-dir 指定遊戲資料夾。" ;;
-        cn.not_found) s="在 Steam 游戏库找不到 Defilade（试玩版或正式版）。请用 --game-dir 指定游戏文件夹。" ;;
-        en.not_found) s="Defilade (demo or full game) was not found in your Steam libraries. Use --game-dir to point to the game folder." ;;
+        tw.not_found) s="在 Steam 遊戲庫找不到 Defilade 正式版。請用 --game-dir 指定遊戲資料夾（試玩版已下架、不再支援，要移除試玩版裡的中文化也用 --game-dir）。" ;;
+        cn.not_found) s="在 Steam 游戏库找不到 Defilade 正式版。请用 --game-dir 指定游戏文件夹（试玩版已下架、不再支持，要移除试玩版里的汉化也用 --game-dir）。" ;;
+        en.not_found) s="Defilade (full game) was not found in your Steam libraries. Use --game-dir to point to the game folder. The demo has been withdrawn and is no longer supported; to remove the patch from it, also use --game-dir." ;;
         tw.bad_dir) s="指定的資料夾裡找不到 Defilade 的 .app：%s" ;;
         cn.bad_dir) s="指定的文件夹里找不到 Defilade 的 .app：%s" ;;
         en.bad_dir) s="No Defilade .app found in %s" ;;
@@ -316,7 +312,7 @@ find_games() {
         GAMES="custom	$d	$APP"
         return
     fi
-    local libs lib other id acf inst dir name row
+    local libs lib other acf inst dir row
     local -a libraries
     libraries=("$STEAM")
     libs=$(sed -n 's/^[[:space:]]*"path"[[:space:]]*"\(.*\)"[[:space:]]*$/\1/p' "$STEAM/steamapps/libraryfolders.vdf" 2>/dev/null)
@@ -330,19 +326,15 @@ find_games() {
         done
         libraries+=("$lib")
     done <<< "$libs"
-    for id in 5246700 5592220; do
-        name=full
-        [ "$id" = 5592220 ] && name=demo
-        for lib in "${libraries[@]}"; do
-            acf="$lib/steamapps/appmanifest_$id.acf"
-            [ -f "$acf" ] || continue
-            inst=$(sed -n 's/^[[:space:]]*"installdir"[[:space:]]*"\(.*\)"[[:space:]]*$/\1/p' "$acf" | head -n 1)
-            dir="$lib/steamapps/common/$inst"
-            [ -n "$inst" ] && app_of "$dir" || { COMPLETE=0; continue; }
-            row="$name	$dir	$APP"$'\n'
-            ALL_GAMES+="$row"
-            if [ "$TARGET" = all ] || [ "$TARGET" = "$name" ]; then GAMES+="$row"; fi
-        done
+    for lib in "${libraries[@]}"; do
+        acf="$lib/steamapps/appmanifest_5246700.acf"
+        [ -f "$acf" ] || continue
+        inst=$(sed -n 's/^[[:space:]]*"installdir"[[:space:]]*"\(.*\)"[[:space:]]*$/\1/p' "$acf" | head -n 1)
+        dir="$lib/steamapps/common/$inst"
+        [ -n "$inst" ] && app_of "$dir" || { COMPLETE=0; continue; }
+        row="full	$dir	$APP"$'\n'
+        ALL_GAMES+="$row"
+        GAMES+="$row"
     done
     [ -n "$GAMES" ] || die "$(t not_found)"
 }
@@ -504,14 +496,10 @@ EOF
     [ -n "$version" ] || die "$(t bad_zip)"
     while IFS=$'\t' read -r name dir app <&3; do
         [ -n "$dir" ] || continue
-        # 舊版離線包沒有正式版載入器；自訂路徑只接受可辨識的試玩版目錄。
+        # 舊版離線包只有試玩版的載入器（試玩版已下架），一律不裝。
         case "$version" in
             *-dev) ;;  # 開發包沿用建置工具的預設版號，不代表舊版。
-            v0.[012].*|v0.3.0)
-                if [ "$name" != demo ] && { [ "$name" = full ] || [ "$TARGET" = full ] || [ "${dir##*/}" != "Defilade Demo" ]; }; then
-                    warn "$(t demo_only "$version")"
-                    continue
-                fi ;;
+            v0.[012].*|v0.3.0) warn "$(t old_zip "$version")"; continue ;;
         esac
         lib="$app/Contents/MacOS/$DYLIB"
         mod="$dir/defilade_zh"
@@ -618,14 +606,13 @@ select_game_lang() {
 }
 
 show_menu() {
-    local name dir app action choice row i count=0 selected=0 full=0 demo=0
+    local name dir app action choice row i count=0 selected=0
     local lookup=1 missing=0 keys status color lang
     local -a choices
     while IFS= read -r row; do
         [ -n "$row" ] || continue
         count=$((count + 1))
         choices[count]=$row
-        case "${row%%$'\t'*}" in full) ((full++)) ;; demo) ((demo++)) ;; esac
     done <<< "$GAMES"
     [ "$count" = 1 ] && selected=1
     [ -n "$ZIP_PATH" ] && lookup=0
@@ -666,9 +653,7 @@ show_menu() {
             else
                 say "$(t not_installed)"
             fi
-            if [[ "$selected" != 0 || ( "$name" = full && "$full" -gt 1 ) || ( "$name" = demo && "$demo" -gt 1 ) ]]; then
-                say "    $C_MUTED$dir$C_END"
-            fi
+            say "    $C_MUTED$dir$C_END"
             say ""
         done
         if [ "$lookup" = 1 ]; then
@@ -766,7 +751,8 @@ main() {
             --lang) LANG_ARG=${2:-}; shift ;;
             --no-menu) NO_MENU=1 ;;
             --uninstall) UNINSTALL=1 ;;
-            --target) TARGET=${2:-}; shift ;;
+            # 只剩正式版，--target 已無作用；仍接受 all／full，已公開的指令才不會報錯（試玩版已下架）
+            --target) case "${2:-}" in all | full) ;; *) die "$(t bad_arg "--target ${2:-}")" ;; esac; shift ;;
             --game-dir) GAME_DIR=${2:-}; shift ;;
             --zip) ZIP_PATH=${2:-}; shift ;;
             --repo) REPO=${2:-}; shift ;;
@@ -775,7 +761,6 @@ main() {
         shift
     done
     case "$LANG_ARG" in "" | auto | zh_TW | zh_CN | en) ;; *) die "$(t bad_arg "--lang $LANG_ARG")" ;; esac
-    case "$TARGET" in all | demo | full) ;; *) die "$(t bad_arg "--target $TARGET")" ;; esac
     if [ -d "$ZIP_PATH" ]; then
         ZIP_PATH=$(cd "$ZIP_PATH" && pwd)
     elif [ -n "$ZIP_PATH" ]; then

@@ -39,7 +39,7 @@ v0.3.1 起兩個平台共用同一個 Release。`scripts/install.sh` 讀取套�
 
 `Assets/Audio/tutorial/tutorial.json` 的旁白字幕不經上述繪製點，仍以 JSON 疊加，改字幕欄位並依中文子句重算字幕分段；分段時間依英文原句的時間按字數比例分配。教官的 `Assets/Audio/tutorial_mission/lines.json` 另以 `coach_<lang>.zip` 疊加，沒有錄音時沿用遊戲自己的時間估算。必須先掛載並自檢腳本，才讀 `FirstBattleLines`，否則正式版會連帶快取尚未翻譯的介面腳本。
 
-兩版原文取聯集，另以正式版 `Assets/lang/zh_CN.json` 的 `messages` 英文鍵補漏，不採用其中的譯文。`{DIR}=FRONT LEFT` 之類的內部鍵只抽出顯示值 `FRONT LEFT`。
+原文只抽正式版（試玩版已下架），另以 `Assets/lang/zh_CN.json` 的 `messages` 英文鍵補漏，不採用其中的譯文。`{DIR}=FRONT LEFT` 之類的內部鍵只抽出顯示值 `FRONT LEFT`。
 
 ### 查表順序
 - Control 自動翻譯（ctx 為空）：`ui` → `script`。

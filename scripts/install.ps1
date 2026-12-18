@@ -5,7 +5,7 @@
     irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1 | iex
 .EXAMPLE
     # 不顯示選單，直接安裝或更新（省略 -Lang 時保留原本的語言設定）
-    & ([scriptblock]::Create((irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1))) -Target Full -NoMenu -Lang zh_TW
+    & ([scriptblock]::Create((irm https://raw.githubusercontent.com/Minidoracat/Defilade_zh/main/install.ps1))) -NoMenu -Lang zh_TW
 #>
 [CmdletBinding()]
 param(
@@ -13,7 +13,8 @@ param(
     [string]$Lang = "",
     [switch]$NoMenu,
     [switch]$Uninstall,
-    [ValidateSet("All", "Demo", "Full")]
+    # 只剩正式版，-Target 已無作用；仍接受 All／Full，已公開的「-Target Full」指令才不會報錯（試玩版已下架）
+    [ValidateSet("All", "Full")]
     [string]$Target = "All",
     [string]$GameDir = "",
     [string]$ZipPath = "",
@@ -27,7 +28,6 @@ $ProgressPreference = "SilentlyContinue"  # Windows PowerShell 5.1 顯示下載�
 $Texts = @{
     title            = @{ tw = "Defilade 中文化安裝工具"; cn = "Defilade 汉化安装工具"; en = "Defilade Chinese localization installer" }
     Full             = @{ tw = "正式版"; cn = "正式版"; en = "Full game" }
-    Demo             = @{ tw = "試玩版"; cn = "试玩版"; en = "Defilade Demo" }
     Custom           = @{ tw = "指定目錄"; cn = "指定目录"; en = "Selected folder" }
     pick_target      = @{ tw = "要管理哪個遊戲版本？"; cn = "请选择游戏版本："; en = "Which game do you want to manage?" }
     m_target         = @{ tw = "重選遊戲版本"; cn = "重新选择游戏版本"; en = "Choose another game" }
@@ -62,7 +62,7 @@ $Texts = @{
     invalid          = @{ tw = "沒有這個選項。"; cn = "没有这个选项。"; en = "No such option." }
     press_enter      = @{ tw = "按 Enter 回到選單"; cn = "按 Enter 返回菜单"; en = "Press Enter to return to the menu" }
     running          = @{ tw = "Defilade 正在執行，請先關閉遊戲。"; cn = "Defilade 正在运行，请先关闭游戏。"; en = "Defilade is running. Close the game first." }
-    not_found        = @{ tw = "在 Steam 遊戲庫找不到 Defilade（試玩版或正式版）。請用 -GameDir 指定遊戲資料夾。"; cn = "在 Steam 游戏库找不到 Defilade（试玩版或正式版）。请用 -GameDir 指定游戏文件夹。"; en = "Defilade (demo or full game) was not found in your Steam libraries. Use -GameDir to point to the game folder." }
+    not_found        = @{ tw = "在 Steam 遊戲庫找不到 Defilade 正式版。請用 -GameDir 指定遊戲資料夾（試玩版已下架、不再支援，要移除試玩版裡的中文化也用 -GameDir）。"; cn = "在 Steam 游戏库找不到 Defilade 正式版。请用 -GameDir 指定游戏文件夹（试玩版已下架、不再支持，要移除试玩版里的汉化也用 -GameDir）。"; en = "Defilade (full game) was not found in your Steam libraries. Use -GameDir to point to the game folder. The demo has been withdrawn and is no longer supported; to remove the patch from it, also use -GameDir." }
     bad_dir          = @{ tw = "指定的資料夾裡沒有 Defilade.exe：{0}"; cn = "指定的文件夹里没有 Defilade.exe：{0}"; en = "Defilade.exe not found in {0}" }
     pick_lang        = @{ tw = "要使用哪種補丁語言？"; cn = "请选择补丁语言："; en = "Which patch language do you want?" }
     lang_auto        = @{ tw = "自動（目前為{0}）"; cn = "自动（当前为{0}）"; en = "Automatic (currently {0})" }
@@ -170,20 +170,16 @@ function Find-GameDirs {
         if (-not (Test-Path (Join-Path $GameDir "Defilade.exe"))) { throw (T "bad_dir" $GameDir) }
         return @{ Edition = "Custom"; Path = (Resolve-Path -LiteralPath $GameDir).Path }
     }
-    $libs = @(Get-SteamLibraries)
-    foreach ($id in 5246700, 5592220) {
-        $edition = if ($id -eq 5592220) { "Demo" } else { "Full" }
-        foreach ($lib in $libs) {
-            $steamApps = [IO.Path]::Combine($lib, "steamapps")
-            if (-not (Test-Path -LiteralPath $steamApps)) { $inventory.Complete = $false; continue }
-            $acf = Join-Path $steamApps "appmanifest_$id.acf"
-            if (-not (Test-Path -LiteralPath $acf)) { continue }
-            $text = Get-Content -LiteralPath $acf -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
-            if (-not $text -or $text -notmatch '"installdir"\s+"([^"]+)"') { $inventory.Complete = $false; continue }
-            $dir = Join-Path $steamApps ("common\" + $Matches[1])
-            if (-not (Test-Path -LiteralPath (Join-Path $dir "Defilade.exe"))) { $inventory.Complete = $false; continue }
-            @{ Edition = $edition; Path = $dir }
-        }
+    foreach ($lib in @(Get-SteamLibraries)) {
+        $steamApps = [IO.Path]::Combine($lib, "steamapps")
+        if (-not (Test-Path -LiteralPath $steamApps)) { $inventory.Complete = $false; continue }
+        $acf = Join-Path $steamApps "appmanifest_5246700.acf"
+        if (-not (Test-Path -LiteralPath $acf)) { continue }
+        $text = Get-Content -LiteralPath $acf -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
+        if (-not $text -or $text -notmatch '"installdir"\s+"([^"]+)"') { $inventory.Complete = $false; continue }
+        $dir = Join-Path $steamApps ("common\" + $Matches[1])
+        if (-not (Test-Path -LiteralPath (Join-Path $dir "Defilade.exe"))) { $inventory.Complete = $false; continue }
+        @{ Edition = "Full"; Path = $dir }
     }
 }
 
@@ -418,8 +414,6 @@ function Get-VersionStatus($state, $release) {
 
 function Show-Menu($games) {
     $game = if ($games.Count -eq 1) { $games[0] }
-    $counts = @{}
-    foreach ($g in $games) { $counts[$g.Edition]++ }
     $lookup = $ZipPath -eq ""
     $release = $null
     $missing = $false
@@ -453,7 +447,7 @@ function Show-Menu($games) {
                 if ($state.Lang -ne "en") { Write-Tint (T "patch_lang" "") DarkGray -NoNewline }
                 Write-Host (Get-LangName $state.Lang)
             }
-            if ($game -or $counts[$g.Edition] -gt 1) { Write-Tint ("    " + $g.Path) DarkGray }
+            Write-Tint ("    " + $g.Path) DarkGray
             Write-Host ""
         }
         if ($lookup) {
@@ -551,7 +545,7 @@ function Show-Menu($games) {
 
 $inventory = @{ Complete = $false }
 $inventory.Games = @(Find-GameDirs)
-$games = @($inventory.Games | Where-Object { $GameDir -or $Target -eq "All" -or $_.Edition -eq $Target })
+$games = @($inventory.Games)
 if (-not $games.Count) { throw (T "not_found") }
 if ($Uninstall) {
     Uninstall-Localization $games
