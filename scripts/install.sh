@@ -432,10 +432,16 @@ version_status() {
     printf current
 }
 
-# 下載 $1 存成 $2；HTTP 錯誤（例如 404）時用 $3 當訊息結束，斷線或逾時說下載失敗
+# 下載 $1 存成 $2；HTTP 錯誤（例如 404）時用 $3 當訊息結束，斷線或逾時說下載失敗。
+# $4=bar 且 fd 3 是終端機時（get_package 把終端機交給 fd 3），在 fd 3 顯示 curl 的進度條
 fetch() {
     local http
-    http=$(curl -fsSL --connect-timeout 10 --retry 2 -o "$2" -w '%{http_code}' "$1" 2>/dev/null) && return 0
+    if [ "${4:-}" = bar ] && [ -t 3 ]; then
+        http=$(curl -fL --progress-bar --connect-timeout 10 --retry 2 -o "$2" -w '%{http_code}' "$1" 2>&3) && return 0
+        echo >&3  # curl 的錯誤訊息接在進度條後面，換行後才印我們的說明
+    else
+        http=$(curl -fsSL --connect-timeout 10 --retry 2 -o "$2" -w '%{http_code}' "$1" 2>/dev/null) && return 0
+    fi
     # 僅 ZIP 的 404 代表該平台缺包，連線錯誤不能當成缺包。
     if [[ "$http" = 404 && "$2" = *.zip ]]; then warn "$3" >&2; exit 22; fi
     [ "$http" = 404 ] && die "$3"
@@ -445,7 +451,7 @@ fetch() {
 # 從 $1 下載並驗證安裝檔；失敗時印出原因並結束（在子 shell 裡跑，由 get_package 換下一個來源）
 download() {
     local zip="Defilade_zh-macos-$TAG.zip" expected actual
-    fetch "$1/download/$TAG/$zip" "$WORK/$zip" "$(t no_mac_pkg "$TAG")"
+    fetch "$1/download/$TAG/$zip" "$WORK/$zip" "$(t no_mac_pkg "$TAG")" bar
     fetch "$1/download/$TAG/SHA256SUMS.txt" "$WORK/SHA256SUMS.txt" "$(t sha_missing "$zip")"
     expected=$(tr -d '\r' < "$WORK/SHA256SUMS.txt" | awk -v f="$zip" '{ n = $2; sub(/^\*/, "", n) } n == f && $1 ~ /^[0-9a-fA-F]+$/ && length($1) == 64 { print tolower($1); exit }')
     [ -n "$expected" ] || die "$(t sha_missing "$zip")"
@@ -460,7 +466,8 @@ get_package() {
     local zip="Defilade_zh-macos-$TAG.zip" src err rc=1
     printf '%s[…] %s%s\n' "$C_HEAD" "$(t downloading "$zip")" "$C_END"
     for src in $(sources); do
-        err=$(download "$src" 2>&1) && { rc=0; break; }
+        # 錯誤訊息收進 err，終端機另外留給 fd 3 畫進度條
+        err=$(download "$src" 3>&2 2>&1) && { rc=0; break; }
         rc=$?
     done
     if [ "$rc" != 0 ]; then

@@ -276,15 +276,48 @@ function Get-PackageFiles($release) {
     if ($zipAsset -and $shaAsset) { return $zipAsset, $shaAsset }
 }
 
+# 不用 Invoke-WebRequest：檔頭關掉了它的進度條，自己讀串流，在主控台畫一行進度（輸出被導向時不畫）
+function Save-Url([string]$url, [string]$path, [switch]$Bar) {
+    $draw = $Bar.IsPresent -and -not [Console]::IsOutputRedirected
+    try {
+        $req = [Net.HttpWebRequest]::Create($url)
+        $req.UserAgent = "Defilade_zh-Installer"
+        $resp = $req.GetResponse()
+        $in = $resp.GetResponseStream()
+        $out = [IO.File]::Create($path)
+        try {
+            $total = $resp.ContentLength
+            $buf = New-Object byte[] 65536
+            $done = 0L
+            $clock = [Diagnostics.Stopwatch]::StartNew()
+            $show = {
+                if ($total -gt 0) {
+                    $fill = [int][Math]::Floor(30 * $done / $total)
+                    $line = ("    [{0}{1}] {2,3}%  {3:N1} / {4:N1} MB" -f ("#" * $fill), ("-" * (30 - $fill)), [int][Math]::Floor(100 * $done / $total), ($done / 1MB), ($total / 1MB))
+                } else { $line = ("    {0:N1} MB" -f ($done / 1MB)) }
+                Write-Host "`r$line" -NoNewline
+            }
+            while (($n = $in.Read($buf, 0, $buf.Length)) -gt 0) {
+                $out.Write($buf, 0, $n)
+                $done += $n
+                if ($draw -and $clock.ElapsedMilliseconds -ge 100) { & $show; $clock.Restart() }
+            }
+            if ($draw) { & $show; Write-Host "" }
+        } finally { $out.Dispose(); $in.Dispose(); $resp.Close() }
+    } catch [Management.Automation.MethodInvocationException] {
+        if ($draw -and $done) { Write-Host "" }
+        throw $_.Exception.InnerException  # 錯誤訊息只留「(404) Not Found」這類原因
+    }
+}
+
 function Save-Package($release, [string]$tmpDir) {
-    $headers = @{ "User-Agent" = "Defilade_zh-Installer" }
     $zipAsset, $shaAsset = Get-PackageFiles $release
     if (-not $zipAsset) { throw (T "bad_release" $release.tag_name) }
     $archive = Join-Path $tmpDir $zipAsset.name
     $shaFile = Join-Path $tmpDir "SHA256SUMS.txt"
     Write-Tint ("[…] " + (T "downloading" $zipAsset.name)) Cyan
-    Invoke-WebRequest -UseBasicParsing -Uri $zipAsset.browser_download_url -OutFile $archive -Headers $headers
-    Invoke-WebRequest -UseBasicParsing -Uri $shaAsset.browser_download_url -OutFile $shaFile -Headers $headers
+    Save-Url $zipAsset.browser_download_url $archive -Bar
+    Save-Url $shaAsset.browser_download_url $shaFile
     $expected = $null
     foreach ($line in (Get-Content -Path $shaFile -Encoding UTF8)) {
         if ($line -match '^\s*([0-9a-fA-F]{64})\s+\*?(.+)$' -and $Matches[2].Trim() -eq $zipAsset.name) {
