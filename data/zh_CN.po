@@ -33263,7 +33263,7 @@ msgstr " 为此，%s %s %s。"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid " %s was the last of it to fall, at %s."
-msgstr " %s 是最后失守的一处，时间为 %s。"
+msgstr " %s 是该小队最后倒下的人，时间为 %s。"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -33753,7 +33753,7 @@ msgstr "%s 占领了 %s%s。"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "%s was lost%s.%s"
-msgstr "%s 已失守%s。%s"
+msgstr "%s%s 全军覆没。%s"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
