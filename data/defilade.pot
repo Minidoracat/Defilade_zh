@@ -11858,7 +11858,7 @@ msgctxt "script"
 msgid "came on"
 msgstr ""
 
-#: scripts/ai/assault_play.gd:285 scripts/ui/command.gd:11346
+#: scripts/ai/assault_play.gd:285 scripts/ui/command.gd:11348
 msgctxt "script"
 msgid "squad %d"
 msgstr ""
@@ -12759,9 +12759,9 @@ msgctxt "script"
 msgid "MOVING"
 msgstr ""
 
-#: scripts/ai/direct_control.gd:1164 scripts/ai/squad_drill.gd:3782
+#: scripts/ai/direct_control.gd:1164 scripts/ai/squad_drill.gd:3792
 #: scripts/ui/army_bar.gd:166 scripts/ui/campaign_unit_card.gd:42
-#: scripts/ui/command.gd:3369 scripts/ui/dossier.gd:2882
+#: scripts/ui/command.gd:3371 scripts/ui/dossier.gd:2882
 #: scripts/ui/hover_plate.gd:517 scripts/ui/hull_readout.gd:823
 #: scripts/ui/nuke_countdown.gd:360
 msgctxt "script"
@@ -14976,12 +14976,12 @@ msgctxt "script"
 msgid "STACK"
 msgstr ""
 
-#: scripts/ai/squad_drill.gd:3780
+#: scripts/ai/squad_drill.gd:3790
 msgctxt "script"
 msgid "WITH THE %s"
 msgstr ""
 
-#: Assets/Audio/radio/lines/lines.json scripts/ai/squad_drill.gd:3784
+#: Assets/Audio/radio/lines/lines.json scripts/ai/squad_drill.gd:3794
 #: scripts/ui/hover_plate.gd:629
 msgctxt "script"
 msgid "ON THE MOVE"
@@ -18790,37 +18790,37 @@ msgctxt "script"
 msgid "WITH A BURIED VEHICLE FACTORY. THE ONLY SIDE THAT DIGS TUNNELS"
 msgstr ""
 
-#: scripts/core/game.gd:23269
+#: scripts/core/game.gd:23278
 msgctxt "script"
 msgid "%s ended the battle"
 msgstr ""
 
-#: scripts/core/game.gd:23271
+#: scripts/core/game.gd:23280
 msgctxt "script"
 msgid "%s holds the field"
 msgstr ""
 
-#: scripts/core/game.gd:23290 scripts/core/game.gd:23304
+#: scripts/core/game.gd:23299 scripts/core/game.gd:23313
 msgctxt "script"
 msgid "%s forfeited the match"
 msgstr ""
 
-#: scripts/core/game.gd:23404
+#: scripts/core/game.gd:23413
 msgctxt "script"
 msgid "%s has lost its last base"
 msgstr ""
 
-#: scripts/core/game.gd:23405
+#: scripts/core/game.gd:23414
 msgctxt "script"
 msgid "%s has no infantry left and no base"
 msgstr ""
 
-#: scripts/core/game.gd:36079
+#: scripts/core/game.gd:36097
 msgctxt "script"
 msgid "joining the mission ..."
 msgstr ""
 
-#: scripts/core/game.gd:4612
+#: scripts/core/game.gd:4618
 msgctxt "script"
 msgid "%s left the match."
 msgstr ""
@@ -19033,19 +19033,19 @@ msgctxt "script"
 msgid "%s have nobody on them. Sit there, or put a bot in their seats."
 msgstr ""
 
-#: scripts/core/net.gd:1278 scripts/core/net.gd:1323
+#: scripts/core/net.gd:1286 scripts/core/net.gd:1331
 msgctxt "script"
 msgid ""
 "Could not reach the host over Steam in %d s. Ask them whether their game is "
 "up, then JOIN THE MATCH again."
 msgstr ""
 
-#: scripts/core/net.gd:1722 scripts/core/net.gd:1743
+#: scripts/core/net.gd:1730 scripts/core/net.gd:1751
 msgctxt "script"
 msgid "Could not reach %s."
 msgstr ""
 
-#: scripts/core/net.gd:1732
+#: scripts/core/net.gd:1740
 msgctxt "script"
 msgid ""
 "Could not reach %s in %d minutes. If they let you in with your RETURN CODE "
@@ -19053,12 +19053,12 @@ msgid ""
 "Tailscale (both install it, then type their 100.x address)."
 msgstr ""
 
-#: scripts/core/net.gd:1756
+#: scripts/core/net.gd:1764
 msgctxt "script"
 msgid "No answer from %s yet (%d s)."
 msgstr ""
 
-#: scripts/core/net.gd:1758
+#: scripts/core/net.gd:1766
 msgctxt "script"
 msgid ""
 " Is their game on the HOST page? Still trying ... (There is no RETURN CODE: "
@@ -19066,7 +19066,7 @@ msgid ""
 "blocked here.)"
 msgstr ""
 
-#: scripts/core/net.gd:1759
+#: scripts/core/net.gd:1767
 msgctxt "script"
 msgid ""
 " Their router may be keeping you out. Send them this RETURN CODE. They paste it on their HOST page under LET PLAYER IN:\n"
@@ -19074,83 +19074,83 @@ msgid ""
 "Still trying ..."
 msgstr ""
 
-#: scripts/core/net.gd:1761
+#: scripts/core/net.gd:1769
 msgctxt "script"
 msgid ""
 " (Your router gives every connection its own port, so this may not work: "
 "Tailscale will.)"
 msgstr ""
 
-#: scripts/core/net.gd:2002
+#: scripts/core/net.gd:2010
 msgctxt "script"
 msgid "The host stopped answering."
 msgstr ""
 
-#: scripts/core/net.gd:2005
+#: scripts/core/net.gd:2013
 msgctxt "script"
 msgid " (still replaying the war so far, %d s after LIVE)"
 msgstr ""
 
-#: scripts/core/net.gd:2276
+#: scripts/core/net.gd:2284
 msgctxt "script"
 msgid "Could not connect to %s"
 msgstr ""
 
-#: scripts/core/net.gd:2292
+#: scripts/core/net.gd:2300
 msgctxt "script"
 msgid "The host closed the game."
 msgstr ""
 
-#: scripts/core/net.gd:2426
+#: scripts/core/net.gd:2434
 msgctxt "script"
 msgid "Loading %s's map ..."
 msgstr ""
 
-#: scripts/core/net.gd:2663
+#: scripts/core/net.gd:2671
 msgctxt "script"
 msgid "no router answered, UPnP may be off"
 msgstr ""
 
-#: scripts/core/net.gd:2674
+#: scripts/core/net.gd:2682
 msgctxt "script"
 msgid "the router refused (UPnP error %d)"
 msgstr ""
 
-#: scripts/core/net.gd:2720
+#: scripts/core/net.gd:2728
 msgctxt "script"
 msgid ""
 "The macOS firewall blocks ALL incoming connections: System Settings > "
 "Network > Firewall > Options, turn off Block all incoming connections."
 msgstr ""
 
-#: scripts/core/net.gd:2724
+#: scripts/core/net.gd:2732
 msgctxt "script"
 msgid ""
 "The macOS firewall blocks this game: System Settings > Network > Firewall > "
 "Options, set it to Allow incoming connections."
 msgstr ""
 
-#: scripts/core/net.gd:2758
+#: scripts/core/net.gd:2766
 msgctxt "script"
 msgid ""
 "Internet: checking how players outside can reach you (a few seconds) ..."
 msgstr ""
 
-#: scripts/core/net.gd:2764
+#: scripts/core/net.gd:2772
 msgctxt "script"
 msgid ""
 "Internet: your router opened port %d, but another router or your provider's "
 "shared address (%s) is in front of it."
 msgstr ""
 
-#: scripts/core/net.gd:2769
+#: scripts/core/net.gd:2777
 msgctxt "script"
 msgid ""
 "Internet: your router opened port %d, but the test servers did not answer, "
 "so it is not confirmed from outside."
 msgstr ""
 
-#: scripts/core/net.gd:2771
+#: scripts/core/net.gd:2779
 msgctxt "script"
 msgid ""
 "Internet: your router did not open port %d, and the test servers did not "
@@ -19158,14 +19158,14 @@ msgid ""
 "or use Tailscale."
 msgstr ""
 
-#: scripts/core/net.gd:2774
+#: scripts/core/net.gd:2782
 msgctxt "script"
 msgid ""
 "Internet: the test servers did not answer over UDP. A firewall may be "
 "blocking the game."
 msgstr ""
 
-#: scripts/core/net.gd:2776
+#: scripts/core/net.gd:2784
 msgctxt "script"
 msgid ""
 "Internet: your router gives every connection its own port (symmetric NAT), "
@@ -19173,279 +19173,279 @@ msgid ""
 "here."
 msgstr ""
 
-#: scripts/core/net.gd:2778
+#: scripts/core/net.gd:2786
 msgctxt "script"
 msgid ""
 "Internet: players outside can join you directly. A test packet from a "
 "stranger got in."
 msgstr ""
 
-#: scripts/core/net.gd:2784
+#: scripts/core/net.gd:2792
 msgctxt "script"
 msgid ""
 "Internet: your router says port %d is open, but a test packet from outside "
 "was kept out (the router's firewall, or your provider)."
 msgstr ""
 
-#: scripts/core/net.gd:2786
+#: scripts/core/net.gd:2794
 msgctxt "script"
 msgid "Internet: your router opened port %d (not confirmed from outside)."
 msgstr ""
 
-#: scripts/core/net.gd:2788
+#: scripts/core/net.gd:2796
 msgctxt "script"
 msgid "Internet: your router did not open port %d (%s)."
 msgstr ""
 
-#: scripts/core/net.gd:2790
+#: scripts/core/net.gd:2798
 msgctxt "script"
 msgid "Internet: players outside may not get straight in."
 msgstr ""
 
-#: scripts/core/net.gd:2792
+#: scripts/core/net.gd:2800
 msgctxt "script"
 msgid ""
 "If a player's CONNECT gets no answer, their screen gives them a RETURN CODE:"
 " paste it below and press LET PLAYER IN."
 msgstr ""
 
-#: scripts/core/net.gd:2797
+#: scripts/core/net.gd:2805
 msgctxt "script"
 msgid "Letting in %s, %d s. They keep their JOIN page open."
 msgstr ""
 
-#: scripts/core/net.gd:2837
+#: scripts/core/net.gd:2845
 msgctxt "script"
 msgid ""
 "That is an invite code. Paste the RETURN CODE your player's screen shows (it"
 " starts RET)."
 msgstr ""
 
-#: scripts/core/net.gd:2838
+#: scripts/core/net.gd:2846
 msgctxt "script"
 msgid "That is not a RETURN CODE. They look like RET-XXXXX-XXXXX."
 msgstr ""
 
-#: scripts/core/net.gd:2840
+#: scripts/core/net.gd:2848
 msgctxt "script"
 msgid "Press HOST first."
 msgstr ""
 
-#: scripts/core/net.gd:2846
+#: scripts/core/net.gd:2854
 msgctxt "script"
 msgid "Letting in %s. They keep their JOIN page open; it connects by itself."
 msgstr ""
 
-#: scripts/core/net.gd:3130
+#: scripts/core/net.gd:3138
 msgctxt "script"
 msgid "Tailscale "
 msgstr ""
 
-#: scripts/core/net.gd:3131
+#: scripts/core/net.gd:3139
 msgctxt "script"
 msgid "no network address found"
 msgstr ""
 
-#: scripts/core/net_game.gd:1323
+#: scripts/core/net_game.gd:1334
 msgctxt "script"
 msgid "a new round"
 msgstr ""
 
-#: scripts/core/net_game.gd:1335
+#: scripts/core/net_game.gd:1346
 msgctxt "script"
 msgid "THE LIVING FRONT is single player for now."
 msgstr ""
 
-#: scripts/core/net_game.gd:3196 scripts/core/net_game.gd:3246
+#: scripts/core/net_game.gd:3207 scripts/core/net_game.gd:3257
 msgctxt "script"
 msgid "PvP"
 msgstr ""
 
-#: scripts/core/net_game.gd:3246 scripts/core/net_game.gd:3960
-#: scripts/core/net_game.gd:3967
+#: scripts/core/net_game.gd:3257 scripts/core/net_game.gd:3971
+#: scripts/core/net_game.gd:3978
 msgctxt "script"
 msgid "CO-OP"
 msgstr ""
 
-#: scripts/core/net_game.gd:3298
+#: scripts/core/net_game.gd:3309
 msgctxt "script"
 msgid ""
 "The host is building the map first. Your game joins by itself when it is up."
 msgstr ""
 
-#: scripts/core/net_game.gd:3350
+#: scripts/core/net_game.gd:3361
 msgctxt "script"
 msgid "The war waits for the others to load in."
 msgstr ""
 
-#: scripts/core/net_game.gd:3438
+#: scripts/core/net_game.gd:3449
 msgctxt "script"
 msgid "The war begins."
 msgstr ""
 
-#: scripts/core/net_game.gd:3439
+#: scripts/core/net_game.gd:3450
 msgctxt "script"
 msgid "The war begins; %d of %d are in."
 msgstr ""
 
-#: scripts/core/net_game.gd:3505
+#: scripts/core/net_game.gd:3516
 msgctxt "script"
 msgid "HOSTING  "
 msgstr ""
 
-#: scripts/core/net_game.gd:3505
+#: scripts/core/net_game.gd:3516
 msgctxt "script"
 msgid "VERSUS: you against them, one side each"
 msgstr ""
 
-#: scripts/core/net_game.gd:3506
+#: scripts/core/net_game.gd:3517
 msgctxt "script"
 msgid "CO-OP: you and them against the AI"
 msgstr ""
 
-#: scripts/core/net_game.gd:3511
+#: scripts/core/net_game.gd:3522
 msgctxt "script"
 msgid "  (a Tailscale address: only for a player on your tailnet)"
 msgstr ""
 
-#: scripts/core/net_game.gd:3511
+#: scripts/core/net_game.gd:3522
 msgctxt "script"
 msgid "Invite code:  "
 msgstr ""
 
-#: scripts/core/net_game.gd:3514
+#: scripts/core/net_game.gd:3525
 msgctxt "script"
 msgid "Your opponent is in. Press PLAY."
 msgstr ""
 
-#: scripts/core/net_game.gd:3515
+#: scripts/core/net_game.gd:3526
 msgctxt "script"
 msgid "%d player%s with you. Press PLAY and they come too."
 msgstr ""
 
-#: scripts/core/net_game.gd:3517
+#: scripts/core/net_game.gd:3528
 msgctxt "script"
 msgid "Waiting for a player to JOIN."
 msgstr ""
 
-#: scripts/core/net_game.gd:3567
+#: scripts/core/net_game.gd:3578
 msgctxt "script"
 msgid "The host stopped hosting."
 msgstr ""
 
-#: scripts/core/net_game.gd:3589
+#: scripts/core/net_game.gd:3600
 msgctxt "script"
 msgid "VERSUS is one against one, and %d players are with you."
 msgstr ""
 
-#: scripts/core/net_game.gd:3600
+#: scripts/core/net_game.gd:3611
 msgctxt "script"
 msgid ""
 "Copied %s. Send it to the other player; they paste it on their JOIN page."
 msgstr ""
 
-#: scripts/core/net_game.gd:3600
+#: scripts/core/net_game.gd:3611
 msgctxt "script"
 msgid "Copied %s. Send it to your tester; they paste it on their JOIN page."
 msgstr ""
 
-#: scripts/core/net_game.gd:3617
+#: scripts/core/net_game.gd:3628
 msgctxt "script"
 msgid "Copied %s. Send it to the host."
 msgstr ""
 
-#: scripts/core/net_game.gd:3829 scripts/core/versus_leaver.gd:53
+#: scripts/core/net_game.gd:3840 scripts/core/versus_leaver.gd:53
 #: scripts/core/versus_leaver.gd:72
 msgctxt "script"
 msgid "%s left the match"
 msgstr ""
 
-#: scripts/core/net_game.gd:3873
+#: scripts/core/net_game.gd:3884
 msgctxt "script"
 msgid "WAITING FOR THE OTHERS TO LOAD IN. %d of %d"
 msgstr ""
 
-#: scripts/core/net_game.gd:3876
+#: scripts/core/net_game.gd:3887
 msgctxt "script"
 msgid "VERSUS. You are %s. Your opponent is in."
 msgstr ""
 
-#: scripts/core/net_game.gd:3880
+#: scripts/core/net_game.gd:3891
 msgctxt "script"
 msgid "CO-OP. Hosting, %d with you."
 msgstr ""
 
-#: scripts/core/net_game.gd:3881
+#: scripts/core/net_game.gd:3892
 msgctxt "script"
 msgid "HOSTING. Nobody has joined yet."
 msgstr ""
 
-#: scripts/core/net_game.gd:3888
+#: scripts/core/net_game.gd:3899
 msgctxt "script"
 msgid "VERSUS. You are %s."
 msgstr ""
 
-#: scripts/core/net_game.gd:3891
+#: scripts/core/net_game.gd:3902
 msgctxt "script"
 msgid "%s. %s's game is NOT RESPONDING, %d s"
 msgstr ""
 
-#: scripts/core/net_game.gd:3894
+#: scripts/core/net_game.gd:3905
 msgctxt "script"
 msgid "%s. %s's game, %d ms"
 msgstr ""
 
-#: scripts/core/net_game.gd:3954
+#: scripts/core/net_game.gd:3965
 msgctxt "script"
 msgid "WAITING FOR THE OTHERS TO LOAD IN · %d OF %d"
 msgstr ""
 
-#: scripts/core/net_game.gd:3957
+#: scripts/core/net_game.gd:3968
 msgctxt "script"
 msgid "VERSUS · %s"
 msgstr ""
 
-#: scripts/core/net_game.gd:3957 scripts/core/net_game.gd:3967
+#: scripts/core/net_game.gd:3968 scripts/core/net_game.gd:3978
 msgctxt "script"
 msgid "VERSUS · YOU ARE %s"
 msgstr ""
 
-#: scripts/core/net_game.gd:3958
+#: scripts/core/net_game.gd:3969
 msgctxt "script"
 msgid "VERSUS · YOU ARE %s · WAITING FOR YOUR OPPONENT TO JOIN"
 msgstr ""
 
-#: scripts/core/net_game.gd:3960
+#: scripts/core/net_game.gd:3971
 msgctxt "script"
 msgid "CO-OP · %d WITH YOU"
 msgstr ""
 
-#: scripts/core/net_game.gd:3961
+#: scripts/core/net_game.gd:3972
 msgctxt "script"
 msgid "HOSTING · NOBODY HAS JOINED YET"
 msgstr ""
 
-#: scripts/core/net_game.gd:3966
+#: scripts/core/net_game.gd:3977
 msgctxt "script"
 msgid "CATCHING UP WITH THE WAR · %d %%"
 msgstr ""
 
-#: scripts/core/net_game.gd:3970
+#: scripts/core/net_game.gd:3981
 msgctxt "script"
 msgid "WATCHING · NO ARMY HERE IS YOURS"
 msgstr ""
 
-#: scripts/core/net_game.gd:3974
+#: scripts/core/net_game.gd:3985
 msgctxt "script"
 msgid "%s'S GAME IS NOT RESPONDING · %d S"
 msgstr ""
 
-#: scripts/core/net_game.gd:3977
+#: scripts/core/net_game.gd:3988
 msgctxt "script"
 msgid "%d MS"
 msgstr ""
 
-#: scripts/core/net_game.gd:3977
+#: scripts/core/net_game.gd:3988
 msgctxt "script"
 msgid "%s · %s'S GAME · %d MS"
 msgstr ""
@@ -19511,16 +19511,16 @@ msgstr ""
 #: scripts/logistics/para_drop.gd:314 scripts/logistics/shahed_strike.gd:116
 #: scripts/logistics/shahed_strike.gd:117
 #: scripts/logistics/shahed_strike.gd:99 scripts/modes/royale_pact.gd:201
-#: scripts/ui/build_mask.gd:748 scripts/ui/command.gd:20797
-#: scripts/ui/command.gd:22168 scripts/ui/command.gd:22173
-#: scripts/ui/command.gd:22181 scripts/ui/command.gd:22193
-#: scripts/ui/command.gd:22199 scripts/ui/command.gd:22208
-#: scripts/ui/command.gd:22217 scripts/ui/command.gd:22228
-#: scripts/ui/command.gd:22244 scripts/ui/command.gd:22248
-#: scripts/ui/command.gd:4583 scripts/ui/command.gd:4599
-#: scripts/ui/command.gd:4610 scripts/ui/command.gd:4620
-#: scripts/ui/command.gd:4759 scripts/ui/command.gd:4884
-#: scripts/ui/command.gd:4911 scripts/ui/ied_marks.gd:178
+#: scripts/ui/build_mask.gd:748 scripts/ui/command.gd:20799
+#: scripts/ui/command.gd:22170 scripts/ui/command.gd:22175
+#: scripts/ui/command.gd:22183 scripts/ui/command.gd:22195
+#: scripts/ui/command.gd:22201 scripts/ui/command.gd:22210
+#: scripts/ui/command.gd:22219 scripts/ui/command.gd:22230
+#: scripts/ui/command.gd:22246 scripts/ui/command.gd:22250
+#: scripts/ui/command.gd:4585 scripts/ui/command.gd:4601
+#: scripts/ui/command.gd:4612 scripts/ui/command.gd:4622
+#: scripts/ui/command.gd:4761 scripts/ui/command.gd:4886
+#: scripts/ui/command.gd:4913 scripts/ui/ied_marks.gd:178
 #: scripts/ui/ied_place.gd:129 scripts/ui/outpost_place.gd:140
 msgctxt "script"
 msgid "NOT ENOUGH SUPPLY"
@@ -19726,6 +19726,11 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "script"
+msgid "new, balance, fixes"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "script"
 msgid "new, fixes"
 msgstr ""
 
@@ -19787,11 +19792,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "script"
 msgid "the performance lab, fixes, frontal"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "script"
-msgid "the snow village, frontlines, villages"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -21415,8 +21415,8 @@ msgid "ARMY FULL %d/%d"
 msgstr ""
 
 #: scripts/logistics/army_cap.gd:609 scripts/modes/royale_pact.gd:110
-#: scripts/modes/royale_pact.gd:192 scripts/ui/command.gd:19046
-#: scripts/ui/command.gd:4877 scripts/ui/command.gd:5647
+#: scripts/modes/royale_pact.gd:192 scripts/ui/command.gd:19048
+#: scripts/ui/command.gd:4879 scripts/ui/command.gd:5649
 #: scripts/ui/perf_lab_panel.gd:709 scripts/ui/sandbox_build_panel.gd:213
 #: scripts/ui/sandbox_mind.gd:1243 scripts/ui/sandbox_mind.gd:1552
 #: scripts/ui/sandbox_mind.gd:1662 scripts/ui/sandbox_mind.gd:757
@@ -23180,16 +23180,16 @@ msgstr ""
 #: scripts/logistics/jet_strike.gd:90 scripts/logistics/napalm_strike.gd:158
 #: scripts/logistics/napalm_strike.gd:194
 #: scripts/logistics/shahed_strike.gd:122
-#: scripts/logistics/shahed_strike.gd:81 scripts/ui/command.gd:4493
-#: scripts/ui/command.gd:4615 scripts/vehicles/radar_truck.gd:507
+#: scripts/logistics/shahed_strike.gd:81 scripts/ui/command.gd:4495
+#: scripts/ui/command.gd:4617 scripts/vehicles/radar_truck.gd:507
 #: scripts/weapons/mine_field.gd:161 scripts/weapons/mine_field.gd:197
 msgctxt "script"
 msgid "NOT IN THIS BUILD"
 msgstr ""
 
-#: scripts/logistics/digger_book.gd:19 scripts/ui/command.gd:22529
-#: scripts/ui/command.gd:3945 scripts/ui/command.gd:4591
-#: scripts/ui/command.gd:4607 scripts/ui/command.gd:4617
+#: scripts/logistics/digger_book.gd:19 scripts/ui/command.gd:22531
+#: scripts/ui/command.gd:3947 scripts/ui/command.gd:4593
+#: scripts/ui/command.gd:4609 scripts/ui/command.gd:4619
 msgctxt "script"
 msgid "NEEDS A BASE"
 msgstr ""
@@ -23209,7 +23209,7 @@ msgctxt "script"
 msgid "DIGGER TRAINING  %ds"
 msgstr ""
 
-#: scripts/logistics/digger_book.gd:31 scripts/ui/command.gd:4669
+#: scripts/logistics/digger_book.gd:31 scripts/ui/command.gd:4671
 msgctxt "script"
 msgid "UNIT CAP REACHED"
 msgstr ""
@@ -23259,8 +23259,8 @@ msgctxt "script"
 msgid "THE WHARF DOES NOT REACH THE WATER"
 msgstr ""
 
-#: scripts/logistics/docks_visual.gd:299 scripts/ui/command.gd:22164
-#: scripts/ui/command.gd:22214 scripts/vehicles/radar_truck.gd:509
+#: scripts/logistics/docks_visual.gd:299 scripts/ui/command.gd:22166
+#: scripts/ui/command.gd:22216 scripts/vehicles/radar_truck.gd:509
 #: scripts/world/bunker.gd:420 scripts/world/tank_pit.gd:703
 #: scripts/world/tower.gd:184 scripts/world/tunnel_net.gd:847
 msgctxt "script"
@@ -23384,10 +23384,10 @@ msgid "NOT IN THIS MATCH"
 msgstr ""
 
 #: scripts/logistics/facility.gd:693 scripts/logistics/facility.gd:696
-#: scripts/ui/command.gd:4484 scripts/ui/command.gd:4538
-#: scripts/ui/command.gd:4541 scripts/ui/command.gd:4544
-#: scripts/ui/command.gd:4547 scripts/ui/command.gd:4550
-#: scripts/ui/command.gd:4555 scripts/ui/command.gd:4641
+#: scripts/ui/command.gd:4486 scripts/ui/command.gd:4540
+#: scripts/ui/command.gd:4543 scripts/ui/command.gd:4546
+#: scripts/ui/command.gd:4549 scripts/ui/command.gd:4552
+#: scripts/ui/command.gd:4557 scripts/ui/command.gd:4643
 msgctxt "script"
 msgid "NEEDS RESEARCH"
 msgstr ""
@@ -24364,7 +24364,7 @@ msgid "He stays with a plan"
 msgstr ""
 
 #: scripts/logistics/general_mind.gd:399 scripts/ui/unit_stats.gd:288
-#: scripts/ui/unit_stats.gd:291 scripts/ui/unit_stats.gd:416
+#: scripts/ui/unit_stats.gd:291 scripts/ui/unit_stats.gd:419
 msgctxt "script"
 msgid "%.1f s"
 msgstr ""
@@ -24405,8 +24405,8 @@ msgid "He notices a thing after"
 msgstr ""
 
 #: scripts/logistics/general_mind.gd:401 scripts/ui/stats_sheet.gd:283
-#: scripts/ui/stats_sheet.gd:287 scripts/ui/unit_stats.gd:428
-#: scripts/ui/unit_stats.gd:432
+#: scripts/ui/stats_sheet.gd:287 scripts/ui/unit_stats.gd:431
+#: scripts/ui/unit_stats.gd:435
 msgctxt "script"
 msgid "%d s"
 msgstr ""
@@ -25370,9 +25370,9 @@ msgstr ""
 
 #: scripts/logistics/jdam_strike.gd:100 scripts/logistics/jet_strike.gd:102
 #: scripts/logistics/napalm_strike.gd:170
-#: scripts/logistics/shahed_strike.gd:97 scripts/ui/command.gd:22178
-#: scripts/ui/command.gd:22231 scripts/ui/command.gd:4491
-#: scripts/ui/command.gd:4528 scripts/ui/outpost_place.gd:129
+#: scripts/logistics/shahed_strike.gd:97 scripts/ui/command.gd:22180
+#: scripts/ui/command.gd:22233 scripts/ui/command.gd:4493
+#: scripts/ui/command.gd:4530 scripts/ui/outpost_place.gd:129
 #: scripts/vehicles/radar_truck.gd:512 scripts/weapons/mine_field.gd:171
 msgctxt "script"
 msgid "NO SUPPLY"
@@ -25409,8 +25409,8 @@ msgid "NO AIR FORCE"
 msgstr ""
 
 #: scripts/logistics/jdam_strike.gd:94 scripts/logistics/jet_strike.gd:96
-#: scripts/logistics/napalm_strike.gd:164 scripts/ui/command.gd:4508
-#: scripts/ui/command.gd:4522 scripts/ui/command.gd:4525
+#: scripts/logistics/napalm_strike.gd:164 scripts/ui/command.gd:4510
+#: scripts/ui/command.gd:4524 scripts/ui/command.gd:4527
 msgctxt "script"
 msgid "ONE JET AT A TIME"
 msgstr ""
@@ -25565,7 +25565,7 @@ msgctxt "script"
 msgid "%d RUNNERS AT MOST"
 msgstr ""
 
-#: scripts/logistics/para_drop.gd:272 scripts/ui/command.gd:4532
+#: scripts/logistics/para_drop.gd:272 scripts/ui/command.gd:4534
 #: scripts/units/special_forces.gd:121
 msgctxt "script"
 msgid "NO SPECIAL FORCES"
@@ -25656,7 +25656,7 @@ msgctxt "script"
 msgid "NO DRONE CORPS"
 msgstr ""
 
-#: scripts/logistics/shahed_strike.gd:91 scripts/ui/command.gd:4501
+#: scripts/logistics/shahed_strike.gd:91 scripts/ui/command.gd:4503
 msgctxt "script"
 msgid "DRONES IN THE AIR"
 msgstr ""
@@ -25799,8 +25799,8 @@ msgstr ""
 #: Assets/Audio/radio/lines/lines.json scripts/mission/mission_system.gd:451
 #: scripts/modes/first_battle.gd:1649 scripts/modes/first_battle_acts.gd:2258
 #: scripts/modes/first_battle_acts.gd:2267 scripts/ui/base_worth.gd:490
-#: scripts/ui/base_worth.gd:95 scripts/ui/command.gd:22527
-#: scripts/ui/command.gd:22541 scripts/ui/command.gd:3943
+#: scripts/ui/base_worth.gd:95 scripts/ui/command.gd:22529
+#: scripts/ui/command.gd:22543 scripts/ui/command.gd:3945
 #: scripts/ui/conquest_hud.gd:116 scripts/ui/front_line_bar.gd:416
 #: scripts/ui/hover_plate.gd:408 scripts/ui/nuke_countdown.gd:327
 #: scripts/ui/onemap_reinf_tags.gd:107 scripts/ui/team_roster.gd:424
@@ -26351,7 +26351,7 @@ msgid "a town"
 msgstr ""
 
 #: scripts/modes/first_battle.gd:1524 scripts/modes/first_battle.gd:1593
-#: scripts/ui/command.gd:2887 scripts/ui/front_line_bar.gd:226
+#: scripts/ui/command.gd:2889 scripts/ui/front_line_bar.gd:226
 #: scripts/ui/high_command_alerts.gd:520 scripts/ui/hover_plate.gd:696
 msgctxt "script"
 msgid "HQ"
@@ -26399,7 +26399,7 @@ msgid "RUNNER"
 msgstr ""
 
 #: scripts/modes/first_battle.gd:1629 scripts/modes/first_battle.gd:1639
-#: scripts/ui/command.gd:200 scripts/ui/unit_stats.gd:450
+#: scripts/ui/command.gd:200 scripts/ui/unit_stats.gd:454
 msgctxt "script"
 msgid "MACHINE GUN"
 msgstr ""
@@ -27730,7 +27730,7 @@ msgctxt "script"
 msgid "RECON DRONE"
 msgstr ""
 
-#: scripts/modes/royale_shop.gd:232 scripts/ui/command.gd:4909
+#: scripts/modes/royale_shop.gd:232 scripts/ui/command.gd:4911
 msgctxt "script"
 msgid "TENT FULL"
 msgstr ""
@@ -28022,7 +28022,7 @@ msgid "a route takes %d waypoints at most"
 msgstr ""
 
 #: scripts/modes/sandbox.gd:1926 scripts/ui/command.gd:219
-#: scripts/ui/command.gd:9164 scripts/ui/hotkey_words.gd:47
+#: scripts/ui/command.gd:9166 scripts/ui/hotkey_words.gd:47
 #: scripts/ui/key_tips.gd:30 scripts/ui/ui_guide_words.gd:191
 msgctxt "script"
 msgid "AIR STRIKE"
@@ -29346,7 +29346,7 @@ msgid ""
 "From here we had fewer men standing than they did, and never caught up."
 msgstr ""
 
-#: scripts/ui/aar_story.gd:1176 scripts/ui/command.gd:11337
+#: scripts/ui/aar_story.gd:1176 scripts/ui/command.gd:11339
 msgctxt "script"
 msgid "%d men"
 msgstr ""
@@ -29776,8 +29776,8 @@ msgctxt "script"
 msgid "AMMO TRUCK"
 msgstr ""
 
-#: scripts/ui/aar_story.gd:44 scripts/ui/command.gd:12379
-#: scripts/ui/command.gd:209 scripts/ui/command.gd:4363
+#: scripts/ui/aar_story.gd:44 scripts/ui/command.gd:12381
+#: scripts/ui/command.gd:209 scripts/ui/command.gd:4365
 #: scripts/vehicles/vehicle.gd:169
 msgctxt "script"
 msgid "RADAR TRUCK"
@@ -30399,17 +30399,17 @@ msgid "%d SUPPLY"
 msgstr ""
 
 #: Assets/Audio/radio/lines/lines.json scripts/ui/build_ring.gd:900
-#: scripts/ui/campaign_base_panel.gd:1142 scripts/ui/command.gd:3312
-#: scripts/ui/command.gd:3324 scripts/ui/command.gd:3332
-#: scripts/ui/command.gd:3343 scripts/ui/command.gd:3353
-#: scripts/ui/command.gd:3374 scripts/ui/lobby_page.gd:993
+#: scripts/ui/campaign_base_panel.gd:1142 scripts/ui/command.gd:3314
+#: scripts/ui/command.gd:3326 scripts/ui/command.gd:3334
+#: scripts/ui/command.gd:3345 scripts/ui/command.gd:3355
+#: scripts/ui/command.gd:3376 scripts/ui/lobby_page.gd:993
 #: scripts/units/atgm_team.gd:472 scripts/units/drone_operator.gd:216
 #: scripts/units/mortar_team.gd:561 scripts/units/mortar_team.gd:566
 msgctxt "script"
 msgid "READY"
 msgstr ""
 
-#: scripts/ui/build_ring.gd:909 scripts/ui/command.gd:3410
+#: scripts/ui/build_ring.gd:909 scripts/ui/command.gd:3412
 #: scripts/ui/console_look.gd:662 scripts/ui/console_look.gd:699
 msgctxt "script"
 msgid "CAN'T AFFORD"
@@ -30436,7 +30436,7 @@ msgid "REINFORCEMENTS"
 msgstr ""
 
 #: scripts/ui/campaign_arrivals.gd:158 scripts/ui/campaign_glass.gd:576
-#: scripts/ui/campaign_map_guns.gd:493 scripts/ui/command.gd:7689
+#: scripts/ui/campaign_map_guns.gd:493 scripts/ui/command.gd:7691
 #: scripts/ui/ui_guide_words.gd:347
 msgctxt "script"
 msgid "MORTAR"
@@ -30519,7 +30519,7 @@ msgctxt "script"
 msgid "NO FUEL"
 msgstr ""
 
-#: scripts/ui/campaign_base_panel.gd:1008 scripts/ui/command.gd:4631
+#: scripts/ui/campaign_base_panel.gd:1008 scripts/ui/command.gd:4633
 msgctxt "script"
 msgid "NEEDS %s"
 msgstr ""
@@ -30548,9 +30548,9 @@ msgstr ""
 #: scripts/ui/campaign_delivery.gd:416 scripts/ui/campaign_delivery.gd:477
 #: scripts/ui/campaign_delivery.gd:486 scripts/ui/campaign_supply_card.gd:631
 #: scripts/ui/campaign_supply_card.gd:667 scripts/ui/campaign_top_bar.gd:160
-#: scripts/ui/campaign_top_bar.gd:629 scripts/ui/command.gd:20859
-#: scripts/ui/command.gd:22429 scripts/ui/command.gd:22476
-#: scripts/ui/command.gd:22485 scripts/ui/command.gd:22495
+#: scripts/ui/campaign_top_bar.gd:629 scripts/ui/command.gd:20861
+#: scripts/ui/command.gd:22431 scripts/ui/command.gd:22478
+#: scripts/ui/command.gd:22487 scripts/ui/command.gd:22497
 #: scripts/ui/console_look.gd:384 scripts/ui/console_look.gd:484
 #: scripts/ui/delivery_tally.gd:145 scripts/ui/hover_plate.gd:734
 #: scripts/ui/hunt_army_view.gd:203 scripts/ui/hunt_hud.gd:302
@@ -30982,15 +30982,15 @@ msgctxt "script"
 msgid "OUT OF RANGE"
 msgstr ""
 
-#: scripts/ui/campaign_map_fire.gd:70 scripts/ui/command.gd:7700
-#: scripts/ui/command.gd:7927 scripts/ui/command.gd:7989
+#: scripts/ui/campaign_map_fire.gd:70 scripts/ui/command.gd:7702
+#: scripts/ui/command.gd:7929 scripts/ui/command.gd:7991
 msgctxt "script"
 msgid "DRAG TO SIZE · %d M"
 msgstr ""
 
 #: scripts/ui/campaign_map_fire.gd:72 scripts/ui/campaign_map_guns.gd:454
-#: scripts/ui/command.gd:7711 scripts/ui/command.gd:7933
-#: scripts/ui/command.gd:7996 scripts/vehicles/grad_launcher.gd:605
+#: scripts/ui/command.gd:7713 scripts/ui/command.gd:7935
+#: scripts/ui/command.gd:7998 scripts/vehicles/grad_launcher.gd:605
 #: scripts/vehicles/heavy_artillery_launcher.gd:254
 #: scripts/vehicles/heli_barrage.gd:181
 #: scripts/vehicles/howitzer_launcher.gd:226
@@ -31004,7 +31004,7 @@ msgctxt "script"
 msgid "%d GUNS"
 msgstr ""
 
-#: scripts/ui/campaign_map_fire.gd:76 scripts/ui/command.gd:7733
+#: scripts/ui/campaign_map_fire.gd:76 scripts/ui/command.gd:7735
 #: scripts/ui/fire_mission_chip.gd:161 scripts/ui/tos_fire_plan.gd:160
 #: scripts/ui/tos_fire_plan.gd:173
 msgctxt "script"
@@ -31168,7 +31168,7 @@ msgctxt "script"
 msgid "MISSILES"
 msgstr ""
 
-#: scripts/ui/campaign_map_guns.gd:492 scripts/ui/command.gd:24366
+#: scripts/ui/campaign_map_guns.gd:492 scripts/ui/command.gd:24386
 #: scripts/ui/hover_plate.gd:565 scripts/ui/hull_readout.gd:620
 #: scripts/ui/hull_readout.gd:636 scripts/ui/sandbox_mind.gd:1548
 #: scripts/ui/ui_guide_sandbox.gd:192 scripts/ui/ui_guide_stats.gd:131
@@ -31178,7 +31178,7 @@ msgctxt "script"
 msgid "ROCKETS"
 msgstr ""
 
-#: scripts/ui/campaign_map_guns.gd:494 scripts/ui/command.gd:24365
+#: scripts/ui/campaign_map_guns.gd:494 scripts/ui/command.gd:24385
 #: scripts/ui/ui_guide_stats.gd:92 scripts/ui/unit_stats.gd:305
 msgctxt "script"
 msgid "BOMBS"
@@ -31284,7 +31284,7 @@ msgid "TO THE RAILHEAD IN %s"
 msgstr ""
 
 #: scripts/ui/campaign_map_roads.gd:102 scripts/ui/ui_guide_stats.gd:124
-#: scripts/ui/unit_stats.gd:432
+#: scripts/ui/unit_stats.gd:435
 msgctxt "script"
 msgid "TOW"
 msgstr ""
@@ -32663,7 +32663,7 @@ msgctxt "script"
 msgid "HULL"
 msgstr ""
 
-#: scripts/ui/campaign_unit_card.gd:477 scripts/ui/command.gd:24366
+#: scripts/ui/campaign_unit_card.gd:477 scripts/ui/command.gd:24386
 #: scripts/ui/dossier.gd:1127 scripts/ui/hull_readout.gd:577
 #: scripts/ui/hull_readout.gd:602 scripts/ui/sandbox_squads.gd:175
 #: scripts/ui/stats_sheet.gd:249 scripts/ui/ui_guide_sandbox.gd:169
@@ -32774,93 +32774,93 @@ msgctxt "script"
 msgid "TX"
 msgstr ""
 
-#: scripts/ui/command.gd:11195
+#: scripts/ui/command.gd:11197
 msgctxt "script"
 msgid "sent to dig"
 msgstr ""
 
-#: scripts/ui/command.gd:11206
+#: scripts/ui/command.gd:11208
 msgctxt "script"
 msgid "sent to lay"
 msgstr ""
 
-#: scripts/ui/command.gd:11214
+#: scripts/ui/command.gd:11216
 msgctxt "script"
 msgid "sent to build"
 msgstr ""
 
-#: scripts/ui/command.gd:11942
+#: scripts/ui/command.gd:11944
 msgctxt "script"
 msgid "RIGHT-DRAG FOR COVER"
 msgstr ""
 
-#: scripts/ui/command.gd:11944
+#: scripts/ui/command.gd:11946
 msgctxt "script"
 msgid "HOLD RIGHT-CLICK TO REPAIR"
 msgstr ""
 
-#: scripts/ui/command.gd:12028
+#: scripts/ui/command.gd:12030
 msgctxt "script"
 msgid "NO COVER HERE"
 msgstr ""
 
-#: scripts/ui/command.gd:12028
+#: scripts/ui/command.gd:12030
 msgctxt "script"
 msgid "TAKE COVER BEHIND IT"
 msgstr ""
 
-#: scripts/ui/command.gd:12531
+#: scripts/ui/command.gd:12533
 msgctxt "script"
 msgid "RIGHT CLICK TO SEND THEM"
 msgstr ""
 
-#: scripts/ui/command.gd:16190
+#: scripts/ui/command.gd:16192
 msgctxt "script"
 msgid "DRONE  CLICK WHERE IT LOOKS"
 msgstr ""
 
-#: scripts/ui/command.gd:17668 scripts/ui/direct_strip.gd:197
+#: scripts/ui/command.gd:17670 scripts/ui/direct_strip.gd:197
 #: scripts/ui/stance_menu.gd:73 scripts/ui/ui_guide_words.gd:109
 msgctxt "script"
 msgid "DIRECT"
 msgstr ""
 
-#: scripts/ui/command.gd:17747
+#: scripts/ui/command.gd:17749
 msgctxt "script"
 msgid "NO HATCH TO USE"
 msgstr ""
 
-#: scripts/ui/command.gd:17890
+#: scripts/ui/command.gd:17892
 msgctxt "script"
 msgid "CHARGE BLOWN"
 msgstr ""
 
-#: scripts/ui/command.gd:18701
+#: scripts/ui/command.gd:18703
 msgctxt "script"
 msgid "THE MEDIC TENT IS FULL"
 msgstr ""
 
-#: scripts/ui/command.gd:18702
+#: scripts/ui/command.gd:18704
 msgctxt "script"
 msgid "%d %s TO THE MEDIC TENT"
 msgstr ""
 
-#: scripts/ui/command.gd:18702
+#: scripts/ui/command.gd:18704
 msgctxt "script"
 msgid "MAN GOES"
 msgstr ""
 
-#: scripts/ui/command.gd:18702
+#: scripts/ui/command.gd:18704
 msgctxt "script"
 msgid "MEN GO"
 msgstr ""
 
-#: scripts/ui/command.gd:19046
+#: scripts/ui/command.gd:19048
 msgctxt "script"
 msgid "UNIT UI:  %s"
 msgstr ""
 
-#: scripts/ui/command.gd:19522
+#: scripts/ui/command.gd:19524
 msgctxt "script"
 msgid "HOLD AND DRAW THE LINE"
 msgstr ""
@@ -32885,78 +32885,78 @@ msgctxt "script"
 msgid "WIRE"
 msgstr ""
 
-#: scripts/ui/command.gd:19640
+#: scripts/ui/command.gd:19642
 msgctxt "script"
 msgid "COMMUNICATION"
 msgstr ""
 
-#: scripts/ui/command.gd:19640 scripts/ui/trench_bar.gd:42
+#: scripts/ui/command.gd:19642 scripts/ui/trench_bar.gd:42
 msgctxt "script"
 msgid "DUGOUT"
 msgstr ""
 
-#: scripts/ui/command.gd:19640
+#: scripts/ui/command.gd:19642
 msgctxt "script"
 msgid "FIRE TRENCH"
 msgstr ""
 
-#: scripts/ui/command.gd:19640 scripts/ui/trench_bar.gd:42
+#: scripts/ui/command.gd:19642 scripts/ui/trench_bar.gd:42
 #: scripts/world/trench_fit.gd:595
 msgctxt "script"
 msgid "PIT"
 msgstr ""
 
-#: scripts/ui/command.gd:19640 scripts/ui/trench_bar.gd:42
+#: scripts/ui/command.gd:19642 scripts/ui/trench_bar.gd:42
 msgctxt "script"
 msgid "SAP"
 msgstr ""
 
-#: scripts/ui/command.gd:19646
+#: scripts/ui/command.gd:19648
 msgctxt "script"
 msgid "AS DRAWN"
 msgstr ""
 
-#: scripts/ui/command.gd:19646
+#: scripts/ui/command.gd:19648
 msgctxt "script"
 msgid "BAYS"
 msgstr ""
 
-#: scripts/ui/command.gd:19646
+#: scripts/ui/command.gd:19648
 msgctxt "script"
 msgid "RING"
 msgstr ""
 
-#: scripts/ui/command.gd:19646
+#: scripts/ui/command.gd:19648
 msgctxt "script"
 msgid "SAWTOOTH"
 msgstr ""
 
-#: scripts/ui/command.gd:19646
+#: scripts/ui/command.gd:19648
 msgctxt "script"
 msgid "SNAKE"
 msgstr ""
 
-#: scripts/ui/command.gd:19646
+#: scripts/ui/command.gd:19648
 msgctxt "script"
 msgid "SQUARE"
 msgstr ""
 
-#: scripts/ui/command.gd:19646
+#: scripts/ui/command.gd:19648
 msgctxt "script"
 msgid "STRAIGHT"
 msgstr ""
 
-#: scripts/ui/command.gd:19646
+#: scripts/ui/command.gd:19648
 msgctxt "script"
 msgid "ZIG-ZAG"
 msgstr ""
 
-#: scripts/ui/command.gd:19695
+#: scripts/ui/command.gd:19697
 msgctxt "script"
 msgid "CLICK TO PLACE"
 msgstr ""
 
-#: scripts/ui/command.gd:19697
+#: scripts/ui/command.gd:19699
 msgctxt "script"
 msgid " · FACING BACK"
 msgstr ""
@@ -33000,7 +33000,7 @@ msgctxt "script"
 msgid "SUPPLY LORRY"
 msgstr ""
 
-#: scripts/ui/command.gd:19900
+#: scripts/ui/command.gd:19902
 msgctxt "script"
 msgid "NOBODY NEAR  SEND MEN TO THE LINE"
 msgstr ""
@@ -33032,12 +33032,12 @@ msgctxt "script"
 msgid "THE TOWER"
 msgstr ""
 
-#: scripts/ui/command.gd:20112
+#: scripts/ui/command.gd:20114
 msgctxt "script"
 msgid "ONE ROW"
 msgstr ""
 
-#: scripts/ui/command.gd:20112
+#: scripts/ui/command.gd:20114
 msgctxt "script"
 msgid "TWO ROWS"
 msgstr ""
@@ -33053,27 +33053,27 @@ msgctxt "script"
 msgid "TUNNEL HATCH"
 msgstr ""
 
-#: scripts/ui/command.gd:20586
+#: scripts/ui/command.gd:20588
 msgctxt "script"
 msgid " · %d HEDGEHOGS"
 msgstr ""
 
-#: scripts/ui/command.gd:20590
+#: scripts/ui/command.gd:20592
 msgctxt "script"
 msgid " · SECOND LAYER"
 msgstr ""
 
-#: scripts/ui/command.gd:20591
+#: scripts/ui/command.gd:20593
 msgctxt "script"
 msgid " · %d BLOCKS"
 msgstr ""
 
-#: scripts/ui/command.gd:20593
+#: scripts/ui/command.gd:20595
 msgctxt "script"
 msgid " · %d M"
 msgstr ""
 
-#: scripts/ui/command.gd:20597
+#: scripts/ui/command.gd:20599
 msgctxt "script"
 msgid " · DRAW TO LAY"
 msgstr ""
@@ -33083,28 +33083,28 @@ msgctxt "script"
 msgid "2A7V"
 msgstr ""
 
-#: scripts/ui/command.gd:20794
+#: scripts/ui/command.gd:20796
 msgctxt "script"
 msgid "ON THE EDGE OF THE TRENCH, NOT OVER IT"
 msgstr ""
 
-#: scripts/ui/command.gd:21085
+#: scripts/ui/command.gd:21087
 msgctxt "script"
 msgid "ALREADY LAYING ITS BRIDGE"
 msgstr ""
 
-#: scripts/ui/command.gd:21085
+#: scripts/ui/command.gd:21087
 msgctxt "script"
 msgid "NO BRIDGE ABOARD"
 msgstr ""
 
-#: scripts/ui/command.gd:21100 scripts/ui/command.gd:21107
+#: scripts/ui/command.gd:21102 scripts/ui/command.gd:21109
 #: scripts/vehicles/bridge_layer.gd:412
 msgctxt "script"
 msgid "NO SITE"
 msgstr ""
 
-#: scripts/ui/command.gd:21106
+#: scripts/ui/command.gd:21108
 msgctxt "script"
 msgid "LAY A %d M BRIDGE"
 msgstr ""
@@ -33139,7 +33139,7 @@ msgctxt "script"
 msgid "TRIPWIRE"
 msgstr ""
 
-#: scripts/ui/command.gd:21533
+#: scripts/ui/command.gd:21535
 msgctxt "script"
 msgid "TAKEN BACK"
 msgstr ""
@@ -33154,12 +33154,12 @@ msgctxt "script"
 msgid "TUNNEL BARRACKS"
 msgstr ""
 
-#: scripts/ui/command.gd:21704
+#: scripts/ui/command.gd:21706
 msgctxt "script"
 msgid "CANCELLED"
 msgstr ""
 
-#: scripts/ui/command.gd:22143
+#: scripts/ui/command.gd:22145
 msgctxt "script"
 msgid "put on the site placed"
 msgstr ""
@@ -33169,22 +33169,22 @@ msgctxt "script"
 msgid "T-90"
 msgstr ""
 
-#: scripts/ui/command.gd:22223
+#: scripts/ui/command.gd:22225
 msgctxt "script"
 msgid "NO TUNNELS"
 msgstr ""
 
-#: scripts/ui/command.gd:22225
+#: scripts/ui/command.gd:22227
 msgctxt "script"
 msgid "GO DOWN A HATCH FIRST"
 msgstr ""
 
-#: scripts/ui/command.gd:22541
+#: scripts/ui/command.gd:22543
 msgctxt "script"
 msgid "TOO "
 msgstr ""
 
-#: scripts/ui/command.gd:22781
+#: scripts/ui/command.gd:22783
 msgctxt "script"
 msgid "ANOTHER"
 msgstr ""
@@ -33199,22 +33199,22 @@ msgctxt "script"
 msgid "BUNKER"
 msgstr ""
 
-#: scripts/ui/command.gd:24362
+#: scripts/ui/command.gd:24382
 msgctxt "script"
 msgid "SHEAF %d m"
 msgstr ""
 
-#: scripts/ui/command.gd:24370
+#: scripts/ui/command.gd:24390
 msgctxt "script"
 msgid "SMOKE SCREEN %d m  %d OF %d BOMBS"
 msgstr ""
 
-#: scripts/ui/command.gd:24375
+#: scripts/ui/command.gd:24395
 msgctxt "script"
 msgid "AIRBURST %d m  %d ROUNDS  %d-%d M UP"
 msgstr ""
 
-#: scripts/ui/command.gd:248 scripts/ui/command.gd:9735
+#: scripts/ui/command.gd:248 scripts/ui/command.gd:9737
 msgctxt "script"
 msgid "TACTICAL NUKE"
 msgstr ""
@@ -33229,17 +33229,17 @@ msgctxt "script"
 msgid "SANDBAGS"
 msgstr ""
 
-#: scripts/ui/command.gd:2602
+#: scripts/ui/command.gd:2604
 msgctxt "script"
 msgid "F4  unit UI on or off: everything over your units, the marks, badges, "
 msgstr ""
 
-#: scripts/ui/command.gd:2603
+#: scripts/ui/command.gd:2605
 msgctxt "script"
 msgid "status words and speech bubbles.\n"
 msgstr ""
 
-#: scripts/ui/command.gd:2604
+#: scripts/ui/command.gd:2606
 msgctxt "script"
 msgid "0  the same, with no tenth squad.   \\  speech bubbles alone."
 msgstr ""
@@ -33295,14 +33295,14 @@ msgctxt "script"
 msgid "SNIPER PAIR"
 msgstr ""
 
-#: scripts/ui/command.gd:2853
+#: scripts/ui/command.gd:2855
 msgctxt "script"
 msgid ""
 "Towed 105 mm howitzer on its truck, eight rounds, laid by hand by its two "
 "men."
 msgstr ""
 
-#: scripts/ui/command.gd:2856
+#: scripts/ui/command.gd:2858
 msgctxt "script"
 msgid ""
 "An A-10 called in on a ring you put down where you can see. It comes in low,"
@@ -33310,7 +33310,7 @@ msgid ""
 " cannon, and pulls away. One jet at a time."
 msgstr ""
 
-#: scripts/ui/command.gd:2857
+#: scripts/ui/command.gd:2859
 msgctxt "script"
 msgid ""
 "A guided bomb the A-10 drops on a marker you put down where your men can "
@@ -33318,14 +33318,14 @@ msgid ""
 "mark, the jet comes in and the bomb levels everything round it."
 msgstr ""
 
-#: scripts/ui/command.gd:2858
+#: scripts/ui/command.gd:2860
 msgctxt "script"
 msgid ""
 "An A-10 comes in low and drops two napalm canisters along a line you click. "
 "Nobody in the fire lives, in a trench or a house, and the houses catch."
 msgstr ""
 
-#: scripts/ui/command.gd:2865 scripts/ui/command.gd:2896
+#: scripts/ui/command.gd:2867 scripts/ui/command.gd:2898
 msgctxt "script"
 msgid "M119 HOWITZER"
 msgstr ""
@@ -33335,7 +33335,7 @@ msgctxt "script"
 msgid "SUPPORT SQUAD"
 msgstr ""
 
-#: scripts/ui/command.gd:2899
+#: scripts/ui/command.gd:2901
 msgctxt "script"
 msgid "%s STRIKE"
 msgstr ""
@@ -33407,40 +33407,40 @@ msgctxt "script"
 msgid "ONE-WAY DRONE"
 msgstr ""
 
-#: scripts/ui/command.gd:3299 scripts/ui/command.gd:3385
+#: scripts/ui/command.gd:3301 scripts/ui/command.gd:3387
 #: scripts/ui/direct_strip.gd:296 scripts/ui/hunt_army_view.gd:205
 #: scripts/ui/sandbox_squads.gd:101
 msgctxt "script"
 msgid "%d OF %d"
 msgstr ""
 
-#: scripts/ui/command.gd:3311
+#: scripts/ui/command.gd:3313
 msgctxt "script"
 msgid "CLICK OR B, THEN DRAG"
 msgstr ""
 
-#: scripts/ui/command.gd:3311
+#: scripts/ui/command.gd:3313
 msgctxt "script"
 msgid "CLICK OR P"
 msgstr ""
 
-#: scripts/ui/command.gd:3313 scripts/ui/command.gd:3324
-#: scripts/ui/command.gd:3332 scripts/ui/command.gd:3343
-#: scripts/ui/command.gd:3353
+#: scripts/ui/command.gd:3315 scripts/ui/command.gd:3326
+#: scripts/ui/command.gd:3334 scripts/ui/command.gd:3345
+#: scripts/ui/command.gd:3355
 msgctxt "script"
 msgid "%d READY"
 msgstr ""
 
-#: scripts/ui/command.gd:3318 scripts/ui/command.gd:3337
-#: scripts/ui/command.gd:3347 scripts/ui/command.gd:3356
-#: scripts/ui/command.gd:3363 scripts/ui/command.gd:6563
+#: scripts/ui/command.gd:3320 scripts/ui/command.gd:3339
+#: scripts/ui/command.gd:3349 scripts/ui/command.gd:3358
+#: scripts/ui/command.gd:3365 scripts/ui/command.gd:6565
 #: scripts/ui/hover_plate.gd:552 scripts/units/special_forces.gd:247
 msgctxt "script"
 msgid "IN THE AIR"
 msgstr ""
 
-#: scripts/ui/command.gd:3323 scripts/ui/command.gd:3331
-#: scripts/ui/command.gd:3342 scripts/ui/command.gd:3352
+#: scripts/ui/command.gd:3325 scripts/ui/command.gd:3333
+#: scripts/ui/command.gd:3344 scripts/ui/command.gd:3354
 #: scripts/ui/ui_guide.gd:1082 scripts/ui/ui_guide.gd:123
 #: scripts/ui/ui_guide_sandbox.gd:109 scripts/ui/ui_guide_sandbox.gd:111
 #: scripts/ui/ui_guide_sandbox.gd:113 scripts/ui/ui_guide_sandbox.gd:115
@@ -33528,185 +33528,185 @@ msgctxt "script"
 msgid "CLICK"
 msgstr ""
 
-#: scripts/ui/command.gd:3374
+#: scripts/ui/command.gd:3376
 msgctxt "script"
 msgid "CLICK, THEN DRAG"
 msgstr ""
 
-#: scripts/ui/command.gd:3928
+#: scripts/ui/command.gd:3930
 msgctxt "script"
 msgid "~%d SUPPLY A MINUTE A LORRY  ·  %d A RUN"
 msgstr ""
 
-#: scripts/ui/command.gd:3945
+#: scripts/ui/command.gd:3947
 msgctxt "script"
 msgid "NO FOBS LEFT"
 msgstr ""
 
-#: scripts/ui/command.gd:22529 scripts/ui/command.gd:22685
-#: scripts/ui/command.gd:22741 scripts/ui/command.gd:3945
+#: scripts/ui/command.gd:22531 scripts/ui/command.gd:22687
+#: scripts/ui/command.gd:22743 scripts/ui/command.gd:3947
 msgctxt "script"
 msgid "TOO NEAR"
 msgstr ""
 
-#: scripts/ui/command.gd:3945
+#: scripts/ui/command.gd:3947
 msgctxt "script"
 msgid "ZONE"
 msgstr ""
 
-#: scripts/ui/command.gd:4012
+#: scripts/ui/command.gd:4014
 msgctxt "script"
 msgid "FULL  %d / %d"
 msgstr ""
 
-#: scripts/ui/command.gd:4015
+#: scripts/ui/command.gd:4017
 msgctxt "script"
 msgid "BOARD %d, %d / %d SEATS"
 msgstr ""
 
-#: scripts/ui/command.gd:4017 scripts/ui/hover_plate.gd:552
+#: scripts/ui/command.gd:4019 scripts/ui/hover_plate.gd:552
 msgctxt "script"
 msgid "LANDED"
 msgstr ""
 
-#: scripts/ui/command.gd:4017
+#: scripts/ui/command.gd:4019
 msgctxt "script"
 msgid "ROPES DOWN TO THEM"
 msgstr ""
 
-#: scripts/ui/command.gd:4173
+#: scripts/ui/command.gd:4175
 msgctxt "script"
 msgid "INTO THE PIT  %s"
 msgstr ""
 
-#: scripts/ui/command.gd:4175
+#: scripts/ui/command.gd:4177
 msgctxt "script"
 msgid "OCCUPIED"
 msgstr ""
 
-#: scripts/ui/command.gd:4178
+#: scripts/ui/command.gd:4180
 msgctxt "script"
 msgid "WON'T FIT"
 msgstr ""
 
-#: scripts/ui/command.gd:4250 scripts/ui/tent_menu.gd:105
+#: scripts/ui/command.gd:4252 scripts/ui/tent_menu.gd:105
 msgctxt "script"
 msgid "CASUALTY POINT"
 msgstr ""
 
-#: scripts/ui/command.gd:4250 scripts/ui/hover_plate.gd:624
+#: scripts/ui/command.gd:4252 scripts/ui/hover_plate.gd:624
 #: scripts/ui/hover_plate.gd:781 scripts/ui/hover_plate.gd:782
 msgctxt "script"
 msgid "RALLY POINT"
 msgstr ""
 
-#: scripts/ui/command.gd:4252
+#: scripts/ui/command.gd:4254
 msgctxt "script"
 msgid "RIGHT-CLICK THE GROUND: %s"
 msgstr ""
 
-#: scripts/ui/command.gd:4253
+#: scripts/ui/command.gd:4255
 msgctxt "script"
 msgid "RIGHT-CLICK IT AGAIN: NO %s"
 msgstr ""
 
-#: scripts/ui/command.gd:4364
+#: scripts/ui/command.gd:4366
 msgctxt "script"
 msgid "RIGHT-CLICK THE GROUND: RALLY POINT"
 msgstr ""
 
-#: scripts/ui/command.gd:4365
+#: scripts/ui/command.gd:4367
 msgctxt "script"
 msgid "RIGHT-CLICK IT AGAIN: NO RALLY POINT"
 msgstr ""
 
-#: scripts/ui/command.gd:4366
+#: scripts/ui/command.gd:4368
 msgctxt "script"
 msgid "SHIFT + RIGHT-CLICK: PACK UP AND MOVE"
 msgstr ""
 
-#: scripts/ui/command.gd:4495 scripts/vehicles/radar_truck.gd:516
+#: scripts/ui/command.gd:4497 scripts/vehicles/radar_truck.gd:516
 msgctxt "script"
 msgid "THE RADAR IS ALREADY ON THE MAP"
 msgstr ""
 
-#: scripts/ui/command.gd:4517 scripts/ui/command.gd:4558
-#: scripts/ui/command.gd:4560 scripts/ui/command.gd:4574
+#: scripts/ui/command.gd:4519 scripts/ui/command.gd:4560
+#: scripts/ui/command.gd:4562 scripts/ui/command.gd:4576
 msgctxt "script"
 msgid "ONE AT A TIME"
 msgstr ""
 
-#: scripts/ui/command.gd:4570 scripts/ui/command.gd:4571
+#: scripts/ui/command.gd:4572 scripts/ui/command.gd:4573
 msgctxt "script"
 msgid "ONE AIRCRAFT PER HELIPAD"
 msgstr ""
 
-#: scripts/ui/command.gd:4570
+#: scripts/ui/command.gd:4572
 msgctxt "script"
 msgid "ONE HIND PER HELIPAD"
 msgstr ""
 
-#: scripts/ui/command.gd:4571
+#: scripts/ui/command.gd:4573
 msgctxt "script"
 msgid "NEEDS A HELIPAD"
 msgstr ""
 
-#: scripts/ui/command.gd:4594
+#: scripts/ui/command.gd:4596
 msgctxt "script"
 msgid "EVERY BASE HAS ITS LORRY"
 msgstr ""
 
-#: scripts/ui/command.gd:4595
+#: scripts/ui/command.gd:4597
 msgctxt "script"
 msgid "EVERY BASE HAS ITS LORRIES"
 msgstr ""
 
-#: scripts/ui/command.gd:4634
+#: scripts/ui/command.gd:4636
 msgctxt "script"
 msgid "%s OFFLINE, NO BASE"
 msgstr ""
 
-#: scripts/ui/command.gd:4635
+#: scripts/ui/command.gd:4637
 msgctxt "script"
 msgid "%s IS CUT OFF"
 msgstr ""
 
-#: scripts/ui/command.gd:4638
+#: scripts/ui/command.gd:4640
 msgctxt "script"
 msgid "EVERY MEDIC TENT HAS ITS %d"
 msgstr ""
 
-#: scripts/ui/command.gd:4667
+#: scripts/ui/command.gd:4669
 msgctxt "script"
 msgid "UNIT CAP %d/%d"
 msgstr ""
 
-#: scripts/ui/command.gd:4880 scripts/ui/command.gd:4907
+#: scripts/ui/command.gd:4882 scripts/ui/command.gd:4909
 msgctxt "script"
 msgid "NO TENT"
 msgstr ""
 
-#: scripts/ui/command.gd:4882
+#: scripts/ui/command.gd:4884
 msgctxt "script"
 msgid "ONE AT THIS TENT"
 msgstr ""
 
-#: scripts/ui/command.gd:4886 scripts/ui/command.gd:4913
+#: scripts/ui/command.gd:4888 scripts/ui/command.gd:4915
 msgctxt "script"
 msgid "NO MEN"
 msgstr ""
 
-#: scripts/ui/command.gd:19400 scripts/ui/command.gd:5632
+#: scripts/ui/command.gd:19402 scripts/ui/command.gd:5634
 msgctxt "script"
 msgid "UNIT MARKERS:  "
 msgstr ""
 
-#: scripts/ui/command.gd:5646
+#: scripts/ui/command.gd:5648
 msgctxt "script"
 msgid "SPEECH BUBBLES:  %s"
 msgstr ""
 
-#: scripts/ui/command.gd:19046 scripts/ui/command.gd:5647
+#: scripts/ui/command.gd:19048 scripts/ui/command.gd:5649
 #: scripts/ui/perf_lab_panel.gd:709 scripts/ui/sandbox_build_panel.gd:213
 #: scripts/ui/sandbox_mind.gd:1241 scripts/ui/sandbox_mind.gd:1552
 #: scripts/ui/sandbox_mind.gd:1660 scripts/ui/sandbox_mind.gd:757
@@ -33717,32 +33717,32 @@ msgctxt "script"
 msgid "ON"
 msgstr ""
 
-#: scripts/ui/command.gd:5719
+#: scripts/ui/command.gd:5721
 msgctxt "script"
 msgid "%d DOWN THE HATCH"
 msgstr ""
 
-#: scripts/ui/command.gd:5724
+#: scripts/ui/command.gd:5726
 msgctxt "script"
 msgid "%d CLIMBING OUT"
 msgstr ""
 
-#: scripts/ui/command.gd:6565
+#: scripts/ui/command.gd:6567
 msgctxt "script"
 msgid "NO DRONES"
 msgstr ""
 
-#: scripts/ui/command.gd:6567 scripts/ui/command.gd:7585
+#: scripts/ui/command.gd:6569 scripts/ui/command.gd:7587
 msgctxt "script"
 msgid "%d DRONES"
 msgstr ""
 
-#: scripts/ui/command.gd:6567
+#: scripts/ui/command.gd:6569
 msgctxt "script"
 msgid "1 DRONE"
 msgstr ""
 
-#: scripts/ui/command.gd:6569 scripts/ui/ui_guide_words.gd:247
+#: scripts/ui/command.gd:6571 scripts/ui/ui_guide_words.gd:247
 #: scripts/ui/ui_guide_words.gd:249
 msgctxt "script"
 msgid "FLY IT YOURSELF"
@@ -33861,12 +33861,12 @@ msgctxt "script"
 msgid "Two men and a 60 mm mortar, 42 to 210 m."
 msgstr ""
 
-#: scripts/ui/command.gd:7585
+#: scripts/ui/command.gd:7587
 msgctxt "script"
 msgid "ARMED"
 msgstr ""
 
-#: scripts/ui/command.gd:7585 scripts/ui/detonate_chip.gd:32
+#: scripts/ui/command.gd:7587 scripts/ui/detonate_chip.gd:32
 #: scripts/ui/ied_marks.gd:265 scripts/ui/ied_marks.gd:269
 msgctxt "script"
 msgid "DETONATE"
@@ -33913,8 +33913,8 @@ msgctxt "script"
 msgid "Stretcher bearer. Brings the wounded and the dead back to the tent."
 msgstr ""
 
-#: scripts/ui/command.gd:7665 scripts/ui/command.gd:7703
-#: scripts/ui/command.gd:7709 scripts/ui/command.gd:7991
+#: scripts/ui/command.gd:7667 scripts/ui/command.gd:7705
+#: scripts/ui/command.gd:7711 scripts/ui/command.gd:7993
 #: scripts/ui/hover_plate.gd:573 scripts/ui/hull_readout.gd:464
 #: scripts/ui/tos_fire_plan.gd:168 scripts/units/mortar_team.gd:565
 #: scripts/vehicles/grad_launcher.gd:603
@@ -33947,28 +33947,28 @@ msgctxt "script"
 msgid "Dug from inside in straight lines. Unseen from above."
 msgstr ""
 
-#: scripts/ui/command.gd:7705
+#: scripts/ui/command.gd:7707
 msgctxt "script"
 msgid "%d GUNS · %d ROUNDS"
 msgstr ""
 
-#: scripts/ui/command.gd:7705 scripts/ui/command.gd:7931
+#: scripts/ui/command.gd:7707 scripts/ui/command.gd:7933
 msgctxt "script"
 msgid "%d ROUNDS"
 msgstr ""
 
-#: scripts/ui/command.gd:7707
+#: scripts/ui/command.gd:7709
 msgctxt "script"
 msgid "DEPLOY FIRST"
 msgstr ""
 
-#: scripts/ui/command.gd:7713 scripts/ui/command.gd:7935
-#: scripts/ui/command.gd:7998
+#: scripts/ui/command.gd:7715 scripts/ui/command.gd:7937
+#: scripts/ui/command.gd:8000
 msgctxt "script"
 msgid "NOT READY"
 msgstr ""
 
-#: scripts/ui/command.gd:7717 scripts/ui/hull_readout.gd:770
+#: scripts/ui/command.gd:7719 scripts/ui/hull_readout.gd:770
 #: scripts/ui/tos_fire_plan.gd:169 scripts/units/mortar_team.gd:562
 #: scripts/vehicles/heli_barrage.gd:183
 msgctxt "script"
@@ -34074,19 +34074,19 @@ msgctxt "script"
 msgid "Builds and launches the nuke. Destroy one and its nuke goes with it."
 msgstr ""
 
-#: scripts/ui/command.gd:7929 scripts/ui/hull_readout.gd:765
-#: scripts/vehicles/bridge_layer.gd:409
-msgctxt "script"
-msgid "LAYING"
-msgstr ""
-
 #: scripts/ui/command.gd:793
 msgctxt "script"
 msgid ""
 "Two men and an anti-tank missile launcher. Right-click them to set it up."
 msgstr ""
 
-#: scripts/ui/command.gd:7936
+#: scripts/ui/command.gd:7931 scripts/ui/hull_readout.gd:765
+#: scripts/vehicles/bridge_layer.gd:409
+msgctxt "script"
+msgid "LAYING"
+msgstr ""
+
+#: scripts/ui/command.gd:7938
 msgctxt "script"
 msgid "SMOKE SCREEN"
 msgstr ""
@@ -34134,14 +34134,9 @@ msgid ""
 "crates of ammunition. It takes more than one rocket."
 msgstr ""
 
-#: scripts/ui/command.gd:7994
+#: scripts/ui/command.gd:7996
 msgctxt "script"
 msgid "%d-%d M UP · %d ROUNDS"
-msgstr ""
-
-#: scripts/ui/command.gd:7999
-msgctxt "script"
-msgid "AIRBURST"
 msgstr ""
 
 #: scripts/ui/command.gd:800
@@ -34149,6 +34144,11 @@ msgctxt "script"
 msgid ""
 "A mine-resistant truck with a heavy machine gun. Carries seven men and four "
 "crates of ammunition. Slower than a pickup, and it takes three rockets."
+msgstr ""
+
+#: scripts/ui/command.gd:8001
+msgctxt "script"
+msgid "AIRBURST"
 msgstr ""
 
 #: scripts/ui/command.gd:801
@@ -34349,22 +34349,22 @@ msgid ""
 "goes off like the heavy artillery. Machine guns can bring it down."
 msgstr ""
 
-#: scripts/ui/command.gd:9166
+#: scripts/ui/command.gd:9168
 msgctxt "script"
 msgid "AIR STRIKE  %d BOMBS"
 msgstr ""
 
-#: scripts/ui/command.gd:9168
+#: scripts/ui/command.gd:9170
 msgctxt "script"
 msgid "AIR STRIKE  %d BOMBS OVER %d M"
 msgstr ""
 
-#: scripts/ui/command.gd:9174
+#: scripts/ui/command.gd:9176
 msgctxt "script"
 msgid "AIR STRIKE  NOT IN SIGHT"
 msgstr ""
 
-#: scripts/ui/command.gd:9737
+#: scripts/ui/command.gd:9739
 msgctxt "script"
 msgid "TACTICAL NUKE  DRAG TO SET THE RUN"
 msgstr ""
@@ -35091,7 +35091,7 @@ msgctxt "script"
 msgid "FAIL"
 msgstr ""
 
-#: scripts/ui/fog_shroud.gd:402
+#: scripts/ui/fog_shroud.gd:418
 msgctxt "script"
 msgid "fog pass"
 msgstr ""
@@ -36396,25 +36396,25 @@ msgid "TO A BASE TO RE-ARM"
 msgstr ""
 
 #: scripts/ui/hull_readout.gd:574 scripts/ui/hull_readout.gd:618
-#: scripts/ui/ui_guide_stats.gd:119 scripts/ui/unit_stats.gd:410
+#: scripts/ui/ui_guide_stats.gd:119 scripts/ui/unit_stats.gd:412
 msgctxt "script"
 msgid "MAIN GUN"
 msgstr ""
 
 #: scripts/ui/hull_readout.gd:581 scripts/ui/hull_readout.gd:591
-#: scripts/ui/unit_stats.gd:444
+#: scripts/ui/unit_stats.gd:448
 msgctxt "script"
 msgid "COAXIAL MG"
 msgstr ""
 
 #: scripts/ui/hull_readout.gd:586 scripts/ui/royale_page.gd:25
-#: scripts/ui/unit_stats.gd:441
+#: scripts/ui/unit_stats.gd:445
 msgctxt "script"
 msgid "HEAVY MG"
 msgstr ""
 
 #: scripts/ui/hull_readout.gd:594 scripts/ui/ui_guide_stats.gd:122
-#: scripts/ui/unit_stats.gd:423
+#: scripts/ui/unit_stats.gd:426
 msgctxt "script"
 msgid "CANNON"
 msgstr ""
@@ -36430,7 +36430,7 @@ msgid "100 MM GUN"
 msgstr ""
 
 #: scripts/ui/hull_readout.gd:605 scripts/ui/ui_guide_stats.gd:125
-#: scripts/ui/unit_stats.gd:432
+#: scripts/ui/unit_stats.gd:435
 msgctxt "script"
 msgid "GUN MISSILE"
 msgstr ""
@@ -40635,7 +40635,7 @@ msgstr ""
 #: scripts/ui/stats_sheet.gd:393 scripts/ui/stats_sheet.gd:507
 #: scripts/ui/ui_guide_stats.gd:104 scripts/ui/ui_guide_stats.gd:111
 #: scripts/ui/ui_guide_stats.gd:121 scripts/ui/ui_guide_stats.gd:22
-#: scripts/ui/unit_stats.gd:416
+#: scripts/ui/unit_stats.gd:419
 msgctxt "script"
 msgid "RELOAD"
 msgstr ""
@@ -43006,7 +43006,7 @@ msgid ""
 "rear."
 msgstr ""
 
-#: scripts/ui/ui_guide_stats.gd:120 scripts/ui/unit_stats.gd:414
+#: scripts/ui/ui_guide_stats.gd:120 scripts/ui/unit_stats.gd:417
 msgctxt "script"
 msgid "TO KILL A TANK"
 msgstr ""
@@ -43025,7 +43025,7 @@ msgid ""
 "many in a magazine and how far it reaches."
 msgstr ""
 
-#: scripts/ui/ui_guide_stats.gd:123 scripts/ui/unit_stats.gd:428
+#: scripts/ui/ui_guide_stats.gd:123 scripts/ui/unit_stats.gd:431
 msgctxt "script"
 msgid "100 MM"
 msgstr ""
@@ -43080,6 +43080,7 @@ msgid ""
 msgstr ""
 
 #: scripts/ui/ui_guide_stats.gd:133 scripts/ui/unit_stats.gd:394
+#: scripts/ui/unit_stats.gd:397
 msgctxt "script"
 msgid "TANK ROUNDS"
 msgstr ""
@@ -46457,49 +46458,49 @@ msgctxt "script"
 msgid "of his belt bring a fresh one down"
 msgstr ""
 
-#: scripts/ui/unit_stats.gd:411
+#: scripts/ui/unit_stats.gd:413
 msgctxt "script"
 msgid "on men inside %s m, nothing past %s m"
 msgstr ""
 
-#: scripts/ui/unit_stats.gd:415
+#: scripts/ui/unit_stats.gd:418
 msgctxt "script"
 msgid "its rounds into the front, the flank, the rear"
 msgstr ""
 
-#: scripts/ui/unit_stats.gd:417
+#: scripts/ui/unit_stats.gd:420
 msgctxt "script"
 msgid "laid in %.2f s; men out to %d m, hulls to %d m"
 msgstr ""
 
-#: scripts/ui/unit_stats.gd:420
+#: scripts/ui/unit_stats.gd:423
 msgctxt "script"
 msgid "COAX"
 msgstr ""
 
-#: scripts/ui/unit_stats.gd:424
+#: scripts/ui/unit_stats.gd:427
 msgctxt "script"
 msgid "a %s m burst, %d rpm, %d a magazine, out to %d m"
 msgstr ""
 
-#: scripts/ui/unit_stats.gd:429
+#: scripts/ui/unit_stats.gd:432
 msgctxt "script"
 msgid ""
 "a big fragmentation round at bunched or dug-in men, works and thin hulls, "
 "out to %d m"
 msgstr ""
 
-#: scripts/ui/unit_stats.gd:433
+#: scripts/ui/unit_stats.gd:436
 msgctxt "script"
 msgid "a tank takes %d front, %d flank, %d rear; out to %d m"
 msgstr ""
 
-#: scripts/ui/unit_stats.gd:437 scripts/ui/unit_stats.gd:447
+#: scripts/ui/unit_stats.gd:441 scripts/ui/unit_stats.gd:451
 msgctxt "script"
 msgid "HEAVY GUN"
 msgstr ""
 
-#: scripts/ui/unit_stats.gd:474
+#: scripts/ui/unit_stats.gd:478
 msgctxt "script"
 msgid "%d hits to down, %d rpm, belt of %d, out to %d m"
 msgstr ""
@@ -47602,7 +47603,7 @@ msgctxt "script"
 msgid "LAND HERE"
 msgstr ""
 
-#: scripts/vehicles/helicopter.gd:3321
+#: scripts/vehicles/helicopter.gd:3322
 msgctxt "script"
 msgid "RE-ARM WAITING FOR %d SUPPLY"
 msgstr ""
@@ -48540,32 +48541,32 @@ msgid ""
 "Irregulars with a buried vehicle factory. The only side that digs tunnels."
 msgstr ""
 
-#: scripts/core/game.gd:1285
+#: scripts/core/game.gd:1288
 msgctxt "ui"
 msgid "1 MIN"
 msgstr ""
 
-#: scripts/core/game.gd:1285
+#: scripts/core/game.gd:1288
 msgctxt "ui"
 msgid "3 MIN"
 msgstr ""
 
-#: scripts/core/game.gd:1285
+#: scripts/core/game.gd:1288
 msgctxt "ui"
 msgid "5 MIN"
 msgstr ""
 
-#: scripts/core/game.gd:1285
+#: scripts/core/game.gd:1288
 msgctxt "ui"
 msgid "KEEP"
 msgstr ""
 
-#: scripts/core/game.gd:36078
+#: scripts/core/game.gd:36096
 msgctxt "ui"
 msgid "loading the replay ..."
 msgstr ""
 
-#: scripts/core/game.gd:3742
+#: scripts/core/game.gd:3748
 msgctxt "ui"
 msgid ""
 "DEFILADE\n"
@@ -48573,23 +48574,23 @@ msgid ""
 "building the battlefield ..."
 msgstr ""
 
-#: scripts/core/game.gd:4397 scripts/core/mp_split.gd:201
+#: scripts/core/game.gd:4403 scripts/core/mp_split.gd:201
 #: scripts/modes/rts_lobby.gd:532
 msgctxt "ui"
 msgid "building the front -- this takes longer ..."
 msgstr ""
 
-#: scripts/core/game.gd:4399
+#: scripts/core/game.gd:4405
 msgctxt "ui"
 msgid "building %s %s mission -- this takes longer ..."
 msgstr ""
 
-#: scripts/core/game.gd:4493 scripts/modes/sandbox_lobby.gd:68
+#: scripts/core/game.gd:4499 scripts/modes/sandbox_lobby.gd:68
 msgctxt "ui"
 msgid "building the battlefield ..."
 msgstr ""
 
-#: scripts/core/game.gd:36078 scripts/core/game.gd:4644
+#: scripts/core/game.gd:36096 scripts/core/game.gd:4650
 #: scripts/core/mp_split.gd:230 scripts/core/solo_split.gd:786
 #: scripts/modes/first_battle.gd:205
 msgctxt "ui"
@@ -48716,8 +48717,7 @@ msgctxt "ui"
 msgid "TOWNS AND TRENCHES"
 msgstr ""
 
-#: scripts/core/match_config.gd:285 scripts/core/patch_notes.gd:43
-#: scripts/ui/tester_menu.gd:214
+#: scripts/core/match_config.gd:285 scripts/ui/tester_menu.gd:214
 msgctxt "ui"
 msgid "VILLAGES"
 msgstr ""
@@ -48889,151 +48889,151 @@ msgctxt "ui"
 msgid "THUMBNAIL STUDIO"
 msgstr ""
 
-#: scripts/core/net.gd:1059 scripts/core/net.gd:1078
+#: scripts/core/net.gd:1067 scripts/core/net.gd:1086
 msgctxt "ui"
 msgid "Could not open port %d (%s). Is another copy hosting?"
 msgstr ""
 
-#: scripts/core/net.gd:1070
+#: scripts/core/net.gd:1078
 msgctxt "ui"
 msgid "Hosting. Checking how players on the internet can reach you ..."
 msgstr ""
 
-#: scripts/core/net.gd:1088 scripts/core/net.gd:1119
+#: scripts/core/net.gd:1096 scripts/core/net.gd:1127
 msgctxt "ui"
 msgid "Hosting. Waiting for a player. "
 msgstr ""
 
-#: scripts/core/net.gd:1160 scripts/core/net.gd:1198 scripts/core/net.gd:1227
+#: scripts/core/net.gd:1168 scripts/core/net.gd:1206 scripts/core/net.gd:1235
 msgctxt "ui"
 msgid "Steam is not available on this machine."
 msgstr ""
 
-#: scripts/core/net.gd:1165
+#: scripts/core/net.gd:1173
 msgctxt "ui"
 msgid "Could not open the game on Steam (%s)."
 msgstr ""
 
-#: scripts/core/net.gd:1172
+#: scripts/core/net.gd:1180
 msgctxt "ui"
 msgid "Hosting on Steam. Waiting for the players ..."
 msgstr ""
 
-#: scripts/core/net.gd:1203
+#: scripts/core/net.gd:1211
 msgctxt "ui"
 msgid "Could not connect over Steam (%s)."
 msgstr ""
 
-#: scripts/core/net.gd:1213 scripts/core/net.gd:1240
+#: scripts/core/net.gd:1221 scripts/core/net.gd:1248
 #: scripts/ui/lobby_page.gd:925
 msgctxt "ui"
 msgid "Connecting to the host over Steam ..."
 msgstr ""
 
-#: scripts/core/net.gd:1336
+#: scripts/core/net.gd:1344
 msgctxt "ui"
 msgid "Connecting to the host over Steam ... %d s"
 msgstr ""
 
-#: scripts/core/net.gd:1635 scripts/core/net.gd:1672
+#: scripts/core/net.gd:1643 scripts/core/net.gd:1680
 msgctxt "ui"
 msgid "Could not reach %s (%s)"
 msgstr ""
 
-#: scripts/core/net.gd:1641 scripts/core/net.gd:1666 scripts/core/net.gd:1674
+#: scripts/core/net.gd:1649 scripts/core/net.gd:1674 scripts/core/net.gd:1682
 msgctxt "ui"
 msgid "Connecting to %s ..."
 msgstr ""
 
-#: scripts/core/net.gd:2220
+#: scripts/core/net.gd:2228
 msgctxt "ui"
 msgid "%s left. Still hosting. %s"
 msgstr ""
 
-#: scripts/core/net.gd:2245
+#: scripts/core/net.gd:2253
 msgctxt "ui"
 msgid "Connected to %s. Saying hello ..."
 msgstr ""
 
-#: scripts/core/net.gd:2275
+#: scripts/core/net.gd:2283
 msgctxt "ui"
 msgid "Could not connect to %s. Is the host's game open and hosting?"
 msgstr ""
 
-#: scripts/core/net.gd:2314
+#: scripts/core/net.gd:2322
 msgctxt "ui"
 msgid ""
 "Different game version (protocol %d, host has %d). Both players need the "
 "same build."
 msgstr ""
 
-#: scripts/core/net.gd:2332
+#: scripts/core/net.gd:2340
 msgctxt "ui"
 msgid ""
 "This is a one-against-one match and somebody is already playing the host. "
 "Ask them to switch to CO-OP."
 msgstr ""
 
-#: scripts/core/net.gd:2362
+#: scripts/core/net.gd:2370
 msgctxt "ui"
 msgid "%s joined. Pick a map and they will come with you."
 msgstr ""
 
-#: scripts/core/net.gd:2364
+#: scripts/core/net.gd:2372
 msgctxt "ui"
 msgid "%s is loading the map ..."
 msgstr ""
 
-#: scripts/core/net.gd:2386
+#: scripts/core/net.gd:2394
 msgctxt "ui"
 msgid "Hosting. %d player(s) with you. %s"
 msgstr ""
 
-#: scripts/core/net.gd:2398
+#: scripts/core/net.gd:2406
 msgctxt "ui"
 msgid "The host sent a match this build cannot read."
 msgstr ""
 
-#: scripts/core/net.gd:2402
+#: scripts/core/net.gd:2410
 msgctxt "ui"
 msgid "Joined %s. Waiting for them to pick a map ..."
 msgstr ""
 
-#: scripts/core/net.gd:2423
+#: scripts/core/net.gd:2431
 msgctxt "ui"
 msgid ""
 "Loading %s's map. Every army in this match has its player: you are watching "
 "..."
 msgstr ""
 
-#: scripts/core/net.gd:2425
+#: scripts/core/net.gd:2433
 msgctxt "ui"
 msgid "Loading %s's map. VERSUS: you command RED against them ..."
 msgstr ""
 
-#: scripts/core/net.gd:2442
+#: scripts/core/net.gd:2450
 msgctxt "ui"
 msgid "Checking the map matches the host's ..."
 msgstr ""
 
-#: scripts/core/net.gd:2455
+#: scripts/core/net.gd:2463
 msgctxt "ui"
 msgid ""
 "Your map came out different from the host's (%s). Both players need the same"
 " build."
 msgstr ""
 
-#: scripts/core/net.gd:2463
+#: scripts/core/net.gd:2471
 msgctxt "ui"
 msgid "%s is in the match with you."
 msgstr ""
 
-#: scripts/core/net.gd:2484
+#: scripts/core/net.gd:2492
 msgctxt "ui"
 msgid "In the match. Your orders go to the host."
 msgstr ""
 
-#: scripts/core/net.gd:2495
+#: scripts/core/net.gd:2503
 msgctxt "ui"
 msgid "The host left the match. Waiting for the next one ..."
 msgstr ""
@@ -49075,7 +49075,7 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "5 DEC"
+msgid "18 DEC"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -49106,6 +49106,11 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "AZERTY and other keyboards have every key in the right place"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid "BALANCE"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -49705,6 +49710,14 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
+"a direct hit from a mortar, a rocket, a missile, a tank shell, artillery or "
+"a bomb now kills a soldier outright. before he could live through it or go "
+"down wounded"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
 "a fix for a crash to desktop in frontlines. it mostly hit about half a "
 "minute after an army broke and gave up. a man who was let go could be left "
 "with no squad for a moment and that took the game down"
@@ -49896,6 +49909,12 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
+msgid ""
+"a river that runs off the map carries on past the edge the way it flows"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
 msgid "a shed hides a man but stops nothing"
 msgstr ""
 
@@ -49942,6 +49961,19 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
+msgid "a tank shell that hits a BMP-3 destroys it. the Bradley still takes 2"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"a tank you order onto a soldier inside a building now fires into the room he"
+" is in, the top floor and the roof as well. before it could sit there and "
+"never fire"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
 msgid ""
 "a town circle no longer says +0. your supply comes from your lorries, so the"
 " circle shows the town letter and name only"
@@ -49963,6 +49995,14 @@ msgstr ""
 msgctxt "ui"
 msgid ""
 "a unit you pick from the outpost shows its own marker while it is selected"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"a vehicle you order to attack now fires from where it is when it can, and "
+"when it cannot it only moves as close as it needs to fire, never onto the "
+"enemy"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -50058,8 +50098,22 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
+"air defence is 15% more effective. the Gepard and the ZU-23 do more damage "
+"to aircraft and the Kub and Verba missiles fly truer"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
 "ammo rides the same lorry so the HQ runs down and fills up again like any "
 "base"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"ammo trucks are 20% stronger and cost 150 more, 308 in skirmish and 750 in "
+"FRONTLINES. 2 rockets still destroy one"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -50437,6 +50491,14 @@ msgid ""
 "lines over, and blow the door off a transformer house when it is hit. a big "
 "enough blast bites chunks out of the brick walls and concrete fences, the "
 "way it does out of a house"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"explosions, smoke and fire pick each frame exactly on every graphics card. "
+"this should fix the flicker some of you saw on AMD cards, where they jumped "
+"back or blinked out"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -51128,6 +51190,11 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
+msgid "mortars reach twice as far, 250 m, in every mode but FRONTLINES"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
 msgid ""
 "nearly all of the game is in chinese now, the battle screen, the cards, the "
 "bases, the soldiers plates and shouts, the menus, the pause menu, the "
@@ -51460,6 +51527,14 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
+"right clicking an enemy with a vehicle selected now attacks it with the red "
+"line and X, the same as infantry. before it drove at the enemy like a move "
+"order with the yellow circle"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
 "right clicking one of your vehicles with nothing selected no longer empties "
 "it"
 msgstr ""
@@ -51587,6 +51662,20 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
+"tanks are 20% stronger. it takes 3 shells into the front to destroy one, or "
+"4 rockets"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"tanks reach 10% further, the main gun 115 m at soldiers and 264 m at "
+"vehicles"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
 "tanks, carriers, rocket launchers and the hind answer in their own words "
 "when you select them"
 msgstr ""
@@ -51653,6 +51742,11 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
+msgid "the ATGM TEAM costs 700 in skirmish, down from 1000"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
 msgid ""
 "the ATGM team has one DEPLOY ATGM switch on its card now, on to set up and "
 "off to pack up, and the button no longer changes or disappears while they "
@@ -51662,6 +51756,13 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "the ATGM team is out of INFANTRY. the AT team with RPGs stays"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"the BMP and the Bradley reach 20% further with every gun, the cannon 115 m "
+"and the missile 216 m, 194 m in skirmish"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -51823,6 +51924,13 @@ msgctxt "ui"
 msgid ""
 "the SU-35 jet, a new card in skirmish and FRONTLINES under VEHICLES next to "
 "the AIR STRIKE, 900"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"the Scud missile can be seen leaving the launcher and flying again, and it "
+"roars as it climbs. it was silent before"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -51996,14 +52104,6 @@ msgid ""
 "as you moved the camera, most of all in the market of the desert city. the "
 "sand round a palm is just a little darker now, and it holds still. on older "
 "PCs that run the game in OPENGL it stays as it was for now"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the broken rows in the fields end in soft rounded patches now where the snow"
-" drifted over them. close up they used to come to sharp points and odd "
-"diamond shapes"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -52286,13 +52386,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid ""
-"the hangars beside the airfields are gone. the dirt strips are still there "
-"with their markers and windsocks, in the same place"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "the heavy machine gun tracers do all of this too, and bigger"
 msgstr ""
 
@@ -52419,6 +52512,14 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
+"the land past the edge of the map now carries the map on into rolling fog, "
+"on snow, desert and grassland, in every mode and at every zoom. before the "
+"ground was stretched out flat past the edge"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
 "the line never sits on top of another panel. next to the DEFEND wave bar or "
 "the tutorial card it gets shorter instead, down to a count like SWITCHED OFF"
 " 8"
@@ -52470,6 +52571,14 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
+"the machine gun next to the main gun of a tank fires longer bursts, hits a "
+"lot more and is louder. it now reaches as far as the main gun does at "
+"soldiers"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
 "the main menu is a little lighter. the dark band behind the buttons is less "
 "dark, and the shade over the whole menu lets about a tenth more of the "
 "battle through"
@@ -52515,6 +52624,13 @@ msgctxt "ui"
 msgid ""
 "the map in the after action report now shows who held what at each moment of"
 " the match, drawn the same way"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"the map picture on the radar and after a match no longer has the vehicles "
+"from the start of the match in it"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -52865,6 +52981,15 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
+"the unit card above each squad and vehicle now shows when they are hurt. the"
+" number counts only the men still standing, the line turns orange when a "
+"squad is down to 60% and red at 30%, and the line of a vehicle shows its "
+"damage"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
 "the units in an outpost no longer get a marker each, the outpost gets one "
 "icon of its own with how many guys are in it"
 msgstr ""
@@ -52901,9 +53026,7 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid ""
-"the windows in the village houses have glass in them in a match now, and it "
-"breaks when bullets and blasts hit it. before this the glass was missing"
+msgid "the wiki has the new numbers"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -64592,6 +64715,13 @@ msgstr ""
 
 #: scripts/ui/wiki/wiki_words.gd:115
 msgctxt "ui"
+msgid ""
+"he is killed outright by a direct hit from a mortar bomb, a rocket, a "
+"missile, a tank or artillery shell or a bomb"
+msgstr ""
+
+#: scripts/ui/wiki/wiki_words.gd:115
+msgctxt "ui"
 msgid "his time stops while he is being treated or carried"
 msgstr ""
 
@@ -67514,11 +67644,6 @@ msgstr ""
 
 #: scripts/ui/wiki/wiki_words.gd:84
 msgctxt "ui"
-msgid "every side pays the same 1000 supply for it, and no discount applies"
-msgstr ""
-
-#: scripts/ui/wiki/wiki_words.gd:84
-msgctxt "ui"
 msgid "in FRONTLINES it costs 300 supply and 3 MEN"
 msgstr ""
 
@@ -67537,6 +67662,13 @@ msgctxt "ui"
 msgid ""
 "in a skirmish 80% of its missiles hit, and a hit destroys the vehicle 95% of"
 " the time"
+msgstr ""
+
+#: scripts/ui/wiki/wiki_words.gd:84
+msgctxt "ui"
+msgid ""
+"in a skirmish every side pays the same 700 supply for it, and no discount "
+"applies. in DEFEND it costs 1000"
 msgstr ""
 
 #: scripts/ui/wiki/wiki_words.gd:84
@@ -67766,8 +67898,8 @@ msgstr ""
 #: scripts/ui/wiki/wiki_words.gd:86
 msgctxt "ui"
 msgid ""
-"their reach is 42 to 210 m. in a skirmish it is 420 m, and in FRONTLINES it "
-"is 80 to 1400 m"
+"their reach is 42 to 250 m in every mode but FRONTLINES, where it is 80 to "
+"1400 m"
 msgstr ""
 
 #: scripts/ui/wiki/wiki_words.gd:86
@@ -67881,7 +68013,7 @@ msgstr ""
 #: scripts/ui/wiki/wiki_words.gd:90
 msgctxt "ui"
 msgid ""
-"DEFEND sells it as the AMMO DROP. in FRONTLINES it costs 600 supply and 2 "
+"DEFEND sells it as the AMMO DROP. in FRONTLINES it costs 750 supply and 2 "
 "MEN"
 msgstr ""
 
@@ -68108,6 +68240,13 @@ msgstr ""
 #: scripts/ui/wiki/wiki_words.gd:92
 msgctxt "ui"
 msgid ""
+"a tank shell that hits a BMP-3 destroys it. a Bradley takes two, or one from"
+" behind"
+msgstr ""
+
+#: scripts/ui/wiki/wiki_words.gd:92
+msgctxt "ui"
+msgid ""
 "each has a crew of three and carries ten inside. four ride on the roof of "
 "the Bradley and six on the BMP"
 msgstr ""
@@ -68123,8 +68262,8 @@ msgstr ""
 msgctxt "ui"
 msgid ""
 "in FRONTLINES the MECH SQUAD is a fighting vehicle with its soldiers. it "
-"costs 1700 supply and 17 MEN, and there the cannon reaches 154 m and the "
-"missile 288 m"
+"costs 1700 supply and 17 MEN, and there the cannon reaches 184 m and the "
+"missile 345 m"
 msgstr ""
 
 #: scripts/ui/wiki/wiki_words.gd:92
@@ -68136,13 +68275,13 @@ msgstr ""
 
 #: scripts/ui/wiki/wiki_words.gd:92
 msgctxt "ui"
-msgid "in a skirmish the missile reaches 162 m and one in four goes wide"
+msgid "in a skirmish the missile reaches 194 m and one in four goes wide"
 msgstr ""
 
 #: scripts/ui/wiki/wiki_words.gd:92
 msgctxt "ui"
 msgid ""
-"it carries 4 missiles that reach 18 to 180 m. it fires them only when it has"
+"it carries 4 missiles that reach 18 to 216 m. it fires them only when it has"
 " stopped, and it stands still while it guides one"
 msgstr ""
 
@@ -68155,7 +68294,7 @@ msgstr ""
 
 #: scripts/ui/wiki/wiki_words.gd:92
 msgctxt "ui"
-msgid "the BMP-3 also has a 100 mm gun that reaches 125 m"
+msgid "the BMP-3 also has a 100 mm gun that reaches 150 m"
 msgstr ""
 
 #: scripts/ui/wiki/wiki_words.gd:92
@@ -68185,9 +68324,9 @@ msgstr ""
 #: scripts/ui/wiki/wiki_words.gd:92
 msgctxt "ui"
 msgid ""
-"the cannon reaches 96 m and fires 30 rounds before a 9 second reload. "
-"against armour it does half damage, so it takes twenty rounds into the front"
-" of a tank"
+"the cannon reaches 115 m and fires 30 rounds before a 9 second reload. "
+"against armour it does half damage, so it takes 24 rounds into the front of "
+"a tank"
 msgstr ""
 
 #: scripts/ui/wiki/wiki_words.gd:93
@@ -68213,8 +68352,15 @@ msgstr ""
 #: scripts/ui/wiki/wiki_words.gd:93
 msgctxt "ui"
 msgid ""
-"in FRONTLINES a tank costs 1600 supply and 3 MEN. there its gun reaches 168 "
-"m at soldiers and 384 m at vehicles"
+"four rockets on the front destroy a tank, three on the side or two from "
+"behind. a hit on the front can glance off"
+msgstr ""
+
+#: scripts/ui/wiki/wiki_words.gd:93
+msgctxt "ui"
+msgid ""
+"in FRONTLINES a tank costs 1600 supply and 3 MEN. there its gun reaches 184 "
+"m at soldiers and 422 m at vehicles"
 msgstr ""
 
 #: scripts/ui/wiki/wiki_words.gd:93
@@ -68258,20 +68404,15 @@ msgstr ""
 #: scripts/ui/wiki/wiki_words.gd:93
 msgctxt "ui"
 msgid ""
-"the main gun reaches 105 m at soldiers and buildings and 240 m at vehicles. "
-"the machine gun beside it reaches 70 m"
+"the main gun reaches 115 m at soldiers and buildings and 264 m at vehicles. "
+"the machine gun beside it reaches 115 m"
 msgstr ""
 
 #: scripts/ui/wiki/wiki_words.gd:93
 msgctxt "ui"
 msgid ""
-"three rockets on the front destroy a tank, two on the side or one from "
-"behind. a hit on the front can glance off"
-msgstr ""
-
-#: scripts/ui/wiki/wiki_words.gd:93
-msgctxt "ui"
-msgid "two shells into the front destroy a tank, or one from behind"
+"three shells into the front destroy a tank, two on the side or one from "
+"behind"
 msgstr ""
 
 #: scripts/ui/wiki/wiki_words.gd:94
@@ -68338,8 +68479,7 @@ msgstr ""
 #: scripts/ui/wiki/wiki_words.gd:97
 msgctxt "ui"
 msgid ""
-"in a skirmish artillery, rockets and mortars reach twice as far as in the "
-"other modes"
+"in a skirmish artillery and rockets reach twice as far as in the other modes"
 msgstr ""
 
 #: scripts/ui/wiki/wiki_words.gd:97

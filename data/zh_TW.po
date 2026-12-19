@@ -10,8 +10,8 @@ msgstr ""
 #: Assets/Audio/radio/lines/lines.json scripts/mission/mission_system.gd:451
 #: scripts/modes/first_battle.gd:1649 scripts/modes/first_battle_acts.gd:2258
 #: scripts/modes/first_battle_acts.gd:2267 scripts/ui/base_worth.gd:490
-#: scripts/ui/base_worth.gd:95 scripts/ui/command.gd:22527
-#: scripts/ui/command.gd:22541 scripts/ui/command.gd:3943
+#: scripts/ui/base_worth.gd:95 scripts/ui/command.gd:22529
+#: scripts/ui/command.gd:22543 scripts/ui/command.gd:3945
 #: scripts/ui/conquest_hud.gd:116 scripts/ui/front_line_bar.gd:416
 #: scripts/ui/hover_plate.gd:408 scripts/ui/nuke_countdown.gd:327
 #: scripts/ui/onemap_reinf_tags.gd:107 scripts/ui/team_roster.gd:424
@@ -118,9 +118,9 @@ msgctxt "script"
 msgid "SUPPLY LORRY"
 msgstr "補給卡車"
 
-#: scripts/ai/direct_control.gd:1164 scripts/ai/squad_drill.gd:3782
+#: scripts/ai/direct_control.gd:1164 scripts/ai/squad_drill.gd:3792
 #: scripts/ui/army_bar.gd:166 scripts/ui/campaign_unit_card.gd:42
-#: scripts/ui/command.gd:3369 scripts/ui/dossier.gd:2882
+#: scripts/ui/command.gd:3371 scripts/ui/dossier.gd:2882
 #: scripts/ui/hover_plate.gd:517 scripts/ui/hull_readout.gd:823
 #: scripts/ui/nuke_countdown.gd:360
 msgctxt "script"
@@ -180,15 +180,15 @@ msgctxt "script"
 msgid "CABIN"
 msgstr "載員艙"
 
-#: scripts/ui/command.gd:3318 scripts/ui/command.gd:3337
-#: scripts/ui/command.gd:3347 scripts/ui/command.gd:3356
-#: scripts/ui/command.gd:3363 scripts/ui/command.gd:6563
+#: scripts/ui/command.gd:3320 scripts/ui/command.gd:3339
+#: scripts/ui/command.gd:3349 scripts/ui/command.gd:3358
+#: scripts/ui/command.gd:3365 scripts/ui/command.gd:6565
 #: scripts/ui/hover_plate.gd:552 scripts/units/special_forces.gd:247
 msgctxt "script"
 msgid "IN THE AIR"
 msgstr "飛行中"
 
-#: scripts/ui/command.gd:4017 scripts/ui/hover_plate.gd:552
+#: scripts/ui/command.gd:4019 scripts/ui/hover_plate.gd:552
 msgctxt "script"
 msgid "LANDED"
 msgstr "已降落"
@@ -208,7 +208,7 @@ msgctxt "script"
 msgid "HELLFIRE"
 msgstr "地獄火"
 
-#: scripts/ui/campaign_map_guns.gd:492 scripts/ui/command.gd:24366
+#: scripts/ui/campaign_map_guns.gd:492 scripts/ui/command.gd:24386
 #: scripts/ui/hover_plate.gd:565 scripts/ui/hull_readout.gd:620
 #: scripts/ui/hull_readout.gd:636 scripts/ui/sandbox_mind.gd:1548
 #: scripts/ui/ui_guide_sandbox.gd:192 scripts/ui/ui_guide_stats.gd:131
@@ -233,8 +233,8 @@ msgctxt "script"
 msgid "%d:%02d LEFT"
 msgstr "剩餘 %d:%02d"
 
-#: scripts/ui/command.gd:7665 scripts/ui/command.gd:7703
-#: scripts/ui/command.gd:7709 scripts/ui/command.gd:7991
+#: scripts/ui/command.gd:7667 scripts/ui/command.gd:7705
+#: scripts/ui/command.gd:7711 scripts/ui/command.gd:7993
 #: scripts/ui/hover_plate.gd:573 scripts/ui/hull_readout.gd:464
 #: scripts/ui/tos_fire_plan.gd:168 scripts/units/mortar_team.gd:565
 #: scripts/vehicles/grad_launcher.gd:603
@@ -335,7 +335,7 @@ msgctxt "script"
 msgid "PACKING UP TO MOVE"
 msgstr "撤收準備轉移"
 
-#: Assets/Audio/radio/lines/lines.json scripts/ai/squad_drill.gd:3784
+#: Assets/Audio/radio/lines/lines.json scripts/ai/squad_drill.gd:3794
 #: scripts/ui/hover_plate.gd:629
 msgctxt "script"
 msgid "ON THE MOVE"
@@ -463,9 +463,9 @@ msgstr "每分鐘 +%d  ·  每趟 %s"
 #: scripts/ui/campaign_delivery.gd:416 scripts/ui/campaign_delivery.gd:477
 #: scripts/ui/campaign_delivery.gd:486 scripts/ui/campaign_supply_card.gd:631
 #: scripts/ui/campaign_supply_card.gd:667 scripts/ui/campaign_top_bar.gd:160
-#: scripts/ui/campaign_top_bar.gd:629 scripts/ui/command.gd:20859
-#: scripts/ui/command.gd:22429 scripts/ui/command.gd:22476
-#: scripts/ui/command.gd:22485 scripts/ui/command.gd:22495
+#: scripts/ui/campaign_top_bar.gd:629 scripts/ui/command.gd:20861
+#: scripts/ui/command.gd:22431 scripts/ui/command.gd:22478
+#: scripts/ui/command.gd:22487 scripts/ui/command.gd:22497
 #: scripts/ui/console_look.gd:384 scripts/ui/console_look.gd:484
 #: scripts/ui/delivery_tally.gd:145 scripts/ui/hover_plate.gd:734
 #: scripts/ui/hunt_army_view.gd:203 scripts/ui/hunt_hud.gd:302
@@ -1043,7 +1043,7 @@ msgctxt "script"
 msgid "came on"
 msgstr "已發起衝鋒"
 
-#: scripts/ai/assault_play.gd:285 scripts/ui/command.gd:11346
+#: scripts/ai/assault_play.gd:285 scripts/ui/command.gd:11348
 msgctxt "script"
 msgid "squad %d"
 msgstr "第 %d 班"
@@ -6233,10 +6233,10 @@ msgid "NO SUPPLY NET"
 msgstr "無補給網"
 
 #: scripts/logistics/facility.gd:693 scripts/logistics/facility.gd:696
-#: scripts/ui/command.gd:4484 scripts/ui/command.gd:4538
-#: scripts/ui/command.gd:4541 scripts/ui/command.gd:4544
-#: scripts/ui/command.gd:4547 scripts/ui/command.gd:4550
-#: scripts/ui/command.gd:4555 scripts/ui/command.gd:4641
+#: scripts/ui/command.gd:4486 scripts/ui/command.gd:4540
+#: scripts/ui/command.gd:4543 scripts/ui/command.gd:4546
+#: scripts/ui/command.gd:4549 scripts/ui/command.gd:4552
+#: scripts/ui/command.gd:4557 scripts/ui/command.gd:4643
 msgctxt "script"
 msgid "NEEDS RESEARCH"
 msgstr "需要研究"
@@ -6660,7 +6660,7 @@ msgid "He stays with a plan"
 msgstr "他堅持一個計畫的時間"
 
 #: scripts/logistics/general_mind.gd:399 scripts/ui/unit_stats.gd:288
-#: scripts/ui/unit_stats.gd:291 scripts/ui/unit_stats.gd:416
+#: scripts/ui/unit_stats.gd:291 scripts/ui/unit_stats.gd:419
 msgctxt "script"
 msgid "%.1f s"
 msgstr "%.1f 秒"
@@ -6696,8 +6696,8 @@ msgid "He notices a thing after"
 msgstr "他察覺狀況需要"
 
 #: scripts/logistics/general_mind.gd:401 scripts/ui/stats_sheet.gd:283
-#: scripts/ui/stats_sheet.gd:287 scripts/ui/unit_stats.gd:428
-#: scripts/ui/unit_stats.gd:432
+#: scripts/ui/stats_sheet.gd:287 scripts/ui/unit_stats.gd:431
+#: scripts/ui/unit_stats.gd:435
 msgctxt "script"
 msgid "%d s"
 msgstr "%d 秒"
@@ -7192,7 +7192,7 @@ msgid "a route takes %d waypoints at most"
 msgstr "每條路線最多只能設 %d 個路徑點"
 
 #: scripts/modes/sandbox.gd:1926 scripts/ui/command.gd:219
-#: scripts/ui/command.gd:9164 scripts/ui/hotkey_words.gd:47
+#: scripts/ui/command.gd:9166 scripts/ui/hotkey_words.gd:47
 #: scripts/ui/key_tips.gd:30 scripts/ui/ui_guide_words.gd:191
 msgctxt "script"
 msgid "AIR STRIKE"
@@ -7896,139 +7896,139 @@ msgctxt "script"
 msgid "TX"
 msgstr "發話"
 
-#: scripts/ui/command.gd:12531
+#: scripts/ui/command.gd:12533
 msgctxt "script"
 msgid "RIGHT CLICK TO SEND THEM"
 msgstr "按右鍵派他們過去"
 
-#: scripts/ui/command.gd:16190
+#: scripts/ui/command.gd:16192
 msgctxt "script"
 msgid "DRONE  CLICK WHERE IT LOOKS"
 msgstr "無人機  點擊指定觀察位置"
 
-#: scripts/ui/command.gd:17668 scripts/ui/direct_strip.gd:197
+#: scripts/ui/command.gd:17670 scripts/ui/direct_strip.gd:197
 #: scripts/ui/stance_menu.gd:73 scripts/ui/ui_guide_words.gd:109
 msgctxt "script"
 msgid "DIRECT"
 msgstr "直接控制"
 
-#: scripts/ui/command.gd:17747
+#: scripts/ui/command.gd:17749
 msgctxt "script"
 msgid "NO HATCH TO USE"
 msgstr "沒有艙門可用"
 
-#: scripts/ui/command.gd:17890
+#: scripts/ui/command.gd:17892
 msgctxt "script"
 msgid "CHARGE BLOWN"
 msgstr "炸藥已引爆"
 
-#: scripts/ui/command.gd:19522
+#: scripts/ui/command.gd:19524
 msgctxt "script"
 msgid "HOLD AND DRAW THE LINE"
 msgstr "按住並畫出路線"
 
-#: scripts/ui/command.gd:19640
+#: scripts/ui/command.gd:19642
 msgctxt "script"
 msgid "COMMUNICATION"
 msgstr "交通壕"
 
-#: scripts/ui/command.gd:19640 scripts/ui/trench_bar.gd:42
+#: scripts/ui/command.gd:19642 scripts/ui/trench_bar.gd:42
 msgctxt "script"
 msgid "DUGOUT"
 msgstr "掩蔽部"
 
-#: scripts/ui/command.gd:19640
+#: scripts/ui/command.gd:19642
 msgctxt "script"
 msgid "FIRE TRENCH"
 msgstr "射擊壕"
 
-#: scripts/ui/command.gd:19640 scripts/ui/trench_bar.gd:42
+#: scripts/ui/command.gd:19642 scripts/ui/trench_bar.gd:42
 #: scripts/world/trench_fit.gd:595
 msgctxt "script"
 msgid "PIT"
 msgstr "散兵坑"
 
-#: scripts/ui/command.gd:19640 scripts/ui/trench_bar.gd:42
+#: scripts/ui/command.gd:19642 scripts/ui/trench_bar.gd:42
 msgctxt "script"
 msgid "SAP"
 msgstr "迫近壕"
 
-#: scripts/ui/command.gd:19646
+#: scripts/ui/command.gd:19648
 msgctxt "script"
 msgid "AS DRAWN"
 msgstr "自由手繪"
 
-#: scripts/ui/command.gd:19646
+#: scripts/ui/command.gd:19648
 msgctxt "script"
 msgid "BAYS"
 msgstr "凹字形"
 
-#: scripts/ui/command.gd:19646
+#: scripts/ui/command.gd:19648
 msgctxt "script"
 msgid "RING"
 msgstr "環形"
 
-#: scripts/ui/command.gd:19646
+#: scripts/ui/command.gd:19648
 msgctxt "script"
 msgid "SAWTOOTH"
 msgstr "鋸齒形"
 
-#: scripts/ui/command.gd:19646
+#: scripts/ui/command.gd:19648
 msgctxt "script"
 msgid "SNAKE"
 msgstr "蛇形"
 
-#: scripts/ui/command.gd:19646
+#: scripts/ui/command.gd:19648
 msgctxt "script"
 msgid "SQUARE"
 msgstr "方折形"
 
-#: scripts/ui/command.gd:19646
+#: scripts/ui/command.gd:19648
 msgctxt "script"
 msgid "STRAIGHT"
 msgstr "直線"
 
-#: scripts/ui/command.gd:19646
+#: scripts/ui/command.gd:19648
 msgctxt "script"
 msgid "ZIG-ZAG"
 msgstr "之字形"
 
-#: scripts/ui/command.gd:19695
+#: scripts/ui/command.gd:19697
 msgctxt "script"
 msgid "CLICK TO PLACE"
 msgstr "點擊放置"
 
-#: scripts/ui/command.gd:19697
+#: scripts/ui/command.gd:19699
 msgctxt "script"
 msgid " · FACING BACK"
 msgstr " · 朝後"
 
-#: scripts/ui/command.gd:19900
+#: scripts/ui/command.gd:19902
 msgctxt "script"
 msgid "NOBODY NEAR  SEND MEN TO THE LINE"
 msgstr "附近沒人  派兵到工事線"
 
-#: scripts/ui/command.gd:20112
+#: scripts/ui/command.gd:20114
 msgctxt "script"
 msgid "ONE ROW"
 msgstr "單排"
 
-#: scripts/ui/command.gd:20112
+#: scripts/ui/command.gd:20114
 msgctxt "script"
 msgid "TWO ROWS"
 msgstr "雙排"
 
-#: scripts/ui/command.gd:20586
+#: scripts/ui/command.gd:20588
 msgctxt "script"
 msgid " · %d HEDGEHOGS"
 msgstr " · %d 座鋼刺蝟"
 
-#: scripts/ui/command.gd:20593
+#: scripts/ui/command.gd:20595
 msgctxt "script"
 msgid " · %d M"
 msgstr " · %d 公尺"
 
-#: scripts/ui/command.gd:20597
+#: scripts/ui/command.gd:20599
 msgctxt "script"
 msgid " · DRAW TO LAY"
 msgstr " · 畫線布設"
@@ -8053,7 +8053,7 @@ msgctxt "script"
 msgid "WIRE"
 msgstr "鐵絲網"
 
-#: scripts/ui/command.gd:20794
+#: scripts/ui/command.gd:20796
 msgctxt "script"
 msgid "ON THE EDGE OF THE TRENCH, NOT OVER IT"
 msgstr "放在壕溝邊緣，不要跨在上面"
@@ -8127,12 +8127,12 @@ msgctxt "script"
 msgid "TECHNICAL"
 msgstr "武裝皮卡"
 
-#: scripts/ui/command.gd:21085
+#: scripts/ui/command.gd:21087
 msgctxt "script"
 msgid "ALREADY LAYING ITS BRIDGE"
 msgstr "正在架橋"
 
-#: scripts/ui/command.gd:21085
+#: scripts/ui/command.gd:21087
 msgctxt "script"
 msgid "NO BRIDGE ABOARD"
 msgstr "未載橋"
@@ -8143,7 +8143,7 @@ msgid "HIND GUNSHIP"
 msgstr "雌鹿攻擊直升機"
 
 #: scripts/modes/first_battle.gd:1629 scripts/modes/first_battle.gd:1639
-#: scripts/ui/command.gd:200 scripts/ui/unit_stats.gd:450
+#: scripts/ui/command.gd:200 scripts/ui/unit_stats.gd:454
 msgctxt "script"
 msgid "MACHINE GUN"
 msgstr "機槍"
@@ -8187,12 +8187,12 @@ msgctxt "script"
 msgid "TUNNEL HATCH"
 msgstr "地道口"
 
-#: scripts/ui/command.gd:21533
+#: scripts/ui/command.gd:21535
 msgctxt "script"
 msgid "TAKEN BACK"
 msgstr "已回收"
 
-#: scripts/ui/command.gd:21704
+#: scripts/ui/command.gd:21706
 msgctxt "script"
 msgid "CANCELLED"
 msgstr "已取消"
@@ -8209,32 +8209,32 @@ msgctxt "script"
 msgid "BRADLEY"
 msgstr "布萊德雷"
 
-#: scripts/ui/aar_story.gd:44 scripts/ui/command.gd:12379
-#: scripts/ui/command.gd:209 scripts/ui/command.gd:4363
+#: scripts/ui/aar_story.gd:44 scripts/ui/command.gd:12381
+#: scripts/ui/command.gd:209 scripts/ui/command.gd:4365
 #: scripts/vehicles/vehicle.gd:169
 msgctxt "script"
 msgid "RADAR TRUCK"
 msgstr "雷達車"
 
-#: scripts/ui/command.gd:22143
+#: scripts/ui/command.gd:22145
 msgctxt "script"
 msgid "put on the site placed"
 msgstr "已派往剛指定的工地"
 
-#: scripts/logistics/docks_visual.gd:299 scripts/ui/command.gd:22164
-#: scripts/ui/command.gd:22214 scripts/vehicles/radar_truck.gd:509
+#: scripts/logistics/docks_visual.gd:299 scripts/ui/command.gd:22166
+#: scripts/ui/command.gd:22216 scripts/vehicles/radar_truck.gd:509
 #: scripts/world/bunker.gd:420 scripts/world/tank_pit.gd:703
 #: scripts/world/tower.gd:184 scripts/world/tunnel_net.gd:847
 msgctxt "script"
 msgid "NO GROUND"
 msgstr "無可用地面"
 
-#: scripts/ui/command.gd:22223
+#: scripts/ui/command.gd:22225
 msgctxt "script"
 msgid "NO TUNNELS"
 msgstr "無地道"
 
-#: scripts/ui/command.gd:22225
+#: scripts/ui/command.gd:22227
 msgctxt "script"
 msgid "GO DOWN A HATCH FIRST"
 msgstr "先下地道口"
@@ -8298,18 +8298,18 @@ msgctxt "script"
 msgid "MANPADS"
 msgstr "肩射飛彈"
 
-#: scripts/ui/command.gd:24362
+#: scripts/ui/command.gd:24382
 msgctxt "script"
 msgid "SHEAF %d m"
 msgstr "散布 %d 公尺"
 
-#: scripts/ui/campaign_map_guns.gd:494 scripts/ui/command.gd:24365
+#: scripts/ui/campaign_map_guns.gd:494 scripts/ui/command.gd:24385
 #: scripts/ui/ui_guide_stats.gd:92 scripts/ui/unit_stats.gd:305
 msgctxt "script"
 msgid "BOMBS"
 msgstr "迫砲彈"
 
-#: scripts/ui/campaign_unit_card.gd:477 scripts/ui/command.gd:24366
+#: scripts/ui/campaign_unit_card.gd:477 scripts/ui/command.gd:24386
 #: scripts/ui/dossier.gd:1127 scripts/ui/hull_readout.gd:577
 #: scripts/ui/hull_readout.gd:602 scripts/ui/sandbox_squads.gd:175
 #: scripts/ui/stats_sheet.gd:249 scripts/ui/ui_guide_sandbox.gd:169
@@ -8318,12 +8318,12 @@ msgctxt "script"
 msgid "ROUNDS"
 msgstr "發"
 
-#: scripts/ui/command.gd:24370
+#: scripts/ui/command.gd:24390
 msgctxt "script"
 msgid "SMOKE SCREEN %d m  %d OF %d BOMBS"
 msgstr "煙幕 %d 公尺  %d / %d 發迫砲彈"
 
-#: scripts/ui/command.gd:24375
+#: scripts/ui/command.gd:24395
 msgctxt "script"
 msgid "AIRBURST %d m  %d ROUNDS  %d-%d M UP"
 msgstr "空炸 %d 公尺  %d 發  炸高 %d-%d 公尺"
@@ -8344,17 +8344,17 @@ msgctxt "script"
 msgid "BUNKER"
 msgstr "碉堡"
 
-#: scripts/ui/command.gd:2602
+#: scripts/ui/command.gd:2604
 msgctxt "script"
 msgid "F4  unit UI on or off: everything over your units, the marks, badges, "
 msgstr "F4  開關單位介面：單位上方的所有內容，包括標記、徽章、 "
 
-#: scripts/ui/command.gd:2603
+#: scripts/ui/command.gd:2605
 msgctxt "script"
 msgid "status words and speech bubbles.\n"
 msgstr "狀態文字與對話氣泡。\n"
 
-#: scripts/ui/command.gd:2604
+#: scripts/ui/command.gd:2606
 msgctxt "script"
 msgid "0  the same, with no tenth squad.   \\  speech bubbles alone."
 msgstr "0  效果相同（無第 10 小隊）。   \\  僅開關對話氣泡。"
@@ -8391,14 +8391,14 @@ msgctxt "script"
 msgid "TOS-1A"
 msgstr "TOS-1A"
 
-#: scripts/ui/command.gd:2853
+#: scripts/ui/command.gd:2855
 msgctxt "script"
 msgid ""
 "Towed 105 mm howitzer on its truck, eight rounds, laid by hand by its two "
 "men."
 msgstr "卡車牽引的 105 公厘榴彈砲，備彈 8 發，由兩名砲手手動瞄準。"
 
-#: scripts/ui/command.gd:2865 scripts/ui/command.gd:2896
+#: scripts/ui/command.gd:2867 scripts/ui/command.gd:2898
 msgctxt "script"
 msgid "M119 HOWITZER"
 msgstr "M119 榴彈砲"
@@ -8409,7 +8409,7 @@ msgid "MAXXPRO"
 msgstr "MaxxPro"
 
 #: scripts/modes/first_battle.gd:1524 scripts/modes/first_battle.gd:1593
-#: scripts/ui/command.gd:2887 scripts/ui/front_line_bar.gd:226
+#: scripts/ui/command.gd:2889 scripts/ui/front_line_bar.gd:226
 #: scripts/ui/high_command_alerts.gd:520 scripts/ui/hover_plate.gd:696
 msgctxt "script"
 msgid "HQ"
@@ -8517,89 +8517,89 @@ msgctxt "script"
 msgid "CONCRETE BUNKER"
 msgstr "混凝土碉堡"
 
-#: scripts/ui/command.gd:3311
+#: scripts/ui/command.gd:3313
 msgctxt "script"
 msgid "CLICK OR B, THEN DRAG"
 msgstr "點擊或按 B，再拖曳"
 
-#: scripts/ui/command.gd:3311
+#: scripts/ui/command.gd:3313
 msgctxt "script"
 msgid "CLICK OR P"
 msgstr "點擊或按 P"
 
-#: scripts/ui/command.gd:3313 scripts/ui/command.gd:3324
-#: scripts/ui/command.gd:3332 scripts/ui/command.gd:3343
-#: scripts/ui/command.gd:3353
+#: scripts/ui/command.gd:3315 scripts/ui/command.gd:3326
+#: scripts/ui/command.gd:3334 scripts/ui/command.gd:3345
+#: scripts/ui/command.gd:3355
 msgctxt "script"
 msgid "%d READY"
 msgstr "%d 次就緒"
 
-#: scripts/ui/command.gd:3374
+#: scripts/ui/command.gd:3376
 msgctxt "script"
 msgid "CLICK, THEN DRAG"
 msgstr "點擊後拖曳"
 
-#: scripts/ui/build_ring.gd:909 scripts/ui/command.gd:3410
+#: scripts/ui/build_ring.gd:909 scripts/ui/command.gd:3412
 #: scripts/ui/console_look.gd:662 scripts/ui/console_look.gd:699
 msgctxt "script"
 msgid "CAN'T AFFORD"
 msgstr "補給不足"
 
-#: scripts/ui/command.gd:3928
+#: scripts/ui/command.gd:3930
 msgctxt "script"
 msgid "~%d SUPPLY A MINUTE A LORRY  ·  %d A RUN"
 msgstr "每輛卡車每分鐘約 %d 補給  ·  每趟 %d"
 
-#: scripts/ui/command.gd:4012
+#: scripts/ui/command.gd:4014
 msgctxt "script"
 msgid "FULL  %d / %d"
 msgstr "已滿  %d / %d"
 
-#: scripts/ui/command.gd:4015
+#: scripts/ui/command.gd:4017
 msgctxt "script"
 msgid "BOARD %d, %d / %d SEATS"
 msgstr "登乘 %d 人，座位 %d / %d"
 
-#: scripts/ui/command.gd:4017
+#: scripts/ui/command.gd:4019
 msgctxt "script"
 msgid "ROPES DOWN TO THEM"
 msgstr "放下繩索接人"
 
-#: scripts/ui/command.gd:4173
+#: scripts/ui/command.gd:4175
 msgctxt "script"
 msgid "INTO THE PIT  %s"
 msgstr "駛入掩體坑  %s"
 
-#: scripts/ui/command.gd:4175
+#: scripts/ui/command.gd:4177
 msgctxt "script"
 msgid "OCCUPIED"
 msgstr "已佔用"
 
-#: scripts/ui/command.gd:4178
+#: scripts/ui/command.gd:4180
 msgctxt "script"
 msgid "WON'T FIT"
 msgstr "空間不足"
 
-#: scripts/ui/command.gd:4253
+#: scripts/ui/command.gd:4255
 msgctxt "script"
 msgid "RIGHT-CLICK IT AGAIN: NO %s"
 msgstr "再按一次右鍵：取消 %s"
 
-#: scripts/ui/command.gd:4365
+#: scripts/ui/command.gd:4367
 msgctxt "script"
 msgid "RIGHT-CLICK IT AGAIN: NO RALLY POINT"
 msgstr "再按一次右鍵：取消集結點"
 
-#: scripts/ui/command.gd:4366
+#: scripts/ui/command.gd:4368
 msgctxt "script"
 msgid "SHIFT + RIGHT-CLICK: PACK UP AND MOVE"
 msgstr "SHIFT + 右鍵：收起並移動"
 
 #: scripts/logistics/jdam_strike.gd:100 scripts/logistics/jet_strike.gd:102
 #: scripts/logistics/napalm_strike.gd:170
-#: scripts/logistics/shahed_strike.gd:97 scripts/ui/command.gd:22178
-#: scripts/ui/command.gd:22231 scripts/ui/command.gd:4491
-#: scripts/ui/command.gd:4528 scripts/ui/outpost_place.gd:129
+#: scripts/logistics/shahed_strike.gd:97 scripts/ui/command.gd:22180
+#: scripts/ui/command.gd:22233 scripts/ui/command.gd:4493
+#: scripts/ui/command.gd:4530 scripts/ui/outpost_place.gd:129
 #: scripts/vehicles/radar_truck.gd:512 scripts/weapons/mine_field.gd:171
 msgctxt "script"
 msgid "NO SUPPLY"
@@ -8610,129 +8610,129 @@ msgstr "無補給"
 #: scripts/logistics/jet_strike.gd:90 scripts/logistics/napalm_strike.gd:158
 #: scripts/logistics/napalm_strike.gd:194
 #: scripts/logistics/shahed_strike.gd:122
-#: scripts/logistics/shahed_strike.gd:81 scripts/ui/command.gd:4493
-#: scripts/ui/command.gd:4615 scripts/vehicles/radar_truck.gd:507
+#: scripts/logistics/shahed_strike.gd:81 scripts/ui/command.gd:4495
+#: scripts/ui/command.gd:4617 scripts/vehicles/radar_truck.gd:507
 #: scripts/weapons/mine_field.gd:161 scripts/weapons/mine_field.gd:197
 msgctxt "script"
 msgid "NOT IN THIS BUILD"
 msgstr "此版本未開放"
 
-#: scripts/ui/command.gd:4517 scripts/ui/command.gd:4558
-#: scripts/ui/command.gd:4560 scripts/ui/command.gd:4574
+#: scripts/ui/command.gd:4519 scripts/ui/command.gd:4560
+#: scripts/ui/command.gd:4562 scripts/ui/command.gd:4576
 msgctxt "script"
 msgid "ONE AT A TIME"
 msgstr "一次限一個"
 
-#: scripts/logistics/para_drop.gd:272 scripts/ui/command.gd:4532
+#: scripts/logistics/para_drop.gd:272 scripts/ui/command.gd:4534
 #: scripts/units/special_forces.gd:121
 msgctxt "script"
 msgid "NO SPECIAL FORCES"
 msgstr "無特種部隊"
 
-#: scripts/ui/command.gd:4570
+#: scripts/ui/command.gd:4572
 msgctxt "script"
 msgid "ONE HIND PER HELIPAD"
 msgstr "每座直升機坪限一架雌鹿"
 
-#: scripts/ui/command.gd:4570 scripts/ui/command.gd:4571
+#: scripts/ui/command.gd:4572 scripts/ui/command.gd:4573
 msgctxt "script"
 msgid "ONE AIRCRAFT PER HELIPAD"
 msgstr "每座直升機坪限一架航空器"
 
-#: scripts/ui/command.gd:4594
+#: scripts/ui/command.gd:4596
 msgctxt "script"
 msgid "EVERY BASE HAS ITS LORRY"
 msgstr "每座基地都已有卡車"
 
-#: scripts/ui/command.gd:4595
+#: scripts/ui/command.gd:4597
 msgctxt "script"
 msgid "EVERY BASE HAS ITS LORRIES"
 msgstr "每座基地的卡車都已到位"
 
-#: scripts/ui/campaign_base_panel.gd:1008 scripts/ui/command.gd:4631
+#: scripts/ui/campaign_base_panel.gd:1008 scripts/ui/command.gd:4633
 msgctxt "script"
 msgid "NEEDS %s"
 msgstr "需要 %s"
 
-#: scripts/ui/command.gd:4634
+#: scripts/ui/command.gd:4636
 msgctxt "script"
 msgid "%s OFFLINE, NO BASE"
 msgstr "%s 停擺，無基地"
 
-#: scripts/ui/command.gd:4635
+#: scripts/ui/command.gd:4637
 msgctxt "script"
 msgid "%s IS CUT OFF"
 msgstr "%s 補給中斷"
 
-#: scripts/ui/command.gd:4638
+#: scripts/ui/command.gd:4640
 msgctxt "script"
 msgid "EVERY MEDIC TENT HAS ITS %d"
 msgstr "每座醫療帳篷已滿 %d 名醫護兵"
 
-#: scripts/ui/command.gd:4667
+#: scripts/ui/command.gd:4669
 msgctxt "script"
 msgid "UNIT CAP %d/%d"
 msgstr "單位上限 %d/%d"
 
-#: scripts/logistics/digger_book.gd:31 scripts/ui/command.gd:4669
+#: scripts/logistics/digger_book.gd:31 scripts/ui/command.gd:4671
 msgctxt "script"
 msgid "UNIT CAP REACHED"
 msgstr "已達單位上限"
 
-#: scripts/ui/command.gd:4880 scripts/ui/command.gd:4907
+#: scripts/ui/command.gd:4882 scripts/ui/command.gd:4909
 msgctxt "script"
 msgid "NO TENT"
 msgstr "無醫療帳篷"
 
-#: scripts/ui/command.gd:4882
+#: scripts/ui/command.gd:4884
 msgctxt "script"
 msgid "ONE AT THIS TENT"
 msgstr "此帳篷已有一輛救護車"
 
-#: scripts/ui/command.gd:4886 scripts/ui/command.gd:4913
+#: scripts/ui/command.gd:4888 scripts/ui/command.gd:4915
 msgctxt "script"
 msgid "NO MEN"
 msgstr "人力不足"
 
-#: scripts/modes/royale_shop.gd:232 scripts/ui/command.gd:4909
+#: scripts/modes/royale_shop.gd:232 scripts/ui/command.gd:4911
 msgctxt "script"
 msgid "TENT FULL"
 msgstr "帳篷已滿"
 
-#: scripts/ui/command.gd:19400 scripts/ui/command.gd:5632
+#: scripts/ui/command.gd:19402 scripts/ui/command.gd:5634
 msgctxt "script"
 msgid "UNIT MARKERS:  "
 msgstr "單位標記：  "
 
-#: scripts/ui/command.gd:5646
+#: scripts/ui/command.gd:5648
 msgctxt "script"
 msgid "SPEECH BUBBLES:  %s"
 msgstr "對話氣泡：  %s"
 
-#: scripts/ui/command.gd:5719
+#: scripts/ui/command.gd:5721
 msgctxt "script"
 msgid "%d DOWN THE HATCH"
 msgstr "%d 人下地道"
 
-#: scripts/ui/command.gd:5724
+#: scripts/ui/command.gd:5726
 msgctxt "script"
 msgid "%d CLIMBING OUT"
 msgstr "%d 人爬出地道"
 
-#: scripts/ui/campaign_map_fire.gd:70 scripts/ui/command.gd:7700
-#: scripts/ui/command.gd:7927 scripts/ui/command.gd:7989
+#: scripts/ui/campaign_map_fire.gd:70 scripts/ui/command.gd:7702
+#: scripts/ui/command.gd:7929 scripts/ui/command.gd:7991
 msgctxt "script"
 msgid "DRAG TO SIZE · %d M"
 msgstr "拖曳調整範圍 · %d 公尺"
 
-#: scripts/ui/command.gd:7707
+#: scripts/ui/command.gd:7709
 msgctxt "script"
 msgid "DEPLOY FIRST"
 msgstr "需先部署"
 
 #: scripts/ui/campaign_map_fire.gd:72 scripts/ui/campaign_map_guns.gd:454
-#: scripts/ui/command.gd:7711 scripts/ui/command.gd:7933
-#: scripts/ui/command.gd:7996 scripts/vehicles/grad_launcher.gd:605
+#: scripts/ui/command.gd:7713 scripts/ui/command.gd:7935
+#: scripts/ui/command.gd:7998 scripts/vehicles/grad_launcher.gd:605
 #: scripts/vehicles/heavy_artillery_launcher.gd:254
 #: scripts/vehicles/heli_barrage.gd:181
 #: scripts/vehicles/howitzer_launcher.gd:226
@@ -8741,20 +8741,20 @@ msgctxt "script"
 msgid "NO ROUNDS"
 msgstr "無彈藥"
 
-#: scripts/ui/command.gd:7713 scripts/ui/command.gd:7935
-#: scripts/ui/command.gd:7998
+#: scripts/ui/command.gd:7715 scripts/ui/command.gd:7937
+#: scripts/ui/command.gd:8000
 msgctxt "script"
 msgid "NOT READY"
 msgstr "尚未就緒"
 
-#: scripts/ui/command.gd:7717 scripts/ui/hull_readout.gd:770
+#: scripts/ui/command.gd:7719 scripts/ui/hull_readout.gd:770
 #: scripts/ui/tos_fire_plan.gd:169 scripts/units/mortar_team.gd:562
 #: scripts/vehicles/heli_barrage.gd:183
 msgctxt "script"
 msgid "FIRING"
 msgstr "射擊中"
 
-#: scripts/ui/campaign_map_fire.gd:76 scripts/ui/command.gd:7733
+#: scripts/ui/campaign_map_fire.gd:76 scripts/ui/command.gd:7735
 #: scripts/ui/fire_mission_chip.gd:161 scripts/ui/tos_fire_plan.gd:160
 #: scripts/ui/tos_fire_plan.gd:173
 msgctxt "script"
@@ -8806,7 +8806,7 @@ msgctxt "script"
 msgid "Unlocks the marksman and the tank while it stands."
 msgstr "存續期間可解鎖特等射手與戰車。"
 
-#: scripts/ui/command.gd:7929 scripts/ui/hull_readout.gd:765
+#: scripts/ui/command.gd:7931 scripts/ui/hull_readout.gd:765
 #: scripts/vehicles/bridge_layer.gd:409
 msgctxt "script"
 msgid "LAYING"
@@ -8817,7 +8817,7 @@ msgctxt "script"
 msgid "One rifleman. He joins the section that is short."
 msgstr "一名步槍兵，會補入缺員的班。"
 
-#: scripts/ui/command.gd:7936
+#: scripts/ui/command.gd:7938
 msgctxt "script"
 msgid "SMOKE SCREEN"
 msgstr "煙幕"
@@ -8854,12 +8854,12 @@ msgctxt "script"
 msgid "Main battle tank. Needs research."
 msgstr "主力戰車。需先完成研發。"
 
-#: scripts/ui/command.gd:7994
+#: scripts/ui/command.gd:7996
 msgctxt "script"
 msgid "%d-%d M UP · %d ROUNDS"
 msgstr "炸高 %d-%d 公尺 · %d 發"
 
-#: scripts/ui/command.gd:7999
+#: scripts/ui/command.gd:8001
 msgctxt "script"
 msgid "AIRBURST"
 msgstr "空炸"
@@ -9226,42 +9226,42 @@ msgid ""
 msgstr ""
 "在前進基地前方挖設的前哨站，配有兩挺機槍、沙包、鐵絲網與彈藥庫。配置前哨站時會一併劃出通往基地的壕溝，由運補兵往返補足彈藥。點選基地即可指定補給來源。"
 
-#: scripts/ui/command.gd:9166
+#: scripts/ui/command.gd:9168
 msgctxt "script"
 msgid "AIR STRIKE  %d BOMBS"
 msgstr "空襲  %d 枚炸彈"
 
-#: scripts/ui/command.gd:9168
+#: scripts/ui/command.gd:9170
 msgctxt "script"
 msgid "AIR STRIKE  %d BOMBS OVER %d M"
 msgstr "空襲  %d 枚炸彈，覆蓋 %d 公尺"
 
-#: scripts/ui/command.gd:9174
+#: scripts/ui/command.gd:9176
 msgctxt "script"
 msgid "AIR STRIKE  NOT IN SIGHT"
 msgstr "空襲  目標不在視野內"
 
-#: scripts/ui/command.gd:9737
+#: scripts/ui/command.gd:9739
 msgctxt "script"
 msgid "TACTICAL NUKE  DRAG TO SET THE RUN"
 msgstr "戰術核彈  拖曳設定航線"
 
-#: scripts/ui/command.gd:11195
+#: scripts/ui/command.gd:11197
 msgctxt "script"
 msgid "sent to dig"
 msgstr "前往挖掘"
 
-#: scripts/ui/command.gd:11206
+#: scripts/ui/command.gd:11208
 msgctxt "script"
 msgid "sent to lay"
 msgstr "前往布設"
 
-#: scripts/ui/command.gd:11214
+#: scripts/ui/command.gd:11216
 msgctxt "script"
 msgid "sent to build"
 msgstr "前往建造"
 
-#: scripts/ui/aar_story.gd:1176 scripts/ui/command.gd:11337
+#: scripts/ui/aar_story.gd:1176 scripts/ui/command.gd:11339
 msgctxt "script"
 msgid "%d men"
 msgstr "%d 人"
@@ -9781,7 +9781,7 @@ msgctxt "script"
 msgid "SUPPLY A MINUTE"
 msgstr "每分鐘補給"
 
-#: scripts/ui/fog_shroud.gd:402
+#: scripts/ui/fog_shroud.gd:418
 msgctxt "script"
 msgid "fog pass"
 msgstr "fog pass"
@@ -9822,25 +9822,25 @@ msgid "OPERATOR"
 msgstr "操作員"
 
 #: scripts/ui/hull_readout.gd:574 scripts/ui/hull_readout.gd:618
-#: scripts/ui/ui_guide_stats.gd:119 scripts/ui/unit_stats.gd:410
+#: scripts/ui/ui_guide_stats.gd:119 scripts/ui/unit_stats.gd:412
 msgctxt "script"
 msgid "MAIN GUN"
 msgstr "主砲"
 
 #: scripts/ui/hull_readout.gd:581 scripts/ui/hull_readout.gd:591
-#: scripts/ui/unit_stats.gd:444
+#: scripts/ui/unit_stats.gd:448
 msgctxt "script"
 msgid "COAXIAL MG"
 msgstr "同軸機槍"
 
 #: scripts/ui/hull_readout.gd:586 scripts/ui/royale_page.gd:25
-#: scripts/ui/unit_stats.gd:441
+#: scripts/ui/unit_stats.gd:445
 msgctxt "script"
 msgid "HEAVY MG"
 msgstr "重機槍"
 
 #: scripts/ui/hull_readout.gd:594 scripts/ui/ui_guide_stats.gd:122
-#: scripts/ui/unit_stats.gd:423
+#: scripts/ui/unit_stats.gd:426
 msgctxt "script"
 msgid "CANNON"
 msgstr "機砲"
@@ -10018,22 +10018,22 @@ msgstr "自殺式 · 反戰車"
 #: scripts/logistics/para_drop.gd:314 scripts/logistics/shahed_strike.gd:116
 #: scripts/logistics/shahed_strike.gd:117
 #: scripts/logistics/shahed_strike.gd:99 scripts/modes/royale_pact.gd:201
-#: scripts/ui/build_mask.gd:748 scripts/ui/command.gd:20797
-#: scripts/ui/command.gd:22168 scripts/ui/command.gd:22173
-#: scripts/ui/command.gd:22181 scripts/ui/command.gd:22193
-#: scripts/ui/command.gd:22199 scripts/ui/command.gd:22208
-#: scripts/ui/command.gd:22217 scripts/ui/command.gd:22228
-#: scripts/ui/command.gd:22244 scripts/ui/command.gd:22248
-#: scripts/ui/command.gd:4583 scripts/ui/command.gd:4599
-#: scripts/ui/command.gd:4610 scripts/ui/command.gd:4620
-#: scripts/ui/command.gd:4759 scripts/ui/command.gd:4884
-#: scripts/ui/command.gd:4911 scripts/ui/ied_marks.gd:178
+#: scripts/ui/build_mask.gd:748 scripts/ui/command.gd:20799
+#: scripts/ui/command.gd:22170 scripts/ui/command.gd:22175
+#: scripts/ui/command.gd:22183 scripts/ui/command.gd:22195
+#: scripts/ui/command.gd:22201 scripts/ui/command.gd:22210
+#: scripts/ui/command.gd:22219 scripts/ui/command.gd:22230
+#: scripts/ui/command.gd:22246 scripts/ui/command.gd:22250
+#: scripts/ui/command.gd:4585 scripts/ui/command.gd:4601
+#: scripts/ui/command.gd:4612 scripts/ui/command.gd:4622
+#: scripts/ui/command.gd:4761 scripts/ui/command.gd:4886
+#: scripts/ui/command.gd:4913 scripts/ui/ied_marks.gd:178
 #: scripts/ui/ied_place.gd:129 scripts/ui/outpost_place.gd:140
 msgctxt "script"
 msgid "NOT ENOUGH SUPPLY"
 msgstr "補給不足"
 
-#: scripts/ui/command.gd:7585 scripts/ui/detonate_chip.gd:32
+#: scripts/ui/command.gd:7587 scripts/ui/detonate_chip.gd:32
 #: scripts/ui/ied_marks.gd:265 scripts/ui/ied_marks.gd:269
 msgctxt "script"
 msgid "DETONATE"
@@ -10564,8 +10564,8 @@ msgid "  HOST"
 msgstr "  房主"
 
 #: scripts/logistics/army_cap.gd:609 scripts/modes/royale_pact.gd:110
-#: scripts/modes/royale_pact.gd:192 scripts/ui/command.gd:19046
-#: scripts/ui/command.gd:4877 scripts/ui/command.gd:5647
+#: scripts/modes/royale_pact.gd:192 scripts/ui/command.gd:19048
+#: scripts/ui/command.gd:4879 scripts/ui/command.gd:5649
 #: scripts/ui/perf_lab_panel.gd:709 scripts/ui/sandbox_build_panel.gd:213
 #: scripts/ui/sandbox_mind.gd:1243 scripts/ui/sandbox_mind.gd:1552
 #: scripts/ui/sandbox_mind.gd:1662 scripts/ui/sandbox_mind.gd:757
@@ -10582,7 +10582,7 @@ msgctxt "script"
 msgid "OFF"
 msgstr "關"
 
-#: scripts/ui/command.gd:19046 scripts/ui/command.gd:5647
+#: scripts/ui/command.gd:19048 scripts/ui/command.gd:5649
 #: scripts/ui/perf_lab_panel.gd:709 scripts/ui/sandbox_build_panel.gd:213
 #: scripts/ui/sandbox_mind.gd:1241 scripts/ui/sandbox_mind.gd:1552
 #: scripts/ui/sandbox_mind.gd:1660 scripts/ui/sandbox_mind.gd:757
@@ -11046,7 +11046,7 @@ msgctxt "script"
 msgid "%.2f s"
 msgstr "%.2f 秒"
 
-#: scripts/ui/command.gd:3299 scripts/ui/command.gd:3385
+#: scripts/ui/command.gd:3301 scripts/ui/command.gd:3387
 #: scripts/ui/direct_strip.gd:296 scripts/ui/hunt_army_view.gd:205
 #: scripts/ui/sandbox_squads.gd:101
 msgctxt "script"
@@ -14628,11 +14628,12 @@ msgid "ROUNDS A GUNSHIP"
 msgstr "發擊落攻擊直升機"
 
 #: scripts/ui/ui_guide_stats.gd:133 scripts/ui/unit_stats.gd:394
+#: scripts/ui/unit_stats.gd:397
 msgctxt "script"
 msgid "TANK ROUNDS"
 msgstr "戰車砲彈"
 
-#: scripts/ui/ui_guide_stats.gd:120 scripts/ui/unit_stats.gd:414
+#: scripts/ui/ui_guide_stats.gd:120 scripts/ui/unit_stats.gd:417
 msgctxt "script"
 msgid "TO KILL A TANK"
 msgstr "發擊毀戰車"
@@ -14641,22 +14642,22 @@ msgstr "發擊毀戰車"
 #: scripts/ui/stats_sheet.gd:393 scripts/ui/stats_sheet.gd:507
 #: scripts/ui/ui_guide_stats.gd:104 scripts/ui/ui_guide_stats.gd:111
 #: scripts/ui/ui_guide_stats.gd:121 scripts/ui/ui_guide_stats.gd:22
-#: scripts/ui/unit_stats.gd:416
+#: scripts/ui/unit_stats.gd:419
 msgctxt "script"
 msgid "RELOAD"
 msgstr "裝填"
 
-#: scripts/ui/unit_stats.gd:420
+#: scripts/ui/unit_stats.gd:423
 msgctxt "script"
 msgid "COAX"
 msgstr "同軸機槍"
 
-#: scripts/ui/ui_guide_stats.gd:123 scripts/ui/unit_stats.gd:428
+#: scripts/ui/ui_guide_stats.gd:123 scripts/ui/unit_stats.gd:431
 msgctxt "script"
 msgid "100 MM"
 msgstr "100 公釐"
 
-#: scripts/ui/unit_stats.gd:437 scripts/ui/unit_stats.gd:447
+#: scripts/ui/unit_stats.gd:441 scripts/ui/unit_stats.gd:451
 msgctxt "script"
 msgid "HEAVY GUN"
 msgstr "重機槍"
@@ -15422,8 +15423,7 @@ msgctxt "ui"
 msgid "TOWNS AND TRENCHES"
 msgstr "城鎮與壕溝"
 
-#: scripts/core/match_config.gd:285 scripts/core/patch_notes.gd:43
-#: scripts/ui/tester_menu.gd:214
+#: scripts/core/match_config.gd:285 scripts/ui/tester_menu.gd:214
 msgctxt "ui"
 msgid "VILLAGES"
 msgstr "村莊"
@@ -24617,8 +24617,8 @@ msgid ""
 "A side: what it has on the ground, what is still to place, and its goal."
 msgstr "一方：已部署的單位、尚待部署的單位，以及其目標。"
 
-#: scripts/ui/command.gd:3323 scripts/ui/command.gd:3331
-#: scripts/ui/command.gd:3342 scripts/ui/command.gd:3352
+#: scripts/ui/command.gd:3325 scripts/ui/command.gd:3333
+#: scripts/ui/command.gd:3344 scripts/ui/command.gd:3354
 #: scripts/ui/ui_guide.gd:1082 scripts/ui/ui_guide.gd:123
 #: scripts/ui/ui_guide_sandbox.gd:109 scripts/ui/ui_guide_sandbox.gd:111
 #: scripts/ui/ui_guide_sandbox.gd:113 scripts/ui/ui_guide_sandbox.gd:115
@@ -27034,39 +27034,39 @@ msgctxt "script"
 msgid "of his belt bring a fresh one down"
 msgstr "發彈鏈子彈即可擊落一架完好的攻擊直升機"
 
-#: scripts/ui/unit_stats.gd:411
+#: scripts/ui/unit_stats.gd:413
 msgctxt "script"
 msgid "on men inside %s m, nothing past %s m"
 msgstr "對 %s 公尺內人員致命，超過 %s 公尺無效"
 
-#: scripts/ui/unit_stats.gd:415
+#: scripts/ui/unit_stats.gd:418
 msgctxt "script"
 msgid "its rounds into the front, the flank, the rear"
 msgstr "發，分別打正面、側面、後方"
 
-#: scripts/ui/unit_stats.gd:417
+#: scripts/ui/unit_stats.gd:420
 msgctxt "script"
 msgid "laid in %.2f s; men out to %d m, hulls to %d m"
 msgstr "瞄準需 %.2f 秒；對人員射程 %d 公尺，對車輛射程 %d 公尺"
 
-#: scripts/ui/unit_stats.gd:424
+#: scripts/ui/unit_stats.gd:427
 msgctxt "script"
 msgid "a %s m burst, %d rpm, %d a magazine, out to %d m"
 msgstr "爆破半徑 %s 公尺，射速 %d 發／分，每彈匣 %d 發，射程 %d 公尺"
 
-#: scripts/ui/unit_stats.gd:429
+#: scripts/ui/unit_stats.gd:432
 msgctxt "script"
 msgid ""
 "a big fragmentation round at bunched or dug-in men, works and thin hulls, "
 "out to %d m"
 msgstr "大型破片彈，對付密集或掘壕的人員、工事與薄裝甲車輛，射程 %d 公尺"
 
-#: scripts/ui/unit_stats.gd:433
+#: scripts/ui/unit_stats.gd:436
 msgctxt "script"
 msgid "a tank takes %d front, %d flank, %d rear; out to %d m"
 msgstr "擊毀戰車需正面 %d 發、側面 %d 發、後方 %d 發；射程 %d 公尺"
 
-#: scripts/ui/unit_stats.gd:474
+#: scripts/ui/unit_stats.gd:478
 msgctxt "script"
 msgid "%d hits to down, %d rpm, belt of %d, out to %d m"
 msgstr "%d 發擊倒，每分 %d 發，彈鏈 %d 發，射程 %d 公尺"
@@ -27129,22 +27129,22 @@ msgctxt "ui"
 msgid "THE CHAMPION 2 with the 5 steps the trials lean toward"
 msgstr "以冠軍 2 號為基礎，依測試結果做了 5 項調整"
 
-#: scripts/core/game.gd:1285
+#: scripts/core/game.gd:1288
 msgctxt "ui"
 msgid "1 MIN"
 msgstr "1 分"
 
-#: scripts/core/game.gd:1285
+#: scripts/core/game.gd:1288
 msgctxt "ui"
 msgid "3 MIN"
 msgstr "3 分"
 
-#: scripts/core/game.gd:1285
+#: scripts/core/game.gd:1288
 msgctxt "ui"
 msgid "5 MIN"
 msgstr "5 分"
 
-#: scripts/core/game.gd:1285
+#: scripts/core/game.gd:1288
 msgctxt "ui"
 msgid "KEEP"
 msgstr "保留"
@@ -27775,7 +27775,7 @@ msgctxt "script"
 msgid "FED FROM"
 msgstr "補給來源"
 
-#: scripts/ui/command.gd:4250 scripts/ui/tent_menu.gd:105
+#: scripts/ui/command.gd:4252 scripts/ui/tent_menu.gd:105
 msgctxt "script"
 msgid "CASUALTY POINT"
 msgstr "傷兵集結點"
@@ -28249,10 +28249,10 @@ msgid "%d SUPPLY"
 msgstr "%d 補給"
 
 #: Assets/Audio/radio/lines/lines.json scripts/ui/build_ring.gd:900
-#: scripts/ui/campaign_base_panel.gd:1142 scripts/ui/command.gd:3312
-#: scripts/ui/command.gd:3324 scripts/ui/command.gd:3332
-#: scripts/ui/command.gd:3343 scripts/ui/command.gd:3353
-#: scripts/ui/command.gd:3374 scripts/ui/lobby_page.gd:993
+#: scripts/ui/campaign_base_panel.gd:1142 scripts/ui/command.gd:3314
+#: scripts/ui/command.gd:3326 scripts/ui/command.gd:3334
+#: scripts/ui/command.gd:3345 scripts/ui/command.gd:3355
+#: scripts/ui/command.gd:3376 scripts/ui/lobby_page.gd:993
 #: scripts/units/atgm_team.gd:472 scripts/units/drone_operator.gd:216
 #: scripts/units/mortar_team.gd:561 scripts/units/mortar_team.gd:566
 msgctxt "script"
@@ -28280,7 +28280,7 @@ msgid "MG"
 msgstr "MG"
 
 #: scripts/ui/campaign_arrivals.gd:158 scripts/ui/campaign_glass.gd:576
-#: scripts/ui/campaign_map_guns.gd:493 scripts/ui/command.gd:7689
+#: scripts/ui/campaign_map_guns.gd:493 scripts/ui/command.gd:7691
 #: scripts/ui/ui_guide_words.gd:347
 msgctxt "script"
 msgid "MORTAR"
@@ -28448,117 +28448,117 @@ msgctxt "script"
 msgid "SKIRMISH RTS"
 msgstr "遭遇戰 RTS"
 
-#: scripts/ui/command.gd:18701
+#: scripts/ui/command.gd:18703
 msgctxt "script"
 msgid "THE MEDIC TENT IS FULL"
 msgstr "醫療帳篷已滿"
 
-#: scripts/ui/command.gd:18702
+#: scripts/ui/command.gd:18704
 msgctxt "script"
 msgid "%d %s TO THE MEDIC TENT"
 msgstr "%d %s 醫療帳篷"
 
-#: scripts/ui/command.gd:18702
+#: scripts/ui/command.gd:18704
 msgctxt "script"
 msgid "MAN GOES"
 msgstr "人前往"
 
-#: scripts/ui/command.gd:18702
+#: scripts/ui/command.gd:18704
 msgctxt "script"
 msgid "MEN GO"
 msgstr "人前往"
 
-#: scripts/ui/command.gd:19046
+#: scripts/ui/command.gd:19048
 msgctxt "script"
 msgid "UNIT UI:  %s"
 msgstr "單位介面：%s"
 
-#: scripts/ui/command.gd:21100 scripts/ui/command.gd:21107
+#: scripts/ui/command.gd:21102 scripts/ui/command.gd:21109
 #: scripts/vehicles/bridge_layer.gd:412
 msgctxt "script"
 msgid "NO SITE"
 msgstr "無合適地點"
 
-#: scripts/ui/command.gd:21106
+#: scripts/ui/command.gd:21108
 msgctxt "script"
 msgid "LAY A %d M BRIDGE"
 msgstr "架設 %d 公尺橋梁"
 
-#: scripts/ui/command.gd:22541
+#: scripts/ui/command.gd:22543
 msgctxt "script"
 msgid "TOO "
 msgstr "TOO "
 
-#: scripts/ui/command.gd:22781
+#: scripts/ui/command.gd:22783
 msgctxt "script"
 msgid "ANOTHER"
 msgstr "另一個"
 
-#: scripts/ui/command.gd:248 scripts/ui/command.gd:9735
+#: scripts/ui/command.gd:248 scripts/ui/command.gd:9737
 msgctxt "script"
 msgid "TACTICAL NUKE"
 msgstr "戰術核彈"
 
-#: scripts/logistics/digger_book.gd:19 scripts/ui/command.gd:22529
-#: scripts/ui/command.gd:3945 scripts/ui/command.gd:4591
-#: scripts/ui/command.gd:4607 scripts/ui/command.gd:4617
+#: scripts/logistics/digger_book.gd:19 scripts/ui/command.gd:22531
+#: scripts/ui/command.gd:3947 scripts/ui/command.gd:4593
+#: scripts/ui/command.gd:4609 scripts/ui/command.gd:4619
 msgctxt "script"
 msgid "NEEDS A BASE"
 msgstr "需要基地"
 
-#: scripts/ui/command.gd:3945
+#: scripts/ui/command.gd:3947
 msgctxt "script"
 msgid "NO FOBS LEFT"
 msgstr "沒有可用的 FOB"
 
-#: scripts/ui/command.gd:22529 scripts/ui/command.gd:22685
-#: scripts/ui/command.gd:22741 scripts/ui/command.gd:3945
+#: scripts/ui/command.gd:22531 scripts/ui/command.gd:22687
+#: scripts/ui/command.gd:22743 scripts/ui/command.gd:3947
 msgctxt "script"
 msgid "TOO NEAR"
 msgstr "太近"
 
-#: scripts/ui/command.gd:3945
+#: scripts/ui/command.gd:3947
 msgctxt "script"
 msgid "ZONE"
 msgstr "區域"
 
-#: scripts/ui/command.gd:4250 scripts/ui/hover_plate.gd:624
+#: scripts/ui/command.gd:4252 scripts/ui/hover_plate.gd:624
 #: scripts/ui/hover_plate.gd:781 scripts/ui/hover_plate.gd:782
 msgctxt "script"
 msgid "RALLY POINT"
 msgstr "集結點"
 
-#: scripts/ui/command.gd:4252
+#: scripts/ui/command.gd:4254
 msgctxt "script"
 msgid "RIGHT-CLICK THE GROUND: %s"
 msgstr "右鍵點擊地面：%s"
 
-#: scripts/ui/command.gd:4364
+#: scripts/ui/command.gd:4366
 msgctxt "script"
 msgid "RIGHT-CLICK THE GROUND: RALLY POINT"
 msgstr "右鍵點擊地面：集結點"
 
-#: scripts/ui/command.gd:4495 scripts/vehicles/radar_truck.gd:516
+#: scripts/ui/command.gd:4497 scripts/vehicles/radar_truck.gd:516
 msgctxt "script"
 msgid "THE RADAR IS ALREADY ON THE MAP"
 msgstr "地圖上已有雷達"
 
-#: scripts/ui/command.gd:6567 scripts/ui/command.gd:7585
+#: scripts/ui/command.gd:6569 scripts/ui/command.gd:7587
 msgctxt "script"
 msgid "%d DRONES"
 msgstr "%d 架無人機"
 
-#: scripts/ui/command.gd:7585
+#: scripts/ui/command.gd:7587
 msgctxt "script"
 msgid "ARMED"
 msgstr "已解保"
 
-#: scripts/ui/command.gd:7705
+#: scripts/ui/command.gd:7707
 msgctxt "script"
 msgid "%d GUNS · %d ROUNDS"
 msgstr "%d 門砲 · %d 發"
 
-#: scripts/ui/command.gd:7705 scripts/ui/command.gd:7931
+#: scripts/ui/command.gd:7707 scripts/ui/command.gd:7933
 msgctxt "script"
 msgid "%d ROUNDS"
 msgstr "%d 發"
@@ -28826,7 +28826,7 @@ msgid "TO A BASE TO RE-ARM"
 msgstr "前往基地補彈"
 
 #: scripts/ui/hull_readout.gd:605 scripts/ui/ui_guide_stats.gd:125
-#: scripts/ui/unit_stats.gd:432
+#: scripts/ui/unit_stats.gd:435
 msgctxt "script"
 msgid "GUN MISSILE"
 msgstr "砲射飛彈"
@@ -29304,7 +29304,7 @@ msgid "One of this army's units."
 msgstr "這支部隊的其中一個單位。"
 
 #: scripts/ui/campaign_map_roads.gd:102 scripts/ui/ui_guide_stats.gd:124
-#: scripts/ui/unit_stats.gd:432
+#: scripts/ui/unit_stats.gd:435
 msgctxt "script"
 msgid "TOW"
 msgstr "TOW"
@@ -29652,17 +29652,17 @@ msgctxt "script"
 msgid "TUTORIAL STILL UNDER DEVELOPMENT!"
 msgstr "教學仍在開發中！"
 
-#: scripts/core/game.gd:36079
+#: scripts/core/game.gd:36097
 msgctxt "script"
 msgid "joining the mission ..."
 msgstr "正在加入任務…"
 
-#: scripts/core/game.gd:36078
+#: scripts/core/game.gd:36096
 msgctxt "ui"
 msgid "loading the replay ..."
 msgstr "正在載入重播…"
 
-#: scripts/core/game.gd:3742
+#: scripts/core/game.gd:3748
 msgctxt "ui"
 msgid ""
 "DEFILADE\n"
@@ -29673,25 +29673,25 @@ msgstr ""
 "\n"
 "正在建立戰場…"
 
-#: scripts/core/game.gd:4397 scripts/core/mp_split.gd:201
+#: scripts/core/game.gd:4403 scripts/core/mp_split.gd:201
 #: scripts/modes/rts_lobby.gd:532
 msgctxt "ui"
 msgid "building the front -- this takes longer ..."
 msgstr "正在建立前線——需要較長時間…"
 
-#: scripts/core/game.gd:36078 scripts/core/game.gd:4644
+#: scripts/core/game.gd:36096 scripts/core/game.gd:4650
 #: scripts/core/mp_split.gd:230 scripts/core/solo_split.gd:786
 #: scripts/modes/first_battle.gd:205
 msgctxt "ui"
 msgid "building the mission ..."
 msgstr "正在建立任務…"
 
-#: scripts/core/game.gd:4399
+#: scripts/core/game.gd:4405
 msgctxt "ui"
 msgid "building %s %s mission -- this takes longer ..."
 msgstr "正在建立 %s %s 任務——需要較長時間…"
 
-#: scripts/core/game.gd:4493 scripts/modes/sandbox_lobby.gd:68
+#: scripts/core/game.gd:4499 scripts/modes/sandbox_lobby.gd:68
 msgctxt "ui"
 msgid "building the battlefield ..."
 msgstr "正在建立戰場…"
@@ -33095,12 +33095,12 @@ msgctxt "ui"
 msgid "FRONTLINES' war table, its candlestick, compass and AK"
 msgstr "「前線戰役」的作戰桌，以及桌上的燭台、指北針與 AK"
 
-#: scripts/core/game.gd:23404
+#: scripts/core/game.gd:23413
 msgctxt "script"
 msgid "%s has lost its last base"
 msgstr "%s 已失去最後一座基地"
 
-#: scripts/core/game.gd:23405
+#: scripts/core/game.gd:23414
 msgctxt "script"
 msgid "%s has no infantry left and no base"
 msgstr "%s 已無步兵，也沒有基地"
@@ -33827,12 +33827,12 @@ msgctxt "script"
 msgid "%s, cut off and pinned down, is giving up."
 msgstr "%s 遭孤立和壓制，正準備投降。"
 
-#: scripts/core/net_game.gd:3891
+#: scripts/core/net_game.gd:3902
 msgctxt "script"
 msgid "%s. %s's game is NOT RESPONDING, %d s"
 msgstr "%s。%s 的遊戲已無回應 %d 秒"
 
-#: scripts/core/net_game.gd:3894
+#: scripts/core/net_game.gd:3905
 msgctxt "script"
 msgid "%s. %s's game, %d ms"
 msgstr "%s。%s 的遊戲，%d ms"
@@ -35804,7 +35804,7 @@ msgctxt "script"
 msgid "HOLD UNTIL RELIEVED"
 msgstr "堅守至友軍接防"
 
-#: scripts/core/net_game.gd:3881
+#: scripts/core/net_game.gd:3892
 msgctxt "script"
 msgid "HOSTING. Nobody has joined yet."
 msgstr "已開設房間。尚無玩家加入。"
@@ -39245,7 +39245,7 @@ msgctxt "script"
 msgid "VERSUS. You are %s, waiting for your opponent to join."
 msgstr "對戰模式。你是 %s，正在等待對手加入。"
 
-#: scripts/core/net_game.gd:3876
+#: scripts/core/net_game.gd:3887
 msgctxt "script"
 msgid "VERSUS. You are %s. Your opponent is in."
 msgstr "對戰模式。你是 %s。對手已加入。"
@@ -39275,7 +39275,7 @@ msgctxt "script"
 msgid "WAITING FOR THE OTHERS TO LOAD IN"
 msgstr "等待其他玩家載入完成"
 
-#: scripts/core/net_game.gd:3873
+#: scripts/core/net_game.gd:3884
 msgctxt "script"
 msgid "WAITING FOR THE OTHERS TO LOAD IN. %d of %d"
 msgstr "正在等待其他玩家載入（%d / %d）"
@@ -45738,22 +45738,22 @@ msgctxt "script"
 msgid "HOLD TO REPAIR"
 msgstr "按住維修"
 
-#: scripts/ui/command.gd:12028
+#: scripts/ui/command.gd:12030
 msgctxt "script"
 msgid "NO COVER HERE"
 msgstr "此處無掩體"
 
-#: scripts/ui/command.gd:12028
+#: scripts/ui/command.gd:12030
 msgctxt "script"
 msgid "TAKE COVER BEHIND IT"
 msgstr "在其後方掩蔽"
 
-#: scripts/ui/command.gd:20590
+#: scripts/ui/command.gd:20592
 msgctxt "script"
 msgid " · SECOND LAYER"
 msgstr " · 第二層"
 
-#: scripts/ui/command.gd:20591
+#: scripts/ui/command.gd:20593
 msgctxt "script"
 msgid " · %d BLOCKS"
 msgstr " · %d 個區塊"
@@ -45763,7 +45763,7 @@ msgctxt "script"
 msgid "2A7V"
 msgstr "2A7V"
 
-#: scripts/ui/command.gd:2856
+#: scripts/ui/command.gd:2858
 msgctxt "script"
 msgid ""
 "An A-10 called in on a ring you put down where you can see. It comes in low,"
@@ -45771,7 +45771,7 @@ msgid ""
 " cannon, and pulls away. One jet at a time."
 msgstr "在視野內放置目標圈，呼叫一架 A-10 支援。戰機會低空飛入，朝圈內的車輛發射兩枚飛彈，或以機砲掃射步兵，隨後脫離。一次只能呼叫一架。"
 
-#: scripts/ui/command.gd:2857
+#: scripts/ui/command.gd:2859
 msgctxt "script"
 msgid ""
 "A guided bomb the A-10 drops on a marker you put down where your men can "
@@ -45779,14 +45779,14 @@ msgid ""
 "mark, the jet comes in and the bomb levels everything round it."
 msgstr "A-10 會朝你在部隊視野內放置的標記投下導引炸彈。選擇目標時，視野內的地面會亮起。標記處會升起紅煙，接著戰機飛入，投彈夷平周遭的一切。"
 
-#: scripts/ui/command.gd:2858
+#: scripts/ui/command.gd:2860
 msgctxt "script"
 msgid ""
 "An A-10 comes in low and drops two napalm canisters along a line you click. "
 "Nobody in the fire lives, in a trench or a house, and the houses catch."
 msgstr "一架 A-10 會低空飛入，沿著你點選的路線投下兩枚汽油膠彈。火海中無人能倖存，即使躲在壕溝或屋內也一樣，房屋也會起火。"
 
-#: scripts/ui/command.gd:2899
+#: scripts/ui/command.gd:2901
 msgctxt "script"
 msgid "%s STRIKE"
 msgstr "%s 空襲"
@@ -45832,19 +45832,19 @@ msgctxt "script"
 msgid "ONE-WAY DRONE"
 msgstr "單向攻擊無人機"
 
-#: scripts/logistics/shahed_strike.gd:91 scripts/ui/command.gd:4501
+#: scripts/logistics/shahed_strike.gd:91 scripts/ui/command.gd:4503
 msgctxt "script"
 msgid "DRONES IN THE AIR"
 msgstr "無人機已在空中"
 
 #: scripts/logistics/jdam_strike.gd:94 scripts/logistics/jet_strike.gd:96
-#: scripts/logistics/napalm_strike.gd:164 scripts/ui/command.gd:4508
-#: scripts/ui/command.gd:4522 scripts/ui/command.gd:4525
+#: scripts/logistics/napalm_strike.gd:164 scripts/ui/command.gd:4510
+#: scripts/ui/command.gd:4524 scripts/ui/command.gd:4527
 msgctxt "script"
 msgid "ONE JET AT A TIME"
 msgstr "一次限一架戰機"
 
-#: scripts/ui/command.gd:4571
+#: scripts/ui/command.gd:4573
 msgctxt "script"
 msgid "NEEDS A HELIPAD"
 msgstr "需要直升機坪"
@@ -49336,7 +49336,7 @@ msgctxt "ui"
 msgid "The host is building the map. Your game joins by itself when it is up."
 msgstr "房主正在產生地圖。地圖就緒後，你就會自動加入遊戲。"
 
-#: scripts/core/net.gd:1213 scripts/core/net.gd:1240
+#: scripts/core/net.gd:1221 scripts/core/net.gd:1248
 #: scripts/ui/lobby_page.gd:925
 msgctxt "ui"
 msgid "Connecting to the host over Steam ..."
@@ -50196,63 +50196,63 @@ msgctxt "ui"
 msgid "password"
 msgstr "密碼"
 
-#: scripts/core/net_game.gd:3954
+#: scripts/core/net_game.gd:3965
 msgctxt "script"
 msgid "WAITING FOR THE OTHERS TO LOAD IN · %d OF %d"
 msgstr "等待其他玩家載入 · %d/%d"
 
-#: scripts/core/net_game.gd:3957
+#: scripts/core/net_game.gd:3968
 msgctxt "script"
 msgid "VERSUS · %s"
 msgstr "對戰 · %s"
 
-#: scripts/core/net_game.gd:3957 scripts/core/net_game.gd:3967
+#: scripts/core/net_game.gd:3968 scripts/core/net_game.gd:3978
 msgctxt "script"
 msgid "VERSUS · YOU ARE %s"
 msgstr "對戰 · 你是 %s"
 
-#: scripts/core/net_game.gd:3958
+#: scripts/core/net_game.gd:3969
 msgctxt "script"
 msgid "VERSUS · YOU ARE %s · WAITING FOR YOUR OPPONENT TO JOIN"
 msgstr "對戰 · 你是 %s · 等待對手加入"
 
-#: scripts/core/net_game.gd:3246 scripts/core/net_game.gd:3960
-#: scripts/core/net_game.gd:3967
+#: scripts/core/net_game.gd:3257 scripts/core/net_game.gd:3971
+#: scripts/core/net_game.gd:3978
 msgctxt "script"
 msgid "CO-OP"
 msgstr "合作"
 
-#: scripts/core/net_game.gd:3960
+#: scripts/core/net_game.gd:3971
 msgctxt "script"
 msgid "CO-OP · %d WITH YOU"
 msgstr "合作 · 你有 %d 名隊友"
 
-#: scripts/core/net_game.gd:3961
+#: scripts/core/net_game.gd:3972
 msgctxt "script"
 msgid "HOSTING · NOBODY HAS JOINED YET"
 msgstr "你是房主 · 尚無人加入"
 
-#: scripts/core/net_game.gd:3966
+#: scripts/core/net_game.gd:3977
 msgctxt "script"
 msgid "CATCHING UP WITH THE WAR · %d %%"
 msgstr "正在同步戰況 · %d%%"
 
-#: scripts/core/net_game.gd:3970
+#: scripts/core/net_game.gd:3981
 msgctxt "script"
 msgid "WATCHING · NO ARMY HERE IS YOURS"
 msgstr "觀戰中 · 場上沒有你的部隊"
 
-#: scripts/core/net_game.gd:3974
+#: scripts/core/net_game.gd:3985
 msgctxt "script"
 msgid "%s'S GAME IS NOT RESPONDING · %d S"
 msgstr "%s 的遊戲沒有回應 · %d 秒"
 
-#: scripts/core/net_game.gd:3977
+#: scripts/core/net_game.gd:3988
 msgctxt "script"
 msgid "%d MS"
 msgstr "%d 毫秒"
 
-#: scripts/core/net_game.gd:3977
+#: scripts/core/net_game.gd:3988
 msgctxt "script"
 msgid "%s · %s'S GAME · %d MS"
 msgstr "%s · %s 的遊戲 · %d 毫秒"
@@ -50354,11 +50354,6 @@ msgstr "效能實驗室、問題修正、正面"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "script"
-msgid "the snow village, frontlines, villages"
-msgstr "雪地村莊、前線、村莊"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "script"
 msgid "trenches, bridge tank, multiplayer lobby"
 msgstr "壕溝、架橋戰車、多人遊戲大廳"
 
@@ -50386,11 +50381,6 @@ msgstr "12月14日"
 msgctxt "ui"
 msgid "15 DEC"
 msgstr "12月15日"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "5 DEC"
-msgstr "12月5日"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -53058,14 +53048,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"the broken rows in the fields end in soft rounded patches now where the snow"
-" drifted over them. close up they used to come to sharp points and odd "
-"diamond shapes"
-msgstr "田裡的田壟被積雪覆蓋而斷開的地方，末端現在呈現柔和的圓弧狀。先前拉近鏡頭看，末端會出現尖角和奇怪的菱形。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "the building stays selected so a right click on the ground still sets its "
 "rally point"
 msgstr "建築物會保持選取狀態，因此在地面上按右鍵仍可設定其集結點"
@@ -53323,13 +53305,6 @@ msgid ""
 "the gunship is cheaper at 6000, the Apache for the west and the Hind for the"
 " east"
 msgstr "攻擊直升機降價至 6000，西方陣營為阿帕契，東方陣營為雌鹿"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the hangars beside the airfields are gone. the dirt strips are still there "
-"with their markers and windsocks, in the same place"
-msgstr "機場旁的機棚已移除，土質跑道以及跑道標記與風向袋則留在原位"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -53892,13 +53867,6 @@ msgstr ""
 "西方陣營現在有自己的噴射機了。凡是東方能呼叫 SU-35 的場合，西方都能呼叫 A-10 "
 "疣豬。使用「載具」分頁下的同一張卡片，價格相同，蓋好研究中心後就能在直升機起降坪建造。範圍圈也一樣，會用兩枚飛彈攻擊載具、用機砲攻擊步兵，也能投放 "
 "JDAM"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the windows in the village houses have glass in them in a match now, and it "
-"breaks when bullets and blasts hit it. before this the glass was missing"
-msgstr "現在對戰時，村屋的窗戶都裝上了玻璃，遭子彈擊中或受到爆炸衝擊時會碎裂。先前這些窗戶都沒有玻璃。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -56207,7 +56175,7 @@ msgctxt "script"
 msgid "WITH THE HULL"
 msgstr "伴隨車輛"
 
-#: scripts/ai/squad_drill.gd:3780
+#: scripts/ai/squad_drill.gd:3790
 msgctxt "script"
 msgid "WITH THE %s"
 msgstr "伴隨 %s"
@@ -56298,17 +56266,17 @@ msgctxt "script"
 msgid "The system keeps ALT with F4 and ALT with TAB for itself."
 msgstr "ALT+F4 與 ALT+TAB 為系統保留快捷鍵。"
 
-#: scripts/core/net_game.gd:3350
+#: scripts/core/net_game.gd:3361
 msgctxt "script"
 msgid "The war waits for the others to load in."
 msgstr "等待其他玩家載入後開戰。"
 
-#: scripts/core/net_game.gd:3438
+#: scripts/core/net_game.gd:3449
 msgctxt "script"
 msgid "The war begins."
 msgstr "戰鬥開始。"
 
-#: scripts/core/net_game.gd:3439
+#: scripts/core/net_game.gd:3450
 msgctxt "script"
 msgid "The war begins; %d of %d are in."
 msgstr "戰鬥開始，已有 %d／%d 名玩家進入。"
@@ -60052,7 +60020,7 @@ msgctxt "script"
 msgid "LAND HERE"
 msgstr "在此降落"
 
-#: scripts/vehicles/helicopter.gd:3321
+#: scripts/vehicles/helicopter.gd:3322
 msgctxt "script"
 msgid "RE-ARM WAITING FOR %d SUPPLY"
 msgstr "等待 %d 補給以補充彈藥"
@@ -60533,145 +60501,145 @@ msgctxt "script:scripts/ui/command_wheel.gd"
 msgid "HOLD"
 msgstr "停火"
 
-#: scripts/core/net.gd:1059 scripts/core/net.gd:1078
+#: scripts/core/net.gd:1067 scripts/core/net.gd:1086
 msgctxt "ui"
 msgid "Could not open port %d (%s). Is another copy hosting?"
 msgstr "無法開啟連接埠 %d（%s）。是否有另一個遊戲程式正在擔任主機？"
 
-#: scripts/core/net.gd:1070
+#: scripts/core/net.gd:1078
 msgctxt "ui"
 msgid "Hosting. Checking how players on the internet can reach you ..."
 msgstr "房間已開啟。正在檢查網際網路上的玩家可透過哪些方式連入……"
 
-#: scripts/core/net.gd:1088 scripts/core/net.gd:1119
+#: scripts/core/net.gd:1096 scripts/core/net.gd:1127
 msgctxt "ui"
 msgid "Hosting. Waiting for a player. "
 msgstr "房間已開啟。等待玩家加入。 "
 
-#: scripts/core/net.gd:1160 scripts/core/net.gd:1198 scripts/core/net.gd:1227
+#: scripts/core/net.gd:1168 scripts/core/net.gd:1206 scripts/core/net.gd:1235
 msgctxt "ui"
 msgid "Steam is not available on this machine."
 msgstr "這台電腦無法使用 Steam。"
 
-#: scripts/core/net.gd:1165
+#: scripts/core/net.gd:1173
 msgctxt "ui"
 msgid "Could not open the game on Steam (%s)."
 msgstr "無法在 Steam 上開啟對戰（%s）。"
 
-#: scripts/core/net.gd:1172
+#: scripts/core/net.gd:1180
 msgctxt "ui"
 msgid "Hosting on Steam. Waiting for the players ..."
 msgstr "已在 Steam 上建立房間。正在等待玩家……"
 
-#: scripts/core/net.gd:1203
+#: scripts/core/net.gd:1211
 msgctxt "ui"
 msgid "Could not connect over Steam (%s)."
 msgstr "無法透過 Steam 連線（%s）。"
 
-#: scripts/core/net.gd:1336
+#: scripts/core/net.gd:1344
 msgctxt "ui"
 msgid "Connecting to the host over Steam ... %d s"
 msgstr "正在透過 Steam 連線至房主… %d 秒"
 
-#: scripts/core/net.gd:1635 scripts/core/net.gd:1672
+#: scripts/core/net.gd:1643 scripts/core/net.gd:1680
 msgctxt "ui"
 msgid "Could not reach %s (%s)"
 msgstr "無法連上 %s（%s）"
 
-#: scripts/core/net.gd:1641 scripts/core/net.gd:1666 scripts/core/net.gd:1674
+#: scripts/core/net.gd:1649 scripts/core/net.gd:1674 scripts/core/net.gd:1682
 msgctxt "ui"
 msgid "Connecting to %s ..."
 msgstr "正在連線至 %s……"
 
-#: scripts/core/net.gd:2220
+#: scripts/core/net.gd:2228
 msgctxt "ui"
 msgid "%s left. Still hosting. %s"
 msgstr "%s 已離開。房間繼續開放。%s"
 
-#: scripts/core/net.gd:2245
+#: scripts/core/net.gd:2253
 msgctxt "ui"
 msgid "Connected to %s. Saying hello ..."
 msgstr "已連上 %s。正在交握……"
 
-#: scripts/core/net.gd:2275
+#: scripts/core/net.gd:2283
 msgctxt "ui"
 msgid "Could not connect to %s. Is the host's game open and hosting?"
 msgstr "無法連上 %s。房主是否已啟動遊戲並開房？"
 
-#: scripts/core/net.gd:2314
+#: scripts/core/net.gd:2322
 msgctxt "ui"
 msgid ""
 "Different game version (protocol %d, host has %d). Both players need the "
 "same build."
 msgstr "遊戲版本不同（本機協定 %d，主機為 %d）。雙方須使用相同版本。"
 
-#: scripts/core/net.gd:2332
+#: scripts/core/net.gd:2340
 msgctxt "ui"
 msgid ""
 "This is a one-against-one match and somebody is already playing the host. "
 "Ask them to switch to CO-OP."
 msgstr "這是一對一對戰，房主已有對手。請房主改為合作模式。"
 
-#: scripts/core/net.gd:2362
+#: scripts/core/net.gd:2370
 msgctxt "ui"
 msgid "%s joined. Pick a map and they will come with you."
 msgstr "%s 已加入。選一張地圖，對方就會跟你一起進場。"
 
-#: scripts/core/net.gd:2364
+#: scripts/core/net.gd:2372
 msgctxt "ui"
 msgid "%s is loading the map ..."
 msgstr "%s 正在載入地圖……"
 
-#: scripts/core/net.gd:2386
+#: scripts/core/net.gd:2394
 msgctxt "ui"
 msgid "Hosting. %d player(s) with you. %s"
 msgstr "房間已開啟。另有 %d 名玩家在房內。%s"
 
-#: scripts/core/net.gd:2398
+#: scripts/core/net.gd:2406
 msgctxt "ui"
 msgid "The host sent a match this build cannot read."
 msgstr "主機傳來的對戰資料無法以此版本讀取。"
 
-#: scripts/core/net.gd:2402
+#: scripts/core/net.gd:2410
 msgctxt "ui"
 msgid "Joined %s. Waiting for them to pick a map ..."
 msgstr "已加入 %s 的房間。等待房主選擇地圖……"
 
-#: scripts/core/net.gd:2423
+#: scripts/core/net.gd:2431
 msgctxt "ui"
 msgid ""
 "Loading %s's map. Every army in this match has its player: you are watching "
 "..."
 msgstr "正在載入 %s 的地圖。各軍皆有玩家指揮，你將觀戰……"
 
-#: scripts/core/net.gd:2425
+#: scripts/core/net.gd:2433
 msgctxt "ui"
 msgid "Loading %s's map. VERSUS: you command RED against them ..."
 msgstr "正在載入 %s 的地圖。對戰：你指揮紅方與對方交戰……"
 
-#: scripts/core/net.gd:2442
+#: scripts/core/net.gd:2450
 msgctxt "ui"
 msgid "Checking the map matches the host's ..."
 msgstr "正在比對你的地圖與主機的地圖……"
 
-#: scripts/core/net.gd:2455
+#: scripts/core/net.gd:2463
 msgctxt "ui"
 msgid ""
 "Your map came out different from the host's (%s). Both players need the same"
 " build."
 msgstr "你的地圖與主機產生的地圖不同（%s）。雙方必須使用相同的遊戲版本。"
 
-#: scripts/core/net.gd:2463
+#: scripts/core/net.gd:2471
 msgctxt "ui"
 msgid "%s is in the match with you."
 msgstr "%s 已和你進入同一場對戰。"
 
-#: scripts/core/net.gd:2484
+#: scripts/core/net.gd:2492
 msgctxt "ui"
 msgid "In the match. Your orders go to the host."
 msgstr "已進入對戰。你的命令會送往主機。"
 
-#: scripts/core/net.gd:2495
+#: scripts/core/net.gd:2503
 msgctxt "ui"
 msgid "The host left the match. Waiting for the next one ..."
 msgstr "房主已離開對戰。正在等待下一場……"
@@ -61069,22 +61037,22 @@ msgctxt "script"
 msgid "Isometric RTS, early access"
 msgstr "等角視角即時戰略，搶先體驗版"
 
-#: scripts/core/game.gd:23269
+#: scripts/core/game.gd:23278
 msgctxt "script"
 msgid "%s ended the battle"
 msgstr "%s 結束了戰鬥"
 
-#: scripts/core/game.gd:23271
+#: scripts/core/game.gd:23280
 msgctxt "script"
 msgid "%s holds the field"
 msgstr "%s 掌控了戰場"
 
-#: scripts/core/game.gd:23290 scripts/core/game.gd:23304
+#: scripts/core/game.gd:23299 scripts/core/game.gd:23313
 msgctxt "script"
 msgid "%s forfeited the match"
 msgstr "%s 已棄權"
 
-#: scripts/core/game.gd:4612
+#: scripts/core/game.gd:4618
 msgctxt "script"
 msgid "%s left the match."
 msgstr "%s 已離開對戰。"
@@ -61177,19 +61145,19 @@ msgctxt "script"
 msgid "; one level down after the graphics card stopped answering"
 msgstr "；顯示卡停止回應後已調降一級"
 
-#: scripts/core/net.gd:1278 scripts/core/net.gd:1323
+#: scripts/core/net.gd:1286 scripts/core/net.gd:1331
 msgctxt "script"
 msgid ""
 "Could not reach the host over Steam in %d s. Ask them whether their game is "
 "up, then JOIN THE MATCH again."
 msgstr "透過 Steam 連線 %d 秒後，主機仍無回應。請向房主確認遊戲是否已開啟，再按一次「加入對戰」。"
 
-#: scripts/core/net.gd:1722 scripts/core/net.gd:1743
+#: scripts/core/net.gd:1730 scripts/core/net.gd:1751
 msgctxt "script"
 msgid "Could not reach %s."
 msgstr "無法連上 %s。"
 
-#: scripts/core/net.gd:1732
+#: scripts/core/net.gd:1740
 msgctxt "script"
 msgid ""
 "Could not reach %s in %d minutes. If they let you in with your RETURN CODE "
@@ -61199,12 +61167,12 @@ msgstr ""
 "無法連上 %s，已嘗試 %d 分鐘。如果對方已用你的回連碼放行卻仍連不上，代表其中一方的路由器不允許連線。請雙方都安裝 Tailscale，再輸入對方的"
 " 100.x 位址。"
 
-#: scripts/core/net.gd:1756
+#: scripts/core/net.gd:1764
 msgctxt "script"
 msgid "No answer from %s yet (%d s)."
 msgstr "%s 尚未回應（%d 秒）。"
 
-#: scripts/core/net.gd:1758
+#: scripts/core/net.gd:1766
 msgctxt "script"
 msgid ""
 " Is their game on the HOST page? Still trying ... (There is no RETURN CODE: "
@@ -61212,7 +61180,7 @@ msgid ""
 "blocked here.)"
 msgstr " 對方的遊戲是否停在「建立房間」頁面？仍在嘗試連線……（沒有回連碼：這台電腦未收到網際網路測試伺服器的回應，UDP 可能遭到封鎖。）"
 
-#: scripts/core/net.gd:1759
+#: scripts/core/net.gd:1767
 msgctxt "script"
 msgid ""
 " Their router may be keeping you out. Send them this RETURN CODE. They paste it on their HOST page under LET PLAYER IN:\n"
@@ -61223,83 +61191,83 @@ msgstr ""
 "%s\n"
 "仍在嘗試連線……"
 
-#: scripts/core/net.gd:1761
+#: scripts/core/net.gd:1769
 msgctxt "script"
 msgid ""
 " (Your router gives every connection its own port, so this may not work: "
 "Tailscale will.)"
 msgstr " （你的路由器會為每個連線分配不同的連接埠，因此這個方法可能無效；改用 Tailscale 即可連線。）"
 
-#: scripts/core/net.gd:2002
+#: scripts/core/net.gd:2010
 msgctxt "script"
 msgid "The host stopped answering."
 msgstr "主機已停止回應。"
 
-#: scripts/core/net.gd:2005
+#: scripts/core/net.gd:2013
 msgctxt "script"
 msgid " (still replaying the war so far, %d s after LIVE)"
 msgstr " （進入即時模式後已過 %d 秒，仍在重播先前戰況）"
 
-#: scripts/core/net.gd:2276
+#: scripts/core/net.gd:2284
 msgctxt "script"
 msgid "Could not connect to %s"
 msgstr "無法連上 %s"
 
-#: scripts/core/net.gd:2292
+#: scripts/core/net.gd:2300
 msgctxt "script"
 msgid "The host closed the game."
 msgstr "房主已關閉遊戲。"
 
-#: scripts/core/net.gd:2426
+#: scripts/core/net.gd:2434
 msgctxt "script"
 msgid "Loading %s's map ..."
 msgstr "正在載入 %s 的地圖……"
 
-#: scripts/core/net.gd:2663
+#: scripts/core/net.gd:2671
 msgctxt "script"
 msgid "no router answered, UPnP may be off"
 msgstr "沒有路由器回應，UPnP 可能未開啟"
 
-#: scripts/core/net.gd:2674
+#: scripts/core/net.gd:2682
 msgctxt "script"
 msgid "the router refused (UPnP error %d)"
 msgstr "路由器拒絕請求（UPnP 錯誤 %d）"
 
-#: scripts/core/net.gd:2720
+#: scripts/core/net.gd:2728
 msgctxt "script"
 msgid ""
 "The macOS firewall blocks ALL incoming connections: System Settings > "
 "Network > Firewall > Options, turn off Block all incoming connections."
 msgstr "macOS 防火牆封鎖了所有傳入連線。請前往「系統設定」>「網路」>「防火牆」>「選項」，關閉「阻擋所有傳入連線」。"
 
-#: scripts/core/net.gd:2724
+#: scripts/core/net.gd:2732
 msgctxt "script"
 msgid ""
 "The macOS firewall blocks this game: System Settings > Network > Firewall > "
 "Options, set it to Allow incoming connections."
 msgstr "macOS 防火牆封鎖了這款遊戲。請前往「系統設定」>「網路」>「防火牆」>「選項」，將遊戲設為「允許傳入連線」。"
 
-#: scripts/core/net.gd:2758
+#: scripts/core/net.gd:2766
 msgctxt "script"
 msgid ""
 "Internet: checking how players outside can reach you (a few seconds) ..."
 msgstr "網際網路：正在檢查外部玩家能如何連入（約需幾秒）……"
 
-#: scripts/core/net.gd:2764
+#: scripts/core/net.gd:2772
 msgctxt "script"
 msgid ""
 "Internet: your router opened port %d, but another router or your provider's "
 "shared address (%s) is in front of it."
 msgstr "網際網路：路由器已開啟連接埠 %d，但上游還有另一台路由器，或是網路業者的共用位址（%s）。"
 
-#: scripts/core/net.gd:2769
+#: scripts/core/net.gd:2777
 msgctxt "script"
 msgid ""
 "Internet: your router opened port %d, but the test servers did not answer, "
 "so it is not confirmed from outside."
 msgstr "網際網路：路由器已開啟連接埠 %d，但測試伺服器未回應，無法確認外部能否連入。"
 
-#: scripts/core/net.gd:2771
+#: scripts/core/net.gd:2779
 msgctxt "script"
 msgid ""
 "Internet: your router did not open port %d, and the test servers did not "
@@ -61309,14 +61277,14 @@ msgstr ""
 "網際網路：路由器未開啟連接埠 %d，測試伺服器也未透過 UDP 回應。防火牆可能擋住了遊戲連線。請將 UDP 連接埠 %d 轉送到這台電腦，或使用 "
 "Tailscale。"
 
-#: scripts/core/net.gd:2774
+#: scripts/core/net.gd:2782
 msgctxt "script"
 msgid ""
 "Internet: the test servers did not answer over UDP. A firewall may be "
 "blocking the game."
 msgstr "網際網路：測試伺服器未透過 UDP 回應。防火牆可能擋住了遊戲連線。"
 
-#: scripts/core/net.gd:2776
+#: scripts/core/net.gd:2784
 msgctxt "script"
 msgid ""
 "Internet: your router gives every connection its own port (symmetric NAT), "
@@ -61326,172 +61294,172 @@ msgstr ""
 "網際網路：路由器會為每個連線分配不同的連接埠（對稱型 NAT），外部玩家可能無法連入。請使用 Tailscale，或將 UDP 連接埠 %d "
 "轉送到這台電腦。"
 
-#: scripts/core/net.gd:2778
+#: scripts/core/net.gd:2786
 msgctxt "script"
 msgid ""
 "Internet: players outside can join you directly. A test packet from a "
 "stranger got in."
 msgstr "網際網路：已收到陌生來源的測試封包，外部玩家可直接加入。"
 
-#: scripts/core/net.gd:2784
+#: scripts/core/net.gd:2792
 msgctxt "script"
 msgid ""
 "Internet: your router says port %d is open, but a test packet from outside "
 "was kept out (the router's firewall, or your provider)."
 msgstr "網際網路：路由器顯示連接埠 %d 已開啟，但外部測試封包遭到攔截（可能是路由器的防火牆或網路業者所致）。"
 
-#: scripts/core/net.gd:2786
+#: scripts/core/net.gd:2794
 msgctxt "script"
 msgid "Internet: your router opened port %d (not confirmed from outside)."
 msgstr "網際網路：路由器已開啟連接埠 %d（尚未確認外部能否連入）。"
 
-#: scripts/core/net.gd:2788
+#: scripts/core/net.gd:2796
 msgctxt "script"
 msgid "Internet: your router did not open port %d (%s)."
 msgstr "網際網路：路由器未開啟連接埠 %d（%s）。"
 
-#: scripts/core/net.gd:2790
+#: scripts/core/net.gd:2798
 msgctxt "script"
 msgid "Internet: players outside may not get straight in."
 msgstr "網際網路：外部玩家可能無法直接連入。"
 
-#: scripts/core/net.gd:2792
+#: scripts/core/net.gd:2800
 msgctxt "script"
 msgid ""
 "If a player's CONNECT gets no answer, their screen gives them a RETURN CODE:"
 " paste it below and press LET PLAYER IN."
 msgstr "若玩家按「連線」後未收到回應，畫面會顯示回連碼。請將該碼貼在下方，再按「允許玩家加入」。"
 
-#: scripts/core/net.gd:2797
+#: scripts/core/net.gd:2805
 msgctxt "script"
 msgid "Letting in %s, %d s. They keep their JOIN page open."
 msgstr "正在允許 %s 加入，%d 秒。請對方保持「加入」頁面開啟。"
 
-#: scripts/core/net.gd:2837
+#: scripts/core/net.gd:2845
 msgctxt "script"
 msgid ""
 "That is an invite code. Paste the RETURN CODE your player's screen shows (it"
 " starts RET)."
 msgstr "這是邀請碼。請貼上玩家畫面顯示的回連碼（以 RET 開頭）。"
 
-#: scripts/core/net.gd:2838
+#: scripts/core/net.gd:2846
 msgctxt "script"
 msgid "That is not a RETURN CODE. They look like RET-XXXXX-XXXXX."
 msgstr "這不是回連碼。正確格式為 RET-XXXXX-XXXXX。"
 
-#: scripts/core/net.gd:2840
+#: scripts/core/net.gd:2848
 msgctxt "script"
 msgid "Press HOST first."
 msgstr "請先按「建立房間」。"
 
-#: scripts/core/net.gd:2846
+#: scripts/core/net.gd:2854
 msgctxt "script"
 msgid "Letting in %s. They keep their JOIN page open; it connects by itself."
 msgstr "正在允許 %s 加入。請對方保持「加入」頁面開啟，遊戲就會自動連線。"
 
-#: scripts/core/net.gd:3130
+#: scripts/core/net.gd:3138
 msgctxt "script"
 msgid "Tailscale "
 msgstr "Tailscale "
 
-#: scripts/core/net.gd:3131
+#: scripts/core/net.gd:3139
 msgctxt "script"
 msgid "no network address found"
 msgstr "找不到網路位址"
 
-#: scripts/core/net_game.gd:1323
+#: scripts/core/net_game.gd:1334
 msgctxt "script"
 msgid "a new round"
 msgstr "新的一局"
 
-#: scripts/core/net_game.gd:1335
+#: scripts/core/net_game.gd:1346
 msgctxt "script"
 msgid "THE LIVING FRONT is single player for now."
 msgstr "「動態前線」目前僅支援單人遊戲。"
 
-#: scripts/core/net_game.gd:3196 scripts/core/net_game.gd:3246
+#: scripts/core/net_game.gd:3207 scripts/core/net_game.gd:3257
 msgctxt "script"
 msgid "PvP"
 msgstr "PvP"
 
-#: scripts/core/net_game.gd:3298
+#: scripts/core/net_game.gd:3309
 msgctxt "script"
 msgid ""
 "The host is building the map first. Your game joins by itself when it is up."
 msgstr "房主正在建立地圖。地圖就緒後，你會自動加入。"
 
-#: scripts/core/net_game.gd:3505
+#: scripts/core/net_game.gd:3516
 msgctxt "script"
 msgid "HOSTING  "
 msgstr "已建立房間  "
 
-#: scripts/core/net_game.gd:3505
+#: scripts/core/net_game.gd:3516
 msgctxt "script"
 msgid "VERSUS: you against them, one side each"
 msgstr "對戰：你與對方各自指揮一方交鋒"
 
-#: scripts/core/net_game.gd:3506
+#: scripts/core/net_game.gd:3517
 msgctxt "script"
 msgid "CO-OP: you and them against the AI"
 msgstr "合作：你與對方聯手對抗 AI"
 
-#: scripts/core/net_game.gd:3511
+#: scripts/core/net_game.gd:3522
 msgctxt "script"
 msgid "  (a Tailscale address: only for a player on your tailnet)"
 msgstr "  （Tailscale 位址：僅限同一個 tailnet 的玩家使用）"
 
-#: scripts/core/net_game.gd:3511
+#: scripts/core/net_game.gd:3522
 msgctxt "script"
 msgid "Invite code:  "
 msgstr "邀請碼：  "
 
-#: scripts/core/net_game.gd:3514
+#: scripts/core/net_game.gd:3525
 msgctxt "script"
 msgid "Your opponent is in. Press PLAY."
 msgstr "你的對手已加入。請按「開始」。"
 
-#: scripts/core/net_game.gd:3515
+#: scripts/core/net_game.gd:3526
 msgctxt "script"
 msgid "%d player%s with you. Press PLAY and they come too."
 msgstr "已有 %d 名玩家%s加入。按「開始」後，他們會一同進入。"
 
-#: scripts/core/net_game.gd:3517
+#: scripts/core/net_game.gd:3528
 msgctxt "script"
 msgid "Waiting for a player to JOIN."
 msgstr "等待玩家按下「加入」。"
 
-#: scripts/core/net_game.gd:3567
+#: scripts/core/net_game.gd:3578
 msgctxt "script"
 msgid "The host stopped hosting."
 msgstr "房主已關閉房間。"
 
-#: scripts/core/net_game.gd:3589
+#: scripts/core/net_game.gd:3600
 msgctxt "script"
 msgid "VERSUS is one against one, and %d players are with you."
 msgstr "「對戰」為一對一模式，但目前有 %d 名玩家與你同在房間。"
 
-#: scripts/core/net_game.gd:3600
+#: scripts/core/net_game.gd:3611
 msgctxt "script"
 msgid "Copied %s. Send it to your tester; they paste it on their JOIN page."
 msgstr "已複製 %s。請傳給測試夥伴，讓對方貼到「加入」頁面。"
 
-#: scripts/core/net_game.gd:3617
+#: scripts/core/net_game.gd:3628
 msgctxt "script"
 msgid "Copied %s. Send it to the host."
 msgstr "已複製 %s。請傳給房主。"
 
-#: scripts/core/net_game.gd:3829 scripts/core/versus_leaver.gd:53
+#: scripts/core/net_game.gd:3840 scripts/core/versus_leaver.gd:53
 #: scripts/core/versus_leaver.gd:72
 msgctxt "script"
 msgid "%s left the match"
 msgstr "%s 已離開對戰"
 
-#: scripts/core/net_game.gd:3880
+#: scripts/core/net_game.gd:3891
 msgctxt "script"
 msgid "CO-OP. Hosting, %d with you."
 msgstr "合作模式。你是房主，另有 %d 名玩家。"
 
-#: scripts/core/net_game.gd:3888
+#: scripts/core/net_game.gd:3899
 msgctxt "script"
 msgid "VERSUS. You are %s."
 msgstr "對戰模式。你的陣營為 %s。"
@@ -62818,27 +62786,27 @@ msgctxt "script"
 msgid "Autumn. A real front's layout, 2.2 km across."
 msgstr "秋季。重現真實前線布局，寬 2.2 公里。"
 
-#: scripts/ui/command.gd:11942
+#: scripts/ui/command.gd:11944
 msgctxt "script"
 msgid "RIGHT-DRAG FOR COVER"
 msgstr "右鍵拖曳尋找掩體"
 
-#: scripts/ui/command.gd:11944
+#: scripts/ui/command.gd:11946
 msgctxt "script"
 msgid "HOLD RIGHT-CLICK TO REPAIR"
 msgstr "按住右鍵以維修"
 
-#: scripts/ui/command.gd:6565
+#: scripts/ui/command.gd:6567
 msgctxt "script"
 msgid "NO DRONES"
 msgstr "無可用無人機"
 
-#: scripts/ui/command.gd:6567
+#: scripts/ui/command.gd:6569
 msgctxt "script"
 msgid "1 DRONE"
 msgstr "1 架無人機"
 
-#: scripts/ui/command.gd:6569 scripts/ui/ui_guide_words.gd:247
+#: scripts/ui/command.gd:6571 scripts/ui/ui_guide_words.gd:247
 #: scripts/ui/ui_guide_words.gd:249
 msgctxt "script"
 msgid "FLY IT YOURSELF"
@@ -68077,11 +68045,6 @@ msgstr ""
 
 #: scripts/ui/wiki/wiki_words.gd:84
 msgctxt "ui"
-msgid "every side pays the same 1000 supply for it, and no discount applies"
-msgstr "所有陣營的費用都是 1000 補給，不適用任何折扣。"
-
-#: scripts/ui/wiki/wiki_words.gd:84
-msgctxt "ui"
 msgid "in FRONTLINES it costs 300 supply and 3 MEN"
 msgstr "在「前線戰役」中需花費 300 補給與 3 人力。"
 
@@ -68327,13 +68290,6 @@ msgstr "全班共 6 名士兵，包含 4 名工兵與 2 名步槍兵。"
 
 #: scripts/ui/wiki/wiki_words.gd:86
 msgctxt "ui"
-msgid ""
-"their reach is 42 to 210 m. in a skirmish it is 420 m, and in FRONTLINES it "
-"is 80 to 1400 m"
-msgstr "射程為 42 至 210 公尺；在遭遇戰中可達 420 公尺，在「前線戰役」中則為 80 至 1400 公尺。"
-
-#: scripts/ui/wiki/wiki_words.gd:86
-msgctxt "ui"
 msgid "they dig 2.5 times as fast as other soldiers"
 msgstr "他們的挖掘速度是其他士兵的 2.5 倍。"
 
@@ -68434,13 +68390,6 @@ msgstr "西方和東方陣營必須有「研究所」才能生產戰車。「叛
 msgctxt "ui"
 msgid "vehicles are built at the FACTORY. their cards are on the ARMOUR tab"
 msgstr "載具於「工廠」建造，卡片位於「裝甲」分頁。"
-
-#: scripts/ui/wiki/wiki_words.gd:90
-msgctxt "ui"
-msgid ""
-"DEFEND sells it as the AMMO DROP. in FRONTLINES it costs 600 supply and 2 "
-"MEN"
-msgstr "在「防守」模式中以「彈藥空投」的名稱販售。在「前線戰役」中需花費 600 補給與 2 人力。"
 
 #: scripts/ui/wiki/wiki_words.gd:90
 msgctxt "ui"
@@ -68681,31 +68630,9 @@ msgstr "兩款車的乘員都是 3 名，車內可載 10 人，車頂可再載 6
 #: scripts/ui/wiki/wiki_words.gd:92
 msgctxt "ui"
 msgid ""
-"in FRONTLINES the MECH SQUAD is a fighting vehicle with its soldiers. it "
-"costs 1700 supply and 17 MEN, and there the cannon reaches 154 m and the "
-"missile 288 m"
-msgstr ""
-"在「前線戰役」中，「機步班」由一輛步兵戰車與隨車步兵組成，需花費 1700 補給與 17 人力。在此模式中，機砲射程為 154 公尺，飛彈射程為 288"
-" 公尺。"
-
-#: scripts/ui/wiki/wiki_words.gd:92
-msgctxt "ui"
-msgid ""
 "in FRONTLINES the MOTOR SQUAD is a carrier with its soldiers. it costs 1400 "
 "supply and 17 MEN"
 msgstr "在「前線戰役」中，「摩托化班」由一輛裝甲運兵車與隨車步兵組成，需花費 1400 補給與 17 人力。"
-
-#: scripts/ui/wiki/wiki_words.gd:92
-msgctxt "ui"
-msgid "in a skirmish the missile reaches 162 m and one in four goes wide"
-msgstr "在遭遇戰中，飛彈射程為 162 公尺，平均每 4 枚有 1 枚偏離目標。"
-
-#: scripts/ui/wiki/wiki_words.gd:92
-msgctxt "ui"
-msgid ""
-"it carries 4 missiles that reach 18 to 180 m. it fires them only when it has"
-" stopped, and it stands still while it guides one"
-msgstr "攜帶 4 枚射程 18 至 180 公尺的飛彈，僅於靜止時發射，且導引飛彈期間必須保持靜止。"
 
 #: scripts/ui/wiki/wiki_words.gd:92
 msgctxt "ui"
@@ -68713,11 +68640,6 @@ msgid ""
 "neither gun can hurt a tank. three rockets on the front destroy either one, "
 "two on the side or one from behind"
 msgstr "兩款車的車載武器都無法對戰車造成傷害。任何一款只要遭火箭彈從正面命中 3 枚、側面命中 2 枚，或後方命中 1 枚，就會被摧毀。"
-
-#: scripts/ui/wiki/wiki_words.gd:92
-msgctxt "ui"
-msgid "the BMP-3 also has a 100 mm gun that reaches 125 m"
-msgstr "BMP-3 另配有 1 門 100 公厘砲，射程為 125 公尺。"
 
 #: scripts/ui/wiki/wiki_words.gd:92
 msgctxt "ui"
@@ -68743,14 +68665,6 @@ msgctxt "ui"
 msgid "the West has the M2A3 Bradley and the East the BMP-3"
 msgstr "西方陣營使用 M2A3 布萊德雷，東方陣營使用 BMP-3。"
 
-#: scripts/ui/wiki/wiki_words.gd:92
-msgctxt "ui"
-msgid ""
-"the cannon reaches 96 m and fires 30 rounds before a 9 second reload. "
-"against armour it does half damage, so it takes twenty rounds into the front"
-" of a tank"
-msgstr "機砲射程為 96 公尺，每射擊 30 發就需花 9 秒重新裝填。對裝甲的傷害減半，因此從正面擊毀戰車需要命中 20 發。"
-
 #: scripts/ui/wiki/wiki_words.gd:93
 msgctxt "ui"
 msgid "EVERY TANK"
@@ -68770,13 +68684,6 @@ msgstr "戰車"
 msgctxt "ui"
 msgid "a tank carries 24 shells and reloads in 13.5 seconds"
 msgstr "每輛戰車攜帶 24 發砲彈，裝填時間為 13.5 秒。"
-
-#: scripts/ui/wiki/wiki_words.gd:93
-msgctxt "ui"
-msgid ""
-"in FRONTLINES a tank costs 1600 supply and 3 MEN. there its gun reaches 168 "
-"m at soldiers and 384 m at vehicles"
-msgstr "在「前線戰役」中，一輛戰車需花費 1600 補給與 3 人力；在該模式中其主砲對士兵射程為 168 公尺，對載具射程為 384 公尺。"
 
 #: scripts/ui/wiki/wiki_words.gd:93
 msgctxt "ui"
@@ -68815,25 +68722,6 @@ msgid ""
 "the West fields the Leopard 2A7V. it has a crew of four, and four soldiers "
 "can ride on its roof"
 msgstr "西方陣營配備 Leopard 2A7V，乘員 4 人，車頂另可搭載 4 名士兵。"
-
-#: scripts/ui/wiki/wiki_words.gd:93
-msgctxt "ui"
-msgid ""
-"the main gun reaches 105 m at soldiers and buildings and 240 m at vehicles. "
-"the machine gun beside it reaches 70 m"
-msgstr "主砲對士兵與建築射程為 105 公尺，對載具為 240 公尺；同軸機槍射程為 70 公尺。"
-
-#: scripts/ui/wiki/wiki_words.gd:93
-msgctxt "ui"
-msgid ""
-"three rockets on the front destroy a tank, two on the side or one from "
-"behind. a hit on the front can glance off"
-msgstr "正面需命中三枚火箭彈才能摧毀戰車，側面需兩枚，後方只需一枚；正面命中時可能發生跳彈。"
-
-#: scripts/ui/wiki/wiki_words.gd:93
-msgctxt "ui"
-msgid "two shells into the front destroy a tank, or one from behind"
-msgstr "正面命中兩發砲彈即可摧毀戰車，後方只需一發。"
 
 #: scripts/ui/wiki/wiki_words.gd:94
 msgctxt "ui"
@@ -68897,13 +68785,6 @@ msgid ""
 "five air strikes. artillery and helicopters are trained at a main base, "
 "under TRAIN"
 msgstr "在「前線戰役」中，建造「直升機坪」不需要研究所，5 種空襲都可從建造卡購買。火砲與直升機則可在主基地的「訓練」項目中生產。"
-
-#: scripts/ui/wiki/wiki_words.gd:97
-msgctxt "ui"
-msgid ""
-"in a skirmish artillery, rockets and mortars reach twice as far as in the "
-"other modes"
-msgstr "在遭遇戰中，火砲、火箭砲與迫擊砲的射程為其他模式的兩倍。"
 
 #: scripts/ui/wiki/wiki_words.gd:97
 msgctxt "ui"
@@ -69227,7 +69108,7 @@ msgctxt "script"
 msgid "WITH A BURIED VEHICLE FACTORY. THE ONLY SIDE THAT DIGS TUNNELS"
 msgstr "擁有地下車輛工廠，也是唯一能挖掘地道的陣營"
 
-#: scripts/core/net_game.gd:3600
+#: scripts/core/net_game.gd:3611
 msgctxt "script"
 msgid ""
 "Copied %s. Send it to the other player; they paste it on their JOIN page."
@@ -69439,6 +69320,371 @@ msgstr "空位"
 msgctxt "script"
 msgid "a lorry"
 msgstr "一輛卡車"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "script"
+msgid "new, balance, fixes"
+msgstr "新增內容、平衡調整、問題修正"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid "18 DEC"
+msgstr "12月18日"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid "BALANCE"
+msgstr "平衡調整"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"a direct hit from a mortar, a rocket, a missile, a tank shell, artillery or "
+"a bomb now kills a soldier outright. before he could live through it or go "
+"down wounded"
+msgstr "現在士兵遭迫擊砲彈、火箭彈、飛彈、戰車砲彈、砲兵火力或炸彈直接命中就會當場陣亡。以前還有可能倖存或負傷倒地"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"a river that runs off the map carries on past the edge the way it flows"
+msgstr "河流現在會沿著原本的流向繼續延伸到地圖邊界外"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid "a tank shell that hits a BMP-3 destroys it. the Bradley still takes 2"
+msgstr "現在只要 1 發戰車砲彈命中就能摧毀 BMP-3，布萊德雷仍需 2 發"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"a tank you order onto a soldier inside a building now fires into the room he"
+" is in, the top floor and the roof as well. before it could sit there and "
+"never fire"
+msgstr "現在命令戰車攻擊建築內的士兵時，戰車會朝士兵所在的房間開火，即使士兵在頂樓或屋頂也一樣。以前戰車可能停在原地，始終不開火"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"a vehicle you order to attack now fires from where it is when it can, and "
+"when it cannot it only moves as close as it needs to fire, never onto the "
+"enemy"
+msgstr "現在載具接到攻擊命令後，能在原地開火就會直接開火，否則只會前進到剛好能射擊的位置，不會直接開到敵人身上"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"air defence is 15% more effective. the Gepard and the ZU-23 do more damage "
+"to aircraft and the Kub and Verba missiles fly truer"
+msgstr "防空效能提升 15%。Gepard 和 ZU-23 對航空器造成的傷害提高，Kub 和 Verba 飛彈也飛得更準"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"ammo trucks are 20% stronger and cost 150 more, 308 in skirmish and 750 in "
+"FRONTLINES. 2 rockets still destroy one"
+msgstr "彈藥車的耐久度提高 20%，價格上調 150，遭遇戰中為 308，前線戰役中為 750。仍只需 2 枚火箭彈就能摧毀 1 輛"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"explosions, smoke and fire pick each frame exactly on every graphics card. "
+"this should fix the flicker some of you saw on AMD cards, where they jumped "
+"back or blinked out"
+msgstr ""
+"現在所有顯示卡都能精確選取爆炸、煙霧與火焰動畫的每個影格。這應能解決部分玩家使用 AMD "
+"顯示卡時遇到的閃爍問題，先前這些特效會突然跳回先前的影格或瞬間消失"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid "mortars reach twice as far, 250 m, in every mode but FRONTLINES"
+msgstr "除前線戰役外，所有模式的迫擊砲射程都加倍，達到 250 公尺"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"right clicking an enemy with a vehicle selected now attacks it with the red "
+"line and X, the same as infantry. before it drove at the enemy like a move "
+"order with the yellow circle"
+msgstr "現在選取載具後，以滑鼠右鍵點擊敵人就會下達攻擊命令，並和步兵一樣顯示紅線與 X。以前載具會像接到移動命令一樣開向敵人，畫面上則顯示黃色圓圈"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"tanks are 20% stronger. it takes 3 shells into the front to destroy one, or "
+"4 rockets"
+msgstr "戰車的耐久度提高 20%。現在從正面命中 3 發砲彈或 4 枚火箭彈才能摧毀 1 輛戰車"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"tanks reach 10% further, the main gun 115 m at soldiers and 264 m at "
+"vehicles"
+msgstr "戰車射程增加 10%，主砲對士兵的射程為 115 公尺，對載具為 264 公尺"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid "the ATGM TEAM costs 700 in skirmish, down from 1000"
+msgstr "反戰車飛彈組在遭遇戰中的價格從 1000 降至 700"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"the BMP and the Bradley reach 20% further with every gun, the cannon 115 m "
+"and the missile 216 m, 194 m in skirmish"
+msgstr "BMP 與布萊德雷所有武器的射程皆增加 20%，機砲達 115 公尺，飛彈達 216 公尺（遭遇戰中為 194 公尺）"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"the Scud missile can be seen leaving the launcher and flying again, and it "
+"roars as it climbs. it was silent before"
+msgstr "現在又能看見飛毛腿飛彈離開發射架並升空飛行，爬升時還會發出轟鳴聲。以前升空時沒有聲音"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"the land past the edge of the map now carries the map on into rolling fog, "
+"on snow, desert and grassland, in every mode and at every zoom. before the "
+"ground was stretched out flat past the edge"
+msgstr ""
+"現在地形會從地圖邊界向外延伸，沒入翻湧的霧氣中。無論是雪地、沙漠或草原，所有模式和縮放比例下都能看到。以前地面到了地圖邊界外就會被拉成平坦的一片"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"the machine gun next to the main gun of a tank fires longer bursts, hits a "
+"lot more and is louder. it now reaches as far as the main gun does at "
+"soldiers"
+msgstr "戰車主砲旁的同軸機槍每次連射的時間更長，命中率大幅提高，槍聲也更響亮。現在對士兵的射程與主砲相同"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"the map picture on the radar and after a match no longer has the vehicles "
+"from the start of the match in it"
+msgstr "雷達和對戰結束後顯示的地圖不再留有開局時的載具影像"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"the unit card above each squad and vehicle now shows when they are hurt. the"
+" number counts only the men still standing, the line turns orange when a "
+"squad is down to 60% and red at 30%, and the line of a vehicle shows its "
+"damage"
+msgstr ""
+"現在每個小隊和每輛載具上方的單位卡都會顯示傷亡或受損情況。人數只計入尚未倒下的士兵；小隊人數降至 60% 時，指示條會變成橘色，降至 30% "
+"時則變成紅色。載具的指示條會顯示受損程度"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid "the wiki has the new numbers"
+msgstr "遊戲百科的數值已更新"
+
+#: scripts/ui/wiki/wiki_words.gd:115
+msgctxt "ui"
+msgid ""
+"he is killed outright by a direct hit from a mortar bomb, a rocket, a "
+"missile, a tank or artillery shell or a bomb"
+msgstr "士兵若遭迫擊砲彈、火箭彈、飛彈、炸彈或戰車、火砲發射的砲彈直接命中，就會當場陣亡。"
+
+#: scripts/ui/wiki/wiki_words.gd:84
+msgctxt "ui"
+msgid ""
+"in a skirmish every side pays the same 700 supply for it, and no discount "
+"applies. in DEFEND it costs 1000"
+msgstr "遭遇戰中，各陣營都需花費 700 補給，且不適用任何折扣。在「防守」模式中，價格則為 1000。"
+
+#: scripts/ui/wiki/wiki_words.gd:86
+msgctxt "ui"
+msgid ""
+"their reach is 42 to 250 m in every mode but FRONTLINES, where it is 80 to "
+"1400 m"
+msgstr "除「前線戰役」外，所有模式的迫擊砲射程都是 42 至 250 公尺。在「前線戰役」中則為 80 至 1400 公尺。"
+
+#: scripts/ui/wiki/wiki_words.gd:90
+msgctxt "ui"
+msgid ""
+"DEFEND sells it as the AMMO DROP. in FRONTLINES it costs 750 supply and 2 "
+"MEN"
+msgstr "在「防守」中以「彈藥空投」的名稱販售。在「前線戰役」中需花費 750 補給與 2 人力。"
+
+#: scripts/ui/wiki/wiki_words.gd:92
+msgctxt "ui"
+msgid ""
+"a tank shell that hits a BMP-3 destroys it. a Bradley takes two, or one from"
+" behind"
+msgstr "只要 1 發戰車砲彈命中就能摧毀 BMP-3。摧毀布萊德雷需要 2 發，從後方命中則只需 1 發。"
+
+#: scripts/ui/wiki/wiki_words.gd:92
+msgctxt "ui"
+msgid ""
+"in FRONTLINES the MECH SQUAD is a fighting vehicle with its soldiers. it "
+"costs 1700 supply and 17 MEN, and there the cannon reaches 184 m and the "
+"missile 345 m"
+msgstr ""
+"在「前線戰役」中，「機步班」由一輛步兵戰車與隨車步兵組成，需花費 1700 補給與 17 人力。在此模式下，機砲射程為 184 公尺，飛彈射程為 345"
+" 公尺。"
+
+#: scripts/ui/wiki/wiki_words.gd:92
+msgctxt "ui"
+msgid "in a skirmish the missile reaches 194 m and one in four goes wide"
+msgstr "遭遇戰中，飛彈射程為 194 公尺，平均每 4 枚就有 1 枚會射偏。"
+
+#: scripts/ui/wiki/wiki_words.gd:92
+msgctxt "ui"
+msgid ""
+"it carries 4 missiles that reach 18 to 216 m. it fires them only when it has"
+" stopped, and it stands still while it guides one"
+msgstr "搭載 4 枚飛彈，射程為 18 至 216 公尺。必須停車才能發射飛彈，導引飛彈時也必須保持靜止。"
+
+#: scripts/ui/wiki/wiki_words.gd:92
+msgctxt "ui"
+msgid "the BMP-3 also has a 100 mm gun that reaches 150 m"
+msgstr "BMP-3 另配備一門 100 公厘火砲，射程為 150 公尺。"
+
+#: scripts/ui/wiki/wiki_words.gd:92
+msgctxt "ui"
+msgid ""
+"the cannon reaches 115 m and fires 30 rounds before a 9 second reload. "
+"against armour it does half damage, so it takes 24 rounds into the front of "
+"a tank"
+msgstr "機砲射程為 115 公尺，每射擊 30 發就需花 9 秒重新裝填。對裝甲目標的傷害減半，因此從正面命中 24 發才能摧毀 1 輛戰車。"
+
+#: scripts/ui/wiki/wiki_words.gd:93
+msgctxt "ui"
+msgid ""
+"four rockets on the front destroy a tank, three on the side or two from "
+"behind. a hit on the front can glance off"
+msgstr "要用火箭彈摧毀 1 輛戰車，從正面命中需要 4 枚，側面 3 枚，後方 2 枚。命中正面時可能發生跳彈。"
+
+#: scripts/ui/wiki/wiki_words.gd:93
+msgctxt "ui"
+msgid ""
+"in FRONTLINES a tank costs 1600 supply and 3 MEN. there its gun reaches 184 "
+"m at soldiers and 422 m at vehicles"
+msgstr "在「前線戰役」中，每輛戰車需花費 1600 補給與 3 人力。在此模式下，主砲對士兵的射程為 184 公尺，對載具為 422 公尺。"
+
+#: scripts/ui/wiki/wiki_words.gd:93
+msgctxt "ui"
+msgid ""
+"the main gun reaches 115 m at soldiers and buildings and 264 m at vehicles. "
+"the machine gun beside it reaches 115 m"
+msgstr "主砲對士兵和建築的射程為 115 公尺，對載具為 264 公尺。主砲旁的同軸機槍射程為 115 公尺。"
+
+#: scripts/ui/wiki/wiki_words.gd:93
+msgctxt "ui"
+msgid ""
+"three shells into the front destroy a tank, two on the side or one from "
+"behind"
+msgstr "要用砲彈摧毀 1 輛戰車，從正面命中需要 3 發，側面 2 發，後方 1 發。"
+
+#: scripts/ui/wiki/wiki_words.gd:97
+msgctxt "ui"
+msgid ""
+"in a skirmish artillery and rockets reach twice as far as in the other modes"
+msgstr "遭遇戰中，火砲與火箭砲的射程是其他模式的 2 倍。"
+
+#~ msgctxt "script"
+#~ msgid "the snow village, frontlines, villages"
+#~ msgstr "雪地村莊、前線、村莊"
+
+#~ msgctxt "ui"
+#~ msgid "5 DEC"
+#~ msgstr "12月5日"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the broken rows in the fields end in soft rounded patches now where the snow"
+#~ " drifted over them. close up they used to come to sharp points and odd "
+#~ "diamond shapes"
+#~ msgstr "田裡的田壟被積雪覆蓋而斷開的地方，末端現在呈現柔和的圓弧狀。先前拉近鏡頭看，末端會出現尖角和奇怪的菱形。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the hangars beside the airfields are gone. the dirt strips are still there "
+#~ "with their markers and windsocks, in the same place"
+#~ msgstr "機場旁的機棚已移除，土質跑道以及跑道標記與風向袋則留在原位"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the windows in the village houses have glass in them in a match now, and it "
+#~ "breaks when bullets and blasts hit it. before this the glass was missing"
+#~ msgstr "現在對戰時，村屋的窗戶都裝上了玻璃，遭子彈擊中或受到爆炸衝擊時會碎裂。先前這些窗戶都沒有玻璃。"
+
+#~ msgctxt "ui"
+#~ msgid "every side pays the same 1000 supply for it, and no discount applies"
+#~ msgstr "所有陣營的費用都是 1000 補給，不適用任何折扣。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "their reach is 42 to 210 m. in a skirmish it is 420 m, and in FRONTLINES it "
+#~ "is 80 to 1400 m"
+#~ msgstr "射程為 42 至 210 公尺；在遭遇戰中可達 420 公尺，在「前線戰役」中則為 80 至 1400 公尺。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "DEFEND sells it as the AMMO DROP. in FRONTLINES it costs 600 supply and 2 "
+#~ "MEN"
+#~ msgstr "在「防守」模式中以「彈藥空投」的名稱販售。在「前線戰役」中需花費 600 補給與 2 人力。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "in FRONTLINES the MECH SQUAD is a fighting vehicle with its soldiers. it "
+#~ "costs 1700 supply and 17 MEN, and there the cannon reaches 154 m and the "
+#~ "missile 288 m"
+#~ msgstr ""
+#~ "在「前線戰役」中，「機步班」由一輛步兵戰車與隨車步兵組成，需花費 1700 補給與 17 人力。在此模式中，機砲射程為 154 公尺，飛彈射程為 288"
+#~ " 公尺。"
+
+#~ msgctxt "ui"
+#~ msgid "in a skirmish the missile reaches 162 m and one in four goes wide"
+#~ msgstr "在遭遇戰中，飛彈射程為 162 公尺，平均每 4 枚有 1 枚偏離目標。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "it carries 4 missiles that reach 18 to 180 m. it fires them only when it has"
+#~ " stopped, and it stands still while it guides one"
+#~ msgstr "攜帶 4 枚射程 18 至 180 公尺的飛彈，僅於靜止時發射，且導引飛彈期間必須保持靜止。"
+
+#~ msgctxt "ui"
+#~ msgid "the BMP-3 also has a 100 mm gun that reaches 125 m"
+#~ msgstr "BMP-3 另配有 1 門 100 公厘砲，射程為 125 公尺。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the cannon reaches 96 m and fires 30 rounds before a 9 second reload. "
+#~ "against armour it does half damage, so it takes twenty rounds into the front"
+#~ " of a tank"
+#~ msgstr "機砲射程為 96 公尺，每射擊 30 發就需花 9 秒重新裝填。對裝甲的傷害減半，因此從正面擊毀戰車需要命中 20 發。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "in FRONTLINES a tank costs 1600 supply and 3 MEN. there its gun reaches 168 "
+#~ "m at soldiers and 384 m at vehicles"
+#~ msgstr "在「前線戰役」中，一輛戰車需花費 1600 補給與 3 人力；在該模式中其主砲對士兵射程為 168 公尺，對載具射程為 384 公尺。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the main gun reaches 105 m at soldiers and buildings and 240 m at vehicles. "
+#~ "the machine gun beside it reaches 70 m"
+#~ msgstr "主砲對士兵與建築射程為 105 公尺，對載具為 240 公尺；同軸機槍射程為 70 公尺。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "three rockets on the front destroy a tank, two on the side or one from "
+#~ "behind. a hit on the front can glance off"
+#~ msgstr "正面需命中三枚火箭彈才能摧毀戰車，側面需兩枚，後方只需一枚；正面命中時可能發生跳彈。"
+
+#~ msgctxt "ui"
+#~ msgid "two shells into the front destroy a tank, or one from behind"
+#~ msgstr "正面命中兩發砲彈即可摧毀戰車，後方只需一發。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "in a skirmish artillery, rockets and mortars reach twice as far as in the "
+#~ "other modes"
+#~ msgstr "在遭遇戰中，火砲、火箭砲與迫擊砲的射程為其他模式的兩倍。"
 
 #~ msgctxt "ui"
 #~ msgid "the men think, see and shoot the same at every preset. Renderer: "

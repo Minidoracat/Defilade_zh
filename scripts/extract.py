@@ -38,6 +38,9 @@ BYTECODE = "4.7.0"  # gdre_tools 反編譯用的 GDScript 位元組碼版本；�
 EXCLUDED_FILES: set[str] = {
     "scripts/ai/bridge_head.gd",  # 狀態與診斷理由；玩家通報在 defend_bridge._word
     "scripts/core/net_stop_test.gd",
+    "scripts/core/net_hull_attack_test.gd",
+    "scripts/core/net_mark_strength.gd",  # 只有 [nettest] 日誌
+    "scripts/fx/sheet_cell.gd",  # 只有 [sheetcell] 日誌
     "scripts/ui/dev_panel.gd",
     "scripts/ui/explosion_panel.gd",
     "scripts/ui/ui_panel.gd",
