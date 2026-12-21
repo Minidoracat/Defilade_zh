@@ -544,7 +544,11 @@ DERIVED_TEXTS: dict[str, list[tuple[str, tuple[str, ...], str]]] = {
     # MapGen.summary 以 " · " 接上海岸欄位；分欄翻譯時是不帶 " · " 的短語
     "scripts/world/infantry_city.gd": [("const RING_SUMMARY", ("by the sea", "walled by cliffs"), "script")],
     # HotkeysPage 換鍵提示 "%s %s %s." 中間填 get／gets
-    "scripts/ui/hotkeys_page.gd": [('"get" if others.size() > 1 else "gets"', ("%s gets %s.", "%s get %s."), "script")],
+    "scripts/ui/hotkeys_page.gd": [
+        ('"get" if others.size() > 1 else "gets"', ("%s gets %s.", "%s get %s."), "script"),
+        # 左側清單的鍵名來自 Hotkeys.WORDS；這五個字的全域譯文是「上來、倒地、左側、右側、已返營」
+        ("txt = HOTKEYS.text(k)", ("UP", "DOWN", "LEFT", "RIGHT", "HOME"), "script:scripts/ui/hotkeys_page.gd"),
+    ],
     # AarStory._a(HULL_WORD) 拼出的車種：沒有原大小寫的條目會轉大寫查到 A LORRY（base_worth 的「每輛卡車」）
     "scripts/ui/aar_story.gd": [('"TRUCK": "lorry"', ("a lorry",), "script")],
 }
@@ -566,7 +570,9 @@ SPLIT_CTX: dict[str, set[str]] = {
     "RIGHT": {"scripts/ui/hotkey_board.gd"},  # 熱鍵鍵盤圖的鍵名；其他檔是「右側」
     "HOME": {"scripts/ui/hotkey_board.gd"},  # 熱鍵鍵盤圖的鍵名；其他檔是「已返營」
     "COMMAND": {"scripts/ui/hotkeys_page.gd"},  # 熱鍵頁的欄名；無線電通聯網與沙盒是「指揮」
-    "LIVE": {"scripts/ui/perf_lab_panel.gd"},  # 效能實驗室的分頁；補給線狀態是「暢通」
+    "LIVE": {"scripts/ui/perf_lab_panel.gd", "scripts/ui/sandbox_mind.gd"},  # 即時數據；補給線狀態是「暢通」
+    "TAKEN": {"scripts/ui/campaign_staff.gd"},  # 將軍攻下的戰區數；戰爭日誌與部隊卡是「被俘」
+    "TOW": {"scripts/ui/campaign_map_roads.gd"},  # 拖救殘骸的標記；其他檔是拖式飛彈
 }
 
 # ── 語句與字串內容過濾規則 ────────────────────────────────────────────────────

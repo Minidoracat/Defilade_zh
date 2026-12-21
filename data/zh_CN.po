@@ -69620,6 +69620,46 @@ msgctxt "script:scripts/ui/perf_lab_panel.gd"
 msgid "LIVE"
 msgstr "实时"
 
+#: scripts/ui/campaign_map_roads.gd:102
+msgctxt "script:scripts/ui/campaign_map_roads.gd"
+msgid "TOW"
+msgstr "拖救中"
+
+#: scripts/ui/campaign_staff.gd:355
+msgctxt "script:scripts/ui/campaign_staff.gd"
+msgid "TAKEN"
+msgstr "攻占"
+
+#: scripts/ui/hotkeys_page.gd:1323
+msgctxt "script:scripts/ui/hotkeys_page.gd"
+msgid "DOWN"
+msgstr "DOWN"
+
+#: scripts/ui/hotkeys_page.gd:1323
+msgctxt "script:scripts/ui/hotkeys_page.gd"
+msgid "HOME"
+msgstr "HOME"
+
+#: scripts/ui/hotkeys_page.gd:1323
+msgctxt "script:scripts/ui/hotkeys_page.gd"
+msgid "LEFT"
+msgstr "LEFT"
+
+#: scripts/ui/hotkeys_page.gd:1323
+msgctxt "script:scripts/ui/hotkeys_page.gd"
+msgid "RIGHT"
+msgstr "RIGHT"
+
+#: scripts/ui/hotkeys_page.gd:1323
+msgctxt "script:scripts/ui/hotkeys_page.gd"
+msgid "UP"
+msgstr "UP"
+
+#: scripts/ui/sandbox_mind.gd:1456
+msgctxt "script:scripts/ui/sandbox_mind.gd"
+msgid "LIVE"
+msgstr "实时"
+
 #~ msgctxt "script"
 #~ msgid "the snow village, frontlines, villages"
 #~ msgstr "雪地村庄、前线、村庄"

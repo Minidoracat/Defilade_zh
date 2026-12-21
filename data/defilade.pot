@@ -48377,6 +48377,16 @@ msgctxt "script:scripts/ui/campaign_base_panel.gd"
 msgid "TRAIN"
 msgstr ""
 
+#: scripts/ui/campaign_map_roads.gd:102
+msgctxt "script:scripts/ui/campaign_map_roads.gd"
+msgid "TOW"
+msgstr ""
+
+#: scripts/ui/campaign_staff.gd:355
+msgctxt "script:scripts/ui/campaign_staff.gd"
+msgid "TAKEN"
+msgstr ""
+
 #: scripts/ui/command_wheel.gd:296
 msgctxt "script:scripts/ui/command_wheel.gd"
 msgid "FREE"
@@ -48417,6 +48427,31 @@ msgctxt "script:scripts/ui/hotkeys_page.gd"
 msgid "COMMAND"
 msgstr ""
 
+#: scripts/ui/hotkeys_page.gd:1323
+msgctxt "script:scripts/ui/hotkeys_page.gd"
+msgid "DOWN"
+msgstr ""
+
+#: scripts/ui/hotkeys_page.gd:1323
+msgctxt "script:scripts/ui/hotkeys_page.gd"
+msgid "HOME"
+msgstr ""
+
+#: scripts/ui/hotkeys_page.gd:1323
+msgctxt "script:scripts/ui/hotkeys_page.gd"
+msgid "LEFT"
+msgstr ""
+
+#: scripts/ui/hotkeys_page.gd:1323
+msgctxt "script:scripts/ui/hotkeys_page.gd"
+msgid "RIGHT"
+msgstr ""
+
+#: scripts/ui/hotkeys_page.gd:1323
+msgctxt "script:scripts/ui/hotkeys_page.gd"
+msgid "UP"
+msgstr ""
+
 #: scripts/ui/language.gd:215
 msgctxt "script:scripts/ui/language.gd"
 msgid "LEFT"
@@ -48450,6 +48485,11 @@ msgstr ""
 #: scripts/ui/royale_pact_panel.gd:172
 msgctxt "script:scripts/ui/royale_pact_panel.gd"
 msgid "END"
+msgstr ""
+
+#: scripts/ui/sandbox_mind.gd:1456
+msgctxt "script:scripts/ui/sandbox_mind.gd"
+msgid "LIVE"
 msgstr ""
 
 #: scripts/ui/trench_bar.gd:42

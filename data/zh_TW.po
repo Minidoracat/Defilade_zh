@@ -7794,7 +7794,7 @@ msgstr "城鎮"
 #: scripts/ui/campaign_top_bar.gd:62 scripts/ui/ui_guide_words.gd:279
 msgctxt "script"
 msgid "SLOW ON NEWS"
-msgstr "有消息時減速"
+msgstr "大事減速"
 
 #: Assets/Audio/radio/lines/lines.json scripts/ui/campaign_unit_card.gd:42
 msgctxt "script"
@@ -13106,7 +13106,7 @@ msgctxt "script"
 msgid ""
 "x1 is the game's own pace. Raised on a lot of men it costs frame rate: LIVE "
 "below shows how much."
-msgstr "x1 是遊戲的原始速度。士兵很多時調高會降低影格率，下方的「運作中」會顯示影響多少。"
+msgstr "x1 是遊戲的原始速度。士兵很多時調高會降低影格率，下方的「即時」會顯示影響多少。"
 
 #: scripts/ui/ui_guide_sandbox.gd:62
 msgctxt "script"
@@ -14985,7 +14985,7 @@ msgstr "雌鹿"
 #: scripts/ui/hull_readout.gd:841 scripts/units/veterancy.gd:661
 msgctxt "script"
 msgid "HULL"
-msgstr "載具"
+msgstr "車體"
 
 #: scripts/units/veterancy.gd:80
 msgctxt "script"
@@ -17048,7 +17048,7 @@ msgstr "  目前第一席的一方平均每場得 %.2f 分，因此每組對手�
 #: scripts/ui/general_league_board.gd:232
 msgctxt "ui"
 msgid "he is the default"
-msgstr "他就是「標準型」"
+msgstr "他就是預設將軍"
 
 #: scripts/ui/general_league_board.gd:236
 #: scripts/ui/general_league_board.gd:271
@@ -17066,7 +17066,7 @@ msgid ""
 "numbers changed, on the same bank, the same men and the same fog."
 msgstr ""
 "將軍徹底擊敗對手或明顯領先（得分 0.55 以上）即為勝，0.45 "
-"以下為負，介於其間為平。勝得三分，平得一分。排名依平均得分，場數少時參考價值不高：每位將軍都是「標準型」改動了部分數值，用的是同樣的資金、同樣的兵、同樣的戰爭迷霧。"
+"以下為負，介於其間為平。勝得三分，平得一分。排名依平均得分，場數少時參考價值不高：每位將軍都是預設將軍改動了部分數值，用的是同樣的資金、同樣的兵、同樣的戰爭迷霧。"
 
 #: scripts/ui/general_league_board.gd:262
 msgctxt "ui"
@@ -17199,7 +17199,7 @@ msgid ""
 "he plays that number as the default does. Numbers nobody has changed are not"
 " listed."
 msgstr ""
-"每位將軍都以「標準型」為基礎，只改了部分參數，其餘完全相同。每列代表一項參數，金色數值是該將軍調整後的值，圓點表示沿用「標準型」的值。所有將軍都沒改過的參數不會列出。"
+"每位將軍都以預設將軍為基礎，只改了部分參數，其餘完全相同。每列代表一項參數，金色數值是該將軍調整後的值，圓點表示沿用預設值。所有將軍都沒改過的參數不會列出。"
 
 #: scripts/ui/general_league_board.gd:355
 msgctxt "ui"
@@ -17363,7 +17363,7 @@ msgid ""
 "of his own numbers changed: the same bank, the same men, the same fog. "
 "Nothing here changes the general in the game."
 msgstr ""
-"「標準型」將軍與以他為基礎建立的新將軍彼此交手，每組對手換邊打兩場。各將軍只調整了「標準型」的部分參數，資金、兵力和戰場迷霧都相同。這裡的對戰不會改變遊戲中的將軍。"
+"預設將軍與以他為基礎建立的新將軍彼此交手，每組對手換邊打兩場。各將軍只調整了預設將軍的部分參數，資金、兵力和戰場迷霧都相同。這裡的對戰不會改變遊戲中的將軍。"
 
 #: scripts/ui/general_league_pane.gd:77
 msgctxt "ui"
@@ -17405,7 +17405,7 @@ msgstr ""
 #: scripts/ui/general_match_pick.gd:147
 msgctxt "ui"
 msgid "The lab plays the default general against himself, as it always has."
-msgstr "實驗室照舊讓「標準型」與自己對戰。"
+msgstr "實驗室照舊讓預設將軍與自己對戰。"
 
 #: scripts/ui/general_match_pick.gd:54
 msgctxt "ui"
@@ -17415,7 +17415,7 @@ msgstr "出場將軍"
 #: scripts/ui/general_match_pick.gd:57
 msgctxt "ui"
 msgid "The lab as it always was: the default general on both sides."
-msgstr "維持實驗室原本的模式：雙方都由「標準型」指揮。"
+msgstr "維持實驗室原本的模式：雙方都由預設將軍指揮。"
 
 #: scripts/ui/general_match_pick.gd:59
 msgctxt "ui"
@@ -17461,7 +17461,7 @@ msgctxt "ui"
 msgid ""
 "Every general side by side, number by number: what each does differently "
 "from the default."
-msgstr "並列各位將軍的參數，逐項比較他們與「標準型」有何不同。"
+msgstr "並列各位將軍的參數，逐項比較他們與預設將軍有何不同。"
 
 #: scripts/ui/general_mind_pane.gd:103
 msgctxt "ui"
@@ -22929,7 +22929,7 @@ msgstr "旗下步兵班在抵達目標前遇敵受阻時，是否會先清除阻
 #: scripts/logistics/general_roster.gd:186 scripts/ui/hotkey_words.gd:132
 msgctxt "script"
 msgid "THE DEFAULT"
-msgstr "標準型"
+msgstr "預設"
 
 #: scripts/logistics/general_roster.gd:186
 msgctxt "script"
@@ -22948,7 +22948,7 @@ msgid ""
 "men, sends sections to every flag, keeps few at home, holds every flag with "
 "a whole section, and never throws a lead away"
 msgstr ""
-"以「標準型」為基礎，在時間艙內與原版對練而成。投入更多兵力，每個旗點都派步兵班爭奪，只留少數人守家。奪下的旗點一律以整班駐守，一旦領先就絕不拱手相讓"
+"以預設將軍為基礎，在時間艙內與原版對練而成。投入更多兵力，每個旗點都派步兵班爭奪，只留少數人守家。奪下的旗點一律以整班駐守，一旦領先就絕不拱手相讓"
 
 #: scripts/logistics/general_roster.gd:227
 msgctxt "script"
@@ -27112,7 +27112,7 @@ msgctxt "ui"
 msgid ""
 "the default with the numbers the league's trials found and a challenge "
 "proved"
-msgstr "以「標準型」為基礎，採用聯賽測試選出、經挑戰賽驗證的參數"
+msgstr "以預設將軍為基礎，採用聯賽測試選出、經挑戰賽驗證的參數"
 
 #: scripts/ui/general_league_pane.gd:257 scripts/ui/general_league_pane.gd:258
 msgctxt "ui"
@@ -27525,7 +27525,7 @@ msgstr "首場已結束，下一場將交換陣營再戰"
 #: scripts/ui/general_league_pane.gd:137
 msgctxt "ui"
 msgid "  ·  against the default: %s (%+.2f a pair over %d)"
-msgstr "  ·  對陣「標準型」：%s（每組 %+.2f，共 %d 組）"
+msgstr "  ·  對陣預設將軍：%s（每組 %+.2f，共 %d 組）"
 
 #: scripts/ui/general_league_pane.gd:188 scripts/ui/general_league_pane.gd:220
 msgctxt "ui"
@@ -29540,7 +29540,7 @@ msgstr "已有挑戰者與冠軍交手：目前已完成 %d 場對戰。"
 #: scripts/ui/general_match_pick.gd:152 scripts/ui/skirmish_lab_page.gd:398
 msgctxt "ui"
 msgid "THE DEFAULT"
-msgstr "標準型"
+msgstr "預設"
 
 #: scripts/ui/general_league_pane.gd:210
 msgctxt "ui"
@@ -40072,7 +40072,7 @@ msgid ""
 "every bot seat has its own general. ECHELON is the first one, it pairs "
 "squads with vehicles and keeps the pressure on even when the odds are "
 "against it"
-msgstr "每個電腦席位都有自己的將軍。第一位將軍是「步車協同派」，他會讓步兵班與車輛協同作戰，即使處於劣勢也會持續施壓"
+msgstr "每個電腦席位都有自己的將軍。第一位將軍是「梯隊」，他會讓步兵班與車輛協同作戰，即使處於劣勢也會持續施壓"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -41255,7 +41255,7 @@ msgstr ""
 "開戰準備\n"
 "- 從「預製地圖」挑選地圖，或用「地圖產生器」製作一張，再選擇「我方陣營」\n"
 "- 「模式」可選「預設」或「步兵」。「預設」涵蓋完整戰事，有裝甲部隊、砲兵、火箭彈、軍機和防空部隊。「步兵」模式詳見本頁下方\n"
-"- 「AI 指揮官」可選「步車協同派」或「舊版」。「舊版」就是推出「步車協同派」前的將軍\n"
+"- 「AI 指揮官」可選「梯隊」或「舊版」。「舊版」就是推出「梯隊」前的將軍\n"
 "- 「繼續戰爭」會從上次離開的進度接著打，並顯示戰爭進行到第幾天、幾點。「新戰爭」則會另開一場戰爭\n"
 "- 每位玩家開局都有兩輛挖土機和自己的補給。將軍的起始條件相同，也得跟你一樣購買部隊\n"
 "\n"
@@ -41414,8 +41414,8 @@ msgstr ""
 "- 每個陣營至少都會有一人\n"
 "\n"
 "將軍\n"
-"- 每個電腦玩家席位都有專屬將軍。「步車協同派」是第一位，它會讓步兵班搭配車輛行動，即使處於劣勢也會持續施壓\n"
-"- 同一列的其他將軍為「穩紮派」、「先轟」、「反玩家」、「開發者流」和「標準型」\n"
+"- 每個電腦玩家席位都有專屬將軍。「梯隊」是第一位，它會讓步兵班搭配車輛行動，即使處於劣勢也會持續施壓\n"
+"- 同一列的其他將軍為「穩紮派」、「先轟」、「反玩家」、「開發者流」和「預設」\n"
 "- 它們都不作弊。將軍只看得到自己部隊看到的東西，所有東西也都和你一樣要付費\n"
 "\n"
 "傳統\n"
@@ -41553,7 +41553,7 @@ msgstr ""
 "\n"
 "敵軍如何進攻\n"
 "- 每波都會選用一種戰術和一種兵力編組，因此每波的戰況都不同\n"
-"- 戰術包括「正面進攻」、「單側迂迴」、「大迂迴、中央少量牽制」、「鉗形攻勢」、「全面進攻」、「大鉗形攻勢」、「重拳突擊」、「迂迴繞進」、「佯攻後主攻」、「梯次進攻」、「錘砧戰術」、「圍攻」、「滲透」、「偵察牽引」、「雙軸進攻」、「火力急襲與強攻」和「空中突擊」\n"
+"- 戰術包括「正面進攻」、「單側迂迴」、「大迂迴、中央少量牽制」、「鉗形攻勢」、「全面進攻」、「大鉗形攻勢」、「重拳突擊」、「迂迴繞進」、「佯攻後主攻」、「梯隊」、「錘砧戰術」、「圍攻」、「滲透」、「偵察牽引」、「雙軸進攻」、「火力急襲與強攻」和「空中突擊」\n"
 "- 前四種戰術從第一波就可能出現。規模較大的戰術要等到波次兵力足夠才會出現\n"
 "- 兵力編組包括「摩托化步兵」、「戰車鐵拳」、「輕步兵」、「威力偵察」、「火力先行」、「空中與裝甲兵力」和「聯合兵種」\n"
 "- 敵軍不會按兵不動。他們會施放煙幕，讓車輛在步兵前方掩護，持續推進\n"
@@ -42526,7 +42526,7 @@ msgstr "出入口受阻"
 #: scripts/logistics/general_roster.gd:177 scripts/ui/campaign_page.gd:657
 msgctxt "script"
 msgid "ECHELON"
-msgstr "步車協同派"
+msgstr "梯隊"
 
 #: scripts/logistics/general_roster.gd:178
 msgctxt "script"
@@ -49925,7 +49925,7 @@ msgctxt "ui"
 msgid ""
 "The default general and the new ones built on him, playing each other: who "
 "is ahead, and what the league has learned."
-msgstr "「標準型」將軍與以他為基礎建立的新將軍互相對戰：看看誰領先，以及聯賽從中學到了什麼。"
+msgstr "預設將軍與以他為基礎建立的新將軍互相對戰：看看誰領先，以及聯賽從中學到了什麼。"
 
 #: scripts/ui/skirmish_lab_page.gd:33
 msgctxt "ui"
@@ -50259,7 +50259,7 @@ msgstr "%s · %s 的遊戲 · %d 毫秒"
 #: scripts/core/patch_notes.gd:43
 msgctxt "script"
 msgid "GRAPHICS, menu, ECHELON"
-msgstr "畫面、選單、步車協同派"
+msgstr "畫面、選單、梯隊"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "script"
@@ -50503,7 +50503,7 @@ msgstr "東方語音"
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "ECHELON"
-msgstr "步車協同派"
+msgstr "梯隊"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -50535,7 +50535,7 @@ msgctxt "ui"
 msgid ""
 "FRONTAL is now called ECHELON on every seat, page and lobby in SKIRMISH and "
 "FRONTLINES. it is the same general and plays the same way"
-msgstr "「遭遇戰」和「前線」的所有玩家席位、頁面與大廳中，FRONTAL 都已更名為「步車協同派」。還是同一位將軍，打法也沒變"
+msgstr "「遭遇戰」和「前線」的所有玩家席位、頁面與大廳中，FRONTAL 都已更名為「梯隊」。還是同一位將軍，打法也沒變"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -51073,7 +51073,7 @@ msgid ""
 "a match against ECHELON no longer crashes when a bridge tank lays its "
 "bridge. the hosts game froze and everyone was sent back to the menu. thanks "
 "to pablocz for the report"
-msgstr "與「步車協同派」對戰時，架橋戰車放下橋梁不再導致遊戲崩潰。先前主機端的遊戲會凍結，所有人都會被退回選單。感謝 pablocz 回報"
+msgstr "與「梯隊」對戰時，架橋戰車放下橋梁不再導致遊戲崩潰。先前主機端的遊戲會凍結，所有人都會被退回選單。感謝 pablocz 回報"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -51766,7 +51766,7 @@ msgid ""
 "of different sizes, bigger the closer it went off. grenades, tank rounds and"
 " RPGs dont do this"
 msgstr ""
-"重型火砲、炸彈、TOS、冰雹火箭車或見證者無人機在房屋旁爆炸時，現在只會從房屋另一側噴出幾團大小不一的煙霧，爆點越近煙團越大；手榴彈、戰車砲彈與 RPG"
+"重型火砲、炸彈、TOS、冰雹火箭彈或見證者無人機在房屋旁爆炸時，現在只會從房屋另一側噴出幾團大小不一的煙霧，爆點越近煙團越大；手榴彈、戰車砲彈與 RPG"
 " 不會觸發此效果"
 
 #: scripts/core/patch_notes.gd:43
@@ -55897,12 +55897,12 @@ msgstr "塑造戰場"
 msgctxt "script"
 msgid ""
 "Supreme command: we go over to the defence. Every front holds what it has."
-msgstr "最高指揮部：我軍轉入防禦，各戰線固守現有陣地。"
+msgstr "最高統帥部：我軍轉入防禦，各戰線固守現有陣地。"
 
 #: scripts/ai/campaign_mind_intent.gd:934
 msgctxt "script"
 msgid "Supreme command: the main effort is on %s's front."
-msgstr "最高指揮部：主攻方向定在 %s 的戰線。"
+msgstr "最高統帥部：主攻方向定在 %s 的戰線。"
 
 #: scripts/ai/campaign_mind_ops.gd:1404 scripts/ai/campaign_mind_thrust.gd:976
 msgctxt "script"
@@ -56948,7 +56948,7 @@ msgstr "%s：燃油耗盡，原地等候油罐車。"
 msgctxt "script"
 msgid ""
 "Supreme command: %d FOBs down for the opening, one behind every stretch."
-msgstr "最高指揮部：開戰時已部署 %d 座前進基地，每段戰線後方各一座。"
+msgstr "最高統帥部：開戰時已部署 %d 座前進基地，每段戰線後方各一座。"
 
 #: scripts/logistics/campaign_generals.gd:1128
 msgctxt "script"
@@ -56978,7 +56978,7 @@ msgstr "%s 於 %s 穩守戰線。"
 #: scripts/logistics/campaign_generals.gd:1136
 msgctxt "script"
 msgid "Supreme command: "
-msgstr "最高指揮部： "
+msgstr "最高統帥部： "
 
 #: scripts/logistics/campaign_generals.gd:185
 msgctxt "script"
@@ -57058,14 +57058,14 @@ msgctxt "script"
 msgid ""
 "Supreme command: General %s has the front. Your generals take their orders "
 "from him."
-msgstr "最高指揮部：%s 將軍接掌全線指揮權。你的各路將軍均聽其號令。"
+msgstr "最高統帥部：%s 將軍接掌全線指揮權。你的各路將軍均聽其號令。"
 
 #: scripts/logistics/campaign_generals.gd:478
 msgctxt "script"
 msgid ""
 "Supreme command hands the front back to you. The generals keep their last "
 "orders."
-msgstr "最高指揮部將前線指揮權交還給你。各將軍繼續執行先前的命令。"
+msgstr "最高統帥部將前線指揮權交還給你。各將軍繼續執行先前的命令。"
 
 #: scripts/logistics/campaign_generals.gd:662
 msgctxt "script"
@@ -65876,7 +65876,7 @@ msgctxt "ui"
 msgid ""
 "every bot seat has its own general. ECHELON is the first on the row, and it "
 "pairs its infantry squads with vehicles"
-msgstr "每個電腦席位都有自己的將軍。「步車協同派」排在該列第一個，會讓步兵小隊與載具搭配行動。"
+msgstr "每個電腦席位都有自己的將軍。「梯隊」排在該列第一個，會讓步兵小隊與載具搭配行動。"
 
 #: scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
@@ -65919,7 +65919,7 @@ msgstr "下一頁可設定「你的陣營」、「敵方」、「模式」、「
 msgctxt "ui"
 msgid ""
 "the others on the row are EXPERIMENTAL, SPEARHEAD, DEM, PLAYER 1 and DEFAULT"
-msgstr "同一列的其他選項為「穩紮派」、「先轟」、「反玩家」、「開發者流」與「標準型」。"
+msgstr "同一列的其他選項為「穩紮派」、「先轟」、「反玩家」、「開發者流」與「預設」。"
 
 #: scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
@@ -66040,7 +66040,7 @@ msgctxt "ui"
 msgid ""
 "AI COMMANDER is ECHELON or CLASSIC. CLASSIC is the general from before "
 "ECHELON"
-msgstr "「AI 指揮官」可選「步車協同派」或「舊版」。「舊版」沿用「步車協同派」推出前的將軍。"
+msgstr "「AI 指揮官」可選「梯隊」或「舊版」。「舊版」沿用「梯隊」推出前的將軍。"
 
 #: scripts/ui/wiki/wiki_words.gd:55
 msgctxt "ui"
@@ -66517,7 +66517,7 @@ msgid ""
 "ECHELON, HAMMER AND ANVIL, SIEGE, INFILTRATION, RECON PULL, TWO AXES, "
 "BARRAGE AND STORM and AIR ASSAULT"
 msgstr ""
-"進攻計畫包括「正面進攻」、「單側迂迴」、「大幅迂迴，中路投入少量兵力」、「鉗形攻勢」、「全面進攻」、「大鉗形攻勢」、「重拳突擊」、「繞道」、「佯攻後主攻」、「梯次進攻」、「鎚砧戰術」、「圍攻」、「滲透」、「偵察牽引」、「兩條進攻軸線」、「砲擊與強攻」及「空中突擊」。"
+"進攻計畫包括「正面進攻」、「單側迂迴」、「大幅迂迴，中路投入少量兵力」、「鉗形攻勢」、「全面進攻」、「大鉗形攻勢」、「重拳突擊」、「繞道」、「佯攻後主攻」、「梯隊」、「鎚砧戰術」、「圍攻」、「滲透」、「偵察牽引」、「兩條進攻軸線」、「砲擊與強攻」及「空中突擊」。"
 
 #: scripts/ui/wiki/wiki_words.gd:56
 msgctxt "ui"
@@ -69613,6 +69613,46 @@ msgstr "指令"
 
 #: scripts/ui/perf_lab_panel.gd:39
 msgctxt "script:scripts/ui/perf_lab_panel.gd"
+msgid "LIVE"
+msgstr "即時"
+
+#: scripts/ui/campaign_map_roads.gd:102
+msgctxt "script:scripts/ui/campaign_map_roads.gd"
+msgid "TOW"
+msgstr "拖救中"
+
+#: scripts/ui/campaign_staff.gd:355
+msgctxt "script:scripts/ui/campaign_staff.gd"
+msgid "TAKEN"
+msgstr "攻佔"
+
+#: scripts/ui/hotkeys_page.gd:1323
+msgctxt "script:scripts/ui/hotkeys_page.gd"
+msgid "DOWN"
+msgstr "DOWN"
+
+#: scripts/ui/hotkeys_page.gd:1323
+msgctxt "script:scripts/ui/hotkeys_page.gd"
+msgid "HOME"
+msgstr "HOME"
+
+#: scripts/ui/hotkeys_page.gd:1323
+msgctxt "script:scripts/ui/hotkeys_page.gd"
+msgid "LEFT"
+msgstr "LEFT"
+
+#: scripts/ui/hotkeys_page.gd:1323
+msgctxt "script:scripts/ui/hotkeys_page.gd"
+msgid "RIGHT"
+msgstr "RIGHT"
+
+#: scripts/ui/hotkeys_page.gd:1323
+msgctxt "script:scripts/ui/hotkeys_page.gd"
+msgid "UP"
+msgstr "UP"
+
+#: scripts/ui/sandbox_mind.gd:1456
+msgctxt "script:scripts/ui/sandbox_mind.gd"
 msgid "LIVE"
 msgstr "即時"
 

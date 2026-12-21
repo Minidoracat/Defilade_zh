@@ -32,6 +32,18 @@
     },
     "scripts/ui/hotkeys_page.gdc": {
       "width": 1,
+      "words": 3,
+      "fit": 1
+    },
+    "scripts/ui/campaign_staff.gdc": {
+      "width": 1,
+      "words": 3
+    },
+    "scripts/ui/campaign_map_roads.gdc": {
+      "add_ink": 1
+    },
+    "scripts/ui/sandbox_mind.gdc": {
+      "width": 1,
       "words": 3
     },
     "scripts/ui/perf_lab_panel.gdc": {
@@ -218,11 +230,13 @@
     "scripts/ui/campaign_map_eta.gdc",
     "scripts/ui/campaign_map_fire.gdc",
     "scripts/ui/campaign_map_fires.gdc",
+    "scripts/ui/campaign_map_roads.gdc",
     "scripts/ui/campaign_map_rock.gdc",
     "scripts/ui/campaign_map_staff.gdc",
     "scripts/ui/campaign_map_supply.gdc",
     "scripts/ui/campaign_map_words.gdc",
     "scripts/ui/campaign_note.gdc",
+    "scripts/ui/campaign_staff.gdc",
     "scripts/ui/campaign_table.gdc",
     "scripts/ui/chat_box.gdc",
     "scripts/ui/coach.gdc",
@@ -263,6 +277,7 @@
     "scripts/ui/rts_radar.gdc",
     "scripts/ui/rts_sidebar.gdc",
     "scripts/ui/sandbox_build_panel.gdc",
+    "scripts/ui/sandbox_mind.gdc",
     "scripts/ui/shahed_aim.gdc",
     "scripts/ui/site_tags.gdc",
     "scripts/ui/speech_bubbles.gdc",

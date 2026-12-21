@@ -796,6 +796,11 @@ def test_composed_hud_and_report_text(lang: str, town: str, village: str, raid: 
     ui = bundle["ui"]
     assert ui["script\u0004END"] == "END"
     assert ui["scripts/ui/royale_pact_panel.gdc\u0004END"] == "解盟"
+    # 熱鍵頁的鍵名經 Dossier 會查兩次：第一次照抄，第二次不能再換成「上來」；鍵盤圖直接畫，照抄即可
+    for key in ("UP", "DOWN", "LEFT", "RIGHT", "HOME"):
+        shown = ui["scripts/ui/hotkeys_page.gdc\u0004" + key]
+        assert shown.strip("\u200b") == key and "script\u0004" + shown not in ui
+        assert ui["scripts/ui/hotkey_board.gdc\u0004" + key] == key
     assert "script\u0004raid" not in ui and "script\u0004over" not in ui
     ps = patterns_mod.PatternSet([patterns_mod.Pattern(**p) for p in rows])
     exact = {k.split("\u0004", 1)[1]: v for k, v in ui.items() if k.startswith("script\u0004")}

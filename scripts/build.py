@@ -95,6 +95,7 @@ def compile_lang_bundle(root: Path, lang: str) -> tuple[dict, list[dict]]:
     遊戲常數一條都不換（顯示端翻譯）；sinks 是 .gdc 掛鉤規則，由 patcher.gd 在玩家本機套用。
     """
     po = polib.pofile(str(root / "data" / f"{lang}.po"))
+    sinks = json.loads((root / "data" / "sinks.json").read_text(encoding="utf-8"))
     ui: dict[str, str] = {}
     tutorial_clips: dict[str, str] = {}
     for e in po:
@@ -113,7 +114,9 @@ def compile_lang_bundle(root: Path, lang: str) -> tuple[dict, list[dict]]:
                     ui[key + "\u0004TRAIN"] = e.msgstr
             elif file == "scripts/ui/command_wheel.gdc":
                 ui["order\u0004" + e.msgid] = e.msgstr
-            ui[file + "\u0004" + e.msgid] = e.msgstr
+            # 逐檔照抄原文的字進 Dossier 後會再查一次全域譯文（UP 變「上來」）；零寬空格讓第二次查不到
+            keep = "\u200b" if e.msgstr == e.msgid and file in sinks["file_calls"] else ""
+            ui[file + "\u0004" + e.msgid] = e.msgstr + keep
             continue
         files = set()
         for file_path, line_or_key in e.occurrences:
@@ -156,7 +159,6 @@ def compile_lang_bundle(root: Path, lang: str) -> tuple[dict, list[dict]]:
         ui["scripts/ui/chat_box.gdc\u0004a player paused the match"] = paused.replace("%s", ui["a player"])
     raw_pats = json.loads((root / "data" / "patterns.json").read_text(encoding="utf-8"))
     pats = [p.bundle() for p in runtime_patterns(raw_pats, lang, po)]
-    sinks = json.loads((root / "data" / "sinks.json").read_text(encoding="utf-8"))
     bundle: dict = {"lang": lang, "ui": ui, "sinks": sinks}
     if tutorial_clips:
         bundle["tutorial_clips"] = tutorial_clips
