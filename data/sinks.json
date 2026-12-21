@@ -29,6 +29,14 @@
     "scripts/ui/trench_bar.gdc": {
       "width": 1,
       "words": 3
+    },
+    "scripts/ui/hotkeys_page.gdc": {
+      "width": 1,
+      "words": 3
+    },
+    "scripts/ui/perf_lab_panel.gdc": {
+      "width": 1,
+      "words": 3
     }
   },
   "hooks": {
