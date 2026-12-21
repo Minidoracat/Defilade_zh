@@ -48387,6 +48387,36 @@ msgctxt "script:scripts/ui/command_wheel.gd"
 msgid "HOLD"
 msgstr ""
 
+#: scripts/ui/hotkey_board.gd:27
+msgctxt "script:scripts/ui/hotkey_board.gd"
+msgid "DOWN"
+msgstr ""
+
+#: scripts/ui/hotkey_board.gd:27
+msgctxt "script:scripts/ui/hotkey_board.gd"
+msgid "HOME"
+msgstr ""
+
+#: scripts/ui/hotkey_board.gd:27
+msgctxt "script:scripts/ui/hotkey_board.gd"
+msgid "UP"
+msgstr ""
+
+#: scripts/ui/hotkey_board.gd:28
+msgctxt "script:scripts/ui/hotkey_board.gd"
+msgid "LEFT"
+msgstr ""
+
+#: scripts/ui/hotkey_board.gd:28
+msgctxt "script:scripts/ui/hotkey_board.gd"
+msgid "RIGHT"
+msgstr ""
+
+#: scripts/ui/hotkeys_page.gd:1015
+msgctxt "script:scripts/ui/hotkeys_page.gd"
+msgid "COMMAND"
+msgstr ""
+
 #: scripts/ui/language.gd:215
 msgctxt "script:scripts/ui/language.gd"
 msgid "LEFT"
@@ -48405,6 +48435,11 @@ msgstr ""
 #: scripts/ui/language.gd:215
 msgctxt "script:scripts/ui/language.gd"
 msgid "SQUADS"
+msgstr ""
+
+#: scripts/ui/perf_lab_panel.gd:39
+msgctxt "script:scripts/ui/perf_lab_panel.gd"
+msgid "LIVE"
 msgstr ""
 
 #: scripts/ui/perf_loads_page.gd:52

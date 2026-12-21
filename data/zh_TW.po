@@ -28,7 +28,7 @@ msgstr "敵軍"
 #: scripts/ui/ui_guide_sandbox.gd:194 scripts/ui/ui_guide_sandbox.gd:196
 msgctxt "script"
 msgid "HEALTH"
-msgstr "耐久"
+msgstr "生命值"
 
 #: scripts/ui/hover_plate.gd:452
 msgctxt "script"
@@ -44,7 +44,7 @@ msgstr "施工人員"
 #: scripts/ui/res_row.gd:55
 msgctxt "script"
 msgid "FULL"
-msgstr "滿員"
+msgstr "已滿"
 
 #: scripts/ui/hover_plate.gd:469
 msgctxt "script"
@@ -626,7 +626,7 @@ msgstr "連線"
 #: scripts/ui/tester_menu.gd:1591
 msgctxt "ui"
 msgid "COPY RETURN CODE"
-msgstr "複製回傳碼"
+msgstr "複製回連碼"
 
 #: scripts/ui/tester_menu.gd:1611
 msgctxt "ui"
@@ -642,7 +642,7 @@ msgstr "允許玩家加入"
 #: scripts/ui/map_gen_page.gd:147 scripts/ui/tester_menu.gd:1623
 msgctxt "ui"
 msgid "PLAY"
-msgstr "開始"
+msgstr "遊玩"
 
 #: scripts/ui/tester_menu.gd:1624
 msgctxt "ui"
@@ -741,7 +741,7 @@ msgstr "遭遇戰 RTS"
 #: scripts/ui/wiki/wiki_words.gd:55
 msgctxt "ui"
 msgid "FRONTLINES"
-msgstr "前線戰役"
+msgstr "前線"
 
 #: scripts/core/patch_notes.gd:43 scripts/modes/sandbox_lobby.gd:24
 #: scripts/ui/auto_battler_page.gd:569 scripts/ui/tester_menu.gd:1083
@@ -901,7 +901,7 @@ msgstr "臨時跑道"
 #: Assets/Campaign/book/structures.json:fob_front
 msgctxt "script"
 msgid "Front FOB"
-msgstr "前線前進作戰基地"
+msgstr "前線 FOB"
 
 #: Assets/Campaign/book/structures.json:fob_support
 msgctxt "script"
@@ -981,7 +981,7 @@ msgstr "2 輛 Kozak-5 + 步槍兵"
 #: Assets/Campaign/book/units.json:manpads
 msgctxt "script"
 msgid "MANPADS team"
-msgstr "肩射防空飛彈組"
+msgstr "肩射防空飛彈小組"
 
 #: Assets/Campaign/book/units.json:maxxpro
 msgctxt "script"
@@ -1001,7 +1001,7 @@ msgstr "迫擊砲"
 #: Assets/Campaign/book/units.json:motor
 msgctxt "script"
 msgid "Motor squad"
-msgstr "摩步班"
+msgstr "摩托化步兵班"
 
 #: Assets/Campaign/book/units.json:recon
 msgctxt "script"
@@ -1324,7 +1324,7 @@ msgstr "戰車"
 #: scripts/ui/campaign_arrivals.gd:159 scripts/ui/campaign_glass.gd:578
 msgctxt "script"
 msgid "TANKS"
-msgstr "輛戰車"
+msgstr "戰車"
 
 #: scripts/ai/interrogation.gd:1232 scripts/units/veterancy.gd:652
 msgctxt "script"
@@ -3037,22 +3037,22 @@ msgstr "陣地"
 #: scripts/ai/squad_talk.gd:1545
 msgctxt "script"
 msgid "ALPHA"
-msgstr "阿爾法"
+msgstr "ALPHA"
 
 #: scripts/ai/squad_talk.gd:1545
 msgctxt "script"
 msgid "BRAVO"
-msgstr "布拉沃"
+msgstr "BRAVO"
 
 #: scripts/ai/squad_talk.gd:1545
 msgctxt "script"
 msgid "CHARLIE"
-msgstr "查理"
+msgstr "CHARLIE"
 
 #: scripts/ai/squad_talk.gd:1545
 msgctxt "script"
 msgid "DELTA"
-msgstr "德爾塔"
+msgstr "DELTA"
 
 #: scripts/ai/squad_talk.gd:1546
 msgctxt "script"
@@ -6360,12 +6360,12 @@ msgstr "%s 建造中 %d%%"
 #: scripts/logistics/facility.gd:1144
 msgctxt "script"
 msgid "OFFLINE · CUT OFF"
-msgstr "離線 · 補給切斷"
+msgstr "停工 · 補給切斷"
 
 #: scripts/logistics/facility.gd:1144
 msgctxt "script"
 msgid "OFFLINE · NO BASE"
-msgstr "離線 · 無基地"
+msgstr "停工 · 無基地"
 
 #: scripts/logistics/general_mind.gd:142
 msgctxt "script"
@@ -6780,7 +6780,7 @@ msgstr "射擊壕溝"
 #: scripts/logistics/general_mind.gd:47
 msgctxt "script"
 msgid "the gun positions"
-msgstr "火砲陣地"
+msgstr "火力陣地"
 
 #: scripts/logistics/general_mind.gd:47
 msgctxt "script"
@@ -7794,7 +7794,7 @@ msgstr "城鎮"
 #: scripts/ui/campaign_top_bar.gd:62 scripts/ui/ui_guide_words.gd:279
 msgctxt "script"
 msgid "SLOW ON NEWS"
-msgstr "大事減速"
+msgstr "有消息時減速"
 
 #: Assets/Audio/radio/lines/lines.json scripts/ui/campaign_unit_card.gd:42
 msgctxt "script"
@@ -7915,7 +7915,7 @@ msgstr "直接控制"
 #: scripts/ui/command.gd:17749
 msgctxt "script"
 msgid "NO HATCH TO USE"
-msgstr "沒有艙門可用"
+msgstr "沒有地道口可用"
 
 #: scripts/ui/command.gd:17892
 msgctxt "script"
@@ -8046,7 +8046,7 @@ msgstr "地雷"
 #: scripts/ui/command.gd:196
 msgctxt "script"
 msgid "TANK TRENCH"
-msgstr "反戰車壕"
+msgstr "戰車掩體"
 
 #: scripts/ui/command.gd:196 scripts/ui/ui_guide_words.gd:321
 msgctxt "script"
@@ -8068,7 +8068,7 @@ msgstr "前進基地"
 #: scripts/ui/command.gd:198 scripts/units/soldier_class.gd:56
 msgctxt "script"
 msgid "DRONE OP"
-msgstr "無人機飛手"
+msgstr "無人機操作員"
 
 #: scripts/ui/aar_story.gd:46 scripts/ui/campaign_arrivals.gd:160
 #: scripts/ui/campaign_glass.gd:582 scripts/ui/campaign_glass.gd:589
@@ -8151,7 +8151,7 @@ msgstr "機槍"
 #: scripts/modes/hunt_shop.gd:35 scripts/ui/command.gd:200
 msgctxt "script"
 msgid "MORTAR TEAM"
-msgstr "迫擊砲組"
+msgstr "迫擊砲小組"
 
 #: scripts/ui/command.gd:200
 msgctxt "script"
@@ -8174,7 +8174,7 @@ msgstr "RPG"
 #: scripts/ui/command.gd:201
 msgctxt "script"
 msgid "THE TOWER"
-msgstr "高塔"
+msgstr "瞭望塔"
 
 #: scripts/ui/command.gd:202 scripts/ui/level_tab.gd:234
 #: scripts/ui/level_tab.gd:236 scripts/ui/ui_guide_words.gd:363
@@ -8190,7 +8190,7 @@ msgstr "地道口"
 #: scripts/ui/command.gd:21535
 msgctxt "script"
 msgid "TAKEN BACK"
-msgstr "已回收"
+msgstr "已收回"
 
 #: scripts/ui/command.gd:21706
 msgctxt "script"
@@ -8247,7 +8247,7 @@ msgstr "C4 炸藥"
 #: scripts/ui/command.gd:213
 msgctxt "script"
 msgid "DEADFALL"
-msgstr "落重陷阱"
+msgstr "塌頂陷阱"
 
 #: scripts/ui/command.gd:213
 msgctxt "script"
@@ -8363,7 +8363,7 @@ msgstr "0  效果相同（無第 10 小隊）。   \\  僅開關對話氣泡。"
 #: scripts/ui/command.gd:285 scripts/ui/unit_figures.gd:38
 msgctxt "script"
 msgid "ATGM TEAM"
-msgstr "反戰車飛彈組"
+msgstr "反戰車飛彈小組"
 
 #: scripts/ui/command.gd:256
 msgctxt "script"
@@ -8434,7 +8434,7 @@ msgstr "吉普車"
 #: scripts/ui/unit_figures.gd:36
 msgctxt "script"
 msgid "AT TEAM"
-msgstr "反戰車組"
+msgstr "反戰車小組"
 
 #: scripts/ui/campaign_arrivals.gd:159 scripts/ui/campaign_glass.gd:577
 #: scripts/ui/command.gd:280 scripts/ui/unit_figures.gd:37
@@ -8445,17 +8445,17 @@ msgstr "工兵班"
 #: scripts/ui/command.gd:280 scripts/ui/unit_figures.gd:37
 msgctxt "script"
 msgid "MANPADS TEAM"
-msgstr "肩射防空飛彈組"
+msgstr "肩射防空飛彈小組"
 
 #: scripts/ui/command.gd:280 scripts/ui/unit_figures.gd:36
 msgctxt "script"
 msgid "MG TEAM"
-msgstr "機槍組"
+msgstr "機槍小組"
 
 #: scripts/ui/command.gd:280 scripts/ui/unit_figures.gd:36
 msgctxt "script"
 msgid "RECON TEAM"
-msgstr "偵察組"
+msgstr "偵察小組"
 
 #: scripts/ui/command.gd:280 scripts/ui/unit_figures.gd:36
 msgctxt "script"
@@ -8657,7 +8657,7 @@ msgstr "需要 %s"
 #: scripts/ui/command.gd:4636
 msgctxt "script"
 msgid "%s OFFLINE, NO BASE"
-msgstr "%s 停擺，無基地"
+msgstr "%s 停工，無基地"
 
 #: scripts/ui/command.gd:4637
 msgctxt "script"
@@ -8692,7 +8692,7 @@ msgstr "此帳篷已有一輛救護車"
 #: scripts/ui/command.gd:4888 scripts/ui/command.gd:4915
 msgctxt "script"
 msgid "NO MEN"
-msgstr "人力不足"
+msgstr "人員不足"
 
 #: scripts/modes/royale_shop.gd:232 scripts/ui/command.gd:4911
 msgctxt "script"
@@ -9060,7 +9060,7 @@ msgid ""
 "Hold and drag to face it, then draw it. A trench with its guns, nets and a "
 "bunker, then wire, tank traps, tank trenches and mines. Your men nearby "
 "build it, a stage at a time."
-msgstr "按住並拖曳決定朝向，再畫出防線。先挖壕溝，配置槍位、護網與掩體，再布設鐵絲網、反戰車障礙、反戰車壕與地雷。附近的士兵會分階段施工。"
+msgstr "按住並拖曳決定朝向，再畫出防線。先挖壕溝，配置槍位、護網與掩體，再布設鐵絲網、反戰車障礙、戰車掩體與地雷。附近的士兵會分階段施工。"
 
 #: scripts/ui/command.gd:795
 msgctxt "script"
@@ -9205,7 +9205,7 @@ msgid ""
 "Five men at the top rank, parachuted in: a leader, a machine gunner, a "
 "sniper, an RPG man and a drone operator. Within 400 m of your bases. One "
 "team at a time."
-msgstr "空降一組最高階的五人小隊：隊長、機槍手、狙擊手、RPG 射手與無人機操作手各一名。空降地點須在己方基地 400 公尺內，同時只能有一隊。"
+msgstr "空降一組最高階的五人小隊：隊長、機槍手、狙擊手、RPG 射手與無人機操作員各一名。空降地點須在己方基地 400 公尺內，同時只能有一隊。"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -9487,7 +9487,7 @@ msgstr "每運抵一車可得 %s"
 #: scripts/ui/console_look.gd:391
 msgctxt "script"
 msgid "MANPOWER %d / %d"
-msgstr "兵力 %d / %d"
+msgstr "人力 %d / %d"
 
 #: scripts/ui/console_look.gd:394
 msgctxt "script"
@@ -9502,7 +9502,7 @@ msgstr "已控制 %d 處"
 #: scripts/ui/console_look.gd:419 scripts/ui/ui_guide_words.gd:46
 msgctxt "script"
 msgid "CAPTURE POINTS"
-msgstr "控制點"
+msgstr "據點"
 
 #: scripts/ui/console_look.gd:422
 msgctxt "script"
@@ -9551,7 +9551,7 @@ msgstr "防線 · 拖曳繪製"
 #: scripts/ui/ui_guide_sandbox.gd:236 scripts/ui/ui_guide_sandbox.gd:243
 msgctxt "script"
 msgid "CLEAR"
-msgstr "清除射界"
+msgstr "清除"
 
 #: scripts/ui/direct_strip.gd:206 scripts/ui/direct_strip.gd:326
 #: scripts/ui/stance_menu.gd:75
@@ -9605,7 +9605,7 @@ msgstr "行動"
 #: scripts/ui/ui_guide_words.gd:135
 msgctxt "script"
 msgid "GO CODE"
-msgstr "行動口令"
+msgstr "行動代號"
 
 #: scripts/ui/dossier.gd:1101
 msgctxt "script"
@@ -9707,7 +9707,7 @@ msgstr "%d XP"
 #: scripts/ui/hull_readout.gd:774
 msgctxt "script"
 msgid "EMPTY"
-msgstr "耗盡"
+msgstr "空"
 
 #: scripts/ui/dossier.gd:2740
 msgctxt "script"
@@ -9853,7 +9853,7 @@ msgstr "彈匣"
 #: scripts/ui/hull_readout.gd:599
 msgctxt "script"
 msgid "100 MM GUN"
-msgstr "100 公釐砲"
+msgstr "100 公厘砲"
 
 #: scripts/ui/campaign_map_guns.gd:490 scripts/ui/hover_plate.gd:581
 #: scripts/ui/hull_readout.gd:610 scripts/ui/hull_readout.gd:628
@@ -9872,7 +9872,7 @@ msgstr "砲彈"
 #: scripts/ui/hull_readout.gd:625
 msgctxt "script"
 msgid "35 MM"
-msgstr "35 公釐"
+msgstr "35 公厘"
 
 #: scripts/ui/hull_readout.gd:652
 msgctxt "script"
@@ -10104,7 +10104,7 @@ msgstr "派 %d 人下地道"
 #: scripts/ui/ui_guide_words.gd:371
 msgctxt "script"
 msgid "DUMP"
-msgstr "物資點"
+msgstr "補給點"
 
 #: scripts/ui/hotkey_board.gd:27 scripts/ui/level_tab.gd:454
 msgctxt "script"
@@ -10154,7 +10154,7 @@ msgstr "入座"
 #: scripts/ui/map_pick.gd:115
 msgctxt "script"
 msgid "RTS, BATTLE SANDBOX, THUMBNAIL STUDIO and SEARCH AND DESTROY"
-msgstr "RTS、戰鬥沙盒、縮圖工作室與搜索與殲滅"
+msgstr "RTS、戰鬥沙盒、縮圖工作室與搜索殲滅"
 
 #: scripts/ui/map_pick.gd:79
 msgctxt "script"
@@ -10334,7 +10334,7 @@ msgstr "已連接  %d 公尺"
 #: scripts/ui/shahed_aim.gd:154 scripts/weapons/mine_field.gd:163
 msgctxt "script"
 msgid "NO MATCH"
-msgstr "無符合目標"
+msgstr "無對戰"
 
 #: scripts/ui/patch_notes_view.gd:286 scripts/ui/patch_notes_view.gd:631
 #: scripts/ui/patch_notes_view.gd:657 scripts/ui/patch_notes_view.gd:677
@@ -10521,7 +10521,7 @@ msgstr "反戰車飛彈，2 人"
 #: scripts/ui/rts_sidebar.gd:933
 msgctxt "script"
 msgid "OFFLINE"
-msgstr "離線"
+msgstr "停止運作"
 
 #: scripts/logistics/supply_net.gd:7949 scripts/ui/campaign_delivery.gd:512
 #: scripts/ui/rts_radar.gd:2496 scripts/ui/rts_sidebar.gd:952
@@ -11171,7 +11171,7 @@ msgstr "行走機構"
 #: scripts/ui/sandbox_squads.gd:203 scripts/ui/ui_guide_sandbox.gd:178
 msgctxt "script"
 msgid "ITS MIND"
-msgstr "AI 狀態"
+msgstr "它的思維"
 
 #: scripts/ui/sandbox_squads.gd:209 scripts/ui/ui_guide_sandbox.gd:180
 msgctxt "script"
@@ -11401,7 +11401,7 @@ msgstr "   高差 %s%d 公尺"
 #: Assets/Audio/radio/lines/lines.json scripts/weapons/scope_view.gd:1080
 msgctxt "script"
 msgid "OVER"
-msgstr "已結束"
+msgstr "完畢"
 
 #: scripts/ui/campaign_diary_panel.gd:109 scripts/ui/campaign_unit_card.gd:429
 #: scripts/ui/dossier.gd:2251 scripts/ui/hull_readout.gd:846
@@ -11418,7 +11418,7 @@ msgstr "音效"
 #: scripts/ui/sound_rows.gd:23
 msgctxt "script"
 msgid "High command"
-msgstr "指揮部語音"
+msgstr "最高指揮部"
 
 #: scripts/ui/sound_rows.gd:23
 msgctxt "script"
@@ -11686,7 +11686,7 @@ msgstr "機槍"
 #: scripts/ui/squad_pips.gd:73
 msgctxt "script"
 msgid "CHF"
-msgstr "領隊"
+msgstr "頭兒"
 
 #: scripts/ui/squad_pips.gd:73
 msgctxt "script"
@@ -11696,7 +11696,7 @@ msgstr "戰士"
 #: scripts/ui/squad_pips.gd:73
 msgctxt "script"
 msgid "HRD"
-msgstr "老練"
+msgstr "悍兵"
 
 #: scripts/ui/squad_pips.gd:73
 msgctxt "script"
@@ -11743,7 +11743,7 @@ msgstr "離開槍位"
 #: scripts/ui/stance_menu.gd:49 scripts/ui/ui_guide_words.gd:109
 msgctxt "script"
 msgid "SECURE AREA"
-msgstr "肅清區域"
+msgstr "確保區域"
 
 #: scripts/ui/hotkey_words.gd:44 scripts/ui/key_tips.gd:27
 #: scripts/ui/key_tips.gd:61 scripts/ui/stance_menu.gd:51
@@ -12003,7 +12003,7 @@ msgstr "停火"
 #: scripts/ui/stance_menu.gd:73
 msgctxt "script"
 msgid "END DIRECT"
-msgstr "結束直接操控"
+msgstr "結束直接控制"
 
 #: scripts/ui/direct_strip.gd:205 scripts/ui/direct_strip.gd:325
 #: scripts/ui/stance_menu.gd:73 scripts/ui/ui_guide_words.gd:117
@@ -12049,7 +12049,7 @@ msgstr "剩餘存活時間"
 #: scripts/ui/stats_sheet.gd:293 scripts/ui/ui_guide_stats.gd:47
 msgctxt "script"
 msgid "HIS NERVE"
-msgstr "心理素質"
+msgstr "膽量"
 
 #: scripts/ui/stats_sheet.gd:298
 msgctxt "script"
@@ -12807,7 +12807,7 @@ msgstr "拿起"
 #: scripts/ui/ui_guide_sandbox.gd:221
 msgctxt "script"
 msgid "scatters them in fire teams over the circle"
-msgstr "以火力組為單位分散到圓圈內"
+msgstr "以戰鬥小組為單位分散到圓圈內"
 
 #: scripts/ui/ui_guide_sandbox.gd:223
 msgctxt "script"
@@ -13106,7 +13106,7 @@ msgctxt "script"
 msgid ""
 "x1 is the game's own pace. Raised on a lot of men it costs frame rate: LIVE "
 "below shows how much."
-msgstr "x1 是遊戲的原始速度。士兵很多時調高會降低影格率，下方的「即時數據」會顯示影響多少。"
+msgstr "x1 是遊戲的原始速度。士兵很多時調高會降低影格率，下方的「運作中」會顯示影響多少。"
 
 #: scripts/ui/ui_guide_sandbox.gd:62
 msgctxt "script"
@@ -13724,13 +13724,13 @@ msgstr "離開教學"
 #: scripts/ui/ui_guide_words.gd:239
 msgctxt "script"
 msgid "BRING UP"
-msgstr "調往上層"
+msgstr "帶人上來"
 
 #: scripts/ui/hotkey_words.gd:52 scripts/ui/key_tips.gd:30
 #: scripts/ui/ui_guide_words.gd:239
 msgctxt "script"
 msgid "SEND DOWN"
-msgstr "派往下層"
+msgstr "派人下去"
 
 #: scripts/ui/ui_guide_words.gd:239
 msgctxt "script"
@@ -13755,14 +13755,14 @@ msgstr "開啟聊天，再按即可送出訊息"
 #: scripts/ui/ui_guide_words.gd:244
 msgctxt "script"
 msgid "tunes the next net: AUTO, SQUAD, SQUADS, COMMAND"
-msgstr "依序切換通聯網：自動、單一小隊、所有小隊、指揮"
+msgstr "依序切換通聯網：自動、小隊、所有小隊、指揮"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid ""
 "AUTO follows what you have selected. SQUAD is one squad's net, SQUADS all of"
 " yours, COMMAND the officers above them."
-msgstr "「自動」會隨你選取的單位切換通聯網。「單一小隊」只收聽一個小隊，「所有小隊」收聽你所有的小隊，「指揮」則收聽上級軍官的通聯。"
+msgstr "「自動」會隨你選取的單位切換通聯網。「小隊」只收聽一個小隊，「所有小隊」收聽你所有的小隊，「指揮」則收聽上級軍官的通聯。"
 
 #: scripts/ui/ui_guide_words.gd:247
 msgctxt "script"
@@ -13808,7 +13808,7 @@ msgstr "查看各項補給來源"
 #: scripts/ui/ui_guide_words.gd:270
 msgctxt "script"
 msgid "looks at the railhead"
-msgstr "查看鐵路終點站"
+msgstr "查看鐵路轉運點"
 
 #: scripts/ui/ui_guide_words.gd:272
 msgctxt "script"
@@ -14059,7 +14059,7 @@ msgstr "快捷鍵"
 #: scripts/ui/perf_map_page.gd:87 scripts/ui/ui_guide_words.gd:510
 msgctxt "script"
 msgid "THE MAP"
-msgstr "地圖操作"
+msgstr "地圖"
 
 #: scripts/ui/ui_guide_words.gd:512
 msgctxt "script"
@@ -14574,7 +14574,7 @@ msgstr "點一個人即選取並查看他"
 #: scripts/ui/ui_guide_stats.gd:87 scripts/ui/unit_stats.gd:282
 msgctxt "script"
 msgid "ON THE BIPOD"
-msgstr "架雙腳架"
+msgstr "架兩腳架"
 
 #: scripts/ui/unit_stats.gd:285
 msgctxt "script"
@@ -14655,7 +14655,7 @@ msgstr "同軸機槍"
 #: scripts/ui/ui_guide_stats.gd:123 scripts/ui/unit_stats.gd:431
 msgctxt "script"
 msgid "100 MM"
-msgstr "100 公釐"
+msgstr "100 公厘"
 
 #: scripts/ui/unit_stats.gd:441 scripts/ui/unit_stats.gd:451
 msgctxt "script"
@@ -14985,7 +14985,7 @@ msgstr "雌鹿"
 #: scripts/ui/hull_readout.gd:841 scripts/units/veterancy.gd:661
 msgctxt "script"
 msgid "HULL"
-msgstr "車體"
+msgstr "載具"
 
 #: scripts/units/veterancy.gd:80
 msgctxt "script"
@@ -15583,7 +15583,7 @@ msgstr "戰役"
 #: scripts/ui/hunt_page.gd:39
 msgctxt "ui"
 msgid "SEARCH AND DESTROY"
-msgstr "搜索與殲滅"
+msgstr "搜索殲滅"
 
 #: scripts/core/match_config.gd:80
 msgctxt "ui"
@@ -15598,12 +15598,12 @@ msgstr "縮圖工作室"
 #: scripts/logistics/facility.gd:1167
 msgctxt "ui"
 msgid "OFFLINE, CUT OFF"
-msgstr "離線，補給中斷"
+msgstr "停工，補給中斷"
 
 #: scripts/logistics/facility.gd:1167
 msgctxt "ui"
 msgid "OFFLINE, NO BASE"
-msgstr "離線，無基地"
+msgstr "停工，無基地"
 
 #: scripts/modes/tactical_pause.gd:467 scripts/ui/match_pause_banner.gd:117
 #: scripts/ui/pause_menu.gd:252 scripts/ui/skirmish_lab_page.gd:371
@@ -17048,7 +17048,7 @@ msgstr "  目前第一席的一方平均每場得 %.2f 分，因此每組對手�
 #: scripts/ui/general_league_board.gd:232
 msgctxt "ui"
 msgid "he is the default"
-msgstr "他就是預設將軍"
+msgstr "他就是「標準型」"
 
 #: scripts/ui/general_league_board.gd:236
 #: scripts/ui/general_league_board.gd:271
@@ -17066,7 +17066,7 @@ msgid ""
 "numbers changed, on the same bank, the same men and the same fog."
 msgstr ""
 "將軍徹底擊敗對手或明顯領先（得分 0.55 以上）即為勝，0.45 "
-"以下為負，介於其間為平。勝得三分，平得一分。排名依平均得分，場數少時參考價值不高：每位將軍都是預設將軍改動了部分數值，用的是同樣的資金、同樣的兵、同樣的戰爭迷霧。"
+"以下為負，介於其間為平。勝得三分，平得一分。排名依平均得分，場數少時參考價值不高：每位將軍都是「標準型」改動了部分數值，用的是同樣的資金、同樣的兵、同樣的戰爭迷霧。"
 
 #: scripts/ui/general_league_board.gd:262
 msgctxt "ui"
@@ -17199,7 +17199,7 @@ msgid ""
 "he plays that number as the default does. Numbers nobody has changed are not"
 " listed."
 msgstr ""
-"每位將軍都以預設將軍為基礎，只改了部分參數，其餘完全相同。每列代表一項參數，金色數值是該將軍調整後的值，圓點表示沿用預設值。所有將軍都沒改過的參數不會列出。"
+"每位將軍都以「標準型」為基礎，只改了部分參數，其餘完全相同。每列代表一項參數，金色數值是該將軍調整後的值，圓點表示沿用「標準型」的值。所有將軍都沒改過的參數不會列出。"
 
 #: scripts/ui/general_league_board.gd:355
 msgctxt "ui"
@@ -17363,7 +17363,7 @@ msgid ""
 "of his own numbers changed: the same bank, the same men, the same fog. "
 "Nothing here changes the general in the game."
 msgstr ""
-"預設將軍與以他為基礎建立的新將軍彼此交手，每組對手換邊打兩場。各將軍只調整了預設將軍的部分參數，資金、兵力和戰場迷霧都相同。這裡的對戰不會改變遊戲中的將軍。"
+"「標準型」將軍與以他為基礎建立的新將軍彼此交手，每組對手換邊打兩場。各將軍只調整了「標準型」的部分參數，資金、兵力和戰場迷霧都相同。這裡的對戰不會改變遊戲中的將軍。"
 
 #: scripts/ui/general_league_pane.gd:77
 msgctxt "ui"
@@ -17405,7 +17405,7 @@ msgstr ""
 #: scripts/ui/general_match_pick.gd:147
 msgctxt "ui"
 msgid "The lab plays the default general against himself, as it always has."
-msgstr "實驗室照舊讓預設將軍與自己對戰。"
+msgstr "實驗室照舊讓「標準型」與自己對戰。"
 
 #: scripts/ui/general_match_pick.gd:54
 msgctxt "ui"
@@ -17415,7 +17415,7 @@ msgstr "出場將軍"
 #: scripts/ui/general_match_pick.gd:57
 msgctxt "ui"
 msgid "The lab as it always was: the default general on both sides."
-msgstr "維持實驗室原本的模式：雙方都由預設將軍指揮。"
+msgstr "維持實驗室原本的模式：雙方都由「標準型」指揮。"
 
 #: scripts/ui/general_match_pick.gd:59
 msgctxt "ui"
@@ -17461,7 +17461,7 @@ msgctxt "ui"
 msgid ""
 "Every general side by side, number by number: what each does differently "
 "from the default."
-msgstr "並列各位將軍的參數，逐項比較他們與預設將軍有何不同。"
+msgstr "並列各位將軍的參數，逐項比較他們與「標準型」有何不同。"
 
 #: scripts/ui/general_mind_pane.gd:103
 msgctxt "ui"
@@ -17524,7 +17524,7 @@ msgstr "呼叫範圍內離機槍最近的待命士兵會前往就位"
 #: scripts/ui/gun_panel.gd:118
 msgctxt "ui"
 msgid "LEAVE IT"
-msgstr "撤離機槍"
+msgstr "離開槍位"
 
 #: scripts/ui/gun_panel.gd:120
 msgctxt "ui"
@@ -17539,7 +17539,7 @@ msgstr "前往中"
 #: scripts/ui/gun_panel.gd:213
 msgctxt "ui"
 msgid "LEFT EMPTY"
-msgstr "已撤空"
+msgstr "已撤離"
 
 #: scripts/ui/gun_panel.gd:213 scripts/ui/skirmish_lab_page.gd:408
 msgctxt "ui"
@@ -17565,7 +17565,7 @@ msgstr "正在趕來"
 #: scripts/ui/seats_page.gd:96
 msgctxt "ui"
 msgid "EMPTY"
-msgstr "空置"
+msgstr "空位"
 
 #: scripts/ui/help_panel.gd:151
 msgctxt "ui"
@@ -17621,7 +17621,7 @@ msgid ""
 "the capture points. Out of men, a card says NO MEN and how long until you "
 "have them. A tank crew that gets out of a wreck alive comes back into it."
 msgstr ""
-"每招募一名士兵，控制台上方的「人力」就會扣除一人；購買載具則扣除整組乘員的人數。無論補給多寡，人力都會緩慢自動恢復。基地不會增加人力，多數人力來自占領據點。人力用盡時，單位卡會顯示「人力不足」，並標出還要等多久。戰車遭擊毀時，成功逃生的乘員會歸還到你的人力中。"
+"每招募一名士兵，控制台上方的「人員」就會扣除一人；購買載具則扣除整組乘員的人數。無論補給多寡，人力都會緩慢自動恢復。基地不會增加人力，多數人力來自占領據點。人力用盡時，單位卡會顯示「人員不足」，並標出還要等多久。戰車遭擊毀時，成功逃生的乘員會歸還到你的人力中。"
 
 #: scripts/ui/help_panel.gd:173
 msgctxt "ui"
@@ -17642,7 +17642,7 @@ msgid ""
 " top of the console."
 msgstr ""
 "地圖中央分布著 A、B、C 三處沙包據點。據點內沒有敵軍時，讓徒步士兵在裡面駐留 %d 秒即可占領。每控制一處，每分鐘就能增加 %d "
-"名人力，增額會顯示在控制台上方的「人力」旁。"
+"名人力，增額會顯示在控制台上方的「人員」旁。"
 
 #: scripts/ui/help_panel.gd:185
 msgctxt "ui"
@@ -17731,9 +17731,8 @@ msgid ""
 "crates, %d and %d a reload, in the order they reach the base, and wait at "
 "one that is short. A base whose road is cut runs dry in about %d minutes."
 msgstr ""
-"士兵自帶彈匣，並從基地的補給箱補充彈藥；補給卡車負責補滿這些補給箱（每座基地 %d 箱）。迫擊砲與 Grad "
-"火箭砲也從同樣的補給箱再裝填，每次裝填各消耗 %d 箱與 %d 箱，依抵達基地的先後順序領取，若基地存量不足則原地等候。道路被切斷的基地約在 %d "
-"分鐘內耗盡。"
+"士兵自帶彈匣，並從基地的補給箱補充彈藥；補給卡車負責補滿這些補給箱（每座基地 %d 箱）。迫擊砲與 冰雹火箭車也從同樣的補給箱再裝填，每次裝填各消耗 "
+"%d 箱與 %d 箱，依抵達基地的先後順序領取，若基地存量不足則原地等候。道路被切斷的基地約在 %d 分鐘內耗盡。"
 
 #: scripts/ui/help_panel.gd:232
 msgctxt "ui"
@@ -17767,7 +17766,7 @@ msgid ""
 "waypoint to a move; Shift and click adds a man or a vehicle to your "
 "selection, or takes him out."
 msgstr ""
-"在地面按右鍵即可移動你選取的士兵：他們會前往該處。對其中一人按右鍵選擇「攻擊移動」，再點擊目的地：他們會一路戰鬥過去並奪下該處，可以是基地、佔領點、房屋或壕溝。或選擇「肅清區域」：滾動滾輪或按住右鍵拖曳調整圓圈，點擊後他們會清剿該區域，並堅守到你下達其他命令為止。按住"
+"在地面按右鍵即可移動你選取的士兵：他們會前往該處。對其中一人按右鍵選擇「攻擊移動」，再點擊目的地：他們會一路戰鬥過去並奪下該處，可以是基地、據點、房屋或壕溝。或選擇「確保區域」：滾動滾輪或按住右鍵拖曳調整圓圈，點擊後他們會清剿該區域，並堅守到你下達其他指令為止。按住"
 " Alt 再按右鍵可為移動加上路徑點；按住 Shift 再點擊可將士兵或載具加入選取，或將其移出。"
 
 #: scripts/core/patch_notes.gd:43 scripts/ui/help_panel.gd:242
@@ -18619,7 +18618,7 @@ msgctxt "ui"
 msgid ""
 "Put a machine gun on the edge of a trench and the gunner fights it from "
 "inside the trench, click the gun to MAN IT or LEAVE IT."
-msgstr "把機槍架在壕溝邊緣，射手就能在壕溝內操作。點選機槍，可下令「派員操作」或「撤離機槍」。"
+msgstr "把機槍架在壕溝邊緣，射手就能在壕溝內操作。點選機槍，可下令「派員操作」或「離開槍位」。"
 
 #: scripts/ui/loading_tips.gd:102
 msgctxt "ui"
@@ -18643,7 +18642,7 @@ msgid ""
 "train gunners, an observer, a mortar crew and a drone pilot right there at "
 "the post."
 msgstr ""
-"在前進作戰基地前方建造觀測所，就會自動挖出一條通回基地的壕溝。運補兵每趟送上兩箱彈藥。你還能直接在觀測所訓練射手、觀測兵、迫擊砲組和無人機操作手。"
+"在前進作戰基地前方建造觀測所，就會自動挖出一條通回基地的壕溝。運補兵每趟送上兩箱彈藥。你還能直接在觀測所訓練射手、觀測兵、迫擊砲小組和無人機操作員。"
 
 #: scripts/ui/loading_tips.gd:105
 msgctxt "ui"
@@ -18666,7 +18665,7 @@ msgid ""
 "The rebels dig tunnels under the map, place a hatch, draw the tunnel and "
 "your guys dig it from the inside, press the key left of 1 to go down, it is "
 "lit by lamps and every shot echoes."
-msgstr "叛軍能在地圖下方挖地道。放置出入口，畫出地道走向，士兵就會從裡面開挖。按 1 左邊的鍵切到地下，地道裡點著燈，每一聲槍響都帶著回音。"
+msgstr "叛軍能在地圖下方挖地道。放置地道口，畫出地道走向，士兵就會從裡面開挖。按 1 左邊的鍵切到地下，地道裡點著燈，每一聲槍響都帶著回音。"
 
 #: scripts/ui/loading_tips.gd:109
 msgctxt "ui"
@@ -18724,7 +18723,7 @@ msgid ""
 "like you do, SPEARHEAD puts rockets on your line before it pushes, attacks "
 "with infantry and vehicles together and goes wide round your flanks."
 msgstr ""
-"敵方將軍也是親手興建基地，買什麼都跟你一樣要付錢。「矛頭」將軍會在推進前先用火箭彈轟擊你的防線，以步兵和載具協同進攻，並大範圍迂迴你的側翼。"
+"敵方將軍也是親手興建基地，買什麼都跟你一樣要付錢。「先轟」將軍會在推進前先用火箭彈轟擊你的防線，以步兵和載具協同進攻，並大範圍迂迴你的側翼。"
 
 #: scripts/ui/loading_tips.gd:118
 msgctxt "ui"
@@ -18795,7 +18794,7 @@ msgid ""
 "FRONTLINES is the whole front in real time, town by town, and the MAP "
 "GENERATOR makes you a new map every time with its own cities, rivers, hills "
 "and woods."
-msgstr "在「前線戰役」中，整條戰線即時作戰，你得逐一爭奪城鎮。「地圖產生器」每次都會建立新地圖，城市、河流、丘陵和樹林各有不同。"
+msgstr "在「前線」中，整條戰線即時作戰，你得逐一爭奪城鎮。「地圖產生器」每次都會建立新地圖，城市、河流、丘陵和樹林各有不同。"
 
 #: scripts/ui/loading_tips.gd:130
 msgctxt "ui"
@@ -18925,7 +18924,7 @@ msgid ""
 " in a building and a trench assault when he is in a trench, pick the default"
 " formation to go back to plain moves."
 msgstr ""
-"在「突擊」列選擇隊形，下一道命令就會變成攻擊命令。選「自動」時，小隊會依敵軍位置選擇戰法：敵在屋內就突擊建築，敵在壕溝就突擊壕溝。選回預設隊形即可恢復一般移動。"
+"在「突擊」列選擇隊形，下一道指令就會變成攻擊指令。選「自動」時，小隊會依敵軍位置選擇戰法：敵在屋內就突擊建築，敵在壕溝就突擊壕溝。選回預設隊形即可恢復一般移動。"
 
 #: scripts/ui/loading_tips.gd:52
 msgctxt "ui"
@@ -18984,7 +18983,7 @@ msgid ""
 "Put the forward base card over a house, a church, a shop or a city building "
 "and it becomes a FOB, your men dig trenches into a basement under it and "
 "climb up through a hatch, the enemy still has to use the doors."
-msgstr "把「前進基地」卡放在民宅、教堂、商店或市區建築上，就能將它改為前進作戰基地。士兵會挖壕溝通到地下室，再從艙口爬進樓內，敵軍仍得走門。"
+msgstr "把「前進基地」卡放在民宅、教堂、商店或市區建築上，就能將它改為前進作戰基地。士兵會挖壕溝通到地下室，再從活板門爬進樓內，敵軍仍得走門。"
 
 #: scripts/ui/loading_tips.gd:62
 msgctxt "ui"
@@ -19367,8 +19366,8 @@ msgid ""
 "throws them all over the circle and well past it, drives faster than a Grad "
 "and is loaded again in twelve seconds at a base or beside an ammo truck."
 msgstr ""
-"老式 Studebaker 卡車上裝了八條發射軌，能發射七枚火箭彈，射程是 Grad 的五分之四。選取車輛按 "
-"A，或對車輛按右鍵，再選定目標區。火箭彈會散落在整個圓內，也可能遠遠飛出圈外。它跑得比 Grad 快，在基地或彈藥車旁只要 12 秒就能重新裝填。"
+"老式 Studebaker 卡車上裝了八條發射軌，能發射七枚火箭彈，射程是冰雹火箭車的五分之四。選取車輛按 "
+"A，或對車輛按右鍵，再選定目標區。火箭彈會散落在整個圓內，也可能遠遠飛出圈外。它跑得比冰雹火箭車快，在基地或彈藥車旁只要 12 秒就能重新裝填。"
 
 #: scripts/ui/loadout_menu.gd:188
 msgctxt "ui"
@@ -19436,7 +19435,7 @@ msgid ""
 "front or one into its flank, then forty-five seconds before the next. Ten "
 "inside, four on the roof. BLUE's carrier in RTS."
 msgstr ""
-"任務與 BMP 相同，但機砲旁多了一具 TOW 發射器。一次發射一枚飛彈，從正面擊毀戰車要兩枚，從側面只要一枚；每發間隔 45 "
+"任務與 BMP 相同，但機砲旁多了一具拖式發射器。一次發射一枚飛彈，從正面擊毀戰車要兩枚，從側面只要一枚；每發間隔 45 "
 "秒。車內可載十人，車頂四人。藍方在 RTS 模式的運兵車。"
 
 #: scripts/ui/loadout_menu.gd:275
@@ -19660,7 +19659,7 @@ msgstr "[color=#c9a227]%d 輛裝甲運兵車%s[/color]  "
 #: scripts/ui/loadout_menu.gd:644
 msgctxt "ui"
 msgid "[color=#c9a227]%d Grad%s[/color]  "
-msgstr "[color=#c9a227]%d 輛 Grad%s[/color]  "
+msgstr "[color=#c9a227]%d 輛冰雹%s[/color]  "
 
 #: scripts/ui/loadout_menu.gd:647
 msgctxt "ui"
@@ -19725,7 +19724,7 @@ msgstr "主選單"
 #: scripts/ui/pause_menu.gd:462
 msgctxt "ui"
 msgid "SAVE MATCH REPORT"
-msgstr "儲存對局報告"
+msgstr "儲存戰報"
 
 #: scripts/ui/match_end.gd:206 scripts/ui/match_end.gd:793
 #: scripts/ui/pause_menu.gd:318
@@ -19845,7 +19844,7 @@ msgstr "戰敗"
 #: scripts/ui/match_end.gd:412
 msgctxt "ui"
 msgid "YOU FORFEITED THE MATCH"
-msgstr "你已棄權"
+msgstr "你已認輸"
 
 #: scripts/ui/match_end.gd:414
 msgctxt "ui"
@@ -20240,7 +20239,7 @@ msgstr "敵軍戰車"
 #: scripts/ui/menu.gd:34
 msgctxt "ui"
 msgid "Requisition"
-msgstr "徵用額度"
+msgstr "徵召點數"
 
 #: scripts/ui/menu.gd:35
 msgctxt "ui"
@@ -20628,7 +20627,7 @@ msgstr "第一波來襲前的準備時間，後續各波間隔約為一半。縮
 #: scripts/ui/menu.gd:62
 msgctxt "ui"
 msgid "High command"
-msgstr "上級指揮部"
+msgstr "最高指揮部"
 
 #: scripts/ui/menu.gd:621
 msgctxt "ui"
@@ -21094,14 +21093,14 @@ msgstr "標準視角。按 TAB 可查看每名士兵接到的命令。"
 #: scripts/ui/menu.gd:862
 msgctxt "ui"
 msgid "drone operators are fielded, bought and flown -- by both sides."
-msgstr "雙方都能配發、招募無人機操作手，由操作手放飛無人機。"
+msgstr "雙方都能配發、招募無人機操作員，由操作員放飛無人機。"
 
 #: scripts/ui/menu.gd:863
 msgctxt "ui"
 msgid ""
 "no FPV drones in this match, on either side: nobody is dealt the operator, "
 "the barracks does not offer him and the enemy general does not buy him."
-msgstr "本場雙方都沒有 FPV 無人機：起始部隊不會配發操作手，兵營不開放招募，敵方將軍也不會採購。"
+msgstr "本場雙方都沒有 FPV 無人機：起始部隊不會配發操作員，兵營不開放招募，敵方將軍也不會採購。"
 
 #: scripts/ui/menu.gd:871
 msgctxt "ui"
@@ -21186,7 +21185,7 @@ msgctxt "ui"
 msgid ""
 "how loud high command is when it calls about your bases, on the radio or "
 "from the command post. Each step plays a line at the new level. Remembered."
-msgstr "上級指揮部就你的基地來電時的音量，無論經由無線電或指揮所。每調一格會以新音量播放一句台詞。會記住設定。"
+msgstr "最高指揮部就你的基地來電時的音量，無論經由無線電或指揮所。每調一格會以新音量播放一句台詞。會記住設定。"
 
 #: scripts/ui/menu.gd:912
 msgctxt "ui"
@@ -21630,7 +21629,7 @@ msgstr "上車"
 #: scripts/ui/map_gen_page.gd:147 scripts/ui/skirmish_sheet_pane.gd:108
 msgctxt "ui"
 msgid "NEXT"
-msgstr "下場"
+msgstr "下一場"
 
 #: scripts/ui/skirmish_sheet_pane.gd:15
 msgctxt "ui"
@@ -21675,7 +21674,8 @@ msgid ""
 "Each number here was proved: it was moved and what its name says was "
 "measured. LIVE bites at once, in the match on the screen. NEXT waits for the"
 " next match."
-msgstr "這裡的每項數值皆已實證：都曾實際改動並量測其名稱對應的效果。「即時」會立刻套用於畫面中的對戰；「下場」則待下一場對戰才生效。"
+msgstr ""
+"這裡的每項數值皆已實證：都曾實際改動並量測其名稱對應的效果。標示「運作中」的項目會立刻套用於畫面中的對戰；標示「下一場」的則待下一場對戰才生效。"
 
 #: scripts/ui/skirmish_sheet_pane.gd:47
 msgctxt "ui"
@@ -21690,7 +21690,7 @@ msgstr "重設"
 #: scripts/ui/skirmish_sheet_pane.gd:84
 msgctxt "ui"
 msgid "LIVE: a change bites at once, in the match on the screen."
-msgstr "即時：改動會立刻套用於畫面中的對戰。"
+msgstr "運作中：改動會立刻套用於畫面中的對戰。"
 
 #: scripts/ui/skirmish_sheet_pane.gd:85
 msgctxt "ui"
@@ -21740,7 +21740,7 @@ msgctxt "ui"
 msgid ""
 "An armoured ambulance for this tent: it drives out to the wounded, four at a"
 " time, and brings them in. It waits at the casualty point"
-msgstr "此帳篷的裝甲救護車：開往傷員處，每次載四人送回。平時在傷員集結點待命"
+msgstr "此帳篷的裝甲救護車：開往傷員處，每次載四人送回。平時在傷員集合點待命"
 
 #: scripts/ui/tent_menu.gd:102
 msgctxt "ui"
@@ -21833,7 +21833,7 @@ msgstr "降低解析度、關閉泛光"
 #: scripts/ui/tester_menu.gd:1606
 msgctxt "ui"
 msgid "HOST A GAME"
-msgstr "建立遊戲"
+msgstr "建立房間"
 
 #: scripts/ui/lobby_page.gd:1113 scripts/ui/lobby_page.gd:1115
 #: scripts/ui/lobby_page.gd:1125 scripts/ui/tester_menu.gd:1608
@@ -21850,7 +21850,7 @@ msgstr "平衡：為流暢度限制解析度，並採銳利升頻"
 #: scripts/ui/tester_menu.gd:1616
 msgctxt "ui"
 msgid "their RETURN CODE"
-msgstr "對方的回傳碼"
+msgstr "對方的回連碼"
 
 #: scripts/ui/tester_menu.gd:147
 msgctxt "ui"
@@ -22114,7 +22114,7 @@ msgstr "秋季。依真實樣貌重現的城市與城鎮，各有一個據點。
 #: scripts/ui/tester_menu.gd:3129 scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
 msgid "LEGACY"
-msgstr "舊版"
+msgstr "傳統"
 
 #: scripts/ui/tester_menu.gd:3136
 msgctxt "ui"
@@ -22534,7 +22534,7 @@ msgstr "前進基地沒有多餘的彈藥了。"
 #: scripts/fx/hq_voice.gd:225
 msgctxt "script"
 msgid "We've lost a runner."
-msgstr "我們損失了一名傳令兵。"
+msgstr "我們損失了一名運補兵。"
 
 #: scripts/fx/hq_voice.gd:226
 msgctxt "script"
@@ -22544,17 +22544,17 @@ msgstr "醫療後送就緒。"
 #: scripts/fx/hq_voice.gd:226
 msgctxt "script"
 msgid "Runner ready."
-msgstr "傳令兵就緒。"
+msgstr "運補兵就緒。"
 
 #: scripts/fx/hq_voice.gd:226
 msgctxt "script"
 msgid "The outpost has no runners left."
-msgstr "前哨站沒有傳令兵了。"
+msgstr "前哨站沒有運補兵了。"
 
 #: scripts/fx/hq_voice.gd:227
 msgctxt "script"
 msgid "Mortar crew in position."
-msgstr "迫擊砲組已就位。"
+msgstr "迫擊砲小組已就位。"
 
 #: scripts/fx/hq_voice.gd:227
 msgctxt "script"
@@ -22835,7 +22835,7 @@ msgstr "他需要幾個火箭砲連"
 #: scripts/logistics/general_roster.gd:142
 msgctxt "script"
 msgid "the drone operators he wants"
-msgstr "他需要幾名無人機操作手"
+msgstr "他需要幾名無人機操作員"
 
 #: scripts/logistics/general_roster.gd:143
 msgctxt "script"
@@ -22929,7 +22929,7 @@ msgstr "旗下步兵班在抵達目標前遇敵受阻時，是否會先清除阻
 #: scripts/logistics/general_roster.gd:186 scripts/ui/hotkey_words.gd:132
 msgctxt "script"
 msgid "THE DEFAULT"
-msgstr "預設"
+msgstr "標準型"
 
 #: scripts/logistics/general_roster.gd:186
 msgctxt "script"
@@ -22939,7 +22939,7 @@ msgstr "目前遊戲中的原版將軍"
 #: scripts/logistics/general_roster.gd:191
 msgctxt "script"
 msgid "THE EXPERIMENTAL"
-msgstr "實驗型將軍"
+msgstr "穩紮派"
 
 #: scripts/logistics/general_roster.gd:191
 msgctxt "script"
@@ -22948,34 +22948,34 @@ msgid ""
 "men, sends sections to every flag, keeps few at home, holds every flag with "
 "a whole section, and never throws a lead away"
 msgstr ""
-"以預設將軍為基礎，在時間艙內與原版對練而成。投入更多兵力，每個旗點都派步兵班爭奪，只留少數人守家。奪下的旗點一律以整班駐守，一旦領先就絕不拱手相讓"
+"以「標準型」為基礎，在時間艙內與原版對練而成。投入更多兵力，每個旗點都派步兵班爭奪，只留少數人守家。奪下的旗點一律以整班駐守，一旦領先就絕不拱手相讓"
 
 #: scripts/logistics/general_roster.gd:227
 msgctxt "script"
 msgid "THE EXPERIMENTAL B"
-msgstr "實驗型將軍 B"
+msgstr "穩紮派 B"
 
 #: scripts/logistics/general_roster.gd:227
 msgctxt "script"
 msgid "the experimental general's second line of trials"
-msgstr "實驗型將軍的第二條試驗分支"
+msgstr "「穩紮派」將軍的第二條試驗分支"
 
 #: scripts/logistics/general_roster.gd:264
 msgctxt "script"
 msgid "THE SPEARHEAD"
-msgstr "先鋒"
+msgstr "先轟"
 
 #: scripts/logistics/general_roster.gd:265
 msgctxt "script"
 msgid ""
 "the experimental general with rockets on the line before the push, combined "
 "attacks and wide flanks"
-msgstr "進攻前先以火箭砲轟擊防線的實驗型將軍，擅長合成兵種進攻與大範圍迂迴"
+msgstr "進攻前先以火箭砲轟擊防線的「穩紮派」將軍，擅長協同進攻與大範圍迂迴"
 
 #: scripts/logistics/general_roster.gd:390
 msgctxt "script"
 msgid "THE EXPERIMENTAL V2S"
-msgstr "實驗型將軍 V2S"
+msgstr "穩紮派 V2S"
 
 #: scripts/logistics/general_roster.gd:390
 msgctxt "script"
@@ -22985,14 +22985,14 @@ msgstr "在 V2 的基礎上加入壕溝突擊、合成兵種進攻與火箭砲"
 #: scripts/logistics/general_roster.gd:408
 msgctxt "script"
 msgid "PLAYER 1"
-msgstr "玩家 1"
+msgstr "開發者流"
 
 #: scripts/logistics/general_roster.gd:409
 msgctxt "script"
 msgid ""
 "the experimental general playing a person's own opening and numbers, read "
 "off his match reports"
-msgstr "實驗型將軍會讀取真人玩家的戰報，仿照該玩家的開局與兵力配置"
+msgstr "「穩紮派」將軍會讀取真人玩家的戰報，仿照該玩家的開局與兵力配置"
 
 #: scripts/logistics/general_roster.gd:417
 msgctxt "script"
@@ -23357,12 +23357,12 @@ msgstr "我軍已掌控前線"
 #: scripts/modes/campaign_end.gd:18
 msgctxt "script"
 msgid "THE ENEMY'S RAILHEAD IS OURS"
-msgstr "我軍已奪下敵方鐵路補給站"
+msgstr "我軍已奪下敵方鐵路轉運點"
 
 #: scripts/modes/campaign_end.gd:18
 msgctxt "script"
 msgid "YOUR RAILHEAD HAS FALLEN"
-msgstr "我方鐵路補給站失守"
+msgstr "我方鐵路轉運點失守"
 
 #: scripts/modes/campaign_end.gd:19
 msgctxt "script"
@@ -23963,7 +23963,7 @@ msgstr "我這就上車"
 #: scripts/ui/speech_bubbles.gd:199
 msgctxt "script"
 msgid "INTO THE HULL"
-msgstr "鑽進車體"
+msgstr "鑽進車裡"
 
 #: scripts/ui/speech_bubbles.gd:199
 msgctxt "script"
@@ -24241,7 +24241,7 @@ msgid ""
 "FLANK goes round the side, ASSAULT goes in, RESERVE waits behind, SUPPORT is"
 " the mortars and drones kept back."
 msgstr ""
-"將軍指派給小隊的任務。「交互躍進」在其他小隊掩護下前推；「觀察」掩護友隊；「火力支援」以火力壓制敵軍；「側翼迂迴」繞向敵側；「突擊」直接攻入；「預備隊」在後方待命；「支援」指留在後方的迫擊砲與無人機。"
+"將軍指派給小隊的任務。「交互躍進」在其他小隊掩護下前推；「觀察」掩護友隊；「火力壓制」以火力壓制敵軍；「包抄」繞向敵側；「突擊」直接攻入；「預備隊」在後方待命；「支援」指留在後方的迫擊砲與無人機。"
 
 #: scripts/ui/ui_guide_sandbox.gd:154
 msgctxt "script"
@@ -24362,7 +24362,7 @@ msgstr "它的生命值。"
 #: scripts/ui/ui_guide_sandbox.gd:176
 msgctxt "script"
 msgid "Who is left in its seats. WHOLE: nobody missing."
-msgstr "車上還有哪些乘員。「滿員」表示所有乘員都在。"
+msgstr "車上還有哪些乘員。「完好」表示所有乘員都在。"
 
 #: scripts/ui/ui_guide_sandbox.gd:177
 msgctxt "script"
@@ -24511,17 +24511,17 @@ msgctxt "script"
 msgid ""
 "The ready-made squads from FRONTLINES and SKIRMISH. Pick one, then click the"
 " map: the whole squad goes down there."
-msgstr "「前線戰役」與「遭遇戰」模式使用的預編小隊。選一支小隊，再點選地圖，整隊就會部署到該處。"
+msgstr "「前線」與「遭遇戰」模式使用的預編小隊。選一支小隊，再點選地圖，整隊就會部署到該處。"
 
 #: scripts/ui/ui_guide_sandbox.gd:229
 msgctxt "script"
 msgid "The men one at a time, and MAKE A SQUAD to put together your own."
-msgstr "逐一部署士兵，或用「組建小隊」自行編組。"
+msgstr "逐一部署士兵，或用「編組小隊」自行編組。"
 
 #: scripts/ui/ui_guide_sandbox.gd:231
 msgctxt "script"
 msgid "One of the ready-made squads from FRONTLINES and SKIRMISH."
-msgstr "「前線戰役」與「遭遇戰」模式中的一支預編小隊。"
+msgstr "「前線」與「遭遇戰」模式中的一支預編小隊。"
 
 #: scripts/ui/ui_guide_sandbox.gd:234
 msgctxt "script"
@@ -24572,7 +24572,7 @@ msgid ""
 "trench or a line of wire, click a tower down, turn a tank trench to face the"
 " enemy."
 msgstr ""
-"你指揮的一方在此可建造的所有防禦工事，全部免費。選一張卡，再像遭遇戰那樣放到地圖上：畫出壕溝或鐵絲網、點擊放下哨塔、轉動反戰車壕使其朝向敵人。"
+"你指揮的一方在此可建造的所有防禦工事，全部免費。選一張卡，再像遭遇戰那樣放到地圖上：畫出壕溝或鐵絲網、點擊放下哨塔、轉動戰車掩體使其朝向敵人。"
 
 #: scripts/ui/ui_guide_sandbox.gd:249
 msgctxt "script"
@@ -25399,17 +25399,17 @@ msgstr "列出小隊成員，隊長排在第一位。"
 #: scripts/ui/ui_guide_words.gd:105
 msgctxt "script"
 msgid "FIRE TEAM"
-msgstr "火力組"
+msgstr "戰鬥小組"
 
 #: scripts/ui/ui_guide_words.gd:105
 msgctxt "script"
 msgid "One of the squad's two teams."
-msgstr "小隊兩個火力組之一。"
+msgstr "小隊兩個戰鬥小組之一。"
 
 #: scripts/ui/ui_guide_words.gd:105
 msgctxt "script"
 msgid "selects that team alone"
-msgstr "單獨選取該火力組"
+msgstr "單獨選取該戰鬥小組"
 
 #: scripts/ui/ui_guide_words.gd:106
 msgctxt "script"
@@ -25434,7 +25434,7 @@ msgid ""
 "ground round the click and holds it.{ambush} DIRECT puts every man under "
 "your direct control."
 msgstr ""
-"對地面直接按右鍵時，這個小隊會怎麼做。「移動」直接前往。「攻擊移動」一路打過去並奪下該處。「肅清區域」清掃點擊處周圍並守住。{ambush}「直接控制」讓每個人都由你直接指揮。"
+"對地面直接按右鍵時，這個小隊會怎麼做。「移動」直接前往。「攻擊移動」一路打過去並奪下該處。「確保區域」清掃點擊處周圍並守住。{ambush}「直接控制」讓每個人都由你直接指揮。"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -25557,14 +25557,14 @@ msgctxt "script"
 msgid ""
 "The squad you have selected: every man by fire team, the squad's ammunition,"
 " and what it can be told. What is so now is gold."
-msgstr "這裡顯示所選小隊的各火力組成員、全隊彈藥和可下達的命令。金色表示目前生效的項目。"
+msgstr "這裡顯示所選小隊的各戰鬥小組成員、全隊彈藥和可下達的指令。金色表示目前生效的項目。"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid ""
 "Every man of the squad by fire team: how hurt he is, how much ammunition he "
 "has left, and what he carries."
-msgstr "小隊成員按火力組排列，可查看每個人的傷勢、剩餘彈藥和攜行裝備。"
+msgstr "小隊成員按戰鬥小組排列，可查看每個人的傷勢、剩餘彈藥和攜行裝備。"
 
 #: scripts/ui/ui_guide_words.gd:143
 msgctxt "script"
@@ -25592,7 +25592,7 @@ msgctxt "script"
 msgid ""
 "Every man of the squad by fire team: his rank and his weapon, and under them"
 " how hurt he is and how much ammunition he has left."
-msgstr "小隊成員按火力組排列。每人名下列有階級與武器，下方顯示傷勢與剩餘彈藥。"
+msgstr "小隊成員按戰鬥小組排列。每人名下列有階級與武器，下方顯示傷勢與剩餘彈藥。"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -25793,7 +25793,7 @@ msgstr "補給機制"
 msgctxt "script"
 msgid ""
 "How the money works: supply, lorries, towns, manpower, bases and ammunition."
-msgstr "說明遊戲的經濟機制，包括補給、卡車、城鎮、兵力、基地與彈藥。"
+msgstr "說明遊戲的經濟機制，包括補給、卡車、城鎮、人力、基地與彈藥。"
 
 #: scripts/ui/ui_guide_words.gd:210
 msgctxt "script"
@@ -25902,7 +25902,7 @@ msgstr "隱藏或顯示這棟房屋的屋頂。點選房屋即可叫出這個按
 msgctxt "script"
 msgid ""
 "The way down: where a hatch leads, and how your men are getting through it."
-msgstr "查看地道入口通往何處，以及士兵通過的進度。"
+msgstr "查看地道口通往何處，以及士兵通過的進度。"
 
 #: scripts/ui/hotkey_words.gd:48 scripts/ui/key_tips.gd:31
 #: scripts/ui/ui_guide_words.gd:240
@@ -25947,7 +25947,7 @@ msgctxt "script"
 msgid ""
 "Where your operator sends his drones: you pick the ground, and how much of "
 "it."
-msgstr "你可以指定區域的位置和範圍，操作手會將無人機派往該處。"
+msgstr "你可以指定區域的位置和範圍，操作員會將無人機派往該處。"
 
 #: scripts/ui/ui_guide_words.gd:251
 msgctxt "script"
@@ -26048,7 +26048,7 @@ msgctxt "script"
 msgid ""
 "The next train into your railhead: the ring fills as it comes, and under the"
 " pointer, what it brings. LINE CUT in amber means the railway is cut."
-msgstr "顯示下一班開往鐵路補給站的列車。列車越接近，進度環就越滿。將游標移到上方可查看載運物資。出現琥珀色的「路線中斷」表示鐵路已被切斷。"
+msgstr "顯示下一班開往鐵路轉運點的列車。列車越接近，進度環就越滿。將游標移到上方可查看載運物資。出現琥珀色的「路線中斷」表示鐵路已被切斷。"
 
 #: scripts/ui/campaign_plate.gd:176 scripts/ui/campaign_plate.gd:217
 #: scripts/ui/campaign_plate.gd:292 scripts/ui/campaign_top_bar.gd:379
@@ -26215,7 +26215,7 @@ msgstr "開始作戰。"
 #: scripts/ui/ui_guide_words.gd:298
 msgctxt "script"
 msgid "STAFF"
-msgstr "指揮部"
+msgstr "參謀部"
 
 #: scripts/ui/ui_guide_words.gd:298
 msgctxt "script"
@@ -26236,7 +26236,7 @@ msgstr ""
 #: scripts/ui/campaign_staff.gd:567 scripts/ui/ui_guide_words.gd:300
 msgctxt "script"
 msgid "THE STAFF"
-msgstr "將領名單"
+msgstr "參謀部"
 
 #: scripts/ui/ui_guide_words.gd:302
 msgctxt "script"
@@ -26267,7 +26267,7 @@ msgctxt "script"
 msgid ""
 "Where your supply comes from, an hour at a time: the railhead, the cities, "
 "towns and fields you hold with a road home, and what is cut off."
-msgstr "查看每小時的補給來源：鐵路補給站，以及你控制且有道路通往後方的城市、城鎮與田地。這裡也會標出哪些地點已被切斷補給。"
+msgstr "查看每小時的補給來源：鐵路轉運點，以及你控制且有道路通往後方的城市、城鎮與田地。這裡也會標出哪些地點已被切斷補給。"
 
 #: scripts/ui/ui_guide_words.gd:308
 msgctxt "script"
@@ -26367,7 +26367,7 @@ msgctxt "script"
 msgid ""
 "A drone operator. Double-click or right-click him to send his drones at a "
 "patch of ground."
-msgstr "無人機操作手。對他按兩下或右鍵點擊，派他的無人機飛往一塊區域。"
+msgstr "無人機操作員。對他按兩下或右鍵點擊，派他的無人機飛往一塊區域。"
 
 #: scripts/ui/ui_guide_words.gd:38
 msgctxt "script"
@@ -26447,7 +26447,7 @@ msgstr "混凝土牆，耐打的掩體。"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "A mortar team: fire over walls and into trenches."
-msgstr "迫擊砲組：越過牆壁射擊、打進壕溝。"
+msgstr "迫擊砲小組：越過牆壁射擊、打進壕溝。"
 
 #: scripts/ui/ui_guide_words.gd:348
 msgctxt "script"
@@ -26513,7 +26513,7 @@ msgstr "修理你的建築與載具。"
 #: scripts/ui/ui_guide_words.gd:362
 msgctxt "script"
 msgid "A hatch with a ladder: the way down into your tunnels."
-msgstr "附梯子的艙口：通往你地道的入口。"
+msgstr "附梯子的地道口：通往你的地道。"
 
 #: scripts/ui/ui_guide_words.gd:363
 msgctxt "script"
@@ -26683,7 +26683,7 @@ msgctxt "script"
 msgid ""
 "The rebels' rocket truck: fewer rockets than a Grad, a quicker reload, not "
 "as far and not as accurate."
-msgstr "叛軍的火箭車：火箭比 Grad 少、裝填較快，但射程較短、精度較差。"
+msgstr "叛軍的火箭車：火箭比冰雹火箭車少、裝填較快，但射程較短、精度較差。"
 
 #: scripts/ui/ui_guide_words.gd:411
 msgctxt "script"
@@ -26704,7 +26704,7 @@ msgctxt "script"
 msgid ""
 "Your manpower. Every man you buy takes one, a vehicle its crew. It fills "
 "back up by itself, faster for each capture point you hold."
-msgstr "你的兵力。每買一名士兵占用 1 點，載具占用其乘員數。兵力會自動恢復，每控制一個據點就恢復得更快。"
+msgstr "你的人力。每買一名士兵占用 1 點，載具占用其乘員數。人力會自動恢復，每控制一個據點就恢復得更快。"
 
 #: scripts/ui/ui_guide_words.gd:413
 msgctxt "script"
@@ -26724,7 +26724,7 @@ msgctxt "script"
 msgid ""
 "A marksman, a drone operator and two riflemen: eyes out ahead of everyone "
 "else."
-msgstr "一名特等射手、一名無人機操作手和兩名步槍兵：走在所有人前面的眼睛。"
+msgstr "一名特等射手、一名無人機操作員和兩名步槍兵：走在所有人前面的眼睛。"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -26752,7 +26752,7 @@ msgid ""
 "A special forces team: five men at the top rank, a team leader, a machine "
 "gunner, a sniper, an RPG gunner and a drone operator. They come down by "
 "parachute where you click."
-msgstr "特種部隊小組：五名頂級老兵，包括組長、機槍手、狙擊手、RPG 射手和無人機操作手。他們會傘降到你點擊的地方。"
+msgstr "特種部隊小組：五名頂級老兵，包括組長、機槍手、狙擊手、RPG 射手和無人機操作員。他們會傘降到你點擊的地方。"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -26767,7 +26767,7 @@ msgctxt "script"
 msgid ""
 "A, B and C on the map. Stand men on one with none of the enemy there to take"
 " it. Each one you hold adds {pts} men a minute."
-msgstr "地圖上的 A、B、C。讓士兵站上去且附近沒有敵人即可占領。每控制一個，每分鐘增加 {pts} 名兵力。"
+msgstr "地圖上的 A、B、C。讓士兵站上去且附近沒有敵人即可占領。每控制一個，每分鐘增加 {pts} 名人員。"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -26844,7 +26844,7 @@ msgstr "你的一個班，每人一條線：白色為站立，琥珀色為被壓
 #: scripts/ui/unit_figures.gd:51
 msgctxt "script"
 msgid "SQUAD"
-msgstr "班"
+msgstr "小隊"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -26893,7 +26893,7 @@ msgctxt "script"
 msgid ""
 "His figures, beside the card: where his rounds land, his body, his nerve, "
 "and what each rank gives him."
-msgstr "卡片旁的數據：他的命中散布、體能、膽識，以及各軍階帶來的加成。"
+msgstr "卡片旁的數據：他的命中散布、體能、膽量，以及各軍階帶來的加成。"
 
 #: scripts/ui/ui_guide_words.gd:87
 msgctxt "script"
@@ -26949,7 +26949,7 @@ msgstr "收起名冊。"
 #: scripts/ui/ui_guide_words.gd:139 scripts/ui/ui_guide_words.gd:99
 msgctxt "script"
 msgid "SQUAD CARD"
-msgstr "班卡片"
+msgstr "小隊資訊卡"
 
 #: scripts/ui/ui_guide_words.gd:99
 msgctxt "script"
@@ -27112,12 +27112,12 @@ msgctxt "ui"
 msgid ""
 "the default with the numbers the league's trials found and a challenge "
 "proved"
-msgstr "以預設將軍為基礎，採用聯賽測試選出、經挑戰賽驗證的參數"
+msgstr "以「標準型」為基礎，採用聯賽測試選出、經挑戰賽驗證的參數"
 
 #: scripts/ui/general_league_pane.gd:257 scripts/ui/general_league_pane.gd:258
 msgctxt "ui"
 msgid "challenger-7"
-msgstr "challenger-7"
+msgstr "挑戰者 7 號"
 
 #: scripts/ui/general_league_pane.gd:258
 msgctxt "ui"
@@ -27132,17 +27132,17 @@ msgstr "以冠軍 2 號為基礎，依測試結果做了 5 項調整"
 #: scripts/core/game.gd:1288
 msgctxt "ui"
 msgid "1 MIN"
-msgstr "1 分"
+msgstr "1 分鐘"
 
 #: scripts/core/game.gd:1288
 msgctxt "ui"
 msgid "3 MIN"
-msgstr "3 分"
+msgstr "3 分鐘"
 
 #: scripts/core/game.gd:1288
 msgctxt "ui"
 msgid "5 MIN"
-msgstr "5 分"
+msgstr "5 分鐘"
 
 #: scripts/core/game.gd:1288
 msgctxt "ui"
@@ -27299,7 +27299,7 @@ msgstr "每波時長"
 #: scripts/modes/defend_setup.gd:35 scripts/ui/lobby_page.gd:1054
 msgctxt "ui"
 msgid "Waves"
-msgstr "波數"
+msgstr "波次"
 
 #: scripts/modes/defend_setup.gd:36
 msgctxt "ui"
@@ -27334,7 +27334,7 @@ msgstr "城鎮"
 #: scripts/modes/defend_setup.gd:37
 msgctxt "ui"
 msgid "Woods"
-msgstr "林地"
+msgstr "樹林"
 
 #: scripts/core/patch_notes.gd:43 scripts/modes/front_infantry.gd:40
 #: scripts/modes/infantry_mode.gd:44 scripts/ui/wiki/wiki_words.gd:54
@@ -27365,7 +27365,7 @@ msgstr "重機槍"
 #: scripts/modes/royale_loot.gd:27
 msgctxt "ui"
 msgid "MANPADS"
-msgstr "肩射飛彈"
+msgstr "肩射防空飛彈"
 
 #: scripts/modes/royale_loot.gd:27
 msgctxt "ui"
@@ -27385,7 +27385,7 @@ msgstr "火箭彈"
 #: scripts/modes/royale_loot.gd:28
 msgctxt "ui"
 msgid "REPAIR KIT"
-msgstr "維修工具組"
+msgstr "維修包"
 
 #: scripts/modes/sandbox_goals.gd:40
 msgctxt "ui"
@@ -27525,7 +27525,7 @@ msgstr "首場已結束，下一場將交換陣營再戰"
 #: scripts/ui/general_league_pane.gd:137
 msgctxt "ui"
 msgid "  ·  against the default: %s (%+.2f a pair over %d)"
-msgstr "  ·  對陣預設將軍：%s（每組 %+.2f，共 %d 組）"
+msgstr "  ·  對陣「標準型」：%s（每組 %+.2f，共 %d 組）"
 
 #: scripts/ui/general_league_pane.gd:188 scripts/ui/general_league_pane.gd:220
 msgctxt "ui"
@@ -27619,7 +27619,7 @@ msgstr "你"
 #: scripts/ui/match_end.gd:284
 msgctxt "ui"
 msgid "NEW WAR"
-msgstr "新戰局"
+msgstr "新戰爭"
 
 #: scripts/ui/match_end.gd:392
 msgctxt "ui"
@@ -27736,7 +27736,7 @@ msgstr "奪取或摧毀敵方所有基地即可獲勝。"
 #: scripts/ui/tester_menu.gd:3519
 msgctxt "ui"
 msgid "HOSTING  ›"
-msgstr "主持中  ›"
+msgstr "開房中  ›"
 
 #: scripts/ui/lobby_page.gd:1634 scripts/ui/lobby_page.gd:734
 #: scripts/ui/lobby_page.gd:998 scripts/ui/tester_menu.gd:3522
@@ -27778,12 +27778,12 @@ msgstr "補給來源"
 #: scripts/ui/command.gd:4252 scripts/ui/tent_menu.gd:105
 msgctxt "script"
 msgid "CASUALTY POINT"
-msgstr "傷兵集結點"
+msgstr "傷員集合點"
 
 #: scripts/ui/tent_menu.gd:62
 msgctxt "script"
 msgid "MEDEVAC MEN"
-msgstr "醫療後送人員"
+msgstr "醫療後送兵"
 
 #: scripts/ui/tent_menu.gd:63
 msgctxt "script"
@@ -27835,7 +27835,7 @@ msgstr "地上的一塊蓋板"
 #: scripts/ai/interrogation.gd:1022
 msgctxt "script"
 msgid "A HATCH, %d METRES TO THE %s. DON'T GO DOWN IT."
-msgstr "有個井口，離這 %d 公尺，往 %s。千萬別下去。"
+msgstr "有個地道口，離這 %d 公尺，往 %s。千萬別下去。"
 
 #: scripts/ai/interrogation.gd:813 scripts/ai/interrogation.gd:879
 #: scripts/ai/interrogation.gd:965 scripts/ai/interrogation.gd:972
@@ -28102,7 +28102,7 @@ msgstr "空中突擊"
 #: scripts/logistics/general_mind.gd:39 scripts/ui/aar_general.gd:217
 msgctxt "script"
 msgid "COMBINED"
-msgstr "聯合攻擊"
+msgstr "協同進攻"
 
 #: scripts/logistics/general_mind.gd:396
 msgctxt "script"
@@ -28133,7 +28133,7 @@ msgstr "STATIC"
 #: scripts/logistics/general_mind.gd:45
 msgctxt "script"
 msgid "RAIDER"
-msgstr "RAIDER"
+msgstr "襲擾者"
 
 #: scripts/logistics/general_mind.gd:45
 msgctxt "script"
@@ -28143,7 +28143,7 @@ msgstr "RUSHER"
 #: scripts/logistics/general_mind.gd:45
 msgctxt "script"
 msgid "TURTLE"
-msgstr "TURTLE"
+msgstr "龜守派"
 
 #: scripts/logistics/general_mind.gd:46
 msgctxt "script"
@@ -28355,12 +28355,12 @@ msgstr "SAM"
 #: scripts/ui/campaign_glass.gd:592 scripts/ui/ui_guide_words.gd:395
 msgctxt "script"
 msgid "BLACKHAWK"
-msgstr "BLACKHAWK"
+msgstr "黑鷹"
 
 #: scripts/ui/campaign_glass.gd:592 scripts/ui/ui_guide_words.gd:364
 msgctxt "script"
 msgid "LEOPARD"
-msgstr "豹式"
+msgstr "豹2"
 
 #: scripts/ui/campaign_glass.gd:597 scripts/ui/campaign_map_guns.gd:491
 #: scripts/ui/ui_guide_words.gd:340
@@ -28567,7 +28567,7 @@ msgstr "%d 發"
 #: scripts/ui/command_layout.gd:70 scripts/ui/command_layout.gd:76
 msgctxt "script"
 msgid "CLASSIC"
-msgstr "經典"
+msgstr "舊版"
 
 #: scripts/ui/command_layout.gd:61 scripts/ui/command_layout.gd:70
 #: scripts/ui/command_layout.gd:76
@@ -28659,7 +28659,7 @@ msgstr "無路可通"
 #: scripts/ui/campaign_prisoners_panel.gd:1185 scripts/ui/dossier.gd:2088
 msgctxt "script"
 msgid "PINNED"
-msgstr "遭壓制"
+msgstr "被壓制"
 
 #: scripts/ai/soldier_brain.gd:20096 scripts/ui/dossier.gd:2094
 msgctxt "script"
@@ -28717,7 +28717,7 @@ msgstr "%s 附近"
 #: scripts/world/tank_pit.gd:736 scripts/world/tower.gd:198
 msgctxt "script"
 msgid "ON THE ROAD"
-msgstr "行進途中"
+msgstr "在道路上"
 
 #: scripts/ui/high_command_alerts.gd:505
 msgctxt "script"
@@ -28834,7 +28834,7 @@ msgstr "砲射飛彈"
 #: scripts/ui/hull_readout.gd:605
 msgctxt "script"
 msgid "TOW MISSILE"
-msgstr "TOW 飛彈"
+msgstr "拖式飛彈"
 
 #: scripts/ui/hull_readout.gd:692
 msgctxt "script"
@@ -28864,7 +28864,7 @@ msgstr "展開中"
 #: scripts/vehicles/scud_launcher.gd:318
 msgctxt "script"
 msgid "PACKING UP"
-msgstr "收整中"
+msgstr "撤收中"
 
 #: scripts/ui/hull_readout.gd:764
 msgctxt "script"
@@ -28874,7 +28874,7 @@ msgstr "無法瞄準"
 #: scripts/ui/hull_readout.gd:764 scripts/ui/hull_readout.gd:769
 msgctxt "script"
 msgid "HOLDING FIRE"
-msgstr "暫停射擊"
+msgstr "停火中"
 
 #: scripts/ui/hull_readout.gd:764 scripts/ui/hull_readout.gd:768
 #: scripts/ui/hull_readout.gd:912 scripts/vehicles/grad_launcher.gd:801
@@ -29085,7 +29085,7 @@ msgstr "部分"
 #: scripts/ui/sandbox_squads.gd:201 scripts/ui/tent_care_list.gd:125
 msgctxt "script"
 msgid "WHOLE"
-msgstr "乘員齊全"
+msgstr "完好"
 
 #: scripts/ui/sandbox_squads.gd:75 scripts/ui/ui_guide_sandbox.gd:277
 msgctxt "script"
@@ -29151,7 +29151,7 @@ msgstr "失血時間"
 #: scripts/ui/stats_sheet.gd:284 scripts/ui/ui_guide_stats.gd:27
 msgctxt "script"
 msgid "BACK UP AT"
-msgstr "救起血量"
+msgstr "救起後生命值"
 
 #: scripts/ui/stats_sheet.gd:296 scripts/ui/ui_guide_stats.gd:28
 msgctxt "script"
@@ -29239,7 +29239,7 @@ msgstr "%s無人控制"
 #: scripts/ui/town_banner.gd:249
 msgctxt "script"
 msgid "BEING TAKEN"
-msgstr "佔領中"
+msgstr "正被奪取"
 
 #: scripts/ui/town_banner.gd:249
 msgctxt "script"
@@ -29307,7 +29307,7 @@ msgstr "這支部隊的其中一個單位。"
 #: scripts/ui/unit_stats.gd:435
 msgctxt "script"
 msgid "TOW"
-msgstr "TOW"
+msgstr "拖式"
 
 #: scripts/ui/ui_guide_stats.gd:184
 msgctxt "script"
@@ -29387,7 +29387,7 @@ msgstr "空襲"
 #: scripts/ui/ui_guide_words.gd:400
 msgctxt "script"
 msgid "SILO"
-msgstr "飛彈井"
+msgstr "發射井"
 
 #: scripts/ui/aar_story.gd:1442 scripts/ui/ui_guide_words.gd:401
 msgctxt "script"
@@ -29472,7 +29472,7 @@ msgstr "偏上"
 #: scripts/core/match_config.gd:222
 msgctxt "ui"
 msgid "SIEGE"
-msgstr "SIEGE"
+msgstr "圍攻"
 
 #: scripts/core/match_config.gd:222
 msgctxt "ui"
@@ -29540,7 +29540,7 @@ msgstr "已有挑戰者與冠軍交手：目前已完成 %d 場對戰。"
 #: scripts/ui/general_match_pick.gd:152 scripts/ui/skirmish_lab_page.gd:398
 msgctxt "ui"
 msgid "THE DEFAULT"
-msgstr "預設"
+msgstr "標準型"
 
 #: scripts/ui/general_league_pane.gd:210
 msgctxt "ui"
@@ -29560,7 +29560,7 @@ msgstr "本機上次載入此地圖"
 #: scripts/ui/match_end.gd:365
 msgctxt "ui"
 msgid "forfeited the match"
-msgstr "放棄了對戰"
+msgstr "認輸了"
 
 #: scripts/ui/match_end.gd:366
 msgctxt "ui"
@@ -29630,7 +29630,7 @@ msgstr "無人機操作手"
 #: scripts/logistics/outpost_garrison.gd:72
 msgctxt "script"
 msgid "MORTAR CREW"
-msgstr "迫擊砲組"
+msgstr "迫擊砲小組"
 
 #: scripts/logistics/outpost_garrison.gd:72
 msgctxt "script"
@@ -31640,7 +31640,7 @@ msgstr "（慘叫）"
 #: scripts/ui/hunt_hud.gd:278
 msgctxt "script"
 msgid "SEARCH AND DESTROY"
-msgstr "搜索並殲滅"
+msgstr "搜索殲滅"
 
 #: Assets/Audio/radio/lines/lines.json
 msgctxt "script"
@@ -32968,7 +32968,7 @@ msgstr "T-72、BM-13 與飛彈發射器"
 #: scripts/ui/credits_roll.gd
 msgctxt "ui"
 msgid "the air in the tunnels (Pixabay)"
-msgstr "隧道裡的空氣聲（Pixabay）"
+msgstr "地道裡的空氣聲（Pixabay）"
 
 #: scripts/ui/credits_roll.gd
 msgctxt "ui"
@@ -33093,7 +33093,7 @@ msgstr ""
 #: scripts/ui/credits_roll.gd
 msgctxt "ui"
 msgid "FRONTLINES' war table, its candlestick, compass and AK"
-msgstr "「前線戰役」的作戰桌，以及桌上的燭台、指北針與 AK"
+msgstr "「前線」的作戰桌，以及桌上的燭台、指北針與 AK"
 
 #: scripts/core/game.gd:23413
 msgctxt "script"
@@ -33344,7 +33344,7 @@ msgstr "指揮部 %d"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "%d AT THE RAILHEAD"
-msgstr "鐵路卸載站 %d"
+msgstr "鐵路轉運點 %d"
 
 #: scripts/logistics/skirmish_cap.gd:54
 msgctxt "script"
@@ -34106,7 +34106,7 @@ msgctxt "script"
 msgid ""
 "A rocket: then click the spot. With the classic orders it is the first go "
 "code with orders waiting."
-msgstr "火箭彈：接著點選位置。使用經典命令模式時，會選用第一個有待執行命令的行動代號。"
+msgstr "火箭彈：接著點選位置。使用舊版指令時，會選用第一個有待執行指令的行動代號。"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -34131,7 +34131,7 @@ msgstr "行動中"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "AGGRESSOR"
-msgstr "進攻方"
+msgstr "強攻派"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -34331,7 +34331,7 @@ msgstr "派空中部隊對付你的裝甲部隊"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "Air from"
-msgstr "空中部隊登場波次"
+msgstr "空中兵力登場波次"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -34341,7 +34341,7 @@ msgstr "在 {place} 伏擊 {groups}。"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "Armour from"
-msgstr "裝甲部隊登場波次"
+msgstr "裝甲兵力登場波次"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -34366,7 +34366,7 @@ msgstr "避開殺傷區"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "BARRAGE"
-msgstr "彈幕砲擊"
+msgstr "砲火覆蓋"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -34401,7 +34401,7 @@ msgstr "佔領中  %ds"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "BEING TAKEN · %d S"
-msgstr "佔領中 · %d 秒"
+msgstr "正被奪取 · %d 秒"
 
 #: scripts/ai/campaign_hq.gd:37
 msgctxt "script"
@@ -34431,7 +34431,7 @@ msgstr "模糊"
 #: scripts/core/perf_zoom.gd:58
 msgctxt "script"
 msgid "BLURRED"
-msgstr "已模糊"
+msgstr "模糊"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -34536,7 +34536,7 @@ msgstr "前置兵營、帳篷與工廠"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "Bases it wants"
-msgstr "目標基地數量"
+msgstr "目標基地占比"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -34609,12 +34609,12 @@ msgstr "鏡頭"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "CANCEL SITE"
-msgstr "取消選址"
+msgstr "取消預定地"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "CANCEL THE BASE SITE"
-msgstr "取消基地選址"
+msgstr "取消基地預定地"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -34750,7 +34750,7 @@ msgstr "彈坑"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "CREATIVE"
-msgstr "創造模式"
+msgstr "奇謀型"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -34907,7 +34907,7 @@ msgstr "在「防守」模式中，你要守住指揮部，抵擋一波接一波
 #: scripts/logistics/fob.gd:2459
 msgctxt "script"
 msgid "DEFENDED"
-msgstr "已守住"
+msgstr "防守中"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -34987,12 +34987,12 @@ msgstr "倒地 "
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "DOWN INTO THE TUNNELS"
-msgstr "深入坑道"
+msgstr "切換地道視角"
 
 #: scripts/ai/soldier_brain.gd:20097
 msgctxt "script"
 msgid "DRAGGING"
-msgstr "拖曳中"
+msgstr "拖救傷員"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -35194,7 +35194,7 @@ msgstr "每個更新週期"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "EVERYTHING"
-msgstr "全部"
+msgstr "全面進攻"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -35204,7 +35204,7 @@ msgstr "離開"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "EXPERIMENTAL"
-msgstr "實驗性"
+msgstr "穩紮派"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -35328,7 +35328,7 @@ msgstr "更快"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "FEINT AND BLOW"
-msgstr "佯攻與猛擊"
+msgstr "佯攻後主攻"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -35368,7 +35368,7 @@ msgstr "發射火箭彈"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "FIRE FIRST"
-msgstr "先開火"
+msgstr "火力先行"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -35388,7 +35388,7 @@ msgstr "射擊陣地"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "FIREBASE"
-msgstr "火力支援基地"
+msgstr "火力壓制"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -35403,7 +35403,7 @@ msgstr "牽制"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "FLANK"
-msgstr "側翼"
+msgstr "包抄"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -35466,7 +35466,7 @@ msgstr "從第三圈起"
 msgctxt "script"
 msgid ""
 "FRONTLINES is a whole war over a front in real time, one town at a time"
-msgstr "在「前線戰役」模式中，你將沿著整條戰線即時作戰，逐一爭奪城鎮，打完整場戰爭"
+msgstr "在「前線」模式中，你將沿著整條戰線即時作戰，逐一爭奪城鎮，打完整場戰爭"
 
 #: scripts/ai/campaign_hq.gd:37
 msgctxt "script"
@@ -35486,7 +35486,7 @@ msgstr "油門全開"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "Factory by"
-msgstr "工廠，鄰近"
+msgstr "工廠最晚建於"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -35665,7 +35665,7 @@ msgstr "讓你的部隊抵達 {place}。"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "Get {count} wounded to the casualty point at {place}."
-msgstr "將 {count} 名傷兵送到 {place} 的傷患收集點。"
+msgstr "將 {count} 名傷兵送到 {place} 的傷員集合點。"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -35747,12 +35747,12 @@ msgstr "舉起手來"
 #: scripts/ai/campaign_hq.gd:37
 msgctxt "script"
 msgid "HARROW"
-msgstr "哈洛"
+msgstr "鐵耙"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "HATCH"
-msgstr "艙蓋"
+msgstr "地道口"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -35782,7 +35782,7 @@ msgstr "隱蔽中"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "HIS OWN HAVE HIM"
-msgstr "已由己方接手"
+msgstr "同袍救援中"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -35812,12 +35812,12 @@ msgstr "已開設房間。尚無玩家加入。"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "HOWITZER  maximum  m"
-msgstr "榴彈砲  最大射程  m"
+msgstr "榴彈砲  最大射程  公尺"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "HOWITZER  minimum  m"
-msgstr "榴彈砲  最小射程  m"
+msgstr "榴彈砲  最小射程  公尺"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -35842,7 +35842,7 @@ msgstr "遭 %s 阻滯"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "Helipad by"
-msgstr "直升機停機坪，鄰近"
+msgstr "直升機坪最晚建於"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -35913,7 +35913,7 @@ msgctxt "script"
 msgid ""
 "How the men you have selected carry themselves: auto, crouch, prone. With "
 "the classic orders it turns direct control on and off."
-msgstr "所選士兵的姿態：自動、蹲姿、臥姿。使用經典指令時，則用來開關直接控制。"
+msgstr "所選士兵的姿態：自動、蹲姿、臥姿。使用舊版指令時，則用來開關直接控制。"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -35970,7 +35970,7 @@ msgstr "建築物內"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "INTERDICT"
-msgstr "阻絕"
+msgstr "阻截"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -36037,7 +36037,7 @@ msgstr "資訊卡旁的各項數值：武器配置、正面／側面／後方防
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "JACKS"
-msgstr "鐵蒺藜"
+msgstr "支腳"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -36362,7 +36362,7 @@ msgstr "在此劃設區域"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "MAKE SQUAD"
-msgstr "編成小隊"
+msgstr "編組小隊"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -36424,22 +36424,22 @@ msgstr "醫療物資  ·  %s 是你的醫護兵"
 #: scripts/modes/skirmish_sheet.gd:38
 msgctxt "script"
 msgid "MEN AT THE START"
-msgstr "初始兵力"
+msgstr "初始人員"
 
 #: scripts/core/perf_loads.gd:52
 msgctxt "script"
 msgid "MEN FIGHTING"
-msgstr "參戰兵力"
+msgstr "交戰中士兵"
 
 #: scripts/core/perf_loads.gd:54
 msgctxt "script"
 msgid "MEN STANDING"
-msgstr "常備兵力"
+msgstr "站立士兵"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "MEN STANDING and MEN FIGHTING put more men into the battle"
-msgstr "「常備兵力」與「參戰兵力」會讓更多士兵投入戰鬥"
+msgstr "「站立士兵」與「交戰中士兵」會讓更多士兵投入戰鬥"
 
 #: scripts/core/perf_zoom.gd:42
 msgctxt "script"
@@ -36499,7 +36499,7 @@ msgstr "更多敵軍將於 %s 後抵達"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "MORTAR CREW  %d / %d"
-msgstr "迫擊砲組  %d / %d"
+msgstr "迫擊砲小組  %d / %d"
 
 #: scripts/modes/royale_shop.gd:31 scripts/modes/royale_shop.gd:51
 msgctxt "script"
@@ -36754,12 +36754,12 @@ msgstr "最低兵力"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "Next wave at"
-msgstr "下一波觸發門檻"
+msgstr "下一波觸發於"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "No missions yet. NEW MISSION: make a map, then KEEP FOR A MISSION."
-msgstr "尚無任務。「新任務」：先製作地圖，再點「保留為任務」。"
+msgstr "尚無任務。「新任務」：先製作地圖，再點「留作任務地圖」。"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -36799,7 +36799,7 @@ msgstr "觀測員  %d / %d"
 #: scripts/modes/royale_pact.gd:135
 msgctxt "script"
 msgid "OFFERED TO SQUAD %s"
-msgstr "已提供給小隊 %s"
+msgstr "已向小隊 %s 提議結盟"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -36816,7 +36816,7 @@ msgstr "「同時在場人數」是指每波可同時出現在地圖上的人數
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "ON THE ROPE"
-msgstr "在繩索上"
+msgstr "拉繩中"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -36836,17 +36836,17 @@ msgstr "每小隊一個"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "ONE FLANK ONLY"
-msgstr "僅單翼"
+msgstr "單側迂迴"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "ONE FLANK ONLY (LEFT)"
-msgstr "僅單翼（左翼）"
+msgstr "單側迂迴（左翼）"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "ONE FLANK ONLY (RIGHT)"
-msgstr "僅單翼（右翼）"
+msgstr "單側迂迴（右翼）"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -37006,12 +37006,12 @@ msgstr "地圖各區"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "PATTERN BACK"
-msgstr "上一個圖案"
+msgstr "上一種樣式"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "PATTERN NEXT"
-msgstr "下一個圖案"
+msgstr "下一種樣式"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -37263,7 +37263,7 @@ msgstr "增加射距"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "RAW"
-msgstr "新兵"
+msgstr "生疏"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -37313,7 +37313,7 @@ msgstr "錄製片段"
 #: scripts/ai/campaign_mind_intent.gd:63
 msgctxt "script"
 msgid "RECOVER"
-msgstr "回收"
+msgstr "整補"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -37348,7 +37348,7 @@ msgstr "維修包  ·  攜帶 %d 個"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "REPORTS AND CLIPS"
-msgstr "報告與影片片段"
+msgstr "戰報與片段"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -37358,7 +37358,7 @@ msgstr "前往救援"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "RESEARCH GOING UP"
-msgstr "研究進度上升"
+msgstr "研究所興建中"
 
 #: scripts/modes/hunt_shop.gd:29
 msgctxt "script"
@@ -37368,19 +37368,19 @@ msgstr "步槍班"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "RIGHT-CLICK IT AGAIN: NO CASUALTY POINT"
-msgstr "再按一次右鍵：取消傷患集中點"
+msgstr "再按一次右鍵：取消傷員集合點"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "RIGHT-CLICK THE GROUND: CASUALTY POINT"
-msgstr "以滑鼠右鍵點擊地面：設定傷患集中點"
+msgstr "以滑鼠右鍵點擊地面：設定傷員集合點"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid ""
 "RIGHT-CLICK anything to give it a task   ·   click a group to edit it, drag "
 "it to move it   ·   PLAY tries it"
-msgstr "對任一對象按右鍵指派任務   ·   點選群組即可編輯，拖曳即可移動   ·   按「開始」試玩"
+msgstr "對任一對象按右鍵指派任務   ·   點選群組即可編輯，拖曳即可移動   ·   按「遊玩」試玩"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -37592,7 +37592,7 @@ msgstr "機降部隊索降至屋頂的最大距離"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "SANDBAGS, NETS, GUNS, BUNKER"
-msgstr "沙包、偽裝網、火砲、碉堡"
+msgstr "沙包、偽裝網、機槍、碉堡"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -37766,7 +37766,7 @@ msgstr "長矛"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "SPEARHEAD"
-msgstr "先鋒"
+msgstr "先轟"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -37955,12 +37955,12 @@ msgstr "提前停止"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "STOREY DOWN"
-msgstr "下一層樓"
+msgstr "下一層"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "STOREY UP"
-msgstr "上一層樓"
+msgstr "上一層"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -38010,7 +38010,7 @@ msgstr "退還補給"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "SUPPLY GATE"
-msgstr "補給門檻"
+msgstr "補給入口"
 
 #: scripts/modes/skirmish_sheet.gd:41
 msgctxt "script"
@@ -38216,7 +38216,7 @@ msgstr "活捉"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "TAKE BACK"
-msgstr "奪回"
+msgstr "撤銷"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -38251,7 +38251,7 @@ msgstr "戰車鐵拳"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "TANK TRENCHES"
-msgstr "戰車壕溝"
+msgstr "戰車掩體"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -38328,12 +38328,12 @@ msgstr "指令輪盤"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "THE DEFILADE LENS"
-msgstr "Defilade 鏡頭"
+msgstr "地形遮蔽視圖"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "THE FRONTLINES MAP"
-msgstr "前線戰役地圖"
+msgstr "前線地圖"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -38400,22 +38400,22 @@ msgstr "玩家鏡頭"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "THE PUNCH"
-msgstr "主攻"
+msgstr "重拳突擊"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "THE PUNCH (LEFT)"
-msgstr "主攻（左翼）"
+msgstr "重拳突擊（左翼）"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "THE PUNCH (MIDDLE)"
-msgstr "主攻（中路）"
+msgstr "重拳突擊（中路）"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "THE PUNCH (RIGHT)"
-msgstr "主攻（右翼）"
+msgstr "重拳突擊（右翼）"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -38525,7 +38525,7 @@ msgstr "投擲手榴彈"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "TILT SETTINGS"
-msgstr "傾斜設定"
+msgstr "移軸設定"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -38934,7 +38934,7 @@ msgctxt "script"
 msgid ""
 "The men you have selected hold their fire, and fire free again. With the "
 "classic orders it is suppress, under direct control."
-msgstr "讓選取的士兵停火或恢復自由射擊。若使用經典指令，直接操控時此鍵改為壓制射擊。"
+msgstr "讓選取的士兵停火或恢復自由射擊。若使用舊版指令，直接控制時此鍵改為壓制射擊。"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -39047,7 +39047,7 @@ msgstr "樹木、樹籬、灌木與草地。"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "The view goes down into the tunnels where the camera is, and back up."
-msgstr "將視角切換至鏡頭所在位置下方的坑道，或切回地面。"
+msgstr "將視角切換至鏡頭所在位置下方的地道，或切回地面。"
 
 #: scripts/modes/campaign.gd:667
 msgctxt "script"
@@ -39128,7 +39128,7 @@ msgstr "新基地設立間隔"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "Timer grows"
-msgstr "倒數延長時間"
+msgstr "每波延長時間"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -39218,7 +39218,7 @@ msgstr "未發現敵軍的兵力估算依據"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "VEHICLES AND AIRCRAFT"
-msgstr "車輛與航空器"
+msgstr "載具與航空器"
 
 #: scripts/core/perf_loads.gd:58
 msgctxt "script"
@@ -39238,7 +39238,7 @@ msgstr "車輛陰影"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "VEHICLES: THE WAY BACK"
-msgstr "車輛：回程路線"
+msgstr "載具：倒車路線"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -39427,7 +39427,7 @@ msgstr "對未偵察區域的警覺度"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "Warning"
-msgstr "警告"
+msgstr "預警"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -39806,7 +39806,7 @@ msgstr "琥珀色"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "ammo truck's crates"
-msgstr "彈藥車上的彈藥箱"
+msgstr "彈藥車載箱數"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -40039,7 +40039,7 @@ msgstr "每個席位都可留空、由玩家入座，或交給有專屬將軍的
 msgctxt "script"
 msgid ""
 "each side gets 150 tickets, or 200, 400, 600 or 800 if you change the row"
-msgstr "雙方各有 150 點兵力值，也可在這一列改為 200、400、600 或 800 點"
+msgstr "雙方各有 150 兵力點數，也可在這一列改為 200、400、600 或 800 點"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -40072,7 +40072,7 @@ msgid ""
 "every bot seat has its own general. ECHELON is the first one, it pairs "
 "squads with vehicles and keeps the pressure on even when the odds are "
 "against it"
-msgstr "每個電腦席位都有自己的將軍。第一位將軍是 ECHELON，他會讓步兵班與車輛協同作戰，即使處於劣勢也會持續施壓"
+msgstr "每個電腦席位都有自己的將軍。第一位將軍是「步車協同派」，他會讓步兵班與車輛協同作戰，即使處於劣勢也會持續施壓"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -40091,7 +40091,7 @@ msgstr "每多一位好友加入，每波敵軍就會更強。設為 x2 時，�
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "every man lost costs 1 ticket, a base 25 and a vehicle the men in it"
-msgstr "每損失 1 人扣 1 點兵力值，損失一座基地扣 25 點，損失車輛則按車內人數扣點"
+msgstr "每損失 1 人扣 1 兵力點數，損失一座基地扣 25 點，損失車輛則按車內人數扣點"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -40190,12 +40190,12 @@ msgstr "拖曳移動地圖，效果等同 SHIFT+拖曳"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "grad  maximum  m"
-msgstr "Grad  最大射程  公尺"
+msgstr "冰雹火箭車  最大射程  公尺"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "grad  minimum  m"
-msgstr "Grad  最小射程  公尺"
+msgstr "冰雹火箭車  最小射程  公尺"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -40222,7 +40222,7 @@ msgstr "直升機 %.1f"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "hold more flags than the enemy and his tickets run down"
-msgstr "控制的旗點比敵軍多，敵軍的兵力值就會持續下降"
+msgstr "控制的旗點比敵軍多，敵軍的兵力點數就會持續下降"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -40242,7 +40242,7 @@ msgstr "敵軍進攻方式"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "hull back"
-msgstr "車體後方"
+msgstr "車體後部"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -40304,12 +40304,12 @@ msgctxt "script"
 msgid ""
 "it is a FRONTLINES war on a new map every time, with the same supply, units,"
 " bases and reserve. the other side is the waves"
-msgstr "每次都在新地圖上開打一場「前線戰役」，補給、單位、基地和預備隊都一樣，對手則是一波波來襲的敵軍"
+msgstr "每次都在新地圖上開打一場「前線」戰爭，補給、單位、基地和預備隊都一樣，對手則是一波波來襲的敵軍"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "it is always CONQUEST. hold more flags and their tickets run down"
-msgstr "一律採用「征服」模式。控制的旗點比敵軍多，敵軍的兵力值就會持續下降"
+msgstr "一律採用「征服」模式。控制的旗點比敵軍多，敵軍的兵力點數就會持續下降"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -40326,7 +40326,7 @@ msgstr "可分成 2 至 5 隊，每隊 1 至 5 人，總計最多 10 人。每�
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "legacy"
-msgstr "舊版"
+msgstr "傳統"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -40366,7 +40366,7 @@ msgstr "醫護兵"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "men a minute"
-msgstr "每分鐘兵員數"
+msgstr "每分鐘人員數"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -40381,7 +40381,7 @@ msgstr "迫擊砲手"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "most men banked"
-msgstr "兵力儲備上限"
+msgstr "人員儲備上限"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -40497,7 +40497,7 @@ msgctxt "script"
 msgid ""
 "nothing flies but the Wests BLACK HAWK, so there is a helipad for it and no "
 "air defence"
-msgstr "只有西方陣營的 BLACK HAWK 能升空，因此設有直升機坪，但沒有防空單位"
+msgstr "只有西方陣營的黑鷹能升空，因此設有直升機坪，但沒有防空單位"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -40564,7 +40564,7 @@ msgctxt "script"
 msgid ""
 "or take his railhead. 3 men on foot within 70 m of it with none of his "
 "there, for 180 seconds. it cant be done in the first 5 minutes"
-msgstr "或奪取敵方鐵路補給站：3 名徒步士兵在距其 70 公尺內、且範圍內無敵軍的情況下維持 180 秒。開局前 5 分鐘無法佔領"
+msgstr "或奪取敵方鐵路轉運點：3 名徒步士兵在距其 70 公尺內、且範圍內無敵軍的情況下維持 180 秒。開局前 5 分鐘無法佔領"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -40667,7 +40667,7 @@ msgstr "正在將供加入者使用的戰局副本傳送給其他玩家"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "setting it up"
-msgstr "正在準備"
+msgstr "對局設定"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -40747,7 +40747,7 @@ msgstr "標準"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "starting a war"
-msgstr "正在開戰"
+msgstr "開戰準備"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -40856,7 +40856,7 @@ msgstr "城市"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "the classic orders"
-msgstr "經典指令"
+msgstr "舊版指令"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -41197,9 +41197,9 @@ msgstr ""
 "- 裝甲車輛的費用加倍，包括所有戰車、運兵車、防雷反伏擊車、武裝皮卡車和吉普車\n"
 "\n"
 "停用項目\n"
-"- 沒有 GRAD、榴彈砲、TOS、SCUD 或 KATYUSHA\n"
+"- 沒有冰雹火箭車、榴彈砲、TOS、飛毛腿或喀秋莎\n"
 "- 無法建造直升機坪，因此也無法取得由直升機坪部署的單位。沒有空襲、噴射機、汽油彈或核彈\n"
-"- 既然沒有飛行單位，也就沒有防空單位，連攜帶式防空飛彈射手也不例外\n"
+"- 既然沒有飛行單位，也就沒有防空單位，連肩射防空飛彈射手也不例外\n"
 "\n"
 "城市設定\n"
 "- 每張地圖都是一座新城市，可在地圖頁面透過專屬設定列產生\n"
@@ -41255,7 +41255,7 @@ msgstr ""
 "開戰準備\n"
 "- 從「預製地圖」挑選地圖，或用「地圖產生器」製作一張，再選擇「我方陣營」\n"
 "- 「模式」可選「預設」或「步兵」。「預設」涵蓋完整戰事，有裝甲部隊、砲兵、火箭彈、軍機和防空部隊。「步兵」模式詳見本頁下方\n"
-"- 「AI 指揮官」可選「梯隊」或「經典」。「經典」就是推出「梯隊」前的將軍\n"
+"- 「AI 指揮官」可選「步車協同派」或「舊版」。「舊版」就是推出「步車協同派」前的將軍\n"
 "- 「繼續戰爭」會從上次離開的進度接著打，並顯示戰爭進行到第幾天、幾點。「新戰爭」則會另開一場戰爭\n"
 "- 每位玩家開局都有兩輛挖土機和自己的補給。將軍的起始條件相同，也得跟你一樣購買部隊\n"
 "\n"
@@ -41265,22 +41265,22 @@ msgstr ""
 "- 「戰線」顯示雙方的士氣，從 100 降到 0。前 15 分鐘不扣士氣，之後控制區域較少的一方會持續損失士氣\n"
 "- 補給由卡車運送，每座基地各有一輛。詳見「前線補給」\n"
 "- 你購買的步兵會在指揮部待命。在目的地按滑鼠右鍵，卡車就會載 12 名士兵過去。車輛則從地圖邊緣駛入\n"
-"- 在「參謀」分頁中，你麾下的將軍各自負責一段戰線。按住 ALT 拖曳可畫出要他們固守的防線，按住 CTRL 拖曳則可指定攻勢\n"
+"- 在「參謀部」分頁中，你麾下的將軍各自負責一段戰線。按住 ALT 拖曳可畫出要他們固守的防線，按住 CTRL 拖曳則可指定攻勢\n"
 "\n"
 "勝負條件\n"
 "- 擊潰敵軍。敵軍士氣降到 0，你就贏得這場戰爭\n"
-"- 或是奪下敵軍的鐵路終點站。讓 3 名徒步士兵在距離該站 70 公尺內停留 180 秒，期間範圍內不得有敵軍。開戰後前 5 分鐘無法以此方式獲勝\n"
+"- 或是奪下敵軍的鐵路轉運點。讓 3 名徒步士兵在距離該處 70 公尺內停留 180 秒，期間範圍內不得有敵軍。開戰後前 5 分鐘無法以此方式獲勝\n"
 "- 或是敵方將軍投降\n"
 "\n"
-"前線戰役的步兵模式\n"
+"前線的步兵模式\n"
 "- 僅限城市地圖，以及「地圖產生器」產生的「小型」地圖\n"
 "- 沒有戰車、BMP、BRADLEY 或反戰車飛彈小組。保留配備 RPG 的反戰車小組\n"
 "- 沒有重砲或火箭發射器，保留迫擊砲\n"
-"- 唯一的飛行單位是西方陣營的 BLACK HAWK，因此保留直升機坪，但沒有防空單位\n"
+"- 唯一的飛行單位是西方陣營的黑鷹，因此保留直升機坪，但沒有防空單位\n"
 "- 兩輛 MAXXPRO 連同搭載的步槍兵共需 500 點補給\n"
 "\n"
 "與好友同樂\n"
-"- 「前線戰役」是「多人遊戲」大廳「遊戲」列的第一個選項\n"
+"- 「前線」是「多人遊戲」大廳「遊戲」列的第一個選項\n"
 "- 隊友之間不共用任何資源。每位玩家都有自己的「補給」和「兵力」"
 
 #: Assets/lang/zh_CN.json
@@ -41352,7 +41352,7 @@ msgstr ""
 "- 選擇「輕度」、「標準」或「重度」\n"
 "- 用滑桿逐項調低遊戲各功能的運作程度。100% 為遊戲原本的狀態，0 則完全停止該功能。關閉「效能」頁面後，所有項目都會還原\n"
 "- 關閉某個開關時，畫面左上角的 FPS 旁會標示已關閉的項目。選擇「全部重新開啟」即可重新開啟所有功能\n"
-"- 「站立人數」和「交戰人數」可增加戰場上的兵力\n"
+"- 「站立士兵」和「交戰中士兵」可增加戰場上的兵力\n"
 "- 「檢測我的電腦」會在你的電腦上逐一測試所有畫質預設、三種縮放倍率和每個開關，耗時 2 到 4 分鐘，測試完畢後會還原你的設定。結果會列入對戰報告\n"
 "- 僅限單人遊戲，測試的是你自己的電腦"
 
@@ -41402,11 +41402,11 @@ msgstr ""
 "- 先選地圖。第一張卡片是「地圖產生器」，會為這場對戰產生新地圖，其他卡片則是固定地圖\n"
 "- 接著是陣營頁面，包含「我方陣營」、「敵方」、「模式」、「戰爭迷霧」、「地圖大小」和席位\n"
 "- 「敵方」為單一陣營；三方或六方對戰時則為「其他兩方」或「其他五方」\n"
-"- 「模式」可選「經典」或「征服」\n"
+"- 「模式」可選「傳統」或「征服」\n"
 "- 「戰爭迷霧」可選「關閉」、「開啟」或「全黑」。選「全黑」時，沒人看過的地面連同樹木都是一片黑\n"
 "- 「AI 補給」設定將軍的收入，範圍從 50% 到 200%\n"
 "- 「觀看 AI 對戰」會把你的陣營也交給將軍指揮，你只負責觀看\n"
-"- 「部隊上限」是每位玩家部隊規模的上限，可設 75 到 200 或「關閉」；不調整的話，遊戲會依席位決定。在大廳中，必須所有人同意才能調高\n"
+"- 「兵力上限」是每位玩家部隊規模的上限，可設 75 到 200 或「關閉」；不調整的話，遊戲會依席位決定。在大廳中，必須所有人同意才能調高\n"
 "\n"
 "席位\n"
 "- 席位可設為 1v1、2v2、3v3、三方、三方各兩人或六方\n"
@@ -41414,20 +41414,20 @@ msgstr ""
 "- 每個陣營至少都會有一人\n"
 "\n"
 "將軍\n"
-"- 每個電腦玩家席位都有專屬將軍。「梯隊」是第一位，它會讓步兵班搭配車輛行動，即使處於劣勢也會持續施壓\n"
-"- 同一列的其他將軍為「實驗型」、「先鋒」、「DEM」、「玩家 1」和「預設」\n"
+"- 每個電腦玩家席位都有專屬將軍。「步車協同派」是第一位，它會讓步兵班搭配車輛行動，即使處於劣勢也會持續施壓\n"
+"- 同一列的其他將軍為「穩紮派」、「先轟」、「反玩家」、「開發者流」和「標準型」\n"
 "- 它們都不作弊。將軍只看得到自己部隊看到的東西，所有東西也都和你一樣要付費\n"
 "\n"
-"經典\n"
+"傳統\n"
 "- 奪取或摧毀所有敵方基地即可獲勝\n"
 "- 基地全數失守的陣營即告敗北\n"
 "\n"
 "征服\n"
-"- 掌握比敵方更多的旗點，敵方的兵力值就會持續減少\n"
-"- 每個陣營有 150 點兵力值，也可在該列改為 200、400、600 或 800\n"
+"- 掌握比敵方更多的旗點，敵方的兵力點數就會持續減少\n"
+"- 每個陣營有 150 兵力點數，也可在該列改為 200、400、600 或 800\n"
 "- 每損失一名士兵扣 1 點，一座基地扣 25 點，一輛載具則依車上人數扣點\n"
-"- 掌握旗點較少的一方會持續流失兵力值\n"
-"- 1v1 有 3 個旗點，每方有兩名玩家時為 5 個。兵力值低於四分之一時會發出警告"
+"- 掌握旗點較少的一方會持續流失兵力點數\n"
+"- 1v1 有 3 個旗點，每方有兩名玩家時為 5 個。兵力點數低於四分之一時會發出警告"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -41528,11 +41528,11 @@ msgid ""
 msgstr ""
 "模式介紹\n"
 "- 你要守住指揮部，抵擋無止境的攻勢。敵軍一波比一波龐大，每波的進攻方式也不同\n"
-"- 每場都是在新地圖上進行的「前線戰役」，補給、單位、基地和預備隊都一樣。對手則是一波波來襲的敵軍\n"
+"- 每場都是在新地圖上進行的「前線」戰爭，補給、單位、基地和預備隊都一樣。對手則是一波波來襲的敵軍\n"
 "- 直到你的指揮部淪陷，戰鬥才會結束。重點就在於你能撐多久\n"
 "\n"
 "雙方部署\n"
-"- 和「前線戰役」一樣，你的指揮部位於地圖的我方端，購買的單位也從這裡進場\n"
+"- 和「前線」一樣，你的指揮部位於地圖的我方端，購買的單位也從這裡進場\n"
 "- 開局時，你在靠近敵方的前沿有一座前進作戰基地，基地後方每位玩家各有一輛挖土機和一些步兵\n"
 "- 敵方地帶沿著地圖的敵方邊界延伸。你的單位無法進入，敵軍也不會在那裡建造任何設施\n"
 "\n"
@@ -41553,14 +41553,14 @@ msgstr ""
 "\n"
 "敵軍如何進攻\n"
 "- 每波都會選用一種戰術和一種兵力編組，因此每波的戰況都不同\n"
-"- 戰術包括「正面進攻」、「單翼進攻」、「大迂迴、中央少量牽制」、「鉗形攻勢」、「全面進攻」、「大鉗形攻勢」、「重拳突擊」、「迂迴繞進」、「佯攻與主攻」、「梯次進攻」、「錘砧戰術」、「圍攻」、「滲透」、「偵察引導」、「雙軸進攻」、「火力急襲與強攻」和「空中突擊」\n"
+"- 戰術包括「正面進攻」、「單側迂迴」、「大迂迴、中央少量牽制」、「鉗形攻勢」、「全面進攻」、「大鉗形攻勢」、「重拳突擊」、「迂迴繞進」、「佯攻後主攻」、「梯次進攻」、「錘砧戰術」、「圍攻」、「滲透」、「偵察牽引」、「雙軸進攻」、「火力急襲與強攻」和「空中突擊」\n"
 "- 前四種戰術從第一波就可能出現。規模較大的戰術要等到波次兵力足夠才會出現\n"
 "- 兵力編組包括「摩托化步兵」、「戰車鐵拳」、「輕步兵」、「威力偵察」、「火力先行」、「空中與裝甲兵力」和「聯合兵種」\n"
 "- 敵軍不會按兵不動。他們會施放煙幕，讓車輛在步兵前方掩護，持續推進\n"
 "\n"
 "設定頁面：波次\n"
 "- 「備戰時間」決定備戰期長度，範圍為 1:00 至 20:00。預設為 5:00\n"
-"- 「下一波門檻」決定每波有多少比例的兵力喪失戰力後，就會觸發下一波，範圍為 60% 至 95%。預設為 70%\n"
+"- 「下一波觸發於」決定每波有多少比例的兵力喪失戰力後，就會觸發下一波，範圍為 60% 至 95%。預設為 70%\n"
 "- 「預警時間」決定從發出警告到敵軍進場的時間，可設為無預警，最長為 2:00。預設為 0:30\n"
 "- 「波次計時」決定每波最長的交戰時間，時間一到，不論敵軍是否已遭擊潰，下一波都會來襲。範圍為 1:30 至 8:00，也可選「關閉」。預設為 2:00\n"
 "- 「每波延長時間」決定每波倒數延長多久，範圍為 +0:10 至 +1:00，也可選「維持不變」。預設為 +0:20\n"
@@ -41575,11 +41575,11 @@ msgstr ""
 "設定頁面：敵軍計畫\n"
 "- 「戰術」列出敵軍可用的所有戰術。你可以關閉不想遇到的戰術，但至少要保留一種\n"
 "- 「兵力編組」列出敵軍可用的所有單位組合，開關方式與戰術相同\n"
-"- 「預警內容」決定敵軍進場前，你能掌握多少敵方計畫。可選「進場位置」、「完整計畫」或「僅顯示敵方邊界」。「完整計畫」會顯示各股敵軍的進攻路線和目標，「僅顯示敵方邊界」則只顯示倒數計時和敵方地帶的邊界\n"
+"- 「預警」決定敵軍進場前，你能掌握多少敵方計畫。可選「進場位置」、「完整計畫」或「僅顯示敵方邊界」。「完整計畫」會顯示各股敵軍的進攻路線和目標，「僅顯示敵方邊界」則只顯示倒數計時和敵方地帶的邊界\n"
 "\n"
 "設定頁面：我方\n"
 "- 「我方陣營」可選西方或東方，來襲的敵軍則屬於另一方\n"
-"- 「補給」和「人力」決定你的起始資源和後續收入，範圍為「前線戰役」模式的 50% 至 300%。兩者預設皆為 100%\n"
+"- 「補給」和「人力」決定你的起始資源和後續收入，範圍為「前線」模式的 50% 至 300%。兩者預設皆為 100%\n"
 "- 「波次獎勵」可選「關閉」、「低」、「一般」或「高」\n"
 "- 「前進作戰基地」決定第一座前進作戰基地與敵方地帶的距離，可選「近」、「中」或「遠」。預設為「中」\n"
 "- 「戰爭迷霧」可選「開啟」或「關閉」\n"
@@ -41591,7 +41591,7 @@ msgstr ""
 "\n"
 "戰敗條件\n"
 "- 如果敵方步兵進入你的指揮部，且我方沒有步兵在場，持續 1:00 後指揮部就會淪陷，戰鬥隨即結束\n"
-"- 敵軍控制指揮部期間，資訊列會顯示「我方指揮部即將淪陷」和倒數計時\n"
+"- 敵軍控制指揮部期間，資訊列會顯示「我方指揮部失守倒數」及其計時\n"
 "\n"
 "與好友同樂\n"
 "- 在「多人遊戲」大廳的「遊戲」欄選擇「防守」。相關設定在「對戰」旁的「波次」卡片上\n"
@@ -41682,9 +41682,9 @@ msgstr ""
 "- 「教學」讓你透過一場短暫的戰鬥學會操作\n"
 "- 「RTS 遭遇戰」提供完整的遊戲體驗，包含基地、補給和所有單位。你可以挑戰將軍、和朋友並肩作戰，或與其他玩家對戰\n"
 "- 「步兵」是在一座城市內進行的遭遇戰，只有徒步作戰的步兵，沒有軍機或重砲\n"
-"- 「前線戰役」讓你在整條戰線上即時打一場完整的戰爭，逐一爭奪各個城鎮\n"
+"- 「前線」讓你在整條戰線上即時打一場完整的戰爭，逐一爭奪各個城鎮\n"
 "- 「小隊」讓 20 支 5 人小隊同時投入戰場，最後倖存的小隊獲勝\n"
-"- 「搜索與殲滅」由各隊先購買部隊，再到大型地圖上搜殲其他隊伍\n"
+"- 「搜索殲滅」由各隊先購買部隊，再到大型地圖上搜殲其他隊伍\n"
 "- 「防守」要你守住指揮部，抵擋一波又一波規模越來越大的攻勢\n"
 "- 「沙盒模式」讓你自行編組雙方部隊，部署到你想要的位置，再親自指揮或從旁觀戰\n"
 "- 「效能」會在每台電腦上執行同一場戰鬥，讓你看看自己的電腦表現如何"
@@ -41798,14 +41798,14 @@ msgctxt "script"
 msgid ""
 "your HQ is at your end of the map and what you buy comes in there, the same "
 "as in FRONTLINES"
-msgstr "你的指揮部位於地圖己方一端，採購的單位會從該處進場，機制與「前線戰役」模式相同"
+msgstr "你的指揮部位於地圖己方一端，採購的單位會從該處進場，機制與「前線」模式相同"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid ""
 "your own generals each take a stretch of the front on the STAFF tab. ALT and"
 " drag draws a line for them to hold, CTRL and drag an attack"
-msgstr "在「參謀」分頁中，你麾下的將軍各自負責一段前線。按住 ALT 拖曳可畫出要他們固守的防線，按住 CTRL 拖曳則可畫出進攻路線"
+msgstr "在「參謀部」分頁中，你麾下的將軍各自負責一段前線。按住 ALT 拖曳可畫出要他們固守的防線，按住 CTRL 拖曳則可畫出進攻路線"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -42281,12 +42281,12 @@ msgstr "砲兵，向標記區域開火。"
 #: scripts/fx/hq_voice.gd:237
 msgctxt "script"
 msgid "Manpower is running low."
-msgstr "兵力快不夠了。"
+msgstr "人力快不夠了。"
 
 #: scripts/fx/hq_voice.gd:237
 msgctxt "script"
 msgid "We're out of manpower."
-msgstr "我們已無兵力可用。"
+msgstr "我們已無人力可用。"
 
 #: scripts/fx/hq_voice.gd:238
 msgctxt "script"
@@ -42526,7 +42526,7 @@ msgstr "出入口受阻"
 #: scripts/logistics/general_roster.gd:177 scripts/ui/campaign_page.gd:657
 msgctxt "script"
 msgid "ECHELON"
-msgstr "梯隊"
+msgstr "步車協同派"
 
 #: scripts/logistics/general_roster.gd:178
 msgctxt "script"
@@ -42544,7 +42544,7 @@ msgctxt "script"
 msgid ""
 "the spearhead as he first beat the owner under supply lines, kept to go back"
 " to"
-msgstr "保留「先鋒」在補給線模式下首次擊敗開發者時的版本，方便日後切換回來。"
+msgstr "保留「先轟」在補給線模式下首次擊敗開發者時的版本，方便日後切換回來。"
 
 #: scripts/logistics/general_roster.gd:315
 msgctxt "script"
@@ -42561,7 +42561,7 @@ msgstr "以補給線預設版為基礎，改由裝甲部隊打頭陣，實施兵
 #: scripts/logistics/general_roster.gd:340
 msgctxt "script"
 msgid "DEM"
-msgstr "DEM"
+msgstr "反玩家"
 
 #: scripts/logistics/general_roster.gd:341
 msgctxt "script"
@@ -42569,7 +42569,7 @@ msgid ""
 "the spearhead copied and turned on people: counters every way they have "
 "beaten him, adapts as the match goes, draws his plan by chance, mines "
 "everything, flanks wide"
-msgstr "複製「先鋒」並改為對付真人玩家。玩家曾用來擊敗他的每一招，他都有對策。他會隨戰局調整，隨機選定作戰計畫，四處布雷，並大範圍迂迴包抄。"
+msgstr "複製「先轟」並改為對付真人玩家。玩家曾用來擊敗他的每一招，他都有對策。他會隨戰局調整，隨機選定作戰計畫，四處布雷，並大範圍迂迴包抄。"
 
 #: scripts/logistics/general_roster.gd:366
 msgctxt "script"
@@ -42584,8 +42584,7 @@ msgid ""
 "the rest flanks, every ground taken dug in with a base behind it and "
 "reinforced, every base lost taken back at once"
 msgstr ""
-"進一步訓練的 "
-"DEM，不靠作弊作戰。以戰車和滿載步兵的運兵車發動周密規劃的兵種協同攻擊，由火力支援部隊在正面牽制敵軍，其餘部隊從側翼包抄。每奪下一塊陣地就構築工事，在後方設立基地並增派援軍。任何基地一旦失守，立刻奪回。"
+"進一步訓練的「反玩家」，不靠作弊作戰。以戰車和滿載步兵的運兵車發動周密規劃的兵種協同攻擊，由火力支援部隊在正面牽制敵軍，其餘部隊從側翼包抄。每奪下一塊陣地就構築工事，在後方設立基地並增派援軍。任何基地一旦失守，立刻奪回。"
 
 #: scripts/logistics/high_command.gd:207
 msgctxt "script"
@@ -42595,7 +42594,7 @@ msgstr "發言"
 #: scripts/mission/mission_keep.gd:22
 msgctxt "script"
 msgid "KEEP FOR A MISSION"
-msgstr "保留供任務使用"
+msgstr "留作任務地圖"
 
 #: scripts/mission/mission_menu.gd:129
 msgctxt "script"
@@ -42988,7 +42987,7 @@ msgid ""
 "A squad costs supply and it costs men. MEN up here is your manpower, every "
 "soldier you train comes out of it and it fills back up by itself, faster for"
 " each capture point you hold."
-msgstr "訓練一個班需要消耗補給和兵力。上方的「兵力」就是你可用的人力，每訓練一名士兵就會扣掉一人。兵力會自動回補，占領的據點越多，回補越快。"
+msgstr "訓練一個班需要消耗補給和人力。上方的「人員」就是你可用的人力，每訓練一名士兵就會扣掉一人。人力會自動回補，占領的據點越多，回補越快。"
 
 #: scripts/modes/first_battle_lines.gd:85
 msgctxt "script"
@@ -43015,7 +43014,7 @@ msgctxt "script"
 msgid ""
 "The capture point is yours and it shows up here. Each point you hold adds "
 "men to your manpower, next to it."
-msgstr "你已占領據點，這裡會顯示你占領的據點數。每占領一處據點，都能增加旁邊顯示的兵力。"
+msgstr "你已占領據點，這裡會顯示你占領的據點數。每占領一處據點，都能增加旁邊顯示的人力。"
 
 #: scripts/modes/first_battle_lines.gd:89
 msgctxt "script"
@@ -43059,7 +43058,7 @@ msgid ""
 "Your supply now runs from your HQ to the forward base and on to the outpost."
 " A trench between the last two gets dug by itself, and runners carry "
 "ammunition along it."
-msgstr "現在補給會從指揮部送到前進基地，再送往前哨站。前進基地和前哨站之間會自動挖出一條壕溝，由傳令兵沿著壕溝運送彈藥。"
+msgstr "現在補給會從指揮部送到前進基地，再送往前哨站。前進基地和前哨站之間會自動挖出一條壕溝，由運補兵沿著壕溝運送彈藥。"
 
 #: scripts/modes/first_battle_lines.gd:96
 msgctxt "script"
@@ -43406,7 +43405,7 @@ msgstr "%s，%s，從側翼迂迴突入 %s：%s。"
 #: scripts/ui/aar_general.gd:439
 msgctxt "script"
 msgid "HELD AFTER ALL"
-msgstr "果然有守軍"
+msgstr "敵方仍在堅守"
 
 #: scripts/ui/aar_general.gd:440
 msgctxt "script"
@@ -44023,22 +44022,22 @@ msgstr "敵軍一個班"
 #: scripts/ui/aar_story.gd:1398
 msgctxt "script"
 msgid "machine-gun teams"
-msgstr "機槍組"
+msgstr "機槍小組"
 
 #: scripts/ui/aar_story.gd:1400
 msgctxt "script"
 msgid "anti-tank teams"
-msgstr "反戰車組"
+msgstr "反戰車小組"
 
 #: scripts/ui/aar_story.gd:1402
 msgctxt "script"
 msgid "recon teams"
-msgstr "偵察組"
+msgstr "偵察小組"
 
 #: scripts/ui/aar_story.gd:1404
 msgctxt "script"
 msgid "mortar teams"
-msgstr "迫擊砲組"
+msgstr "迫擊砲小組"
 
 #: scripts/ui/aar_story.gd:1422
 msgctxt "script"
@@ -44148,7 +44147,7 @@ msgstr "因率領全班作戰"
 #: scripts/ui/aar_story.gd:43
 msgctxt "script"
 msgid "utility vehicle"
-msgstr "通用車"
+msgstr "多用途車"
 
 #: scripts/ui/aar_story.gd:44
 msgctxt "script"
@@ -44191,7 +44190,7 @@ msgstr "AH-64"
 #: scripts/ui/aar_story.gd:46
 msgctxt "script"
 msgid "Grad"
-msgstr "冰雹"
+msgstr "冰雹火箭車"
 
 #: scripts/ui/aar_story.gd:1294 scripts/ui/aar_story.gd:46
 msgctxt "script"
@@ -44364,7 +44363,7 @@ msgctxt "script"
 msgid ""
 "No general's mind to read here: what each side did, read off the battle -- "
 "where it pushed, where it fell back."
-msgstr "本場無將領思維可循：直接從戰況解讀雙方動向——何處推進、何處後撤。"
+msgstr "本場無將軍思維可循：直接從戰況解讀雙方動向——何處推進、何處後撤。"
 
 #: scripts/ui/after_action.gd:429
 msgctxt "script"
@@ -44429,12 +44428,12 @@ msgstr "雙方將軍"
 #: scripts/ui/after_action.gd:665
 msgctxt "script"
 msgid "OUR GENERAL"
-msgstr "我方將領"
+msgstr "我方將軍"
 
 #: scripts/ui/after_action.gd:665
 msgctxt "script"
 msgid "THEIR GENERAL"
-msgstr "敵方將領"
+msgstr "敵方將軍"
 
 #: scripts/ui/after_action.gd:679
 msgctxt "script"
@@ -44449,7 +44448,7 @@ msgstr "動向"
 #: scripts/ui/after_action.gd:732
 msgctxt "script"
 msgid "HIS MAIN EFFORT THEN"
-msgstr "他當時的作戰重點"
+msgstr "他當時的主攻方向"
 
 #: scripts/ui/after_action.gd:839
 msgctxt "script"
@@ -44519,7 +44518,7 @@ msgstr "需要 "
 #: scripts/ui/campaign_base_panel.gd:1071
 msgctxt "script"
 msgid "NEEDS MEN"
-msgstr "需要兵員"
+msgstr "需要人員"
 
 #: scripts/ui/campaign_base_panel.gd:1071
 msgctxt "script"
@@ -44647,7 +44646,7 @@ msgstr "敵方"
 #: scripts/ui/campaign_unit_card.gd:356
 msgctxt "script"
 msgid "TAKEN"
-msgstr "攻佔"
+msgstr "被俘"
 
 #: scripts/ui/campaign_diary_panel.gd:110
 msgctxt "script"
@@ -44971,7 +44970,7 @@ msgstr "搭下一班列車"
 #: scripts/ui/campaign_map_pens.gd:91
 msgctxt "script"
 msgid "TO THE RAILHEAD IN %s"
-msgstr "%s 後抵達鐵路卸載站"
+msgstr "%s 後抵達鐵路轉運點"
 
 #: scripts/ui/campaign_map_roads.gd:108
 msgctxt "script"
@@ -45051,7 +45050,7 @@ msgstr "繼續"
 #: scripts/ui/campaign_page.gd:1324
 msgctxt "script"
 msgid "A NEW WAR"
-msgstr "展開新戰爭"
+msgstr "新戰爭"
 
 #: scripts/ui/campaign_page.gd:1340 scripts/ui/royale_page.gd:630
 msgctxt "script"
@@ -45067,7 +45066,7 @@ msgstr "沙漠"
 #: scripts/ui/campaign_page.gd:1412
 msgctxt "script"
 msgid "FRONTLINES"
-msgstr "前線戰役"
+msgstr "前線"
 
 #: scripts/ui/campaign_page.gd:1434
 msgctxt "script"
@@ -45087,12 +45086,12 @@ msgstr "公里縱深"
 #: scripts/ui/campaign_page.gd:1442
 msgctxt "script"
 msgid "FLAGS"
-msgstr "旗幟"
+msgstr "旗點"
 
 #: scripts/ui/campaign_page.gd:1442
 msgctxt "script"
 msgid "SECTORS"
-msgstr "區域"
+msgstr "戰區"
 
 #: scripts/ui/campaign_page.gd:1449
 msgctxt "script"
@@ -45189,7 +45188,7 @@ msgstr "00:00 後"
 #: scripts/ui/campaign_plate.gd:244 scripts/ui/campaign_supply_card.gd:454
 msgctxt "script"
 msgid "NO ROAD HOME"
-msgstr "歸途已斷"
+msgstr "無路通往後方"
 
 #: scripts/ui/campaign_plate.gd:249
 msgctxt "script"
@@ -45316,12 +45315,12 @@ msgstr "步行前往 "
 #: scripts/ui/campaign_prisoners_panel.gd:648
 msgctxt "script"
 msgid "TO THE RAILHEAD IN "
-msgstr "距抵達鐵路終點站還有 "
+msgstr "距抵達鐵路轉運點還有 "
 
 #: scripts/ui/campaign_prisoners_panel.gd:652
 msgctxt "script"
 msgid "ON THE TRUCKS TO THE RAILHEAD"
-msgstr "正搭卡車前往鐵路終點站"
+msgstr "正搭卡車前往鐵路轉運點"
 
 #: scripts/ui/campaign_prisoners_panel.gd:652
 msgctxt "script"
@@ -45336,7 +45335,7 @@ msgstr "在指揮部"
 #: scripts/ui/campaign_prisoners_panel.gd:662
 msgctxt "script"
 msgid "AT THEIR RAILHEAD"
-msgstr "在敵方鐵路終點站"
+msgstr "在敵方鐵路轉運點"
 
 #: scripts/ui/campaign_prisoners_panel.gd:665
 msgctxt "script"
@@ -45476,12 +45475,12 @@ msgstr "最高統帥部"
 #: scripts/ui/campaign_staff.gd:588
 msgctxt "script"
 msgid "FULL CONTROL"
-msgstr "全權指揮"
+msgstr "完全控制"
 
 #: scripts/ui/campaign_staff.gd:605
 msgctxt "script"
 msgid "GENERALS"
-msgstr "將領"
+msgstr "將軍"
 
 #: scripts/ui/campaign_staff.gd:605
 msgctxt "script"
@@ -45511,7 +45510,7 @@ msgstr "自 "
 #: scripts/ui/campaign_staff.gd:886
 msgctxt "script"
 msgid "COMMANDING YOUR GENERALS"
-msgstr "指揮麾下將領"
+msgstr "指揮麾下將軍"
 
 #: scripts/ui/campaign_staff.gd:886
 msgctxt "script"
@@ -45526,12 +45525,12 @@ msgstr "已解除指揮權"
 #: scripts/ui/campaign_staff.gd:928 scripts/ui/perf_lab_panel.gd:901
 msgctxt "script"
 msgid "SHARE"
-msgstr "分配比例"
+msgstr "占比"
 
 #: scripts/ui/campaign_staff.gd:938
 msgctxt "script"
 msgid "MIX"
-msgstr "配比"
+msgstr "兵種組合"
 
 #: scripts/ui/campaign_supply_card.gd:186
 msgctxt "script"
@@ -45541,7 +45540,7 @@ msgstr "towns.city_k"
 #: scripts/ui/campaign_supply_card.gd:418
 msgctxt "script"
 msgid "THE RAILHEAD"
-msgstr "鐵路終點站"
+msgstr "鐵路轉運點"
 
 #: scripts/ui/campaign_supply_card.gd:426
 msgctxt "script"
@@ -45551,7 +45550,7 @@ msgstr "城鎮補給"
 #: scripts/ui/campaign_supply_card.gd:639 scripts/ui/campaign_top_bar.gd:598
 msgctxt "script"
 msgid "NO TRAIN UNTIL THE RAILHEAD IS OURS"
-msgstr "控制鐵路終點站後才會有火車抵達"
+msgstr "控制鐵路轉運點後才會有火車抵達"
 
 #: scripts/ui/campaign_supply_card.gd:642
 msgctxt "script"
@@ -45598,7 +45597,7 @@ msgstr "下一班火車"
 #: scripts/ui/campaign_supply_card.gd:820
 msgctxt "script"
 msgid "MEN AN HOUR"
-msgstr "兵員／小時"
+msgstr "人員／小時"
 
 #: scripts/ui/campaign_supply_card.gd:821
 #: scripts/ui/campaign_supply_card.gd:828
@@ -45639,7 +45638,7 @@ msgstr "+%s/分"
 #: scripts/ui/campaign_top_bar.gd:178
 msgctxt "script"
 msgid "PARTNER"
-msgstr "搭檔"
+msgstr "隊友"
 
 #: scripts/ui/campaign_top_bar.gd:391 scripts/ui/campaign_top_bar.gd:594
 msgctxt "script"
@@ -45679,7 +45678,7 @@ msgstr "我方關押 %s"
 #: scripts/ui/campaign_top_bar.gd:617
 msgctxt "script"
 msgid "AT THE RAILHEAD"
-msgstr "在鐵路終點站"
+msgstr "在鐵路轉運點"
 
 #: scripts/ui/campaign_top_bar.gd:618
 msgctxt "script"
@@ -45726,7 +45725,7 @@ msgctxt "script"
 msgid ""
 "The enemy general did nothing during this lesson. Keep playing and he starts"
 " fighting back, or start a skirmish of your own."
-msgstr "本堂教學中敵方將領按兵不動。繼續遊玩後他就會開始反擊，你也可以自行開一場遭遇戰。"
+msgstr "本堂教學中敵方將軍按兵不動。繼續遊玩後他就會開始反擊，你也可以自行開一場遭遇戰。"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -45972,13 +45971,13 @@ msgstr "第 %d 波"
 #: scripts/ui/front_line_bar.gd:424
 msgctxt "script"
 msgid "OUR HQ FALLS"
-msgstr "我方指揮部失守"
+msgstr "我方指揮部失守倒數"
 
 #: scripts/ui/defend_front_plate.gd:144 scripts/ui/front_line_bar.gd:267
 #: scripts/ui/front_line_bar.gd:426
 msgctxt "script"
 msgid "THEIR HQ FALLS"
-msgstr "敵方指揮部失守"
+msgstr "敵方指揮部失守倒數"
 
 #: scripts/ui/defend_front_plate.gd:149
 msgctxt "script"
@@ -46164,22 +46163,22 @@ msgstr "正在繪製地圖…"
 #: scripts/ui/front_line_bar.gd:265 scripts/ui/front_line_bar.gd:424
 msgctxt "script"
 msgid "OUR RAILHEAD FALLS"
-msgstr "我方鐵路補給站失守"
+msgstr "我方鐵路轉運點失守倒數"
 
 #: scripts/ui/front_line_bar.gd:267 scripts/ui/front_line_bar.gd:426
 msgctxt "script"
 msgid "THEIR RAILHEAD FALLS"
-msgstr "敵方鐵路補給站失守"
+msgstr "敵方鐵路轉運點失守倒數"
 
 #: scripts/ui/front_line_bar.gd:270 scripts/ui/front_line_bar.gd:428
 msgctxt "script"
 msgid "OUR LINE BREAKS"
-msgstr "我方防線崩潰"
+msgstr "我方防線崩潰倒數"
 
 #: scripts/ui/front_line_bar.gd:272 scripts/ui/front_line_bar.gd:430
 msgctxt "script"
 msgid "THEIR LINE BREAKS"
-msgstr "敵方防線崩潰"
+msgstr "敵方防線崩潰倒數"
 
 #: scripts/ui/front_line_bar.gd:274 scripts/ui/front_line_bar.gd:432
 msgctxt "script"
@@ -47649,7 +47648,7 @@ msgstr "停止計時"
 #: scripts/ui/perf_zoom_page.gd:171
 msgctxt "script"
 msgid "TIME EACH CUT"
-msgstr "逐項測量精簡效果"
+msgstr "逐項計時"
 
 #: scripts/ui/perf_zoom_page.gd:179
 msgctxt "script"
@@ -48686,7 +48685,7 @@ msgstr "對戰"
 #: scripts/ui/defend_page.gd:76
 msgctxt "ui"
 msgid "BLACK"
-msgstr "黑方"
+msgstr "全黑"
 
 #: scripts/ui/defend_page.gd:91
 msgctxt "ui"
@@ -48741,7 +48740,7 @@ msgstr "每趟運來"
 #: scripts/ui/fob_menu.gd:219
 msgctxt "ui"
 msgid "+%d SUPPLY  +%.1f MEN"
-msgstr "+%d 補給  +%.1f 兵力"
+msgstr "+%d 補給  +%.1f 人員"
 
 #: scripts/ui/fob_menu.gd:221
 msgctxt "ui"
@@ -49223,22 +49222,22 @@ msgstr "按鈕"
 #: scripts/ui/lobby_page.gd:50
 msgctxt "ui"
 msgid "EAST  ·  1"
-msgstr "東側  ·  1"
+msgstr "東方  ·  1"
 
 #: scripts/ui/lobby_page.gd:50
 msgctxt "ui"
 msgid "EAST  ·  2"
-msgstr "東側  ·  2"
+msgstr "東方  ·  2"
 
 #: scripts/ui/lobby_page.gd:50
 msgctxt "ui"
 msgid "WEST  ·  1"
-msgstr "西側  ·  1"
+msgstr "西方  ·  1"
 
 #: scripts/ui/lobby_page.gd:50
 msgctxt "ui"
 msgid "WEST  ·  2"
-msgstr "西側  ·  2"
+msgstr "西方  ·  2"
 
 #: scripts/ui/lobby_page.gd:529
 msgctxt "ui"
@@ -49253,7 +49252,7 @@ msgstr "建立大廳：邀請好友，或讓任何人在這裡找到它。"
 #: scripts/ui/lobby_page.gd:566
 msgctxt "ui"
 msgid "Open games"
-msgstr "可加入的遊戲"
+msgstr "公開房間"
 
 #: scripts/ui/lobby_page.gd:596
 msgctxt "ui"
@@ -49650,7 +49649,7 @@ msgstr "%s 無人加入。請在該方任一席位加入電腦玩家。"
 #: scripts/ui/seats_page.gd:133
 msgctxt "ui"
 msgid "Bots play every seat. SPEARHEAD takes yours."
-msgstr "所有席位都由電腦玩家操控，你的席位由「先鋒」接手。"
+msgstr "所有席位都由電腦玩家操控，你的席位由「先轟」接手。"
 
 #: scripts/ui/seats_page.gd:201 scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
@@ -49825,7 +49824,7 @@ msgstr "輪替項目"
 #: scripts/ui/skirmish_lab_page.gd:228 scripts/ui/skirmish_lab_page.gd:450
 msgctxt "ui"
 msgid "THE NUMBERS"
-msgstr "對戰數值"
+msgstr "各項參數"
 
 #: scripts/ui/skirmish_lab_page.gd:228
 msgctxt "ui"
@@ -49926,7 +49925,7 @@ msgctxt "ui"
 msgid ""
 "The default general and the new ones built on him, playing each other: who "
 "is ahead, and what the league has learned."
-msgstr "預設將軍與以他為基礎建立的新將軍互相對戰：看看誰領先，以及聯賽從中學到了什麼。"
+msgstr "「標準型」將軍與以他為基礎建立的新將軍互相對戰：看看誰領先，以及聯賽從中學到了什麼。"
 
 #: scripts/ui/skirmish_lab_page.gd:33
 msgctxt "ui"
@@ -49961,7 +49960,7 @@ msgstr "基地"
 #: scripts/ui/skirmish_lab_page.gd:34
 msgctxt "ui"
 msgid "HULLS"
-msgstr "車體"
+msgstr "載具"
 
 #: scripts/ui/skirmish_lab_page.gd:349
 msgctxt "ui"
@@ -50060,7 +50059,7 @@ msgstr "席位"
 #: scripts/ui/tester_menu.gd:2327
 msgctxt "ui"
 msgid "OPENGL (OLDER PCS)"
-msgstr "OpenGL（舊款電腦）"
+msgstr "OpenGL（舊型電腦）"
 
 #: scripts/ui/tester_menu.gd:3130
 msgctxt "ui"
@@ -50260,7 +50259,7 @@ msgstr "%s · %s 的遊戲 · %d 毫秒"
 #: scripts/core/patch_notes.gd:43
 msgctxt "script"
 msgid "GRAPHICS, menu, ECHELON"
-msgstr "圖形、選單、梯隊"
+msgstr "畫面、選單、步車協同派"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "script"
@@ -50350,7 +50349,7 @@ msgstr "游標、效能、建築物內的手榴彈"
 #: scripts/core/patch_notes.gd:43
 msgctxt "script"
 msgid "the performance lab, fixes, frontal"
-msgstr "效能實驗室、問題修正、正面"
+msgstr "效能實驗室、問題修正、FRONTAL"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "script"
@@ -50477,7 +50476,7 @@ msgid ""
 " it there and the lobby goes to a generated map with the DEFEND settings, "
 "and the list of open games shows it as DEFEND"
 msgstr ""
-"多人遊戲的「遊戲」列現在多了「防守」，排在「搜索與摧毀」之後。選取後，大廳就會改用依照「防守」設定產生的地圖，開放中的對戰清單也會將這場對戰標示為「防守」"
+"多人遊戲的「遊戲」列現在多了「防守」，排在「搜索殲滅」之後。選取後，大廳就會改用依照「防守」設定產生的地圖，開放中的對戰清單也會將這場對戰標示為「防守」"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -50493,8 +50492,8 @@ msgid ""
 "SPEARHEAD but answers the tricks people use to beat it, wider flanks, a lot "
 "of mines and surprises"
 msgstr ""
-"新增 AI 將軍 DEM，可與其他將軍一樣在清單中選用。他的打法和 SPEARHEAD 類似，但能應付玩家用來擊敗 SPEARHEAD "
-"的招數。他會從更遠的側翼包抄，還會布下大量地雷，讓你處處有驚喜"
+"新增 AI "
+"將軍「反玩家」，可與其他將軍一樣在清單中選用。他的打法和「先轟」類似，但能應付玩家用來擊敗「先轟」的招數。他會從更遠的側翼包抄，還會布下大量地雷，讓你處處有驚喜"
 
 #: scripts/ui/credits_roll.gd
 msgctxt "ui"
@@ -50504,7 +50503,7 @@ msgstr "東方語音"
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "ECHELON"
-msgstr "梯隊"
+msgstr "步車協同派"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -50529,14 +50528,14 @@ msgstr "問題修正"
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "FRONTAL"
-msgstr "正面"
+msgstr "正面進攻"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
 "FRONTAL is now called ECHELON on every seat, page and lobby in SKIRMISH and "
 "FRONTLINES. it is the same general and plays the same way"
-msgstr "「遭遇戰」和「前線」的所有玩家席位、頁面與大廳中，FRONTAL 都已更名為 ECHELON。還是同一位將軍，打法也沒變"
+msgstr "「遭遇戰」和「前線」的所有玩家席位、頁面與大廳中，FRONTAL 都已更名為「步車協同派」。還是同一位將軍，打法也沒變"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -50546,7 +50545,7 @@ msgid ""
 "in FRONTLINES choose CLASSIC for the previous commander"
 msgstr ""
 "無論是單人遊戲還是多人遊戲，FRONTAL 都是「遭遇戰」和「前線」的第一位 AI "
-"指揮官。在「遭遇戰」中，可在玩家席位上改選其他將軍。在「前線」中，選擇「經典」即可使用先前的指揮官"
+"指揮官。在「遭遇戰」中，可在玩家席位上改選其他將軍。在「前線」中，選擇「舊版」即可使用先前的指揮官"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -50585,7 +50584,7 @@ msgctxt "ui"
 msgid ""
 "FRONTLINES squads are smaller and cheaper, a rifle squad is 5 men at 250, "
 "the MG team 3 at 225 and the engineers 3 at 250"
-msgstr "「前線」的小隊編制縮小，費用也降低了。步槍班 5 人，費用 250；機槍組 3 人，費用 225；工兵組 3 人，費用 250"
+msgstr "「前線」的小隊編制縮小，費用也降低了。步槍班 5 人，費用 250；機槍小組 3 人，費用 225；工兵小組 3 人，費用 250"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -50754,19 +50753,19 @@ msgid ""
 "SEARCH AND DESTROY is locked in multiplayer for now. it stays on the GAME "
 "row as its own entry that says COMING IN EARLY ACCESS and it cant be started"
 " yet"
-msgstr "「搜尋殲滅」目前在多人遊戲中仍為鎖定狀態。「遊戲」列保留了這個獨立選項，標示為「搶先體驗期間推出」，暫時無法開始遊戲"
+msgstr "「搜索殲滅」目前在多人遊戲中仍為鎖定狀態。「遊戲」列保留了這個獨立選項，標示為「搶先體驗期間推出」，暫時無法開始遊戲"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
 "SEARCH AND DESTROY. the zone closing, get inside the zone, you are outside "
 "the zone, and a team wiped out"
-msgstr "「搜尋殲滅」：安全區正在縮小、請進入安全區、你已在安全區外，以及隊伍全滅等提示"
+msgstr "「搜索殲滅」：安全區正在縮小、請進入安全區、你已在安全區外，以及隊伍全滅等提示"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "SHAHED"
-msgstr "SHAHED"
+msgstr "見證者"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -50821,7 +50820,7 @@ msgstr "「小隊」：有小隊全滅時，他會通知你"
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "STILL ON THE LIST"
-msgstr "仍在待辦清單上"
+msgstr "待辦事項"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -51074,7 +51073,7 @@ msgid ""
 "a match against ECHELON no longer crashes when a bridge tank lays its "
 "bridge. the hosts game froze and everyone was sent back to the menu. thanks "
 "to pablocz for the report"
-msgstr "與 ECHELON 對戰時，架橋戰車放下橋梁不再導致遊戲崩潰。先前主機端的遊戲會凍結，所有人都會被退回選單。感謝 pablocz 回報"
+msgstr "與「步車協同派」對戰時，架橋戰車放下橋梁不再導致遊戲崩潰。先前主機端的遊戲會凍結，所有人都會被退回選單。感謝 pablocz 回報"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -51394,7 +51393,7 @@ msgctxt "ui"
 msgid ""
 "click a bot again to change its personality. there are four of them, "
 "SPEARHEAD, DEM, PLAYER 1 and EXPERIMENTAL"
-msgstr "再次點選電腦玩家即可變更其性格。共有四種：「先鋒」、「DEM」、「玩家 1」和「實驗型」。"
+msgstr "再次點選電腦玩家即可變更其性格。共有四種：「先轟」、「反玩家」、「開發者流」和「穩紮派」。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -51472,7 +51471,7 @@ msgctxt "ui"
 msgid ""
 "drone operators and mortar crews already in a trench launch and fire from "
 "there instead of climbing out into the open"
-msgstr "已在壕溝內的無人機操作手和迫擊砲班會直接在壕溝內放飛無人機或開砲，不再爬出去暴露在空曠處。"
+msgstr "已在壕溝內的無人機操作員和迫擊砲小組會直接在壕溝內放飛無人機或開砲，不再爬出去暴露在空曠處。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -51723,14 +51722,14 @@ msgid ""
 " of the session, even on LOW, and on graphics cards with less memory a long "
 "FRONTLINES war could slow down after a graphics change"
 msgstr ""
-"現在調低「畫質」會釋放近景樹木占用的記憶體。之前只要用過「高」或「極高」畫質，這些樹木就會一直留在記憶體中，直到關閉遊戲，調到「低」也一樣。使用顯示記憶體較少的顯示卡時，長時間進行「前線」戰役可能會在變更畫質後變得卡頓。"
+"現在調低「畫質」會釋放近景樹木占用的記憶體。之前只要用過「高」或「極高」畫質，這些樹木就會一直留在記憶體中，直到關閉遊戲，調到「低」也一樣。使用顯示記憶體較少的顯示卡時，長時間進行「前線」戰爭可能會在變更畫質後變得卡頓。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
 "grad smoke trails show their puffs all the way along now, where many of them"
 " were plain pale bands before"
-msgstr "現在 Grad 的整條煙跡都能看到一團團煙霧，之前許多煙跡看起來只是單調的淺色條帶。"
+msgstr "現在冰雹火箭彈的整條煙跡都能看到一團團煙霧，之前許多煙跡看起來只是單調的淺色條帶。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -51750,7 +51749,7 @@ msgstr "開火時會顯示從射手到彈著點的曳光，我軍使用我方代
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "he tells you when your manpower is running low and when you are out"
-msgstr "兵力即將耗盡和完全耗盡時，他都會通知你。"
+msgstr "人力即將耗盡和完全耗盡時，他都會通知你。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -51767,8 +51766,8 @@ msgid ""
 "of different sizes, bigger the closer it went off. grenades, tank rounds and"
 " RPGs dont do this"
 msgstr ""
-"重型火砲、炸彈、TOS、GRAD 或 Shahed "
-"無人機在房屋旁爆炸時，現在只會從房屋另一側噴出幾團大小不一的煙霧，爆點越近煙團越大；手榴彈、戰車砲彈與 RPG 不會觸發此效果"
+"重型火砲、炸彈、TOS、冰雹火箭車或見證者無人機在房屋旁爆炸時，現在只會從房屋另一側噴出幾團大小不一的煙霧，爆點越近煙團越大；手榴彈、戰車砲彈與 RPG"
+" 不會觸發此效果"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -51948,7 +51947,7 @@ msgid ""
 "the spot at the map edge for the rest of the match. they are now always put "
 "down on the map"
 msgstr ""
-"在「效能」中，視角對著地圖邊緣時用「站立士兵」或「交戰士兵」加入的士兵，可能會被放到地圖外，並在地圖邊緣原地跑動直到對局結束。現在他們一律會被放在地圖內"
+"在「效能」中，視角對著地圖邊緣時用「站立士兵」或「交戰中士兵」加入的士兵，可能會被放到地圖外，並在地圖邊緣原地跑動直到對局結束。現在他們一律會被放在地圖內"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -52220,7 +52219,7 @@ msgid ""
 "doing in the units list"
 msgstr ""
 "根據中文玩家在 Discord "
-"上回報的內容，遊戲有更多部分已翻成中文：「效能」面板、右上角的補給、兵力與佔領點標籤、「防守」設定頁及其中的戰術與兵種組合、該頁正面的波次牌、載入文字、「選項」中的圖形說明、載具上方的搭乘標籤、單位卡上「資料」與「觀察」的提示、小隊卡上的兩個編組、突擊命令，以及單位列表中士兵目前的動態"
+"上回報的內容，遊戲有更多部分已翻成中文：「效能」面板、右上角的補給、人員與佔領點標籤、「防守」設定頁及其中的戰術與兵種組合、該頁正面的波次牌、載入文字、「選項」中的圖形說明、載具上方的搭乘標籤、單位卡上「資料」與「觀察」的提示、小隊卡上的兩個編組、突擊命令，以及單位列表中士兵目前的動態"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -52229,7 +52228,7 @@ msgid ""
 " can spare and go to a base that can actually give them ammo, before they "
 "could stand next to a base full of ammo and never rearm"
 msgstr ""
-"迫擊砲組現在會從前進作戰基地可撥出的彈藥中，每次領取 3 發砲彈，也會前往確實能供應彈藥的基地。以前他們可能就站在彈藥充足的基地旁，卻始終不補充彈藥"
+"迫擊砲小組現在會從前進作戰基地可撥出的彈藥中，每次領取 3 發砲彈，也會前往確實能供應彈藥的基地。以前他們可能就站在彈藥充足的基地旁，卻始終不補充彈藥"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -52406,7 +52405,7 @@ msgid ""
 "only what you bought fills your cap. the HQ guards, the tunnel porters and "
 "the digger take nobodys room, and a medevac pair from a post counts to the "
 "player who bought it"
-msgstr "只有你購買的單位才會占用你的兵力名額。指揮部衛兵、坑道搬運兵與挖土機都不占任何人的名額，哨站派出的醫療後送雙人組則計入購買該組的玩家名下"
+msgstr "只有你購買的單位才會占用你的兵力名額。指揮部衛兵、地道搬運兵與挖土機都不占任何人的名額，哨站派出的醫療後送雙人組則計入購買該組的玩家名下"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -52775,8 +52774,7 @@ msgid ""
 " the rockets shooting out of a burning Grad or ammo store, smoke coloured "
 "trails instead of pink ones and no more orange needles"
 msgstr ""
-"Grad 火箭彈看起來真實許多，包括發射、火箭彈來襲，以及從燃燒中的 Grad "
-"或彈藥庫竄射而出的火箭彈；尾跡改為煙霧色而非粉紅色，也不再出現橘色針狀線條"
+"冰雹火箭彈看起來真實許多，包括發射、火箭彈來襲，以及從燃燒中的冰雹火箭車或彈藥庫竄射而出的火箭彈；尾跡改為煙霧色而非粉紅色，也不再出現橘色針狀線條"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -52885,8 +52883,7 @@ msgid ""
 "the SHAHED now comes when you click where to send it, and hits there about "
 "ten seconds later wherever on the map you aim. before, the click sent it "
 "nowhere and no drone came"
-msgstr ""
-"現在點選目標位置後，Shahed 就會出動。無論你瞄準地圖上的哪裡，約十秒後就會命中該處。先前點選位置後，無人機沒有收到目的地，也不會出動。"
+msgstr "現在點選目標位置後，「見證者」就會出動。無論你瞄準地圖上的哪裡，約十秒後就會命中該處。先前點選位置後，無人機沒有收到目的地，也不會出動。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -52900,13 +52897,13 @@ msgctxt "ui"
 msgid ""
 "the Shahed drone is available to Red and the Rebels in SKIRMISH and "
 "FRONTLINES"
-msgstr "紅方與叛軍現在可在遭遇戰與前線模式中使用 Shahed 無人機"
+msgstr "紅方與叛軍現在可在遭遇戰與前線模式中使用 見證者無人機"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
 "the TOS and the SCUD show their own pictures now, they used to show the grad"
-msgstr "TOS 和 SCUD 現在會顯示各自的圖片，先前兩者顯示的都是 Grad。"
+msgstr "TOS 和 SCUD 現在會顯示各自的圖片，先前兩者顯示的都是冰雹火箭車。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -53163,7 +53160,7 @@ msgctxt "ui"
 msgid ""
 "the digger no longer gets stuck inside the factory or building it just "
 "built, or in the tank trench, tank traps or wall it just laid"
-msgstr "挖土機不再卡在剛建好的工廠或建築物內，也不會卡在剛挖好的反戰車壕、剛布設的反戰車障礙物或牆內"
+msgstr "挖土機不再卡在剛建好的工廠或建築物內，也不會卡在剛挖好的戰車掩體、剛布設的反戰車障礙物或牆內"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -53258,7 +53255,7 @@ msgctxt "ui"
 msgid ""
 "the further forward a FOB stands the more supply and manpower its lorry "
 "brings in, a FOB near a town square brings in more again"
-msgstr "前進作戰基地越靠近前線，補給卡車運來的補給和兵員就越多。基地若靠近城鎮廣場，還能再多運一些"
+msgstr "前進作戰基地越靠近前線，補給卡車運來的補給和人力就越多。基地若靠近城鎮廣場，還能再多運一些"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -53441,7 +53438,7 @@ msgstr "無論面板展開或收合，即使關閉「顯示 FPS」，這行文�
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "the line under MEN that looked like a cap is gone, ARMY is the cap"
-msgstr "「人數」下方那條看似代表上限的線已移除。「兵力」才是上限。"
+msgstr "「人員」下方那條看似代表上限的線已移除。「兵力」才是上限。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -53511,7 +53508,7 @@ msgstr "人力現在會以可用於訓練的點數補充，不再是坐在卡車
 msgctxt "ui"
 msgid ""
 "the manpower tag at the top right no longer runs off the edge of the screen"
-msgstr "右上角的人力標籤不會再超出畫面邊緣。"
+msgstr "右上角的人員標籤不會再超出畫面邊緣。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -53662,7 +53659,7 @@ msgid ""
 "the radar truck is gone and the rebels build a FACTORY instead. it is a "
 "vehicle tunnel dug into the ground and every vehicle it builds drives up a "
 "timber ramp out of the dark"
-msgstr "雷達車已移除，反抗軍改建「工廠」。這是座挖入地下的車輛隧道，每輛出廠的車都會沿著木造斜坡，從黑暗中駛上地面"
+msgstr "雷達車已移除，反抗軍改建「工廠」。這是座挖入地下的車輛地道，每輛出廠的車都會沿著木造斜坡，從黑暗中駛上地面"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -53677,7 +53674,7 @@ msgid ""
 "the railhead is gone from FRONTLINES, no more trains. the HQ stays where it "
 "stood and still trains your guys, sends your reserves out and holds the "
 "prisoners, and holding it is still the war"
-msgstr "「前線」已移除鐵路終點站，不再有火車。指揮部仍在原地，照樣負責訓練士兵、派出預備隊及看管俘虜。守住指揮部依然是這場戰爭的關鍵"
+msgstr "「前線」已移除鐵路轉運點，不再有火車。指揮部仍在原地，照樣負責訓練士兵、派出預備隊及看管俘虜。守住指揮部依然是這場戰爭的關鍵"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -53979,7 +53976,7 @@ msgctxt "ui"
 msgid ""
 "units trained at an outpost now cost double the supply, gunner and observer "
 "68, mortar crew 250, drone pilot 204, medevacs 84"
-msgstr "現在於前哨站訓練單位所需的補給加倍：射手和觀測兵各 68、迫擊砲組 250、無人機操作員 204、醫療後送單位 84。"
+msgstr "現在於前哨站訓練單位所需的補給加倍：射手和觀測兵各 68、迫擊砲小組 250、無人機操作員 204、醫療後送單位 84。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -54061,7 +54058,7 @@ msgid ""
 "when a factory or barracks is destroyed or cancelled its tunnel entry caves "
 "in. a vehicle still on the ramp comes up where it stood and drives off and "
 "men still in the entry are put back up on the ground"
-msgstr "工廠或兵營遭摧毀或取消建造時，隧道入口會坍塌。仍在斜坡上的車輛會在原地升到地面再駛離，還在入口內的士兵也會被移回地面。"
+msgstr "工廠或兵營遭摧毀或取消建造時，地道入口會坍塌。仍在斜坡上的車輛會在原地升到地面再駛離，還在入口內的士兵也會被移回地面。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -54270,7 +54267,7 @@ msgid ""
 "numbers get big the small per minute figures step aside to make room, hover "
 "SUPPLY or MEN to see them"
 msgstr ""
-"右上方資訊列的「兵力」會顯示兵力上限。下方的橫條會逐漸填滿，接近上限時轉為琥珀色，無法再購買單位時則顯示「兵力已滿」。數字變大時，每分鐘收入的小字會自動隱藏以騰出空間，把滑鼠游標移到「補給」或「兵員」上就能查看。"
+"右上方資訊列的「兵力」會顯示兵力上限。下方的橫條會逐漸填滿，接近上限時轉為琥珀色，無法再購買單位時則顯示「兵力已滿」。數字變大時，每分鐘收入的小字會自動隱藏以騰出空間，把滑鼠游標移到「補給」或「人員」上就能查看。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -54322,7 +54319,7 @@ msgstr "你的士兵只會奉命下車。連按兩下車輛或按「下車」即
 msgctxt "ui"
 msgid ""
 "your supply and manpower coming in a minute now shows beside SUPPLY and MEN"
-msgstr "現在「補給」和「兵員」旁會分別顯示你每分鐘獲得的補給和兵員數量。"
+msgstr "現在「補給」和「人員」旁會分別顯示你每分鐘獲得的補給和人力數量。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -54401,7 +54398,7 @@ msgid ""
 "a fix for a crash to desktop in frontlines. it mostly hit about half a "
 "minute after an army broke and gave up. a man who was let go could be left "
 "with no squad for a moment and that took the game down"
-msgstr "修正「前線戰役」中遊戲閃退到桌面的問題。這通常發生在一支軍隊潰敗投降後約半分鐘。獲釋的士兵可能會短暫不隸屬於任何班，導致遊戲當機。"
+msgstr "修正「前線」中遊戲閃退到桌面的問題。這通常發生在一支軍隊潰敗投降後約半分鐘。獲釋的士兵可能會短暫不隸屬於任何班，導致遊戲當機。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -54434,7 +54431,7 @@ msgid ""
 "nearest 50 that steam sends to the list. a lobby made on an older update "
 "wont show up in a search, only in the list"
 msgstr ""
-"「多人遊戲」頁面的「建立遊戲」下方新增了搜尋欄。輸入房主 Steam 名稱開頭的幾個字，不論對方在哪裡，都能找到他開的房間，不再只限於 Steam "
+"「多人遊戲」頁面的「建立房間」下方新增了搜尋欄。輸入房主 Steam 名稱開頭的幾個字，不論對方在哪裡，都能找到他開的房間，不再只限於 Steam "
 "清單上距離最近的 50 間。用舊版遊戲建立的房間只會出現在清單上，無法透過搜尋找到。"
 
 #: scripts/ui/lobby_page.gd:179
@@ -55174,8 +55171,7 @@ msgid ""
 "press quick match on the multiplayer page, pick 1v1 or 2v2 and skirmish rts,"
 " frontlines or any game, and the game finds you players on the same version "
 "as you"
-msgstr ""
-"在「多人遊戲」頁面按「快速配對」，選擇 1v1 或 2v2，再選「遭遇戰 RTS」、「前線戰役」或「不限模式」，就能搜尋與你版本相同的玩家。"
+msgstr "在「多人遊戲」頁面按「快速配對」，選擇 1v1 或 2v2，再選「遭遇戰 RTS」、「前線」或「不限模式」，就能搜尋與你版本相同的玩家。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -55700,12 +55696,12 @@ msgstr "鐵犁"
 #: scripts/ai/campaign_hq.gd:38
 msgctxt "script"
 msgid "WINTER ROAD"
-msgstr "冬路"
+msgstr "冰路"
 
 #: scripts/ai/campaign_hq.gd:39
 msgctxt "script"
 msgid "BRIDLE"
-msgstr "馬勒"
+msgstr "韁繩"
 
 #: scripts/ai/campaign_hq.gd:39
 msgctxt "script"
@@ -56168,7 +56164,7 @@ msgstr "拉人上去"
 #: scripts/ai/soldier_brain.gd:20100
 msgctxt "script"
 msgid "ROPE"
-msgstr "攀繩"
+msgstr "拋繩救援"
 
 #: scripts/ai/soldier_brain.gd:20100
 msgctxt "script"
@@ -56995,7 +56991,7 @@ msgstr "預備隊少校"
 #: scripts/logistics/campaign_generals.gd:409
 msgctxt "script"
 msgid "no such general"
-msgstr "無此將領"
+msgstr "無此將軍"
 
 #: scripts/logistics/campaign_generals.gd:337
 msgctxt "script"
@@ -57062,14 +57058,14 @@ msgctxt "script"
 msgid ""
 "Supreme command: General %s has the front. Your generals take their orders "
 "from him."
-msgstr "最高指揮部：%s 將軍接掌全線指揮權。你的各路將領均聽其號令。"
+msgstr "最高指揮部：%s 將軍接掌全線指揮權。你的各路將軍均聽其號令。"
 
 #: scripts/logistics/campaign_generals.gd:478
 msgctxt "script"
 msgid ""
 "Supreme command hands the front back to you. The generals keep their last "
 "orders."
-msgstr "最高指揮部將前線指揮權交還給你。各將領繼續執行先前的命令。"
+msgstr "最高指揮部將前線指揮權交還給你。各將軍繼續執行先前的命令。"
 
 #: scripts/logistics/campaign_generals.gd:662
 msgctxt "script"
@@ -57702,7 +57698,7 @@ msgstr "後撤中"
 #: scripts/logistics/campaign_victory.gd:163
 msgctxt "script"
 msgid "the enemy's railhead is ours"
-msgstr "我軍已攻佔敵方鐵路轉運點"
+msgstr "我軍已奪下敵方鐵路轉運點"
 
 #: scripts/logistics/campaign_victory.gd:166
 msgctxt "script"
@@ -57842,12 +57838,12 @@ msgctxt "script"
 msgid ""
 "Full control: your generals stand down. Nothing of yours moves but on your "
 "orders."
-msgstr "全面指揮：將領已交出指揮權。麾下所有單位只依你的命令行動。"
+msgstr "完全控制：將軍已交出指揮權。麾下所有單位只依你的命令行動。"
 
 #: scripts/logistics/campaign_war.gd:709
 msgctxt "script"
 msgid "Your generals take the front back. The units you ordered stay yours."
-msgstr "將領恢復前線指揮。你下過命令的單位仍由你指揮。"
+msgstr "將軍恢復前線指揮。你下過命令的單位仍由你指揮。"
 
 #: scripts/logistics/campaign_waypoints.gd:43
 msgctxt "script"
@@ -57919,7 +57915,7 @@ msgstr "據點失守"
 #: scripts/logistics/capture_points.gd:1056
 msgctxt "script"
 msgid "MEN/MIN  POINT %s"
-msgstr "兵員/分  據點 %s"
+msgstr "人員/分  據點 %s"
 
 #: scripts/logistics/capture_points.gd:1059
 msgctxt "script"
@@ -58054,7 +58050,7 @@ msgstr "沒有空間構築附屬壕溝"
 #: scripts/logistics/fob_house.gd:449
 msgctxt "script"
 msgid "NO ROOM FOR A HATCH"
-msgstr "沒有空間開設出入口"
+msgstr "沒有空間開設地道口"
 
 #: scripts/logistics/front_air_lift.gd:265
 msgctxt "script"
@@ -58497,7 +58493,7 @@ msgstr "正在趕來"
 #: scripts/logistics/outpost_runners.gd:330
 msgctxt "script"
 msgid "RUNNERS ARE OFF"
-msgstr "補給員已關閉"
+msgstr "運補兵已關閉"
 
 #: scripts/core/net_post_runners.gd:35
 #: scripts/logistics/outpost_runners.gd:332
@@ -58508,7 +58504,7 @@ msgstr "前哨站已失守"
 #: scripts/logistics/outpost_runners.gd:334
 msgctxt "script"
 msgid "%d RUNNERS AT MOST"
-msgstr "最多 %d 名補給員"
+msgstr "最多 %d 名運補兵"
 
 #: scripts/logistics/para_drop.gd:276
 msgctxt "script"
@@ -58528,7 +58524,7 @@ msgstr "那裡沒有開闊地"
 #: scripts/logistics/para_drop.gd:302 scripts/logistics/para_drop.gd:312
 msgctxt "script"
 msgid "NOT ENOUGH MEN"
-msgstr "兵員不足"
+msgstr "人員不足"
 
 #: scripts/logistics/para_drop.gd:328
 msgctxt "script"
@@ -58789,7 +58785,7 @@ msgstr "%s 已由你控制  ·  %s 將於 %s 後開放"
 #: scripts/modes/defend.gd:929
 msgctxt "script"
 msgid "THE %s FORFEITED THE MATCH"
-msgstr "%s 已棄賽"
+msgstr "%s 認輸了"
 
 #: scripts/modes/defend.gd:950
 msgctxt "script"
@@ -59106,7 +59102,7 @@ msgstr "拾取 RPG"
 #: scripts/vehicles/scud_launcher.gd:312 scripts/vehicles/tos_launcher.gd:406
 msgctxt "script"
 msgid "GONE"
-msgstr "已被取走"
+msgstr "已不在"
 
 #: scripts/modes/royale_loot.gd:33
 msgctxt "script"
@@ -59131,7 +59127,7 @@ msgstr "拾取迫擊砲"
 #: scripts/modes/royale_loot.gd:33
 msgctxt "script"
 msgid "TAKE THE REPAIR KIT"
-msgstr "拾取維修工具組"
+msgstr "拾取維修包"
 
 #: scripts/modes/royale_loot.gd:339 scripts/modes/royale_loot.gd:404
 msgctxt "script"
@@ -59141,7 +59137,7 @@ msgstr "無人可派"
 #: scripts/modes/royale_loot.gd:378
 msgctxt "script"
 msgid "NO REPAIR KIT"
-msgstr "沒有維修工具組"
+msgstr "沒有維修包"
 
 #: scripts/modes/royale_loot.gd:391
 msgctxt "script"
@@ -59236,7 +59232,7 @@ msgstr "傘降一箱物資至部隊所在處"
 #: scripts/modes/royale_shop.gd:45
 msgctxt "script"
 msgid "REPAIR KIT"
-msgstr "維修工具組"
+msgstr "維修包"
 
 #: scripts/modes/royale_shop.gd:46
 msgctxt "script"
@@ -59306,7 +59302,7 @@ msgstr "模式   ·   %s"
 #: scripts/modes/rts_lobby.gd:422
 msgctxt "script"
 msgid "TICKETS   ·   %s"
-msgstr "兵力值   ·   %s"
+msgstr "兵力點數   ·   %s"
 
 #: scripts/modes/rts_lobby.gd:427
 msgctxt "script"
@@ -59429,7 +59425,7 @@ msgstr "建造%s所需的費用。"
 #: scripts/modes/skirmish_sheet.gd:143
 msgctxt "script"
 msgid "What the general and a player pay for one %s."
-msgstr "將領與玩家購買一單位 %s 的花費。"
+msgstr "將軍與玩家購買一單位 %s 的花費。"
 
 #: scripts/modes/skirmish_sheet.gd:30
 msgctxt "script"
@@ -59482,7 +59478,7 @@ msgstr "各陣營開局時可徵召的人數。"
 #: scripts/modes/skirmish_sheet.gd:39
 msgctxt "script"
 msgid "MEN A MINUTE"
-msgstr "每分鐘新增兵員"
+msgstr "每分鐘人員"
 
 #: scripts/modes/skirmish_sheet.gd:39
 msgctxt "script"
@@ -59494,7 +59490,7 @@ msgstr "各陣營每分鐘新增的可徵召人數。遭遇戰開局前幾分鐘
 #: scripts/modes/skirmish_sheet.gd:40
 msgctxt "script"
 msgid "MOST MEN BANKED"
-msgstr "兵員儲備上限"
+msgstr "人員儲備上限"
 
 #: scripts/modes/skirmish_sheet.gd:40
 msgctxt "script"
@@ -59506,7 +59502,7 @@ msgctxt "script"
 msgid ""
 "Supply the general does not spend below, but for an emergency (his last men,"
 " his first base, a lost lorry)."
-msgstr "將領會保留這筆補給，只在應急時動用：僅剩最後一批兵員、興建首座基地，或損失卡車。"
+msgstr "將軍會保留這筆補給，只在應急時動用：僅剩最後一批兵員、興建首座基地，或損失卡車。"
 
 #: scripts/modes/survival.gd:867
 msgctxt "script"
@@ -60263,7 +60259,7 @@ msgstr "此處已有偽裝網"
 #: scripts/world/tunnel_net.gd:860
 msgctxt "script"
 msgid "THE HATCH IS HERE"
-msgstr "此處已設有出入口"
+msgstr "此處已有地道口"
 
 #: scripts/world/bunker.gd:705 scripts/world/trench.gd:4893
 msgctxt "script"
@@ -60278,7 +60274,7 @@ msgstr "位置不合適"
 #: scripts/world/campaign_front.gd:658
 msgctxt "script"
 msgid "one stretch a general"
-msgstr "每位將領負責一個防區"
+msgstr "每位將軍負責一個防區"
 
 #: scripts/world/campaign_front.gd:660
 msgctxt "script"
@@ -60288,7 +60284,7 @@ msgstr "各防區必須涵蓋整條戰線"
 #: scripts/world/campaign_front.gd:663
 msgctxt "script"
 msgid "every general holds at least a column"
-msgstr "每位將領至少負責一欄"
+msgstr "每位將軍至少負責一欄"
 
 #: scripts/world/hill_sites.gd:34
 msgctxt "script"
@@ -60438,12 +60434,12 @@ msgstr "沒有可站立的地面"
 #: scripts/world/tunnel_entrance.gd:330 scripts/world/tunnel_exit.gd:88
 msgctxt "script"
 msgid "NOT A TUNNEL"
-msgstr "不是坑道"
+msgstr "不是地道"
 
 #: scripts/world/tunnel_entrance.gd:332 scripts/world/tunnel_entrance.gd:533
 msgctxt "script"
 msgid "ALREADY A TUNNEL"
-msgstr "此處已有坑道"
+msgstr "此處已有地道"
 
 #: scripts/world/tunnel_entrance.gd:335 scripts/world/tunnel_entrance.gd:539
 msgctxt "script"
@@ -60463,7 +60459,7 @@ msgstr "沒有空間架設梯子"
 #: scripts/world/tunnel_entrance.gd:536
 msgctxt "script"
 msgid "THEIR TUNNEL IS UNDER IT"
-msgstr "下方有敵軍坑道"
+msgstr "下方有敵軍地道"
 
 #: scripts/world/tunnel_entrance.gd:541
 msgctxt "script"
@@ -60473,17 +60469,17 @@ msgstr "此處已立樁標定工地"
 #: scripts/world/tunnel_exit.gd:92
 msgctxt "script"
 msgid "A HATCH IS THERE"
-msgstr "該處已有出入口"
+msgstr "該處已有地道口"
 
 #: scripts/world/tunnel_net.gd:850
 msgctxt "script"
 msgid "NOT IN A TUNNEL"
-msgstr "不在坑道內"
+msgstr "不在地道內"
 
 #: scripts/world/tunnel_net.gd:852
 msgctxt "script"
 msgid "NOT YOUR TUNNEL"
-msgstr "非我方坑道"
+msgstr "非我方地道"
 
 #: scripts/ui/campaign_base_panel.gd:684 scripts/ui/campaign_base_panel.gd:686
 #: scripts/ui/campaign_base_panel.gd:897 scripts/ui/campaign_base_panel.gd:898
@@ -61416,12 +61412,12 @@ msgstr "邀請碼：  "
 #: scripts/core/net_game.gd:3525
 msgctxt "script"
 msgid "Your opponent is in. Press PLAY."
-msgstr "你的對手已加入。請按「開始」。"
+msgstr "你的對手已加入。請按「遊玩」。"
 
 #: scripts/core/net_game.gd:3526
 msgctxt "script"
 msgid "%d player%s with you. Press PLAY and they come too."
-msgstr "已有 %d 名玩家%s加入。按「開始」後，他們會一同進入。"
+msgstr "已有 %d 名玩家%s加入。按「遊玩」後，他們會一同進入。"
 
 #: scripts/core/net_game.gd:3528
 msgctxt "script"
@@ -61477,7 +61473,7 @@ msgstr "兩個位置皆已被占用"
 #: scripts/core/net_post_runners.gd:35
 msgctxt "script"
 msgid "3 RUNNERS AT MOST"
-msgstr "最多 3 名傳令兵"
+msgstr "最多 3 名運補兵"
 
 #: scripts/core/perf_lab.gd:1059 scripts/core/perf_lab.gd:1484
 #: scripts/core/perf_lab.gd:1531
@@ -62462,7 +62458,7 @@ msgstr "第一"
 #: scripts/ui/aar_story.gd:527
 msgctxt "script"
 msgid "hulls"
-msgstr "車體"
+msgstr "載具"
 
 #: scripts/ui/aar_story.gd:1058 scripts/ui/aar_story.gd:1178
 #: scripts/ui/aar_story.gd:696 scripts/ui/aar_story.gd:904
@@ -62470,7 +62466,7 @@ msgstr "車體"
 #: scripts/ui/aar_story.gd:975
 msgctxt "script"
 msgid "hull"
-msgstr "車體"
+msgstr "載具"
 
 #: scripts/ui/aar_story.gd:753
 msgctxt "script"
@@ -62593,7 +62589,7 @@ msgid ""
 "your move saved. TIME EACH CUT times them all. Only your screen changes, and"
 " closing PERFORMANCE puts everything back."
 msgstr ""
-"將鏡頭拉遠，超過「起始縮放值」後，拖曳任一列的滑桿即可降載，該列會顯示省下的影格時間。按「逐項測量」可測量全部項目。這只會改變你的畫面；關閉「效能」即恢復原狀。"
+"將鏡頭拉遠，超過「起始縮放值」後，拖曳任一列的滑桿即可降載，該列會顯示省下的影格時間。按「逐項計時」可測量全部項目。這只會改變你的畫面；關閉「效能」即恢復原狀。"
 
 #: scripts/ui/post_marks.gd:155
 msgctxt "script"
@@ -62608,7 +62604,7 @@ msgstr "前哨站 · 交火中"
 #: scripts/ui/post_marks.gd:157
 msgctxt "script"
 msgid "OUTPOST · CUT OFF"
-msgstr "前哨站 · 遭孤立"
+msgstr "前哨站 · 補給中斷"
 
 #: scripts/ui/rts_radar.gd:2254
 msgctxt "script"
@@ -63062,14 +63058,14 @@ msgctxt "script"
 msgid ""
 "The squad you have selected: its men by fire team, its ammunition and its "
 "orders. The one in use is gold."
-msgstr "這裡顯示所選小隊各火力組的成員、小隊彈藥與命令。金色代表目前執行的命令。"
+msgstr "這裡顯示所選小隊各戰鬥小組的成員、小隊彈藥與指令。金色代表目前執行的指令。"
 
 #: scripts/ui/ui_guide_words.gd:141
 msgctxt "script"
 msgid ""
 "The squad's men by fire team. Each one shows his wounds, his ammunition and "
 "his weapon."
-msgstr "小隊成員依火力組排列，每人都會顯示傷勢、彈藥與武器。"
+msgstr "小隊成員依戰鬥小組排列，每人都會顯示傷勢、彈藥與武器。"
 
 #: scripts/ui/ui_guide_words.gd:143
 msgctxt "script"
@@ -63095,7 +63091,7 @@ msgctxt "script"
 msgid ""
 "The squad's men by fire team. Each man's rank, weapon, wounds and ammunition"
 " are shown."
-msgstr "小隊成員依火力組排列，可查看每人的軍階、武器、傷勢與彈藥。"
+msgstr "小隊成員依戰鬥小組排列，可查看每人的軍階、武器、傷勢與彈藥。"
 
 #: scripts/ui/ui_guide_words.gd:149
 msgctxt "script"
@@ -63255,7 +63251,7 @@ msgstr "點擊房屋即可顯示此按鈕。"
 #: scripts/ui/ui_guide_words.gd:238
 msgctxt "script"
 msgid "A hatch into the tunnels, and where it leads."
-msgstr "顯示地道入口及其通往的位置。"
+msgstr "顯示地道口及其通往的位置。"
 
 #: scripts/ui/ui_guide_words.gd:24
 msgctxt "script"
@@ -63269,7 +63265,7 @@ msgctxt "script"
 msgid ""
 "AUTO follows what you have selected. SQUAD is one squad's net, SQUADS all of"
 " yours and COMMAND the officers above them."
-msgstr "「自動」會隨選取的單位切換。「單一小隊」只收聽一個小隊的通聯，「小隊」收聽我方所有小隊，「指揮」則收聽上級軍官的通聯。"
+msgstr "「自動」會隨選取的單位切換。「小隊」只收聽一個小隊的通聯，「所有小隊」收聽我方所有小隊，「指揮」則收聽上級軍官的通聯。"
 
 #: scripts/ui/ui_guide_words.gd:247
 msgctxt "script"
@@ -63330,7 +63326,7 @@ msgctxt "script"
 msgid ""
 "The next train into your railhead. The ring fills as it comes. LINE CUT in "
 "amber means the railway is cut."
-msgstr "顯示下一班駛抵我方鐵路轉運站的列車。列車越近，進度環越滿。琥珀色的「補給線中斷」表示鐵路已被切斷。"
+msgstr "顯示下一班駛抵我方鐵路轉運點的列車。列車越近，進度環越滿。琥珀色的「補給線中斷」表示鐵路已被切斷。"
 
 #: scripts/ui/ui_guide_words.gd:270
 msgctxt "script"
@@ -63407,7 +63403,7 @@ msgctxt "script"
 msgid ""
 "A line for each general: his rank, his stretch of the front and what it is "
 "doing. The switch at the top hands the whole front to the supreme command."
-msgstr "每位將領各占一列，顯示軍階、負責的戰線區段及該段戰況。開啟上方的開關，即可將整條戰線交給最高指揮部。"
+msgstr "每位將軍各占一列，顯示軍階、負責的戰線區段及該段戰況。開啟上方的開關，即可將整條戰線交給最高統帥部。"
 
 #: scripts/ui/ui_guide_words.gd:301
 msgctxt "script"
@@ -63517,7 +63513,7 @@ msgstr "單向攻擊無人機，可瞄準戰車、建築或地面。它飛得又
 #: scripts/ui/ui_guide_words.gd:336
 msgctxt "script"
 msgid "SHAHED"
-msgstr "SHAHED"
+msgstr "見證者"
 
 #: scripts/ui/ui_guide_words.gd:337
 msgctxt "script"
@@ -63559,7 +63555,7 @@ msgstr "提供堅實掩護的混凝土牆。"
 #: scripts/ui/ui_guide_words.gd:347
 msgctxt "script"
 msgid "A mortar team that fires over walls and into trenches."
-msgstr "能越過牆壁、轟擊壕溝內目標的迫擊砲組。"
+msgstr "能越過牆壁、轟擊壕溝內目標的迫擊砲小組。"
 
 #: scripts/ui/ui_guide_words.gd:35
 msgctxt "script"
@@ -63646,7 +63642,7 @@ msgctxt "script"
 msgid ""
 "The rebels' rocket truck. It has fewer rockets than a Grad, less range and "
 "less accuracy, and a quicker reload."
-msgstr "叛軍的火箭砲車。比起 Grad，它載彈較少、射程較短、準度較低，但裝填較快。"
+msgstr "叛軍的火箭砲車。比起冰雹火箭車，它載彈較少、射程較短、準度較低，但裝填較快。"
 
 #: scripts/ui/ui_guide_words.gd:414
 msgctxt "script"
@@ -63658,7 +63654,7 @@ msgstr "由 2 名 RPG 射手與 1 名負責掩護的步槍兵組成，擅長近�
 #: scripts/ui/ui_guide_words.gd:415
 msgctxt "script"
 msgid "A scouting team of a marksman, a drone operator and two riflemen."
-msgstr "由一名特等射手、一名無人機操作員與兩名步槍兵組成的偵察組。"
+msgstr "由一名特等射手、一名無人機操作員與兩名步槍兵組成的偵察小組。"
 
 #: scripts/ui/ui_guide_words.gd:416
 msgctxt "script"
@@ -63672,7 +63668,7 @@ msgctxt "script"
 msgid ""
 "An anti-tank missile team: the launcher, its two men and a rifleman to guard"
 " them. Set it up and it destroys tanks at long range."
-msgstr "反戰車飛彈組：一具發射器、兩名操作手及一名負責掩護的步槍兵。架設後可在遠距離摧毀戰車。"
+msgstr "反戰車飛彈小組：一具發射器、兩名操作手及一名負責掩護的步槍兵。架設後可在遠距離摧毀戰車。"
 
 #: scripts/ui/ui_guide_words.gd:423
 msgctxt "script"
@@ -63987,7 +63983,7 @@ msgstr "「遊戲百科」附有圖解，箭頭會指出各段說明對應的位
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "you can recruit and call in reserves while paused in FRONTLINES"
-msgstr "在「前線戰役」模式中，現在可在暫停期間徵召部隊與呼叫預備隊"
+msgstr "在「前線」模式中，現在可在暫停期間徵召部隊與呼叫預備隊"
 
 #: scripts/ui/loading_tips.gd:134
 msgctxt "ui"
@@ -64177,7 +64173,7 @@ msgstr "研究所"
 #: scripts/ui/wiki/wiki_page.gd:107
 msgctxt "ui"
 msgid "SILO"
-msgstr "飛彈井"
+msgstr "發射井"
 
 #: scripts/ui/wiki/wiki_page.gd:435
 msgctxt "ui"
@@ -64252,12 +64248,12 @@ msgstr "呼叫空襲需要「直升機坪」，費用不適用任何折扣。"
 #: scripts/ui/wiki/wiki_words.gd:100
 msgctxt "ui"
 msgid "in FRONTLINES it costs 3000 supply"
-msgstr "在「前線戰役」中消耗 3000 補給。"
+msgstr "在「前線」中消耗 3000 補給。"
 
 #: scripts/ui/wiki/wiki_words.gd:100
 msgctxt "ui"
 msgid "in FRONTLINES it costs 5000 supply"
-msgstr "在「前線戰役」中消耗 5000 補給。"
+msgstr "在「前線」中消耗 5000 補給。"
 
 #: scripts/ui/wiki/wiki_words.gd:100
 msgctxt "ui"
@@ -64277,7 +64273,7 @@ msgstr "地面上的人都看不到這些地雷，你也必須把鏡頭拉到最
 #: scripts/ui/wiki/wiki_words.gd:100
 msgctxt "ui"
 msgid "one jet flies at a time. in FRONTLINES it costs 3000 supply"
-msgstr "一次只能出動一架戰機。在「前線戰役」中需花費 3000 補給。"
+msgstr "一次只能出動一架戰機。在「前線」中需花費 3000 補給。"
 
 #: scripts/ui/wiki/wiki_words.gd:100
 msgctxt "ui"
@@ -64366,7 +64362,7 @@ msgstr "東方陣營與叛軍可以對視野內任何地方派出無人機，目
 msgctxt "ui"
 msgid ""
 "the INFANTRY mode has the one-way drone. FRONTLINES has no one-way drone"
-msgstr "「步兵」模式有單向攻擊無人機。「前線戰役」沒有單向攻擊無人機。"
+msgstr "「步兵」模式有單向攻擊無人機。「前線」沒有單向攻擊無人機。"
 
 #: scripts/ui/wiki/wiki_words.gd:101
 msgctxt "ui"
@@ -64475,7 +64471,7 @@ msgstr "移動中"
 #: scripts/ui/wiki/wiki_words.gd:105
 msgctxt "ui"
 msgid "SECURE AREA"
-msgstr "肅清區域"
+msgstr "確保區域"
 
 #: scripts/ui/wiki/wiki_words.gd:105
 msgctxt "ui"
@@ -64738,7 +64734,7 @@ msgctxt "ui"
 msgid ""
 "CLASSIC opens a command wheel on a right click on a selected soldier, with "
 "STAND, RETURN FIRE, SUPPRESS AREA, GET HIM and more"
-msgstr "「經典」模式下，在已選取的士兵身上按右鍵會開啟指令輪盤，內有「站立」、「還擊」、「壓制區域」、「去救他」等命令。"
+msgstr "「舊版」指令配置下，在已選取的士兵身上按右鍵會開啟指令輪盤，內有「站立」、「還擊」、「壓制區域」、「去救他」等指令。"
 
 #: scripts/ui/wiki/wiki_words.gd:107
 msgctxt "ui"
@@ -64756,12 +64752,12 @@ msgctxt "ui"
 msgid ""
 "OPTIONS has an Orders layout row, NEW or CLASSIC. NEW is the default, and "
 "these pages describe it"
-msgstr "「選項」中的「命令配置」可選「新版」或「經典」。預設使用「新版」，這幾頁介紹的就是新版操作。"
+msgstr "「選項」中的「指令配置」可選「新版」或「舊版」。預設使用「新版」，這幾頁介紹的就是新版操作。"
 
 #: scripts/ui/wiki/wiki_words.gd:107
 msgctxt "ui"
 msgid "THE CLASSIC ORDERS"
-msgstr "經典命令"
+msgstr "舊版指令"
 
 #: scripts/ui/wiki/wiki_words.gd:107
 msgctxt "ui"
@@ -64918,7 +64914,7 @@ msgstr "找不到能抵達的掩體時，士兵會就地作戰。"
 #: scripts/ui/wiki/wiki_words.gd:111
 msgctxt "ui"
 msgid "NERVE"
-msgstr "士氣"
+msgstr "膽量"
 
 #: scripts/ui/wiki/wiki_words.gd:111
 msgctxt "ui"
@@ -64971,14 +64967,14 @@ msgstr "猛烈的火力、身上的傷勢、彈藥短缺、身旁同袍傷亡，
 #: scripts/ui/wiki/wiki_words.gd:111
 msgctxt "ui"
 msgid "his plate shows UNDER FIRE, PINNED, NO AMMO and why he is lying down"
-msgstr "士兵的狀態牌會顯示「遭受火力壓制」、「遭壓制」、「無彈藥」，以及他臥倒的原因。"
+msgstr "士兵的狀態牌會顯示「遭受火力壓制」、「被壓制」、「無彈藥」，以及他臥倒的原因。"
 
 #: scripts/ui/wiki/wiki_words.gd:111
 msgctxt "ui"
 msgid ""
 "past a point he is PINNED. he stays down and fires blind until the fire "
 "eases"
-msgstr "壓制累積到一定程度，士兵就會進入「遭壓制」狀態。他會伏低身子盲射，直到敵方火力減弱。"
+msgstr "壓制累積到一定程度，士兵就會進入「被壓制」狀態。他會伏低身子盲射，直到敵方火力減弱。"
 
 #: scripts/ui/wiki/wiki_words.gd:111
 msgctxt "ui"
@@ -64991,30 +64987,30 @@ msgstr "在建築物內、牆邊或門口的士兵不會潰退，也不會投降
 msgctxt "ui"
 msgid ""
 "soldiers of their own near them, a leader and their own vehicles steady them"
-msgstr "附近有同袍、指揮官或友軍車輛，都能穩定士兵的士氣。"
+msgstr "附近有同袍、隊長或友軍車輛，都能穩定士兵的士氣。"
 
 #: scripts/ui/wiki/wiki_words.gd:111
 msgctxt "ui"
 msgid ""
 "soldiers under your direct control stay where you put them and never break"
-msgstr "由你直接操控的士兵會守在你指定的位置，絕不潰退。"
+msgstr "由你直接控制的士兵會守在你指定的位置，絕不潰退。"
 
 #: scripts/ui/wiki/wiki_words.gd:111
 msgctxt "ui"
 msgid ""
 "the wounded and soldiers in a vehicle never break either. neither do mortar "
 "crews, ATGM teams, snipers, spotters and special forces"
-msgstr "傷兵和車上的士兵也不會潰退。迫擊砲組、反戰車飛彈組、狙擊手、觀測手和特種部隊亦同。"
+msgstr "傷兵和車上的士兵也不會潰退。迫擊砲小組、反戰車飛彈小組、狙擊手、觀測手和特種部隊亦同。"
 
 #: scripts/ui/wiki/wiki_words.gd:112
 msgctxt "ui"
 msgid "CLOSE QUARTERS"
-msgstr "近戰"
+msgstr "近距離戰鬥"
 
 #: scripts/ui/wiki/wiki_words.gd:112
 msgctxt "ui"
 msgid "GRENADES AND CLOSE QUARTERS"
-msgstr "手榴彈與近戰"
+msgstr "手榴彈與近距離戰鬥"
 
 #: scripts/ui/wiki/wiki_words.gd:112
 msgctxt "ui"
@@ -65073,7 +65069,7 @@ msgctxt "ui"
 msgid ""
 "under your direct control they throw only when you order it. THROW A GRENADE"
 " is on the ORDERS page of CONTROLS"
-msgstr "由你直接操控時，士兵只會在你下令時投擲手榴彈。「投擲手榴彈」位於「操作」的「命令」頁面。"
+msgstr "由你直接控制時，士兵只會在你下令時投擲手榴彈。「投擲手榴彈」位於「操作」的「命令」頁面。"
 
 #: scripts/ui/wiki/wiki_words.gd:112
 msgctxt "ui"
@@ -65245,7 +65241,7 @@ msgctxt "ui"
 msgid ""
 "TRAIN AMBULANCE on the tent panel buys an ambulance for 210 supply. it holds"
 " four wounded and waits at the casualty point of the tent"
-msgstr "在帳篷面板按「訓練救護車」，可花費 210 點補給取得 1 輛救護車。救護車可載 4 名傷兵，會在帳篷的傷患集結點待命。"
+msgstr "在帳篷面板按「訓練救護車」，可花費 210 點補給取得 1 輛救護車。救護車可載 4 名傷兵，會在帳篷的傷員集合點待命。"
 
 #: scripts/ui/wiki/wiki_words.gd:117
 msgctxt "ui"
@@ -65280,7 +65276,7 @@ msgctxt "ui"
 msgid ""
 "select the tent and right click the ground to set its casualty point. right "
 "click it again to clear it"
-msgstr "選取帳篷後，在地面按滑鼠右鍵即可指定傷患集結點。在該點再按一次右鍵即可取消。"
+msgstr "選取帳篷後，在地面按滑鼠右鍵即可指定傷員集合點。在該點再按一次右鍵即可取消。"
 
 #: scripts/ui/wiki/wiki_words.gd:117
 msgctxt "ui"
@@ -65371,7 +65367,7 @@ msgctxt "ui"
 msgid ""
 "soldiers under your direct control never surrender, and neither do mortar "
 "crews, ATGM teams, snipers, spotters and special forces"
-msgstr "受你直接控制的士兵絕不投降，迫擊砲組、反戰車飛彈組、狙擊手、觀測手與特種部隊也一樣。"
+msgstr "受你直接控制的士兵絕不投降，迫擊砲小組、反戰車飛彈小組、狙擊手、觀測手與特種部隊也一樣。"
 
 #: scripts/ui/wiki/wiki_words.gd:120
 msgctxt "ui"
@@ -65427,7 +65423,7 @@ msgstr "敵軍會立刻停止朝他射擊，他的狀態牌也會顯示「被俘
 #: scripts/ui/wiki/wiki_words.gd:121
 msgctxt "ui"
 msgid "the generals free their own soldiers the same way"
-msgstr "將領也會用相同的方式解救己方士兵。"
+msgstr "將軍也會用相同的方式解救己方士兵。"
 
 #: scripts/ui/wiki/wiki_words.gd:121
 msgctxt "ui"
@@ -65476,7 +65472,7 @@ msgctxt "ui"
 msgid ""
 "a soldier of higher rank is quicker to react, to aim and to reload. he can "
 "keep his nerve longer, see farther and shake off fire sooner"
-msgstr "軍階越高的士兵反應、瞄準與裝填速度越快，更能沉住氣、視野更遠，也更快從火力壓制中恢復。"
+msgstr "軍階越高的士兵反應、瞄準與裝填速度越快，膽量撐得更久、視野更遠，也更快從火力壓制中恢復。"
 
 #: scripts/ui/wiki/wiki_words.gd:124
 msgctxt "ui"
@@ -65488,7 +65484,7 @@ msgctxt "ui"
 msgid ""
 "a squad that stays together is RAW at first, then FORMED, DRILLED, SEASONED "
 "and after 20 minutes HARDENED"
-msgstr "小隊持續共同行動，起初是「新兵」，接著依序升為「已編組」、「訓練有素」、「老練」，滿 20 分鐘後成為「悍兵」。"
+msgstr "小隊持續共同行動，起初是「生疏」，接著依序升為「已編組」、「訓練有素」、「老練」，滿 20 分鐘後成為「悍兵」。"
 
 #: scripts/ui/wiki/wiki_words.gd:124
 msgctxt "ui"
@@ -65578,7 +65574,7 @@ msgstr "BTR-80"
 #: scripts/ui/wiki/wiki_words.gd:20
 msgctxt "ui"
 msgid "SUPPLY IN FRONTLINES"
-msgstr "前線戰役補給"
+msgstr "前線補給"
 
 #: scripts/ui/wiki/wiki_words.gd:21 scripts/ui/wiki/wiki_words.gd:66
 #: scripts/ui/wiki/wiki_words.gd:67
@@ -65693,7 +65689,7 @@ msgstr "在「防守」模式中，你要守住指揮部，抵擋規模一波比
 #: scripts/ui/wiki/wiki_words.gd:51
 msgctxt "ui"
 msgid "FRONTLINES is a war over a whole front in real time"
-msgstr "「前線戰役」是一場橫跨整條戰線的即時戰爭。"
+msgstr "「前線」是一場橫跨整條戰線的即時戰爭。"
 
 #: scripts/ui/wiki/wiki_words.gd:51
 msgctxt "ui"
@@ -65792,7 +65788,7 @@ msgstr "教學共有五章：「你的部隊」、「接敵」、「突擊」、
 #: scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
 msgid "AI SUPPLY sets how much the generals earn, from 50% to 200%"
-msgstr "「AI 補給」決定將領能獲得多少補給，可設為 50% 至 200%。"
+msgstr "「AI 補給」決定將軍能獲得多少補給，可設為 50% 至 200%。"
 
 #: scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
@@ -65802,7 +65798,7 @@ msgid ""
 " and its last step is UNLIMITED. in a lobby every player has to agree before"
 " it goes past 300 in all"
 msgstr ""
-"席位頁面的「兵力上限」決定每位玩家最多能有多少兵力，顯示格式為「每人 150 · 合計 300」。預設由各席位平分 300 "
+"席位頁面的「兵力上限」決定每位玩家最多能有多少兵力，顯示格式為「各 150 · 共 300」。預設由各席位平分 300 "
 "兵力，最高一檔為「無限制」。在大廳內，必須所有玩家都同意，總兵力上限才能超過 300。"
 
 #: scripts/ui/wiki/wiki_words.gd:53
@@ -65810,7 +65806,7 @@ msgctxt "ui"
 msgid ""
 "ENEMY is one side, or THE OTHER TWO and THE OTHER FIVE when three or six "
 "sides play"
-msgstr "「敵軍」通常只有一個陣營；三方或六方對戰時，則分別顯示「另外兩方」或「另外五方」。"
+msgstr "「敵方」通常只有一個陣營；三方或六方對戰時，則分別顯示「另外兩方」或「另外五方」。"
 
 #: scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
@@ -65822,12 +65818,12 @@ msgstr "「戰爭迷霧」可選「關閉」、「開啟」或「全黑」。選
 #: scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
 msgid "GENERALS"
-msgstr "將領"
+msgstr "將軍"
 
 #: scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
 msgid "MODE is LEGACY or CONQUEST"
-msgstr "「模式」可選「舊版」或「征服」。"
+msgstr "「模式」可選「傳統」或「征服」。"
 
 #: scripts/ui/wiki/wiki_words.gd:53 scripts/ui/wiki/wiki_words.gd:55
 msgctxt "ui"
@@ -65837,14 +65833,14 @@ msgstr "對戰設定"
 #: scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
 msgid "WATCH THE AI PLAY gives your side to a general as well, and you watch"
-msgstr "選擇「觀看 AI 對戰」後，你的陣營也會交由將領指揮，你只需觀戰。"
+msgstr "選擇「觀看 AI 對戰」後，你的陣營也會交由將軍指揮，你只需觀戰。"
 
 #: scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
 msgid ""
 "a general sees only what its own soldiers see, and pays the same prices as "
 "you"
-msgstr "將領只能看見己方士兵看到的事物，各項花費也和你相同。"
+msgstr "將軍只能看見己方士兵看到的事物，各項花費也和你相同。"
 
 #: scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
@@ -65859,28 +65855,28 @@ msgstr "失去所有基地的陣營即告落敗。"
 #: scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
 msgid "a side with no tickets left has lost"
-msgstr "兵力值歸零的一方即告落敗。"
+msgstr "兵力點數歸零的一方即告落敗。"
 
 #: scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
 msgid ""
 "each seat is empty, a player, or a bot with its own general. a bot can also "
 "sit on your side"
-msgstr "每個席位可留空、由玩家加入，或交給電腦。每個電腦席位都有自己的將領，也可以和你同陣營。"
+msgstr "每個席位可留空、由玩家加入，或交給電腦。每個電腦席位都有自己的將軍，也可以和你同陣營。"
 
 #: scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
 msgid ""
 "each side has 150 tickets at the start, or 200, 400, 600 or 800 if you "
 "change the row"
-msgstr "各陣營開局有 150 點兵力值，也可在該列改為 200、400、600 或 800 點。"
+msgstr "各陣營開局有 150 兵力點數，也可在該列改為 200、400、600 或 800 點。"
 
 #: scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
 msgid ""
 "every bot seat has its own general. ECHELON is the first on the row, and it "
 "pairs its infantry squads with vehicles"
-msgstr "每個電腦席位都有自己的將領。「梯隊」排在該列第一個，會讓步兵小隊與載具搭配行動。"
+msgstr "每個電腦席位都有自己的將軍。「步車協同派」排在該列第一個，會讓步兵小隊與載具搭配行動。"
 
 #: scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
@@ -65890,21 +65886,21 @@ msgstr "每個陣營至少要有一名玩家或電腦玩家。"
 #: scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
 msgid "every soldier lost costs 1 ticket and a base costs 25"
-msgstr "每損失一名士兵扣除 1 點兵力值，失去一座基地扣除 25 點。"
+msgstr "每損失一名士兵扣除 1 兵力點數，失去一座基地扣除 25 點。"
 
 #: scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
 msgid ""
 "it is played against generals, with friends against generals, or against "
 "other players"
-msgstr "你可以獨自迎戰將領、與朋友聯手對抗將領，或與其他玩家對戰。"
+msgstr "你可以獨自迎戰將軍、與朋友聯手對抗將軍，或與其他玩家對戰。"
 
 #: scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
 msgid ""
 "losing a tank or a helicopter takes 4 tickets, an armoured carrier 3, a "
 "supply vehicle 1 and any other vehicle 2"
-msgstr "損失一輛戰車或一架直升機扣除 4 點兵力值，裝甲運兵車扣除 3 點，補給車扣除 1 點，其餘載具扣除 2 點。"
+msgstr "損失一輛戰車或一架直升機扣除 4 兵力點數，裝甲運兵車扣除 3 點，補給車扣除 1 點，其餘載具扣除 2 點。"
 
 #: scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
@@ -65917,13 +65913,13 @@ msgstr "先選地圖。第一張卡片是「地圖產生器」，可為這場對
 msgctxt "ui"
 msgid ""
 "the next page has YOUR SIDE, ENEMY, MODE, FOG OF WAR, MAP SIZE and the seats"
-msgstr "下一頁可設定「我方」、「敵軍」、「模式」、「戰爭迷霧」、「地圖尺寸」及各席位。"
+msgstr "下一頁可設定「你的陣營」、「敵方」、「模式」、「戰爭迷霧」、「地圖大小」及各席位。"
 
 #: scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
 msgid ""
 "the others on the row are EXPERIMENTAL, SPEARHEAD, DEM, PLAYER 1 and DEFAULT"
-msgstr "同一列的其他選項為「實驗性」、「先鋒」、「DEM」、「玩家 1」與「預設」。"
+msgstr "同一列的其他選項為「穩紮派」、「先轟」、「反玩家」、「開發者流」與「標準型」。"
 
 #: scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
@@ -65935,14 +65931,14 @@ msgstr "席位配置可選 1v1、2v2、3v3、三方混戰、三方各兩人，�
 #: scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
 msgid "the side holding fewer flags loses tickets over time"
-msgstr "控制旗點較少的陣營會持續流失兵力值。"
+msgstr "控制旗點較少的陣營會持續流失兵力點數。"
 
 #: scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
 msgid ""
 "there are 3 flags in a 1v1 and 5 when a side has two players. a warning "
 "shows when your tickets drop under a quarter"
-msgstr "1v1 時有 3 個旗點，每方有兩名玩家時則有 5 個。當我方兵力值低於初始值的四分之一時，畫面會顯示警告。"
+msgstr "1v1 時有 3 個旗點，每方有兩名玩家時則有 5 個。當我方兵力點數低於初始值的四分之一時，畫面會顯示警告。"
 
 #: scripts/ui/wiki/wiki_words.gd:53
 msgctxt "ui"
@@ -65959,7 +65955,7 @@ msgstr "城市設定"
 msgctxt "ui"
 msgid ""
 "INDUSTRY is NONE, SOME or MORE, industrial works on the edges of the city"
-msgstr "「工業區」可選「無」、「部分」或「較多」，決定城市邊緣的工業設施數量。"
+msgstr "「工業區」可選「無」、「部分」或「更多」，決定城市邊緣的工業設施數量。"
 
 #: scripts/ui/wiki/wiki_words.gd:54
 msgctxt "ui"
@@ -65978,7 +65974,7 @@ msgctxt "ui"
 msgid ""
 "OUTSKIRTS is FEW, SOME or MANY, houses with gardens round the edge of the "
 "city"
-msgstr "「郊區」可選「少量」、「部分」或「多」，決定城市外圍有多少附庭院的住宅。"
+msgstr "「市郊」可選「少量」、「部分」或「多」，決定城市外圍有多少附庭院的住宅。"
 
 #: scripts/ui/wiki/wiki_words.gd:54
 msgctxt "ui"
@@ -65993,7 +65989,7 @@ msgid ""
 "RIVER is NONE, ONE or TWO. a river runs along one side of the city, with a "
 "street on each bank and a bridge wherever an avenue crosses it. with sea or "
 "cliffs round the city there is no river"
-msgstr "「河流」可選「無」、「1 條」或「2 條」。河流沿市區一側流過，兩岸各有一條街道，大道跨河處都有橋。若城市四周是海或峭壁，就不會有河流。"
+msgstr "「河流」可選「無」、「一」或「兩」。河流沿市區一側流過，兩岸各有一條街道，大道跨河處都有橋。若城市四周是海或峭壁，就不會有河流。"
 
 #: scripts/ui/wiki/wiki_words.gd:54
 msgctxt "ui"
@@ -66030,7 +66026,7 @@ msgstr "沒有冰雹火箭車、榴彈砲、TOS、飛毛腿或喀秋莎。"
 #: scripts/ui/wiki/wiki_words.gd:54
 msgctxt "ui"
 msgid "there is no air defence, the MANPADS team included, as nothing flies"
-msgstr "由於沒有空中單位，因此也沒有防空單位，包括肩射防空飛彈組。"
+msgstr "由於沒有空中單位，因此也沒有防空單位，包括肩射防空飛彈小組。"
 
 #: scripts/ui/wiki/wiki_words.gd:54
 msgctxt "ui"
@@ -66044,26 +66040,26 @@ msgctxt "ui"
 msgid ""
 "AI COMMANDER is ECHELON or CLASSIC. CLASSIC is the general from before "
 "ECHELON"
-msgstr "「AI 指揮官」可選「梯隊」或「經典」。「經典」沿用「梯隊」推出前的將領。"
+msgstr "「AI 指揮官」可選「步車協同派」或「舊版」。「舊版」沿用「步車協同派」推出前的將軍。"
 
 #: scripts/ui/wiki/wiki_words.gd:55
 msgctxt "ui"
 msgid ""
 "CARRY ON continues your war from where you left it and shows its day and "
 "hour. A NEW WAR starts a fresh one"
-msgstr "「繼續」會顯示上次打到第幾天、幾點，選取即可接續進度。「展開新戰爭」則會從頭開戰。"
+msgstr "「繼續」會顯示上次打到第幾天、幾點，選取即可接續進度。「新戰爭」則會從頭開戰。"
 
 #: scripts/ui/wiki/wiki_words.gd:55
 msgctxt "ui"
 msgid ""
 "FRONTLINES is a war over a whole front in real time. every battle on the "
 "front plays at full speed, and the war goes on around it"
-msgstr "「前線戰役」涵蓋整條戰線，各處戰鬥都以正常速度即時進行。你投入一場戰鬥時，其他地區的戰事也不會暫停。"
+msgstr "「前線」涵蓋整條戰線，各處戰鬥都以正常速度即時進行。你投入一場戰鬥時，其他地區的戰事也不會暫停。"
 
 #: scripts/ui/wiki/wiki_words.gd:55
 msgctxt "ui"
 msgid "FRONTLINES is first on the GAME row in a MULTIPLAYER lobby"
-msgstr "「前線戰役」是「多人遊戲」大廳「遊戲」列的第一個選項。"
+msgstr "「前線」是「多人遊戲」大廳「遊戲」列的第一個選項。"
 
 #: scripts/ui/wiki/wiki_words.gd:55
 msgctxt "ui"
@@ -66091,7 +66087,7 @@ msgid ""
 "THE MODE is DEFAULT or INFANTRY. DEFAULT is the whole war with armour, "
 "artillery, rockets, aircraft and air defence. INFANTRY is lower down this "
 "page"
-msgstr "「遊戲模式」可選「預設」或「步兵」。「預設」是完整戰役，包含裝甲部隊、火砲、火箭彈、航空器及防空部隊。「步兵」模式詳見本頁下方。"
+msgstr "「遊戲模式」可選「預設」或「步兵」。「預設」是完整戰爭，包含裝甲部隊、火砲、火箭彈、航空器及防空部隊。「步兵」模式詳見本頁下方。"
 
 #: scripts/ui/wiki/wiki_words.gd:55
 msgctxt "ui"
@@ -66101,7 +66097,7 @@ msgstr "勝敗條件"
 #: scripts/ui/wiki/wiki_words.gd:55
 msgctxt "ui"
 msgid "YOUR GENERALS"
-msgstr "你的將領"
+msgstr "你的將軍"
 
 #: scripts/ui/wiki/wiki_words.gd:55
 msgctxt "ui"
@@ -66118,7 +66114,7 @@ msgctxt "ui"
 msgid ""
 "every player starts with two diggers and his supply. the general starts the "
 "same way and buys its army as you do"
-msgstr "每位玩家開局都有 2 輛挖掘機和自己的補給。將領的起始條件相同，也和你一樣要花補給購買部隊。"
+msgstr "每位玩家開局都有 2 輛挖土機和自己的補給。將軍的起始條件相同，也和你一樣要花補給購買部隊。"
 
 #: scripts/ui/wiki/wiki_words.gd:55
 msgctxt "ui"
@@ -66126,14 +66122,14 @@ msgid ""
 "ground is held by what is built on it, an HQ, a forward base, an outpost, or"
 " a trench or building with soldiers in it. soldiers on their own hold "
 "nothing"
-msgstr "控制土地靠的是地面上的據點：指揮部、前進基地、前哨站，或有士兵駐守的壕溝與建築。光靠士兵無法控制土地。"
+msgstr "控制土地靠的是建在上面的設施：指揮部、前進基地、前哨站，或有士兵駐守的壕溝與建築。光靠士兵無法控制土地。"
 
 #: scripts/ui/wiki/wiki_words.gd:55
 msgctxt "ui"
 msgid ""
 "hold ALT and drag to draw a line for them to hold. hold CTRL and drag to "
 "draw an attack"
-msgstr "按住 ALT 拖曳可畫出要將領固守的防線；按住 CTRL 拖曳可畫出進攻路線。"
+msgstr "按住 ALT 拖曳可畫出要將軍固守的防線；按住 CTRL 拖曳可畫出進攻路線。"
 
 #: scripts/ui/wiki/wiki_words.gd:55
 msgctxt "ui"
@@ -66166,14 +66162,14 @@ msgctxt "ui"
 msgid ""
 "pick a map from PRE-MADE MAPS or make one with MAP GENERATOR, then choose "
 "YOUR SIDE"
-msgstr "從「預製地圖」選一張地圖，或用「地圖產生器」製作一張，再選擇「我方」陣營。"
+msgstr "從「預製地圖」選一張地圖，或用「地圖產生器」製作一張，再選擇「你的陣營」。"
 
 #: scripts/ui/wiki/wiki_words.gd:55
 msgctxt "ui"
 msgid ""
 "players on the same side share nothing. every player has his own SUPPLY and "
 "MEN"
-msgstr "同陣營的玩家不共用任何資源。每位玩家都有自己的「補給」與「兵員」。"
+msgstr "同陣營的玩家不共用任何資源。每位玩家都有自己的「補給」與「人員」。"
 
 #: scripts/ui/wiki/wiki_words.gd:55
 msgctxt "ui"
@@ -66187,7 +66183,7 @@ msgid ""
 " of it, with none of the enemy there, for 180 seconds. it cannot be done in "
 "the first 5 minutes"
 msgstr ""
-"奪下敵方鐵路終點站也能獲勝。站點周圍 70 公尺內須有 3 名我方徒步士兵，且沒有敵軍，持續 180 秒才能奪下。開局前 5 分鐘無法奪站。"
+"奪下敵方鐵路轉運點也能獲勝。轉運點周圍 70 公尺內須有 3 名我方徒步士兵，且沒有敵軍，持續 180 秒才能奪下。開局前 5 分鐘無法奪取。"
 
 #: scripts/ui/wiki/wiki_words.gd:55
 msgctxt "ui"
@@ -66199,7 +66195,7 @@ msgstr "前線分成數個區域。區域內的前進基地屬於哪一方，該
 #: scripts/ui/wiki/wiki_words.gd:55
 msgctxt "ui"
 msgid "the war also ends if the enemy general surrenders"
-msgstr "敵方將領投降時戰爭也會結束。"
+msgstr "敵方將軍投降時戰爭也會結束。"
 
 #: scripts/ui/wiki/wiki_words.gd:55
 msgctxt "ui"
@@ -66211,7 +66207,7 @@ msgctxt "ui"
 msgid ""
 "there are no tanks, no BMP or BRADLEY and no ATGM team. the AT team with its"
 " RPGs stays"
-msgstr "沒有戰車、BMP、布萊德雷或反戰車飛彈組，但保留配備 RPG 的反戰車組。"
+msgstr "沒有戰車、BMP、布萊德雷或反戰車飛彈小組，但保留配備 RPG 的反戰車小組。"
 
 #: scripts/ui/wiki/wiki_words.gd:55
 msgctxt "ui"
@@ -66226,21 +66222,21 @@ msgstr "載具會從地圖邊緣駛入戰場。"
 #: scripts/ui/wiki/wiki_words.gd:55
 msgctxt "ui"
 msgid "your own generals each take a stretch of the front on the STAFF tab"
-msgstr "在「指揮部」分頁中，我方每位將領各負責一段戰線。"
+msgstr "在「參謀部」分頁中，我方每位將軍各負責一段戰線。"
 
 #: scripts/ui/wiki/wiki_words.gd:56
 msgctxt "ui"
 msgid ""
 "AIR FROM is the first wave that can bring helicopters, from wave 4 to wave "
 "12, or NEVER. it starts at wave 7"
-msgstr "「空中兵力起始波次」決定敵軍最早從哪一波開始出動直升機。可選第 4 至第 12 波或「不會」，預設第 7 波。"
+msgstr "「空中兵力登場波次」決定敵軍最早從哪一波開始出動直升機。可選第 4 至第 12 波或「不會」，預設第 7 波。"
 
 #: scripts/ui/wiki/wiki_words.gd:56
 msgctxt "ui"
 msgid ""
 "ARMOUR FROM is the first wave that can bring tanks, from wave 2 to wave 8. "
 "it starts at wave 3"
-msgstr "「裝甲部隊起始波次」決定敵軍最早從哪一波開始出動戰車。可選第 2 至第 8 波，預設第 3 波。"
+msgstr "「裝甲兵力登場波次」決定敵軍最早從哪一波開始出動戰車。可選第 2 至第 8 波，預設第 3 波。"
 
 #: scripts/ui/wiki/wiki_words.gd:56
 msgctxt "ui"
@@ -66252,7 +66248,7 @@ msgstr "「合作」決定我方每多一位隊友，敵軍每一波的兵力會
 #: scripts/ui/wiki/wiki_words.gd:56
 msgctxt "ui"
 msgid "FIRST WAVE is 1 to 4 IFVs full of soldiers. it starts at 2"
-msgstr "「首波兵力」決定第一波有幾輛滿載士兵的步兵戰車，可選 1 至 4 輛，預設 2 輛。"
+msgstr "「第一波」決定首波有幾輛滿載士兵的步兵戰車，可選 1 至 4 輛，預設 2 輛。"
 
 #: scripts/ui/wiki/wiki_words.gd:56
 msgctxt "ui"
@@ -66271,7 +66267,7 @@ msgctxt "ui"
 msgid ""
 "GROWTH is how much larger every wave is than the last, from +30% to +100%. "
 "it starts at +70%"
-msgstr "「兵力增幅」決定每波敵軍比上一波多出多少兵力，範圍為 +30% 至 +100%，預設 +70%。"
+msgstr "「增幅」決定每波敵軍比上一波多出多少兵力，範圍為 +30% 至 +100%，預設 +70%。"
 
 #: scripts/ui/wiki/wiki_words.gd:56
 msgctxt "ui"
@@ -66300,7 +66296,7 @@ msgctxt "ui"
 msgid ""
 "MIXES lists every mix of units they can bring, turned on and off the same "
 "way"
-msgstr "「兵力編組」列出敵軍可能出動的所有單位組合，可用相同方式逐項開關。"
+msgstr "「兵種組合」列出敵軍可能出動的所有單位組合，可用相同方式逐項開關。"
 
 #: scripts/ui/wiki/wiki_words.gd:56
 msgctxt "ui"
@@ -66312,14 +66308,14 @@ msgctxt "ui"
 msgid ""
 "NEXT WAVE AT is how much of a wave has to be out of the fight before the "
 "next one is called, from 60% to 95%. it starts at 70%"
-msgstr "「下波出動門檻」決定當前這波敵軍有多少比例失去戰力後，才會呼叫下一波。範圍為 60% 至 95%，預設 70%。"
+msgstr "「下一波觸發於」決定當前這波敵軍有多少比例失去戰力後，才會呼叫下一波。範圍為 60% 至 95%，預設 70%。"
 
 #: scripts/ui/wiki/wiki_words.gd:56
 msgctxt "ui"
 msgid ""
 "ON THE MAP AT ONCE is the most soldiers of a wave that can be on the map, "
 "60, 90 or 120. it starts at 90"
-msgstr "「同時在場上限」決定同一波敵軍最多有多少名士兵可同時出現在地圖上。可選 60、90 或 120 人，預設 90 人。"
+msgstr "「同時在場人數」決定同一波敵軍最多有多少名士兵可同時出現在地圖上。可選 60、90 或 120 人，預設 90 人。"
 
 #: scripts/ui/wiki/wiki_words.gd:56
 msgctxt "ui"
@@ -66349,7 +66345,7 @@ msgctxt "ui"
 msgid ""
 "SUPPLY and MANPOWER are what you start with and what you earn, from 50% to "
 "300% of what FRONTLINES gives. they start at 100%"
-msgstr "「補給」與「人力」決定開局資源及後續收入，以「前線戰役」為基準，可調為 50% 至 300%，兩者均預設為 100%。"
+msgstr "「補給」與「人力」決定開局資源及後續收入，以「前線」為基準，可調為 50% 至 300%，兩者均預設為 100%。"
 
 #: scripts/ui/wiki/wiki_words.gd:56
 msgctxt "ui"
@@ -66395,7 +66391,7 @@ msgid ""
 "going for, or THEIR EDGE ONLY with just the clock and the edge of their "
 "ground"
 msgstr ""
-"「預警內容」決定敵軍抵達前能看到哪些情報。「敵軍進場位置」顯示敵軍從何處進場；「完整計畫」顯示各編組的路線與目標；「僅限敵方邊界」只顯示倒數計時與敵方陣地邊界。"
+"「預警」決定敵軍抵達前能看到哪些情報。「敵軍進場位置」顯示敵軍從何處進場；「完整計畫」顯示各編組的路線與目標；「僅限敵方邊界」只顯示倒數計時與敵方陣地邊界。"
 
 #: scripts/ui/wiki/wiki_words.gd:56
 msgctxt "ui"
@@ -66453,14 +66449,14 @@ msgstr "每位玩家開局時都有一座位於前線、靠近敵方的前進作
 #: scripts/ui/wiki/wiki_words.gd:56
 msgctxt "ui"
 msgid "every wave picks one plan and one mix of units"
-msgstr "每波敵軍都會選用一種作戰計畫和一種兵力編組。"
+msgstr "每波敵軍都會選用一種作戰計畫和一種兵種組合。"
 
 #: scripts/ui/wiki/wiki_words.gd:56
 msgctxt "ui"
 msgid ""
 "it is a FRONTLINES war on a new map every time, with the same supply, units,"
 " bases and reserve. the enemy side is the waves"
-msgstr "每局都是在新地圖上進行的「前線戰役」，補給、單位、基地及預備隊都相同，但敵軍會分波來襲。"
+msgstr "每局都是在新地圖上進行的「前線」戰爭，補給、單位、基地及預備隊都相同，但敵軍會分波來襲。"
 
 #: scripts/ui/wiki/wiki_words.gd:56
 msgctxt "ui"
@@ -66491,14 +66487,14 @@ msgctxt "ui"
 msgid ""
 "the map has the rows of the map generator, BIOME, SIZE, CITIES, TOWNS, "
 "RIVERS, HILLS, WOODS and STARTS"
-msgstr "地圖設定沿用「地圖產生器」的選項：「生態環境」、「大小」、「城市」、「城鎮」、「河流」、「丘陵」、「樹林」及「起始位置」。"
+msgstr "地圖設定沿用「地圖產生器」的選項：「地貌」、「大小」、「城市」、「城鎮」、「河流」、「丘陵」、「樹林」及「起始點」。"
 
 #: scripts/ui/wiki/wiki_words.gd:56
 msgctxt "ui"
 msgid ""
 "the mixes are MOTOR RIFLES, TANK FIST, LIGHT INFANTRY, RECON IN FORCE, FIRE "
 "FIRST, AIR AND ARMOUR and COMBINED ARMS"
-msgstr "兵力編組包括「摩托化步兵」、「戰車鐵拳」、「輕步兵」、「威力偵察」、「先開火」、「空中與裝甲部隊」及「聯合兵種作戰」。"
+msgstr "兵種組合包括「摩托化步兵」、「戰車鐵拳」、「輕步兵」、「威力偵察」、「火力先行」、「空中與裝甲部隊」及「聯合兵種作戰」。"
 
 #: scripts/ui/wiki/wiki_words.gd:56
 msgctxt "ui"
@@ -66521,7 +66517,7 @@ msgid ""
 "ECHELON, HAMMER AND ANVIL, SIEGE, INFILTRATION, RECON PULL, TWO AXES, "
 "BARRAGE AND STORM and AIR ASSAULT"
 msgstr ""
-"進攻計畫包括「正面」、「僅單翼」、「大幅迂迴，中路投入少量兵力」、「鉗形攻勢」、「全部」、「大鉗形攻勢」、「主攻」、「繞道」、「佯攻與猛擊」、「梯隊」、「鎚砧戰術」、「圍攻」、「滲透」、「偵察牽引」、「兩條進攻軸線」、「砲擊與強攻」及「空中突擊」。"
+"進攻計畫包括「正面進攻」、「單側迂迴」、「大幅迂迴，中路投入少量兵力」、「鉗形攻勢」、「全面進攻」、「大鉗形攻勢」、「重拳突擊」、「繞道」、「佯攻後主攻」、「梯次進攻」、「鎚砧戰術」、「圍攻」、「滲透」、「偵察牽引」、「兩條進攻軸線」、「砲擊與強攻」及「空中突擊」。"
 
 #: scripts/ui/wiki/wiki_words.gd:56
 msgctxt "ui"
@@ -66567,7 +66563,7 @@ msgstr "攻勢期間，狀態列會顯示目前是第幾波、兵力是第 1 波
 #: scripts/ui/wiki/wiki_words.gd:56
 msgctxt "ui"
 msgid "while they hold it the bar shows OUR HQ FALLS with its clock"
-msgstr "敵軍佔領指揮部期間，狀態列會顯示「我方指揮部失守」及倒數計時。"
+msgstr "敵軍佔領指揮部期間，狀態列會顯示「我方指揮部失守倒數」及其計時。"
 
 #: scripts/ui/wiki/wiki_words.gd:56
 msgctxt "ui"
@@ -66588,7 +66584,7 @@ msgctxt "ui"
 msgid ""
 "your HQ is at your end of the map, and what you buy arrives there, as in "
 "FRONTLINES"
-msgstr "和「前線戰役」一樣，你的指揮部位於己方這一端的地圖邊緣，購買的單位也會在那裡抵達。"
+msgstr "和「前線」一樣，你的指揮部位於己方這一端的地圖邊緣，購買的單位也會在那裡抵達。"
 
 #: scripts/ui/wiki/wiki_words.gd:57
 msgctxt "ui"
@@ -66649,7 +66645,7 @@ msgstr "「檢測我的電腦」會在 2 到 4 分鐘內測試所有畫質預設
 #: scripts/ui/wiki/wiki_words.gd:58
 msgctxt "ui"
 msgid "MEN STANDING and MEN FIGHTING add more soldiers to the battle"
-msgstr "「常備兵力」與「參戰兵力」可增加戰場上的士兵人數。"
+msgstr "「站立士兵」與「交戰中士兵」可增加戰場上的士兵人數。"
 
 #: scripts/ui/wiki/wiki_words.gd:58
 msgctxt "ui"
@@ -66974,7 +66970,7 @@ msgctxt "ui"
 msgid ""
 "AI SUPPLY gives the generals 50% to 200% of each load their lorries bring. "
 "at 100% they get the same as you"
-msgstr "「AI 補給」可將 AI 將領每車收到的補給量設為正常的 50% 到 200%。設為 100% 時，每車補給量就和你相同。"
+msgstr "「AI 補給」可將 AI 將軍每車收到的補給量設為正常的 50% 到 200%。設為 100% 時，每車補給量就和你相同。"
 
 #: scripts/ui/wiki/wiki_words.gd:64
 msgctxt "ui"
@@ -66986,7 +66982,7 @@ msgctxt "ui"
 msgid ""
 "ARMY CAP on the seats page sets the cap. left alone it gives the whole map "
 "300, so each player has 150 in a 1v1"
-msgstr "席位頁的「部隊上限」用於設定人數上限。維持預設時整張地圖總額為 300，因此 1v1 對戰中每位玩家為 150。"
+msgstr "席位頁的「兵力上限」可設定這個上限。維持預設時整張地圖總額為 300，因此 1v1 對戰中每位玩家為 150。"
 
 #: scripts/ui/wiki/wiki_words.gd:64
 msgctxt "ui"
@@ -66998,38 +66994,38 @@ msgstr "頂端列的「部隊」顯示目前兵力與上限。每名士兵算 1�
 #: scripts/ui/wiki/wiki_words.gd:64
 msgctxt "ui"
 msgid "MEN AND THE ARMY CAP"
-msgstr "兵員與部隊上限"
+msgstr "人員與兵力上限"
 
 #: scripts/ui/wiki/wiki_words.gd:64
 msgctxt "ui"
 msgid ""
 "MEN on the top bar is how many more soldiers you can put on the map. a squad"
 " takes one for each soldier in it, and a vehicle one for each of its crew"
-msgstr "頂端列的「兵員」顯示你還能派多少名士兵上場。小隊有幾名士兵就消耗多少兵員，載具則按乘員人數消耗兵員。"
+msgstr "頂端列的「人員」顯示你還能派多少名士兵上場。小隊有幾名士兵就消耗多少人員，載具則按乘員人數消耗人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:64
 msgctxt "ui"
 msgid ""
 "MEN refills by itself, about 3 a minute in the first minutes and slower "
 "after ten minutes. every flag you hold adds 3 a minute"
-msgstr "「兵員」會自動恢復：開局頭幾分鐘每分鐘約恢復 3 名，10 分鐘後速度會放慢。每控制 1 面旗幟，每分鐘可多恢復 3 名。"
+msgstr "「人員」會自動恢復：開局頭幾分鐘每分鐘約恢復 3 名，10 分鐘後速度會放慢。每控制 1 面旗幟，每分鐘可多恢復 3 名。"
 
 #: scripts/ui/wiki/wiki_words.gd:64
 msgctxt "ui"
 msgid "a crew that gets out of a wreck alive goes back into MEN"
-msgstr "乘員若能活著逃出載具殘骸，就會重新計入可用「兵員」。"
+msgstr "乘員若能活著逃出載具殘骸，就會重新計入可用「人員」。"
 
 #: scripts/ui/wiki/wiki_words.gd:64
 msgctxt "ui"
 msgid "apart from that a general plays by the same supply rules as you"
-msgstr "除此之外，AI 將領遵循的補給規則和你相同。"
+msgstr "除此之外，AI 將軍遵循的補給規則和你相同。"
 
 #: scripts/ui/wiki/wiki_words.gd:64
 msgctxt "ui"
 msgid ""
 "in a skirmish the West starts with 30, the East with 36 and the REBELS with "
 "45"
-msgstr "遭遇戰的起始兵員：西方 30 名、東方 36 名、叛軍 45 名。"
+msgstr "遭遇戰的起始人員：西方 30 名、東方 36 名、叛軍 45 名。"
 
 #: scripts/ui/wiki/wiki_words.gd:64
 msgctxt "ui"
@@ -67037,12 +67033,12 @@ msgid ""
 "it refills only up to 16 for the West, 20 for the East and 26 for the REBELS"
 " in a 1v1. you start above that, so it refills only once you have spent "
 "below it"
-msgstr "1 對 1 時，兵員恢復上限為西方 16 名、東方 20 名、叛軍 26 名。起始兵員高於上限，必須消耗到低於上限才會開始恢復。"
+msgstr "1 對 1 時，人員恢復上限為西方 16 名、東方 20 名、叛軍 26 名。起始人員高於上限，必須消耗到低於上限才會開始恢復。"
 
 #: scripts/ui/wiki/wiki_words.gd:64
 msgctxt "ui"
 msgid "the lorry, the ammo truck and air strikes take none"
-msgstr "補給卡車、彈藥車與空襲都不消耗兵員。"
+msgstr "補給卡車、彈藥車與空襲都不消耗人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:64
 msgctxt "ui"
@@ -67059,14 +67055,14 @@ msgstr "部隊達到上限時，單位卡片會顯示「部隊已滿編」。"
 #: scripts/ui/wiki/wiki_words.gd:64
 msgctxt "ui"
 msgid "with too few MEN a card says NO MEN and how long until you have enough"
-msgstr "「兵員」不足時，單位卡片會顯示「人力不足」，並列出還要多久才能補足兵員。"
+msgstr "「人員」不足時，單位卡片會顯示「人員不足」，並列出還要多久才能補足人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:64
 msgctxt "ui"
 msgid ""
 "with two players on a side, each side can hold up to 100, shared between its"
 " players"
-msgstr "每方有 2 名玩家時，部隊上限為每方 100，由同陣營的玩家共用。"
+msgstr "每方有 2 名玩家時，人員上限為每方 100，由同陣營的玩家共用。"
 
 #: scripts/ui/wiki/wiki_words.gd:67
 msgctxt "ui"
@@ -67098,7 +67094,7 @@ msgid ""
 "in FRONTLINES you can build the FORWARD BASE, the OUTPOST, the MEDIC TENT, "
 "the HELIPAD and the defences. there is no BARRACKS, FACTORY or RESEARCH "
 "there"
-msgstr "在「前線戰役」中，你可建造「前進基地」、「前哨站」、「醫療帳篷」、「直升機坪」與防禦工事，沒有「兵營」、「工廠」或「研究所」。"
+msgstr "在「前線」中，你可建造「前進基地」、「前哨站」、「醫療帳篷」、「直升機坪」與防禦工事，沒有「兵營」、「工廠」或「研究所」。"
 
 #: scripts/ui/wiki/wiki_words.gd:67
 msgctxt "ui"
@@ -67203,7 +67199,7 @@ msgctxt "ui"
 msgid ""
 "its trench to a forward base, 40 to 120 m long, is laid out with it and "
 "costs nothing. runners keep it stocked"
-msgstr "規劃前哨站時，會一併劃出通往前進基地的壕溝，長 40 至 120 公尺，不另收費。補給兵會往返運送物資，補足庫存。"
+msgstr "規劃前哨站時，會一併劃出通往前進基地的壕溝，長 40 至 120 公尺，不另收費。運補兵會往返運送物資，補足庫存。"
 
 #: scripts/ui/wiki/wiki_words.gd:68
 msgctxt "ui"
@@ -67298,7 +67294,7 @@ msgstr "可在「直升機坪」購買直升機或付費呼叫空襲。每座機
 #: scripts/ui/wiki/wiki_words.gd:69
 msgctxt "ui"
 msgid "the INFANTRY mode has none. in FRONTLINES it needs no research"
-msgstr "「步兵」模式中沒有此建築；在「前線戰役」中建造它無需研究所。"
+msgstr "「步兵」模式中沒有此建築；在「前線」中建造它無需研究所。"
 
 #: scripts/ui/wiki/wiki_words.gd:69
 msgctxt "ui"
@@ -67312,7 +67308,7 @@ msgctxt "ui"
 msgid ""
 "the West and the East build it. the REBELS have none, and all of it is open "
 "to them from the start. FRONTLINES needs no research"
-msgstr "西方與東方陣營可建造研究所。「叛軍」沒有研究所，所有相關項目在開局時就已解鎖。「前線戰役」不需要研究所。"
+msgstr "西方與東方陣營可建造研究所。「叛軍」沒有研究所，所有相關項目在開局時就已解鎖。「前線」不需要研究所。"
 
 #: scripts/ui/wiki/wiki_words.gd:69
 msgctxt "ui"
@@ -67343,7 +67339,7 @@ msgstr "只要擁有「研究所」，就能生產戰車、榴彈砲、TOS-1A �
 #: scripts/ui/wiki/wiki_words.gd:72
 msgctxt "ui"
 msgid "DEFEND and FRONTLINES sell the defences too, at the same prices"
-msgstr "「防守」和「前線戰役」也能購買防禦工事，價格相同。"
+msgstr "「防守」和「前線」也能購買防禦工事，價格相同。"
 
 #: scripts/ui/wiki/wiki_words.gd:72
 msgctxt "ui"
@@ -67382,7 +67378,7 @@ msgstr "構築工事"
 #: scripts/ui/wiki/wiki_words.gd:168 scripts/ui/wiki/wiki_words.gd:73
 msgctxt "ui"
 msgid "TANK TRENCH"
-msgstr "反戰車壕"
+msgstr "戰車掩體"
 
 #: scripts/ui/wiki/wiki_words.gd:169 scripts/ui/wiki/wiki_words.gd:73
 msgctxt "ui"
@@ -67402,7 +67398,7 @@ msgid ""
 "a tank trench is a dug hole for one vehicle to fight from. its earth takes "
 "30% off hits on the front and the sides, and nothing at the ramp or from "
 "above"
-msgstr "反戰車壕是供一輛載具作戰的掩體坑。土堤可使正面和兩側受到的傷害降低 30%，但無法防護來自坡道方向或上方的攻擊。"
+msgstr "戰車掩體是挖給一輛載具作戰的坑。土堤可使正面和兩側受到的傷害降低 30%，但無法防護來自坡道方向或上方的攻擊。"
 
 #: scripts/ui/wiki/wiki_words.gd:73
 msgctxt "ui"
@@ -67438,7 +67434,7 @@ msgstr "只能架在已挖掘的地面上。附近的爆炸會撕破偽裝網，
 #: scripts/ui/wiki/wiki_words.gd:73
 msgctxt "ui"
 msgid "it cannot go on a road, on a trench or too near another tank trench"
-msgstr "不能挖在道路或壕溝上，也不能離其他反戰車壕太近。"
+msgstr "不能挖在道路或壕溝上，也不能離其他戰車掩體太近。"
 
 #: scripts/ui/wiki/wiki_words.gd:73
 msgctxt "ui"
@@ -67670,7 +67666,7 @@ msgctxt "ui"
 msgid ""
 "an empty gun calls the nearest free soldier every few seconds. click it for "
 "MAN IT or LEAVE IT"
-msgstr "機槍無人操作時，每隔幾秒就會呼叫最近的待命士兵。點選機槍可下令「派員操作」或「撤離機槍」。"
+msgstr "機槍無人操作時，每隔幾秒就會呼叫最近的待命士兵。點選機槍可下令「派員操作」或「離開槍位」。"
 
 #: scripts/ui/wiki/wiki_words.gd:76
 msgctxt "ui"
@@ -67718,7 +67714,7 @@ msgctxt "ui"
 msgid ""
 "DOWN INTO THE TUNNELS takes the view down and back up. its key is on the "
 "BUILDING AND TRENCHES page of CONTROLS"
-msgstr "「深入坑道」可在地下與地面視角間切換。對應按鍵請見「操作」的「建造與壕溝」頁面。"
+msgstr "「切換地道視角」可在地下與地面視角間切換。對應按鍵請見「操作」的「建造與壕溝」頁面。"
 
 #: scripts/ui/wiki/wiki_words.gd:180 scripts/ui/wiki/wiki_words.gd:79
 msgctxt "ui"
@@ -67863,7 +67859,7 @@ msgctxt "ui"
 msgid ""
 "in FRONTLINES soldiers are trained at a main base, under TRAIN, and cost "
 "supply and MEN. the prices are on each page here"
-msgstr "在「前線戰役」中，可在主基地的「訓練」項目訓練士兵，需消耗補給與人力。各單位的費用列在本百科的對應頁面。"
+msgstr "在「前線」中，可在主基地的「訓練」項目訓練士兵，需消耗補給與人員。各單位的費用列在本百科的對應頁面。"
 
 #: scripts/ui/wiki/wiki_words.gd:82
 msgctxt "ui"
@@ -67882,7 +67878,7 @@ msgstr "士兵以小隊編制於「兵營」訓練，卡片位於「步兵」分
 #: scripts/ui/wiki/wiki_words.gd:82
 msgctxt "ui"
 msgid "the INFANTRY mode has no MANPADS team"
-msgstr "「步兵」模式沒有肩射防空飛彈組。"
+msgstr "「步兵」模式沒有肩射防空飛彈小組。"
 
 #: scripts/ui/wiki/wiki_words.gd:82
 msgctxt "ui"
@@ -67895,12 +67891,12 @@ msgstr "叛軍沒有「研究所」，所以其他陣營需要研究所才能解
 msgctxt "ui"
 msgid ""
 "the REBELS pay half for everything the barracks trains, except the ATGM team"
-msgstr "叛軍在兵營訓練部隊只需半價，反戰車飛彈組除外。"
+msgstr "叛軍在兵營訓練部隊只需半價，反戰車飛彈小組除外。"
 
 #: scripts/ui/wiki/wiki_words.gd:192 scripts/ui/wiki/wiki_words.gd:83
 msgctxt "ui"
 msgid "MG TEAM"
-msgstr "機槍組"
+msgstr "機槍小組"
 
 #: scripts/ui/wiki/wiki_words.gd:193 scripts/ui/wiki/wiki_words.gd:83
 msgctxt "ui"
@@ -67926,17 +67922,17 @@ msgstr "每名機槍手配備 1 挺 PKM 機槍，使用 100 發彈鏈，裝填�
 #: scripts/ui/wiki/wiki_words.gd:83
 msgctxt "ui"
 msgid "in FRONTLINES it costs 150 supply and 3 MEN"
-msgstr "「前線戰役」費用：150 補給、3 人力。"
+msgstr "「前線」費用：150 補給、3 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:83
 msgctxt "ui"
 msgid "in FRONTLINES it costs 375 supply and 5 MEN"
-msgstr "「前線戰役」費用：375 補給、5 人力。"
+msgstr "「前線」費用：375 補給、5 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:83
 msgctxt "ui"
 msgid "in FRONTLINES it costs 450 supply and 9 MEN"
-msgstr "「前線戰役」費用：450 補給、9 人力。"
+msgstr "「前線」費用：450 補給、9 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:83
 msgctxt "ui"
@@ -68002,12 +67998,12 @@ msgstr "反戰車與防空"
 #: scripts/ui/wiki/wiki_words.gd:183 scripts/ui/wiki/wiki_words.gd:84
 msgctxt "ui"
 msgid "AT TEAM"
-msgstr "反戰車組"
+msgstr "反戰車小組"
 
 #: scripts/ui/wiki/wiki_words.gd:184 scripts/ui/wiki/wiki_words.gd:84
 msgctxt "ui"
 msgid "ATGM TEAM"
-msgstr "反戰車飛彈組"
+msgstr "反戰車飛彈小組"
 
 #: scripts/ui/wiki/wiki_words.gd:84
 msgctxt "ui"
@@ -68020,7 +68016,7 @@ msgstr ""
 #: scripts/ui/wiki/wiki_words.gd:185 scripts/ui/wiki/wiki_words.gd:84
 msgctxt "ui"
 msgid "MANPADS TEAM"
-msgstr "肩射防空飛彈組"
+msgstr "肩射防空飛彈小組"
 
 #: scripts/ui/wiki/wiki_words.gd:84
 msgctxt "ui"
@@ -68046,17 +68042,17 @@ msgstr ""
 #: scripts/ui/wiki/wiki_words.gd:84
 msgctxt "ui"
 msgid "in FRONTLINES it costs 300 supply and 3 MEN"
-msgstr "在「前線戰役」中需花費 300 補給與 3 人力。"
+msgstr "在「前線」中需花費 300 補給與 3 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:84
 msgctxt "ui"
 msgid "in FRONTLINES it costs 320 supply and 2 MEN"
-msgstr "在「前線戰役」中需花費 320 補給與 2 人力。"
+msgstr "在「前線」中需花費 320 補給與 2 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:84
 msgctxt "ui"
 msgid "in FRONTLINES it costs 450 supply and 3 MEN"
-msgstr "在「前線戰役」中需花費 450 補給與 3 人力。"
+msgstr "在「前線」中需花費 450 補給與 3 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:84
 msgctxt "ui"
@@ -68112,7 +68108,7 @@ msgctxt "ui"
 msgid ""
 "DEFEND does not sell them. in FRONTLINES they cost 900 and land on your own "
 "ground, up to 150 m behind your front line"
-msgstr "「防守」模式無法購買這支部隊。「前線戰役」費用為 900，空降地點限於己方領地，最遠可到己方前線後方 150 公尺處。"
+msgstr "「防守」模式無法購買這支部隊。「前線」費用為 900，空降地點限於己方領地，最遠可到己方前線後方 150 公尺處。"
 
 #: scripts/ui/wiki/wiki_words.gd:85
 msgctxt "ui"
@@ -68127,12 +68123,12 @@ msgstr ""
 #: scripts/ui/wiki/wiki_words.gd:85
 msgctxt "ui"
 msgid "RECON AND SNIPERS"
-msgstr "偵察與狙擊"
+msgstr "偵察與狙擊手"
 
 #: scripts/ui/wiki/wiki_words.gd:189 scripts/ui/wiki/wiki_words.gd:85
 msgctxt "ui"
 msgid "RECON TEAM"
-msgstr "偵察組"
+msgstr "偵察小組"
 
 #: scripts/ui/wiki/wiki_words.gd:85
 msgctxt "ui"
@@ -68171,12 +68167,12 @@ msgstr "每人攜帶 10 個彈匣、4 枚手榴彈與 2 枚煙霧彈。他們絕
 #: scripts/ui/wiki/wiki_words.gd:85
 msgctxt "ui"
 msgid "in FRONTLINES it costs 350 supply and 4 MEN"
-msgstr "在「前線戰役」中需花費 350 補給與 4 人力。"
+msgstr "在「前線」中需花費 350 補給與 4 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:85
 msgctxt "ui"
 msgid "in FRONTLINES it is the RECON SQUAD and costs 300 supply and 2 MEN"
-msgstr "在「前線戰役」中名為「偵察班」，需花費 300 補給與 2 人力。"
+msgstr "在「前線」中名為「偵察班」，需花費 300 補給與 2 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:85
 msgctxt "ui"
@@ -68205,7 +68201,7 @@ msgid ""
 "the operator carries 4 FPV drones. select him and right click the ground to "
 "send his drones to that area. they go for vehicles first, and a battery "
 "lasts 82 seconds"
-msgstr "操作手攜帶 4 架 FPV 無人機。選取操作手，再用滑鼠右鍵點擊地面，即可派無人機前往該區。無人機優先攻擊載具，每顆電池可續航 82 秒。"
+msgstr "操作員攜帶 4 架 FPV 無人機。選取操作員，再用滑鼠右鍵點擊地面，即可派無人機前往該區。無人機優先攻擊載具，每顆電池可續航 82 秒。"
 
 #: scripts/ui/wiki/wiki_words.gd:85
 msgctxt "ui"
@@ -68219,7 +68215,7 @@ msgctxt "ui"
 msgid ""
 "the team has five soldiers at the top rank. they are a leader, a machine "
 "gunner, a sniper, an RPG gunner and a drone operator"
-msgstr "小隊有 5 名士兵，全員皆為最高軍階：隊長、機槍手、狙擊手、RPG 射手及無人機操作手各 1 名。"
+msgstr "小隊有 5 名士兵，全員皆為最高軍階：隊長、機槍手、狙擊手、RPG 射手及無人機操作員各 1 名。"
 
 #: scripts/ui/wiki/wiki_words.gd:85
 msgctxt "ui"
@@ -68263,13 +68259,13 @@ msgstr "他將傷患與陣亡者送回帳篷，傷患會在那裡接受治療。
 #: scripts/ui/wiki/wiki_words.gd:86
 msgctxt "ui"
 msgid "in FRONTLINES it costs 500 supply and 6 MEN"
-msgstr "在「前線戰役」中需花費 500 補給與 6 人力。"
+msgstr "在「前線」中需花費 500 補給與 6 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:86
 msgctxt "ui"
 msgid ""
 "in FRONTLINES it is MORTARS and costs 450 supply and 4 MEN, with 72 rounds"
-msgstr "在「前線戰役」中名為「迫擊砲」，需花費 450 補給與 4 人力，附帶 72 發砲彈。"
+msgstr "在「前線」中名為「迫擊砲」，需花費 450 補給與 4 人員，附帶 72 發砲彈。"
 
 #: scripts/ui/wiki/wiki_words.gd:86
 msgctxt "ui"
@@ -68329,7 +68325,7 @@ msgctxt "ui"
 msgid ""
 "DEFEND sells the fighting vehicles of each side and the digger at the table "
 "price. they arrive at your end of the map"
-msgstr "在「防守」中，可按表列價格購買各陣營的作戰載具及挖掘機。車輛會從地圖上我方的一端進場。"
+msgstr "在「防守」中，可按表列價格購買各陣營的作戰載具及挖土機。車輛會從地圖上我方的一端進場。"
 
 #: scripts/ui/wiki/wiki_words.gd:89
 msgctxt "ui"
@@ -68364,7 +68360,7 @@ msgctxt "ui"
 msgid ""
 "in FRONTLINES vehicles are trained at a main base, under TRAIN. the prices "
 "are on each page here"
-msgstr "在「前線戰役」中，可在主基地的「訓練」選單生產載具。各車種的價格列在各自的百科頁面。"
+msgstr "在「前線」中，可在主基地的「訓練」選單生產載具。各車種的價格列在各自的百科頁面。"
 
 #: scripts/ui/wiki/wiki_words.gd:89
 msgctxt "ui"
@@ -68404,14 +68400,14 @@ msgstr "各陣營都有補給卡車。「叛軍」使用小貨卡或老舊的平
 #: scripts/ui/wiki/wiki_words.gd:90
 msgctxt "ui"
 msgid "in FRONTLINES it costs 1100 supply and 1 MEN"
-msgstr "在「前線戰役」中需花費 1100 補給與 1 人力。"
+msgstr "在「前線」中需花費 1100 補給與 1 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:90
 msgctxt "ui"
 msgid ""
 "it can be built only while you have a RESEARCH building standing, and costs "
 "240 supply. in FRONTLINES it costs 800 supply and 2 MEN"
-msgstr "必須有「研究所」才能生產，需花費 240 補給。在「前線戰役」中需花費 800 補給與 2 人力。"
+msgstr "必須有「研究所」才能生產，需花費 240 補給。在「前線」中需花費 800 補給與 2 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:90
 msgctxt "ui"
@@ -68447,14 +68443,14 @@ msgctxt "ui"
 msgid ""
 "it parks where you send it and hands out ammunition. it holds six crates and"
 " drives back to refill when it is down to one"
-msgstr "卡車會停在指定地點分發彈藥。滿載 6 箱，只剩 1 箱時就會開回去補給。"
+msgstr "彈藥車會停在指定地點分發彈藥。滿載 6 箱，只剩 1 箱時就會開回去補給。"
 
 #: scripts/ui/wiki/wiki_words.gd:90
 msgctxt "ui"
 msgid ""
 "on a map with a river the factory also builds the bridge tank, a bridge "
 "layer on a Leopard 2 hull with a crew of two and no gun"
-msgstr "在有河流的地圖上，工廠也能生產架橋戰車。這款架橋車採用 Leopard 2 底盤，乘員 2 名，未配備槍砲。"
+msgstr "在有河流的地圖上，工廠也能生產架橋戰車。這款架橋車採用豹2底盤，乘員 2 名，未配備槍砲。"
 
 #: scripts/ui/wiki/wiki_words.gd:90
 msgctxt "ui"
@@ -68511,13 +68507,13 @@ msgid ""
 "in FRONTLINES 2 KOZAK-5 + RIFLES costs 1850 supply and 2 MAXXPRO + RIFLES "
 "costs 1950, with 13 MEN each"
 msgstr ""
-"在「前線戰役」中，「2 輛 KOZAK-5 + 步槍兵」需花費 1850 補給，「2 輛 MAXXPRO + 步槍兵」需花費 1950 補給，兩者各需 "
-"13 人力。"
+"在「前線」中，「2 輛 KOZAK-5 + 步槍兵」需花費 1850 補給，「2 輛 MAXXPRO + 步槍兵」需花費 1950 補給，兩者各需 13"
+" 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:91
 msgctxt "ui"
 msgid "in FRONTLINES CARRIERS are two of them for 1300 supply and 4 MEN"
-msgstr "在「前線戰役」中，「裝甲運兵車」每組 2 輛，需花費 1300 補給與 4 人力。"
+msgstr "在「前線」中，「裝甲運兵車」每組 2 輛，需花費 1300 補給與 4 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:91
 msgctxt "ui"
@@ -68632,7 +68628,7 @@ msgctxt "ui"
 msgid ""
 "in FRONTLINES the MOTOR SQUAD is a carrier with its soldiers. it costs 1400 "
 "supply and 17 MEN"
-msgstr "在「前線戰役」中，「摩托化班」由一輛裝甲運兵車與隨車步兵組成，需花費 1400 補給與 17 人力。"
+msgstr "在「前線」中，「摩托化步兵班」由一輛裝甲運兵車與隨車步兵組成，需花費 1400 補給與 17 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:92
 msgctxt "ui"
@@ -68688,7 +68684,7 @@ msgstr "每輛戰車攜帶 24 發砲彈，裝填時間為 13.5 秒。"
 #: scripts/ui/wiki/wiki_words.gd:93
 msgctxt "ui"
 msgid "in a skirmish tanks and fighting vehicles see 15% less far"
-msgstr "在遭遇戰中，戰車與戰鬥車輛的視距縮短 15%。"
+msgstr "在遭遇戰中，戰車與步兵戰車的視距縮短 15%。"
 
 #: scripts/ui/wiki/wiki_words.gd:93
 msgctxt "ui"
@@ -68721,7 +68717,7 @@ msgctxt "ui"
 msgid ""
 "the West fields the Leopard 2A7V. it has a crew of four, and four soldiers "
 "can ride on its roof"
-msgstr "西方陣營配備 Leopard 2A7V，乘員 4 人，車頂另可搭載 4 名士兵。"
+msgstr "西方陣營配備豹2A7V，乘員 4 人，車頂另可搭載 4 名士兵。"
 
 #: scripts/ui/wiki/wiki_words.gd:94
 msgctxt "ui"
@@ -68737,7 +68733,7 @@ msgstr "兩款車的乘員都是 3 人，正面命中 3 發火箭彈即可摧毀
 #: scripts/ui/wiki/wiki_words.gd:94
 msgctxt "ui"
 msgid "in FRONTLINES it costs 1500 supply and 3 MEN"
-msgstr "在「前線戰役」中需花費 1500 補給與 3 人力。"
+msgstr "在「前線」中需花費 1500 補給與 3 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:94
 msgctxt "ui"
@@ -68784,7 +68780,7 @@ msgid ""
 "in FRONTLINES the HELIPAD needs no research, and the build cards sell the "
 "five air strikes. artillery and helicopters are trained at a main base, "
 "under TRAIN"
-msgstr "在「前線戰役」中，建造「直升機坪」不需要研究所，5 種空襲都可從建造卡購買。火砲與直升機則可在主基地的「訓練」項目中生產。"
+msgstr "在「前線」中，建造「直升機坪」不需要研究所，5 種空襲都可從建造卡購買。火砲與直升機則可在主基地的「訓練」項目中生產。"
 
 #: scripts/ui/wiki/wiki_words.gd:97
 msgctxt "ui"
@@ -68865,12 +68861,12 @@ msgstr "若遭摧毀時車上還有至少 2 枚火箭彈，就會爆炸，不留
 #: scripts/ui/wiki/wiki_words.gd:98
 msgctxt "ui"
 msgid "in FRONTLINES GRADS are two of them for 2600 supply and 6 MEN"
-msgstr "在「前線戰役」中，2 輛冰雹火箭車合計需 2600 補給與 6 人力。"
+msgstr "在「前線」中，2 輛冰雹火箭車合計需 2600 補給與 6 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:98
 msgctxt "ui"
 msgid "in FRONTLINES it costs 6000 supply and 3 MEN, and it reaches 220 m"
-msgstr "在「前線戰役」中需花費 6000 補給與 3 人力，射程為 220 公尺。"
+msgstr "在「前線」中需花費 6000 補給與 3 人員，射程為 220 公尺。"
 
 #: scripts/ui/wiki/wiki_words.gd:98
 msgctxt "ui"
@@ -68884,7 +68880,7 @@ msgctxt "ui"
 msgid ""
 "it can be built only while a RESEARCH building stands. in FRONTLINES two "
 "guns cost 3000 supply and 8 MEN"
-msgstr "必須保有「研究所」才能生產。在「前線戰役」中，2 門砲合計需 3000 補給與 8 人力。"
+msgstr "必須保有「研究所」才能生產。在「前線」中，2 門砲合計需 3000 補給與 8 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:98
 msgctxt "ui"
@@ -68999,12 +68995,12 @@ msgstr "下達「射擊任務」並圈出目標區。直升機會在距目標 15
 #: scripts/ui/wiki/wiki_words.gd:99
 msgctxt "ui"
 msgid "in FRONTLINES it costs 3000 supply and 3 MEN"
-msgstr "在「前線戰役」中需花費 3000 補給與 3 人力。"
+msgstr "在「前線」中需花費 3000 補給與 3 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:99
 msgctxt "ui"
 msgid "in FRONTLINES it costs 6000 supply and 3 MEN"
-msgstr "在「前線戰役」中需花費 6000 補給與 3 人力。"
+msgstr "在「前線」中需花費 6000 補給與 3 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:99
 msgctxt "ui"
@@ -69383,7 +69379,7 @@ msgctxt "ui"
 msgid ""
 "ammo trucks are 20% stronger and cost 150 more, 308 in skirmish and 750 in "
 "FRONTLINES. 2 rockets still destroy one"
-msgstr "彈藥車的耐久度提高 20%，價格上調 150，遭遇戰中為 308，前線戰役中為 750。仍只需 2 枚火箭彈就能摧毀 1 輛"
+msgstr "彈藥車的耐久度提高 20%，價格上調 150，遭遇戰中為 308，「前線」中為 750。仍只需 2 枚火箭彈就能摧毀 1 輛"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -69398,7 +69394,7 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "mortars reach twice as far, 250 m, in every mode but FRONTLINES"
-msgstr "除前線戰役外，所有模式的迫擊砲射程都加倍，達到 250 公尺"
+msgstr "除「前線」外，所有模式的迫擊砲射程都加倍，達到 250 公尺"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -69425,7 +69421,7 @@ msgstr "戰車射程增加 10%，主砲對士兵的射程為 115 公尺，對載
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "the ATGM TEAM costs 700 in skirmish, down from 1000"
-msgstr "反戰車飛彈組在遭遇戰中的價格從 1000 降至 700"
+msgstr "反戰車飛彈小組在遭遇戰中的價格從 1000 降至 700"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -69500,14 +69496,14 @@ msgctxt "ui"
 msgid ""
 "their reach is 42 to 250 m in every mode but FRONTLINES, where it is 80 to "
 "1400 m"
-msgstr "除「前線戰役」外，所有模式的迫擊砲射程都是 42 至 250 公尺。在「前線戰役」中則為 80 至 1400 公尺。"
+msgstr "除「前線」外，所有模式的迫擊砲射程都是 42 至 250 公尺。在「前線」中則為 80 至 1400 公尺。"
 
 #: scripts/ui/wiki/wiki_words.gd:90
 msgctxt "ui"
 msgid ""
 "DEFEND sells it as the AMMO DROP. in FRONTLINES it costs 750 supply and 2 "
 "MEN"
-msgstr "在「防守」中以「彈藥空投」的名稱販售。在「前線戰役」中需花費 750 補給與 2 人力。"
+msgstr "在「防守」中以「彈藥空投」的名稱販售。在「前線」中需花費 750 補給與 2 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:92
 msgctxt "ui"
@@ -69523,8 +69519,8 @@ msgid ""
 "costs 1700 supply and 17 MEN, and there the cannon reaches 184 m and the "
 "missile 345 m"
 msgstr ""
-"在「前線戰役」中，「機步班」由一輛步兵戰車與隨車步兵組成，需花費 1700 補給與 17 人力。在此模式下，機砲射程為 184 公尺，飛彈射程為 345"
-" 公尺。"
+"在「前線」中，「機步班」由一輛步兵戰車與隨車步兵組成，需花費 1700 補給與 17 人員。在此模式下，機砲射程為 184 公尺，飛彈射程為 345 "
+"公尺。"
 
 #: scripts/ui/wiki/wiki_words.gd:92
 msgctxt "ui"
@@ -69563,7 +69559,7 @@ msgctxt "ui"
 msgid ""
 "in FRONTLINES a tank costs 1600 supply and 3 MEN. there its gun reaches 184 "
 "m at soldiers and 422 m at vehicles"
-msgstr "在「前線戰役」中，每輛戰車需花費 1600 補給與 3 人力。在此模式下，主砲對士兵的射程為 184 公尺，對載具為 422 公尺。"
+msgstr "在「前線」中，每輛戰車需花費 1600 補給與 3 人員。在此模式下，主砲對士兵的射程為 184 公尺，對載具為 422 公尺。"
 
 #: scripts/ui/wiki/wiki_words.gd:93
 msgctxt "ui"
@@ -69584,6 +69580,41 @@ msgctxt "ui"
 msgid ""
 "in a skirmish artillery and rockets reach twice as far as in the other modes"
 msgstr "遭遇戰中，火砲與火箭砲的射程是其他模式的 2 倍。"
+
+#: scripts/ui/hotkey_board.gd:27
+msgctxt "script:scripts/ui/hotkey_board.gd"
+msgid "DOWN"
+msgstr "DOWN"
+
+#: scripts/ui/hotkey_board.gd:27
+msgctxt "script:scripts/ui/hotkey_board.gd"
+msgid "HOME"
+msgstr "HOME"
+
+#: scripts/ui/hotkey_board.gd:27
+msgctxt "script:scripts/ui/hotkey_board.gd"
+msgid "UP"
+msgstr "UP"
+
+#: scripts/ui/hotkey_board.gd:28
+msgctxt "script:scripts/ui/hotkey_board.gd"
+msgid "LEFT"
+msgstr "LEFT"
+
+#: scripts/ui/hotkey_board.gd:28
+msgctxt "script:scripts/ui/hotkey_board.gd"
+msgid "RIGHT"
+msgstr "RIGHT"
+
+#: scripts/ui/hotkeys_page.gd:1015
+msgctxt "script:scripts/ui/hotkeys_page.gd"
+msgid "COMMAND"
+msgstr "指令"
+
+#: scripts/ui/perf_lab_panel.gd:39
+msgctxt "script:scripts/ui/perf_lab_panel.gd"
+msgid "LIVE"
+msgstr "即時"
 
 #~ msgctxt "script"
 #~ msgid "the snow village, frontlines, villages"

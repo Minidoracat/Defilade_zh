@@ -560,6 +560,13 @@ SPLIT_CTX: dict[str, set[str]] = {
     "HOLD": {"scripts/ui/command_wheel.gd"},
     "TRAIN": {"scripts/ui/campaign_base_panel.gd"},
     "CLEAR": {"scripts/ui/perf_loads_page.gd"},
+    "UP": {"scripts/ui/hotkey_board.gd"},  # 熱鍵鍵盤圖的鍵名；其他檔是「上來」
+    "DOWN": {"scripts/ui/hotkey_board.gd"},  # 熱鍵鍵盤圖的鍵名；其他檔是「倒地」
+    "LEFT": {"scripts/ui/hotkey_board.gd"},  # 熱鍵鍵盤圖的鍵名；其他檔是「左側」
+    "RIGHT": {"scripts/ui/hotkey_board.gd"},  # 熱鍵鍵盤圖的鍵名；其他檔是「右側」
+    "HOME": {"scripts/ui/hotkey_board.gd"},  # 熱鍵鍵盤圖的鍵名；其他檔是「已返營」
+    "COMMAND": {"scripts/ui/hotkeys_page.gd"},  # 熱鍵頁的欄名；無線電通聯網與沙盒是「指揮」
+    "LIVE": {"scripts/ui/perf_lab_panel.gd"},  # 效能實驗室的分頁；補給線狀態是「暢通」
 }
 
 # ── 語句與字串內容過濾規則 ────────────────────────────────────────────────────
