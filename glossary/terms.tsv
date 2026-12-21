@@ -80,8 +80,12 @@ Search and Destroy	搜索殲滅	搜索并歼灭	draft	遊戲模式名
 High command	最高指揮部	最高指挥部	draft	上級指揮機構；Supreme command 另譯「最高統帥部」
 General	將軍	将军	draft	AI 指揮官；zh_TW 不用將領
 Grad	冰雹火箭車/冰雹	冰雹火箭炮/冰雹	draft	BM-21；短 HUD 計數可只寫「冰雹」
-Echelon	步車協同派	梯队	draft	zh_TW 的 AI 將軍名（舊名 FRONTAL）；隊形 ECHELON L/R 仍是「左梯隊／右梯隊」，防守模式進攻計畫是「梯次進攻」
+Echelon	步車協同派	梯队	draft	zh_TW 的 AI 將軍名（舊名 FRONTAL）；隊形 ECHELON L/R 仍是「左梯隊／右梯隊」。防守模式的進攻計畫 ECHELON 應為「梯次進攻」，但清單按鈕查的是與將軍名共用的 ui:ECHELON，要改程式才能分開
 Spearhead	先轟	先锋	draft	zh_TW 的 AI 將軍名：先砲擊再推進
 DEM	反玩家	DEM	draft	zh_TW 的 AI 將軍名：專門針對真人玩家
 The Experimental	穩紮派	实验型将军	draft	zh_TW 的 AI 將軍名
 Player 1	開發者流	玩家 1	draft	zh_TW 的 AI 將軍名（照開發者的開局建的將軍）；指 1 號玩家席位時不適用
+Recon pull	偵察牽引	侦察牵引	draft	防守模式進攻計畫：三路各一成兵力試探，七成預備隊投入推進最遠的一路；不是誘敵
+Tickets	兵力點數	兵力点数	draft	征服模式的兵力點數；zh_TW 不用「兵力值」
+Casualty point	傷員集合點	伤员集结点	draft	醫療帳篷面板的傷員集合點；zh_TW 不用傷患集結點、傷患集中點、傷患收集點
+AT team	反戰車小組	反坦克组	draft	卡片名與百科條目同名；ATGM team 是「反戰車飛彈小組」
