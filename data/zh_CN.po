@@ -2953,15 +2953,16 @@ msgid "CORPORAL"
 msgstr "下士"
 
 #: scripts/ai/assault_play.gd:4256 scripts/ai/squad_talk.gd:1085
-#: scripts/ai/squad_talk.gd:1099 scripts/ui/hotkey_board.gd:28
-#: scripts/ui/royale_hud.gd:990 scripts/weapons/scope_view.gd:889
+#: scripts/ai/squad_talk.gd:1099 scripts/core/hotkey_book.gd:175
+#: scripts/ui/hotkey_board.gd:28 scripts/ui/royale_hud.gd:990
+#: scripts/weapons/scope_view.gd:889
 msgctxt "script"
 msgid "LEFT"
 msgstr "左侧"
 
 #: scripts/ai/assault_play.gd:4256 scripts/ai/squad_talk.gd:1085
-#: scripts/ai/squad_talk.gd:1099 scripts/ui/hotkey_board.gd:28
-#: scripts/weapons/scope_view.gd:889
+#: scripts/ai/squad_talk.gd:1099 scripts/core/hotkey_book.gd:176
+#: scripts/ui/hotkey_board.gd:28 scripts/weapons/scope_view.gd:889
 msgctxt "script"
 msgid "RIGHT"
 msgstr "右侧"
@@ -7195,9 +7196,10 @@ msgctxt "script"
 msgid "a route takes %d waypoints at most"
 msgstr "每条路线最多可设 %d 个路径点"
 
-#: scripts/modes/sandbox.gd:1926 scripts/ui/command.gd:219
-#: scripts/ui/command.gd:9198 scripts/ui/hotkey_words.gd:47
-#: scripts/ui/key_tips.gd:30 scripts/ui/ui_guide_words.gd:192
+#: scripts/core/hotkey_book.gd:141 scripts/modes/sandbox.gd:1926
+#: scripts/ui/command.gd:219 scripts/ui/command.gd:9198
+#: scripts/ui/hotkey_words.gd:47 scripts/ui/key_tips.gd:30
+#: scripts/ui/ui_guide_words.gd:192
 msgctxt "script"
 msgid "AIR STRIKE"
 msgstr "空袭"
@@ -7233,9 +7235,9 @@ msgctxt "script"
 msgid "the %d left"
 msgstr "剩下的 %d 个"
 
-#: scripts/modes/sandbox.gd:2477 scripts/ui/campaign_page.gd:363
-#: scripts/ui/lobby_page.gd:983 scripts/ui/royale_page.gd:721
-#: scripts/ui/ui_guide_sandbox.gd:263
+#: scripts/core/hotkey_book.gd:206 scripts/modes/sandbox.gd:2477
+#: scripts/ui/campaign_page.gd:363 scripts/ui/lobby_page.gd:983
+#: scripts/ui/royale_page.gd:721 scripts/ui/ui_guide_sandbox.gd:263
 msgctxt "script"
 msgid "START"
 msgstr "开始"
@@ -7294,6 +7296,7 @@ msgctxt "script"
 msgid "SPACE"
 msgstr "SPACE"
 
+#: scripts/core/hotkey_book.gd:154 scripts/core/hotkey_book.gd:190
 #: scripts/modes/tactical_pause.gd:504 scripts/ui/ui_guide_words.gd:28
 #: scripts/ui/ui_guide_words.gd:32
 msgctxt "script"
@@ -7504,9 +7507,9 @@ msgctxt "script"
 msgid "CLOSE"
 msgstr "关闭"
 
-#: Assets/Audio/radio/lines/lines.json scripts/ui/build_ring.gd:921
-#: scripts/ui/perf_lab_panel.gd:998 scripts/ui/perf_loads_page.gd:163
-#: scripts/ui/perf_loads_page.gd:52
+#: Assets/Audio/radio/lines/lines.json scripts/core/hotkey_book.gd:137
+#: scripts/ui/build_ring.gd:921 scripts/ui/perf_lab_panel.gd:998
+#: scripts/ui/perf_loads_page.gd:163 scripts/ui/perf_loads_page.gd:52
 msgctxt "script"
 msgid "STOP"
 msgstr "停止"
@@ -9281,9 +9284,10 @@ msgctxt "script"
 msgid "FIRE FREE"
 msgstr "自由开火"
 
-#: scripts/ui/command_rows.gd:79 scripts/ui/direct_strip.gd:35
-#: scripts/ui/dossier.gd:2278 scripts/ui/hold_fire_watch.gd:139
-#: scripts/ui/squad_pips.gd:408 scripts/ui/stance_menu.gd:52
+#: scripts/core/hotkey_book.gd:133 scripts/ui/command_rows.gd:79
+#: scripts/ui/direct_strip.gd:35 scripts/ui/dossier.gd:2278
+#: scripts/ui/hold_fire_watch.gd:139 scripts/ui/squad_pips.gd:408
+#: scripts/ui/stance_menu.gd:52
 msgctxt "script"
 msgid "HOLD FIRE"
 msgstr "停火"
@@ -9315,16 +9319,18 @@ msgctxt "script"
 msgid "CLEAR BUILDING"
 msgstr "肃清建筑"
 
-#: scripts/ui/command_rows.gd:80 scripts/ui/direct_strip.gd:205
-#: scripts/ui/direct_strip.gd:325 scripts/ui/stance_menu.gd:73
-#: scripts/ui/ui_guide_stats.gd:84 scripts/ui/ui_guide_words.gd:115
-#: scripts/ui/ui_guide_words.gd:155 scripts/ui/unit_stats.gd:270
+#: scripts/core/hotkey_book.gd:132 scripts/ui/command_rows.gd:80
+#: scripts/ui/direct_strip.gd:205 scripts/ui/direct_strip.gd:325
+#: scripts/ui/stance_menu.gd:73 scripts/ui/ui_guide_stats.gd:84
+#: scripts/ui/ui_guide_words.gd:115 scripts/ui/ui_guide_words.gd:155
+#: scripts/ui/unit_stats.gd:270
 msgctxt "script"
 msgid "GRENADE"
 msgstr "手榴弹"
 
-#: scripts/ui/command_rows.gd:80 scripts/ui/ui_guide_words.gd:157
-#: scripts/ui/ui_guide_words.gd:358 scripts/units/soldier_class.gd:55
+#: scripts/core/hotkey_book.gd:134 scripts/ui/command_rows.gd:80
+#: scripts/ui/ui_guide_words.gd:157 scripts/ui/ui_guide_words.gd:358
+#: scripts/units/soldier_class.gd:55
 msgctxt "script"
 msgid "ROCKET"
 msgstr "火箭弹"
@@ -9335,10 +9341,11 @@ msgctxt "script"
 msgid "SECURE"
 msgstr "控制"
 
-#: scripts/ui/command_rows.gd:80 scripts/ui/direct_strip.gd:205
-#: scripts/ui/direct_strip.gd:325 scripts/ui/stance_menu.gd:73
-#: scripts/ui/stance_menu.gd:76 scripts/ui/ui_guide_words.gd:113
-#: scripts/ui/ui_guide_words.gd:153 scripts/units/veterancy.gd:248
+#: scripts/core/hotkey_book.gd:131 scripts/ui/command_rows.gd:80
+#: scripts/ui/direct_strip.gd:205 scripts/ui/direct_strip.gd:325
+#: scripts/ui/stance_menu.gd:73 scripts/ui/stance_menu.gd:76
+#: scripts/ui/ui_guide_words.gd:113 scripts/ui/ui_guide_words.gd:153
+#: scripts/units/veterancy.gd:248
 msgctxt "script"
 msgid "SMOKE"
 msgstr "烟幕"
@@ -9561,8 +9568,8 @@ msgctxt "script"
 msgid "FIELD"
 msgstr "射界"
 
-#: scripts/ui/direct_strip.gd:206 scripts/ui/direct_strip.gd:326
-#: scripts/ui/stance_menu.gd:75
+#: scripts/core/hotkey_book.gd:138 scripts/ui/direct_strip.gd:206
+#: scripts/ui/direct_strip.gd:326 scripts/ui/stance_menu.gd:75
 msgctxt "script"
 msgid "LENS"
 msgstr "遮蔽视图"
@@ -10089,10 +10096,10 @@ msgctxt "script"
 msgid "BLOW"
 msgstr "引爆"
 
-#: scripts/ui/hotkey_words.gd:43 scripts/ui/key_tips.gd:26
-#: scripts/ui/level_tab.gd:216 scripts/ui/level_tab.gd:222
-#: scripts/ui/level_tab.gd:224 scripts/ui/level_tab.gd:226
-#: scripts/ui/ui_guide_words.gd:239
+#: scripts/core/hotkey_book.gd:152 scripts/ui/hotkey_words.gd:43
+#: scripts/ui/key_tips.gd:26 scripts/ui/level_tab.gd:216
+#: scripts/ui/level_tab.gd:222 scripts/ui/level_tab.gd:224
+#: scripts/ui/level_tab.gd:226 scripts/ui/ui_guide_words.gd:239
 msgctxt "script"
 msgid "TUNNELS"
 msgstr "地道"
@@ -10532,10 +10539,10 @@ msgctxt "script"
 msgid "+%d%%"
 msgstr "+%d%%"
 
-#: scripts/ui/hotkey_words.gd:47 scripts/ui/hunt_hud.gd:313
-#: scripts/ui/key_tips.gd:30 scripts/ui/sandbox_build_panel.gd:192
-#: scripts/ui/sandbox_mind.gd:172 scripts/ui/ui_guide_sandbox.gd:246
-#: scripts/ui/ui_guide_sandbox.gd:29
+#: scripts/core/hotkey_book.gd:145 scripts/ui/hotkey_words.gd:47
+#: scripts/ui/hunt_hud.gd:313 scripts/ui/key_tips.gd:30
+#: scripts/ui/sandbox_build_panel.gd:192 scripts/ui/sandbox_mind.gd:172
+#: scripts/ui/ui_guide_sandbox.gd:246 scripts/ui/ui_guide_sandbox.gd:29
 msgctxt "script"
 msgid "BUILD"
 msgstr "建造"
@@ -10826,14 +10833,16 @@ msgctxt "script"
 msgid "GIVE BACK TO THE AI"
 msgstr "交还给 AI"
 
-#: scripts/ui/sandbox_mind.gd:1113 scripts/ui/sandbox_mind.gd:160
-#: scripts/ui/ui_guide_sandbox.gd:25 scripts/ui/ui_guide_sandbox.gd:37
+#: scripts/core/hotkey_book.gd:207 scripts/ui/sandbox_mind.gd:1113
+#: scripts/ui/sandbox_mind.gd:160 scripts/ui/ui_guide_sandbox.gd:25
+#: scripts/ui/ui_guide_sandbox.gd:37
 msgctxt "script"
 msgid "AI PANEL"
 msgstr "AI 面板"
 
-#: scripts/ui/campaign_map_pens.gd:242 scripts/ui/sandbox_mind.gd:166
-#: scripts/ui/ui_guide_sandbox.gd:214 scripts/ui/ui_guide_sandbox.gd:27
+#: scripts/core/hotkey_book.gd:208 scripts/ui/campaign_map_pens.gd:242
+#: scripts/ui/sandbox_mind.gd:166 scripts/ui/ui_guide_sandbox.gd:214
+#: scripts/ui/ui_guide_sandbox.gd:27
 msgctxt "script"
 msgid "UNITS"
 msgstr "单位"
@@ -11305,7 +11314,8 @@ msgctxt "script"
 msgid "DONE"
 msgstr "完成"
 
-#: scripts/ui/sandbox_tray.gd:357 scripts/ui/ui_guide_sandbox.gd:234
+#: scripts/core/hotkey_book.gd:117 scripts/ui/sandbox_tray.gd:357
+#: scripts/ui/ui_guide_sandbox.gd:234
 msgctxt "script"
 msgid "MAKE A SQUAD"
 msgstr "编组小队"
@@ -11765,8 +11775,9 @@ msgctxt "script"
 msgid "THROW GRENADE"
 msgstr "投掷手榴弹"
 
-#: scripts/ui/hotkey_words.gd:45 scripts/ui/key_tips.gd:28
-#: scripts/ui/key_tips.gd:61 scripts/ui/stance_menu.gd:51
+#: scripts/core/hotkey_book.gd:131 scripts/ui/hotkey_words.gd:45
+#: scripts/ui/key_tips.gd:28 scripts/ui/key_tips.gd:61
+#: scripts/ui/stance_menu.gd:51
 msgctxt "script"
 msgid "THROW SMOKE"
 msgstr "投掷烟雾弹"
@@ -11815,14 +11826,15 @@ msgctxt "script"
 msgid "Fight your way there and take it"
 msgstr "一路交战推进并夺取该地"
 
-#: scripts/ui/command_wheel.gd:305 scripts/ui/stance_menu.gd:556
-#: scripts/ui/ui_guide_words.gd:138 scripts/ui/ui_guide_words.gd:254
+#: scripts/core/hotkey_book.gd:46 scripts/ui/command_wheel.gd:305
+#: scripts/ui/stance_menu.gd:556 scripts/ui/ui_guide_words.gd:138
+#: scripts/ui/ui_guide_words.gd:254
 msgctxt "script"
 msgid "ORDERS"
 msgstr "命令"
 
-#: scripts/ui/stance_menu.gd:556 scripts/ui/ui_guide_words.gd:119
-#: scripts/ui/ui_guide_words.gd:149
+#: scripts/core/hotkey_book.gd:130 scripts/ui/stance_menu.gd:556
+#: scripts/ui/ui_guide_words.gd:119 scripts/ui/ui_guide_words.gd:149
 msgctxt "script"
 msgid "STANCE"
 msgstr "姿态"
@@ -12753,24 +12765,25 @@ msgctxt "script"
 msgid "gives it back"
 msgstr "交还"
 
-#: scripts/ui/ui_guide_sandbox.gd:215 scripts/ui/ui_guide_sandbox.gd:223
-#: scripts/ui/ui_guide_sandbox.gd:226 scripts/ui/ui_guide_sandbox.gd:232
-#: scripts/ui/ui_guide_sandbox.gd:247 scripts/ui/ui_guide_sandbox.gd:253
-#: scripts/ui/ui_guide_words.gd:114 scripts/ui/ui_guide_words.gd:116
-#: scripts/ui/ui_guide_words.gd:124 scripts/ui/ui_guide_words.gd:126
-#: scripts/ui/ui_guide_words.gd:130 scripts/ui/ui_guide_words.gd:136
-#: scripts/ui/ui_guide_words.gd:142 scripts/ui/ui_guide_words.gd:148
-#: scripts/ui/ui_guide_words.gd:154 scripts/ui/ui_guide_words.gd:156
-#: scripts/ui/ui_guide_words.gd:158 scripts/ui/ui_guide_words.gd:160
-#: scripts/ui/ui_guide_words.gd:162 scripts/ui/ui_guide_words.gd:212
-#: scripts/ui/ui_guide_words.gd:218 scripts/ui/ui_guide_words.gd:251
-#: scripts/ui/ui_guide_words.gd:253 scripts/ui/ui_guide_words.gd:286
-#: scripts/ui/ui_guide_words.gd:505 scripts/ui/ui_guide_words.gd:506
-#: scripts/ui/ui_guide_words.gd:508 scripts/ui/ui_guide_words.gd:524
-#: scripts/ui/ui_guide_words.gd:527 scripts/ui/ui_guide_words.gd:528
-#: scripts/ui/ui_guide_words.gd:538 scripts/ui/ui_guide_words.gd:543
-#: scripts/ui/ui_guide_words.gd:560 scripts/ui/ui_guide_words.gd:61
-#: scripts/ui/ui_guide_words.gd:64 scripts/ui/ui_guide_words.gd:67
+#: scripts/core/hotkey_book.gd:227 scripts/ui/ui_guide_sandbox.gd:215
+#: scripts/ui/ui_guide_sandbox.gd:223 scripts/ui/ui_guide_sandbox.gd:226
+#: scripts/ui/ui_guide_sandbox.gd:232 scripts/ui/ui_guide_sandbox.gd:247
+#: scripts/ui/ui_guide_sandbox.gd:253 scripts/ui/ui_guide_words.gd:114
+#: scripts/ui/ui_guide_words.gd:116 scripts/ui/ui_guide_words.gd:124
+#: scripts/ui/ui_guide_words.gd:126 scripts/ui/ui_guide_words.gd:130
+#: scripts/ui/ui_guide_words.gd:136 scripts/ui/ui_guide_words.gd:142
+#: scripts/ui/ui_guide_words.gd:148 scripts/ui/ui_guide_words.gd:154
+#: scripts/ui/ui_guide_words.gd:156 scripts/ui/ui_guide_words.gd:158
+#: scripts/ui/ui_guide_words.gd:160 scripts/ui/ui_guide_words.gd:162
+#: scripts/ui/ui_guide_words.gd:212 scripts/ui/ui_guide_words.gd:218
+#: scripts/ui/ui_guide_words.gd:251 scripts/ui/ui_guide_words.gd:253
+#: scripts/ui/ui_guide_words.gd:286 scripts/ui/ui_guide_words.gd:505
+#: scripts/ui/ui_guide_words.gd:506 scripts/ui/ui_guide_words.gd:508
+#: scripts/ui/ui_guide_words.gd:524 scripts/ui/ui_guide_words.gd:527
+#: scripts/ui/ui_guide_words.gd:528 scripts/ui/ui_guide_words.gd:538
+#: scripts/ui/ui_guide_words.gd:543 scripts/ui/ui_guide_words.gd:560
+#: scripts/ui/ui_guide_words.gd:61 scripts/ui/ui_guide_words.gd:64
+#: scripts/ui/ui_guide_words.gd:67
 msgctxt "script"
 msgid "RIGHT-CLICK"
 msgstr "鼠标右键"
@@ -12816,10 +12829,11 @@ msgctxt "script"
 msgid "CTRL+CLICK"
 msgstr "CTRL+鼠标点击"
 
-#: scripts/ui/ui_guide_sandbox.gd:223 scripts/ui/ui_guide_words.gd:503
-#: scripts/ui/ui_guide_words.gd:522 scripts/ui/ui_guide_words.gd:536
-#: scripts/ui/ui_guide_words.gd:557 scripts/ui/ui_guide_words.gd:71
-#: scripts/ui/ui_guide_words.gd:74 scripts/ui/ui_guide_words.gd:79
+#: scripts/core/hotkey_book.gd:225 scripts/ui/ui_guide_sandbox.gd:223
+#: scripts/ui/ui_guide_words.gd:503 scripts/ui/ui_guide_words.gd:522
+#: scripts/ui/ui_guide_words.gd:536 scripts/ui/ui_guide_words.gd:557
+#: scripts/ui/ui_guide_words.gd:71 scripts/ui/ui_guide_words.gd:74
+#: scripts/ui/ui_guide_words.gd:79
 msgctxt "script"
 msgid "SHIFT+CLICK"
 msgstr "SHIFT+鼠标点击"
@@ -13082,14 +13096,15 @@ msgctxt "script"
 msgid "Units you put down afterwards come in as they were."
 msgstr "之后才部署的单位仍会保持原本数值。"
 
-#: scripts/ui/ui_guide.gd:1082 scripts/ui/ui_guide_sandbox.gd:60
-#: scripts/ui/ui_guide_sandbox.gd:62 scripts/ui/ui_guide_sandbox.gd:64
-#: scripts/ui/ui_guide_sandbox.gd:66 scripts/ui/ui_guide_sandbox.gd:68
-#: scripts/ui/ui_guide_sandbox.gd:70 scripts/ui/ui_guide_sandbox.gd:72
-#: scripts/ui/ui_guide_sandbox.gd:74 scripts/ui/ui_guide_sandbox.gd:76
-#: scripts/ui/ui_guide_words.gd:49 scripts/ui/ui_guide_words.gd:504
-#: scripts/ui/ui_guide_words.gd:52 scripts/ui/ui_guide_words.gd:521
-#: scripts/ui/ui_guide_words.gd:535 scripts/ui/ui_guide_words.gd:54
+#: scripts/core/hotkey_book.gd:224 scripts/ui/ui_guide.gd:1082
+#: scripts/ui/ui_guide_sandbox.gd:60 scripts/ui/ui_guide_sandbox.gd:62
+#: scripts/ui/ui_guide_sandbox.gd:64 scripts/ui/ui_guide_sandbox.gd:66
+#: scripts/ui/ui_guide_sandbox.gd:68 scripts/ui/ui_guide_sandbox.gd:70
+#: scripts/ui/ui_guide_sandbox.gd:72 scripts/ui/ui_guide_sandbox.gd:74
+#: scripts/ui/ui_guide_sandbox.gd:76 scripts/ui/ui_guide_words.gd:49
+#: scripts/ui/ui_guide_words.gd:504 scripts/ui/ui_guide_words.gd:52
+#: scripts/ui/ui_guide_words.gd:521 scripts/ui/ui_guide_words.gd:535
+#: scripts/ui/ui_guide_words.gd:54
 msgctxt "script"
 msgid "DRAG"
 msgstr "按住拖动"
@@ -13917,9 +13932,10 @@ msgctxt "script"
 msgid "The line under it is how full it is."
 msgstr "下方的横条显示可用人力的多少。"
 
-#: scripts/ui/ui_guide_words.gd:49 scripts/ui/ui_guide_words.gd:507
-#: scripts/ui/ui_guide_words.gd:523 scripts/ui/ui_guide_words.gd:537
-#: scripts/ui/ui_guide_words.gd:563 scripts/ui/ui_guide_words.gd:71
+#: scripts/core/hotkey_book.gd:226 scripts/ui/ui_guide_words.gd:49
+#: scripts/ui/ui_guide_words.gd:507 scripts/ui/ui_guide_words.gd:523
+#: scripts/ui/ui_guide_words.gd:537 scripts/ui/ui_guide_words.gd:563
+#: scripts/ui/ui_guide_words.gd:71
 msgctxt "script"
 msgid "DOUBLE-CLICK"
 msgstr "鼠标双击"
@@ -14083,7 +14099,7 @@ msgctxt "script"
 msgid "turns the view"
 msgstr "旋转视角"
 
-#: scripts/ui/ui_guide_words.gd:517
+#: scripts/core/hotkey_book.gd:238 scripts/ui/ui_guide_words.gd:517
 msgctxt "script"
 msgid "MIDDLE-DRAG"
 msgstr "按住中键拖动"
@@ -14098,12 +14114,14 @@ msgctxt "script"
 msgid "a man or a vehicle selects it"
 msgstr "点击士兵或载具即可选中"
 
-#: scripts/ui/ui_guide_words.gd:521 scripts/ui/ui_guide_words.gd:535
+#: scripts/core/hotkey_book.gd:224 scripts/ui/ui_guide_words.gd:521
+#: scripts/ui/ui_guide_words.gd:535
 msgctxt "script"
 msgid "selects everyone in the box"
 msgstr "框选范围内所有人"
 
-#: scripts/ui/ui_guide_words.gd:522 scripts/ui/ui_guide_words.gd:536
+#: scripts/core/hotkey_book.gd:225 scripts/ui/ui_guide_words.gd:522
+#: scripts/ui/ui_guide_words.gd:536
 msgctxt "script"
 msgid "adds one, or takes him out"
 msgstr "追加选中一名士兵，或将其移出当前选择"
@@ -14145,6 +14163,7 @@ msgctxt "script"
 msgid "a vehicle of yours, with men selected: ride or cover"
 msgstr "选中士兵后点击己方载具，可乘车或借车身隐蔽"
 
+#: scripts/core/hotkey_book.gd:135 scripts/core/hotkey_book.gd:237
 #: scripts/ui/ui_guide.gd:1082 scripts/ui/ui_guide_words.gd:128
 #: scripts/ui/ui_guide_words.gd:164 scripts/ui/ui_guide_words.gd:166
 #: scripts/ui/ui_guide_words.gd:306 scripts/ui/ui_guide_words.gd:490
@@ -14190,7 +14209,7 @@ msgctxt "script"
 msgid "a vehicle of yours, with men selected: they get in, or on its deck"
 msgstr "选中士兵后点击己方载具，士兵就会进入车内或搭乘在车体上"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:232
 msgctxt "script"
 msgid "SHIFT+RIGHT-CLICK"
 msgstr "SHIFT+点击右键"
@@ -14539,10 +14558,11 @@ msgctxt "script"
 msgid "opens them, or closes them"
 msgstr "打开或关闭"
 
-#: scripts/ui/ui_guide_words.gd:164 scripts/ui/ui_guide_words.gd:187
-#: scripts/ui/ui_guide_words.gd:525 scripts/ui/ui_guide_words.gd:539
-#: scripts/ui/ui_guide_words.gd:540 scripts/ui/ui_guide_words.gd:541
-#: scripts/ui/ui_guide_words.gd:550 scripts/ui/ui_guide_words.gd:88
+#: scripts/core/hotkey_book.gd:228 scripts/ui/ui_guide_words.gd:164
+#: scripts/ui/ui_guide_words.gd:187 scripts/ui/ui_guide_words.gd:525
+#: scripts/ui/ui_guide_words.gd:539 scripts/ui/ui_guide_words.gd:540
+#: scripts/ui/ui_guide_words.gd:541 scripts/ui/ui_guide_words.gd:550
+#: scripts/ui/ui_guide_words.gd:88
 msgctxt "script"
 msgid "RIGHT-DRAG"
 msgstr "右键拖动"
@@ -22344,8 +22364,8 @@ msgctxt "script"
 msgid "WALL"
 msgstr "矮墙"
 
-#: scripts/ai/squad_talk.gd:1168 scripts/ui/ui_guide_words.gd:231
-#: scripts/ui/ui_guide_words.gd:237
+#: scripts/ai/squad_talk.gd:1168 scripts/core/hotkey_book.gd:171
+#: scripts/ui/ui_guide_words.gd:231 scripts/ui/ui_guide_words.gd:237
 msgctxt "script"
 msgid "ROOF"
 msgstr "屋顶"
@@ -24601,91 +24621,92 @@ msgid ""
 "A side: what it has on the ground, what is still to place, and its goal."
 msgstr "一方：已部署的单位、尚待部署的单位，以及其目标。"
 
-#: scripts/ui/command.gd:3337 scripts/ui/command.gd:3345
-#: scripts/ui/command.gd:3356 scripts/ui/command.gd:3366
-#: scripts/ui/ui_guide.gd:1082 scripts/ui/ui_guide.gd:123
-#: scripts/ui/ui_guide_sandbox.gd:109 scripts/ui/ui_guide_sandbox.gd:111
-#: scripts/ui/ui_guide_sandbox.gd:113 scripts/ui/ui_guide_sandbox.gd:115
-#: scripts/ui/ui_guide_sandbox.gd:117 scripts/ui/ui_guide_sandbox.gd:119
-#: scripts/ui/ui_guide_sandbox.gd:134 scripts/ui/ui_guide_sandbox.gd:139
-#: scripts/ui/ui_guide_sandbox.gd:141 scripts/ui/ui_guide_sandbox.gd:160
-#: scripts/ui/ui_guide_sandbox.gd:187 scripts/ui/ui_guide_sandbox.gd:199
-#: scripts/ui/ui_guide_sandbox.gd:201 scripts/ui/ui_guide_sandbox.gd:203
-#: scripts/ui/ui_guide_sandbox.gd:205 scripts/ui/ui_guide_sandbox.gd:207
-#: scripts/ui/ui_guide_sandbox.gd:209 scripts/ui/ui_guide_sandbox.gd:211
-#: scripts/ui/ui_guide_sandbox.gd:219 scripts/ui/ui_guide_sandbox.gd:221
-#: scripts/ui/ui_guide_sandbox.gd:223 scripts/ui/ui_guide_sandbox.gd:226
-#: scripts/ui/ui_guide_sandbox.gd:228 scripts/ui/ui_guide_sandbox.gd:230
-#: scripts/ui/ui_guide_sandbox.gd:232 scripts/ui/ui_guide_sandbox.gd:235
-#: scripts/ui/ui_guide_sandbox.gd:236 scripts/ui/ui_guide_sandbox.gd:238
-#: scripts/ui/ui_guide_sandbox.gd:240 scripts/ui/ui_guide_sandbox.gd:242
-#: scripts/ui/ui_guide_sandbox.gd:243 scripts/ui/ui_guide_sandbox.gd:250
-#: scripts/ui/ui_guide_sandbox.gd:253 scripts/ui/ui_guide_sandbox.gd:259
-#: scripts/ui/ui_guide_sandbox.gd:26 scripts/ui/ui_guide_sandbox.gd:262
-#: scripts/ui/ui_guide_sandbox.gd:264 scripts/ui/ui_guide_sandbox.gd:28
-#: scripts/ui/ui_guide_sandbox.gd:30 scripts/ui/ui_guide_sandbox.gd:33
-#: scripts/ui/ui_guide_sandbox.gd:40 scripts/ui/ui_guide_sandbox.gd:42
-#: scripts/ui/ui_guide_sandbox.gd:44 scripts/ui/ui_guide_sandbox.gd:46
-#: scripts/ui/ui_guide_sandbox.gd:48 scripts/ui/ui_guide_sandbox.gd:50
-#: scripts/ui/ui_guide_sandbox.gd:52 scripts/ui/ui_guide_sandbox.gd:54
-#: scripts/ui/ui_guide_sandbox.gd:56 scripts/ui/ui_guide_sandbox.gd:80
-#: scripts/ui/ui_guide_words.gd:102 scripts/ui/ui_guide_words.gd:104
-#: scripts/ui/ui_guide_words.gd:105 scripts/ui/ui_guide_words.gd:107
-#: scripts/ui/ui_guide_words.gd:112 scripts/ui/ui_guide_words.gd:114
-#: scripts/ui/ui_guide_words.gd:116 scripts/ui/ui_guide_words.gd:118
-#: scripts/ui/ui_guide_words.gd:120 scripts/ui/ui_guide_words.gd:122
-#: scripts/ui/ui_guide_words.gd:124 scripts/ui/ui_guide_words.gd:126
-#: scripts/ui/ui_guide_words.gd:128 scripts/ui/ui_guide_words.gd:130
-#: scripts/ui/ui_guide_words.gd:132 scripts/ui/ui_guide_words.gd:134
-#: scripts/ui/ui_guide_words.gd:136 scripts/ui/ui_guide_words.gd:142
-#: scripts/ui/ui_guide_words.gd:146 scripts/ui/ui_guide_words.gd:148
-#: scripts/ui/ui_guide_words.gd:150 scripts/ui/ui_guide_words.gd:152
-#: scripts/ui/ui_guide_words.gd:154 scripts/ui/ui_guide_words.gd:156
-#: scripts/ui/ui_guide_words.gd:158 scripts/ui/ui_guide_words.gd:160
-#: scripts/ui/ui_guide_words.gd:162 scripts/ui/ui_guide_words.gd:164
-#: scripts/ui/ui_guide_words.gd:166 scripts/ui/ui_guide_words.gd:168
-#: scripts/ui/ui_guide_words.gd:170 scripts/ui/ui_guide_words.gd:172
-#: scripts/ui/ui_guide_words.gd:174 scripts/ui/ui_guide_words.gd:176
-#: scripts/ui/ui_guide_words.gd:178 scripts/ui/ui_guide_words.gd:179
-#: scripts/ui/ui_guide_words.gd:181 scripts/ui/ui_guide_words.gd:191
-#: scripts/ui/ui_guide_words.gd:193 scripts/ui/ui_guide_words.gd:195
-#: scripts/ui/ui_guide_words.gd:197 scripts/ui/ui_guide_words.gd:200
-#: scripts/ui/ui_guide_words.gd:206 scripts/ui/ui_guide_words.gd:208
-#: scripts/ui/ui_guide_words.gd:210 scripts/ui/ui_guide_words.gd:214
-#: scripts/ui/ui_guide_words.gd:216 scripts/ui/ui_guide_words.gd:22
-#: scripts/ui/ui_guide_words.gd:220 scripts/ui/ui_guide_words.gd:222
-#: scripts/ui/ui_guide_words.gd:226 scripts/ui/ui_guide_words.gd:230
-#: scripts/ui/ui_guide_words.gd:232 scripts/ui/ui_guide_words.gd:236
-#: scripts/ui/ui_guide_words.gd:238 scripts/ui/ui_guide_words.gd:240
-#: scripts/ui/ui_guide_words.gd:245 scripts/ui/ui_guide_words.gd:248
-#: scripts/ui/ui_guide_words.gd:25 scripts/ui/ui_guide_words.gd:251
-#: scripts/ui/ui_guide_words.gd:253 scripts/ui/ui_guide_words.gd:255
-#: scripts/ui/ui_guide_words.gd:257 scripts/ui/ui_guide_words.gd:259
-#: scripts/ui/ui_guide_words.gd:267 scripts/ui/ui_guide_words.gd:269
-#: scripts/ui/ui_guide_words.gd:27 scripts/ui/ui_guide_words.gd:271
-#: scripts/ui/ui_guide_words.gd:273 scripts/ui/ui_guide_words.gd:275
-#: scripts/ui/ui_guide_words.gd:277 scripts/ui/ui_guide_words.gd:279
-#: scripts/ui/ui_guide_words.gd:281 scripts/ui/ui_guide_words.gd:283
-#: scripts/ui/ui_guide_words.gd:288 scripts/ui/ui_guide_words.gd:29
-#: scripts/ui/ui_guide_words.gd:290 scripts/ui/ui_guide_words.gd:291
-#: scripts/ui/ui_guide_words.gd:293 scripts/ui/ui_guide_words.gd:295
-#: scripts/ui/ui_guide_words.gd:298 scripts/ui/ui_guide_words.gd:300
-#: scripts/ui/ui_guide_words.gd:302 scripts/ui/ui_guide_words.gd:304
-#: scripts/ui/ui_guide_words.gd:306 scripts/ui/ui_guide_words.gd:308
-#: scripts/ui/ui_guide_words.gd:31 scripts/ui/ui_guide_words.gd:310
-#: scripts/ui/ui_guide_words.gd:33 scripts/ui/ui_guide_words.gd:39
-#: scripts/ui/ui_guide_words.gd:42 scripts/ui/ui_guide_words.gd:49
-#: scripts/ui/ui_guide_words.gd:502 scripts/ui/ui_guide_words.gd:52
-#: scripts/ui/ui_guide_words.gd:520 scripts/ui/ui_guide_words.gd:534
-#: scripts/ui/ui_guide_words.gd:54 scripts/ui/ui_guide_words.gd:55
-#: scripts/ui/ui_guide_words.gd:561 scripts/ui/ui_guide_words.gd:562
-#: scripts/ui/ui_guide_words.gd:61 scripts/ui/ui_guide_words.gd:64
-#: scripts/ui/ui_guide_words.gd:67 scripts/ui/ui_guide_words.gd:71
-#: scripts/ui/ui_guide_words.gd:74 scripts/ui/ui_guide_words.gd:77
-#: scripts/ui/ui_guide_words.gd:79 scripts/ui/ui_guide_words.gd:85
-#: scripts/ui/ui_guide_words.gd:88 scripts/ui/ui_guide_words.gd:90
-#: scripts/ui/ui_guide_words.gd:92 scripts/ui/ui_guide_words.gd:94
-#: scripts/ui/ui_guide_words.gd:97 scripts/ui/ui_guide_words.gd:98
+#: scripts/core/hotkey_book.gd:223 scripts/ui/command.gd:3337
+#: scripts/ui/command.gd:3345 scripts/ui/command.gd:3356
+#: scripts/ui/command.gd:3366 scripts/ui/ui_guide.gd:1082
+#: scripts/ui/ui_guide.gd:123 scripts/ui/ui_guide_sandbox.gd:109
+#: scripts/ui/ui_guide_sandbox.gd:111 scripts/ui/ui_guide_sandbox.gd:113
+#: scripts/ui/ui_guide_sandbox.gd:115 scripts/ui/ui_guide_sandbox.gd:117
+#: scripts/ui/ui_guide_sandbox.gd:119 scripts/ui/ui_guide_sandbox.gd:134
+#: scripts/ui/ui_guide_sandbox.gd:139 scripts/ui/ui_guide_sandbox.gd:141
+#: scripts/ui/ui_guide_sandbox.gd:160 scripts/ui/ui_guide_sandbox.gd:187
+#: scripts/ui/ui_guide_sandbox.gd:199 scripts/ui/ui_guide_sandbox.gd:201
+#: scripts/ui/ui_guide_sandbox.gd:203 scripts/ui/ui_guide_sandbox.gd:205
+#: scripts/ui/ui_guide_sandbox.gd:207 scripts/ui/ui_guide_sandbox.gd:209
+#: scripts/ui/ui_guide_sandbox.gd:211 scripts/ui/ui_guide_sandbox.gd:219
+#: scripts/ui/ui_guide_sandbox.gd:221 scripts/ui/ui_guide_sandbox.gd:223
+#: scripts/ui/ui_guide_sandbox.gd:226 scripts/ui/ui_guide_sandbox.gd:228
+#: scripts/ui/ui_guide_sandbox.gd:230 scripts/ui/ui_guide_sandbox.gd:232
+#: scripts/ui/ui_guide_sandbox.gd:235 scripts/ui/ui_guide_sandbox.gd:236
+#: scripts/ui/ui_guide_sandbox.gd:238 scripts/ui/ui_guide_sandbox.gd:240
+#: scripts/ui/ui_guide_sandbox.gd:242 scripts/ui/ui_guide_sandbox.gd:243
+#: scripts/ui/ui_guide_sandbox.gd:250 scripts/ui/ui_guide_sandbox.gd:253
+#: scripts/ui/ui_guide_sandbox.gd:259 scripts/ui/ui_guide_sandbox.gd:26
+#: scripts/ui/ui_guide_sandbox.gd:262 scripts/ui/ui_guide_sandbox.gd:264
+#: scripts/ui/ui_guide_sandbox.gd:28 scripts/ui/ui_guide_sandbox.gd:30
+#: scripts/ui/ui_guide_sandbox.gd:33 scripts/ui/ui_guide_sandbox.gd:40
+#: scripts/ui/ui_guide_sandbox.gd:42 scripts/ui/ui_guide_sandbox.gd:44
+#: scripts/ui/ui_guide_sandbox.gd:46 scripts/ui/ui_guide_sandbox.gd:48
+#: scripts/ui/ui_guide_sandbox.gd:50 scripts/ui/ui_guide_sandbox.gd:52
+#: scripts/ui/ui_guide_sandbox.gd:54 scripts/ui/ui_guide_sandbox.gd:56
+#: scripts/ui/ui_guide_sandbox.gd:80 scripts/ui/ui_guide_words.gd:102
+#: scripts/ui/ui_guide_words.gd:104 scripts/ui/ui_guide_words.gd:105
+#: scripts/ui/ui_guide_words.gd:107 scripts/ui/ui_guide_words.gd:112
+#: scripts/ui/ui_guide_words.gd:114 scripts/ui/ui_guide_words.gd:116
+#: scripts/ui/ui_guide_words.gd:118 scripts/ui/ui_guide_words.gd:120
+#: scripts/ui/ui_guide_words.gd:122 scripts/ui/ui_guide_words.gd:124
+#: scripts/ui/ui_guide_words.gd:126 scripts/ui/ui_guide_words.gd:128
+#: scripts/ui/ui_guide_words.gd:130 scripts/ui/ui_guide_words.gd:132
+#: scripts/ui/ui_guide_words.gd:134 scripts/ui/ui_guide_words.gd:136
+#: scripts/ui/ui_guide_words.gd:142 scripts/ui/ui_guide_words.gd:146
+#: scripts/ui/ui_guide_words.gd:148 scripts/ui/ui_guide_words.gd:150
+#: scripts/ui/ui_guide_words.gd:152 scripts/ui/ui_guide_words.gd:154
+#: scripts/ui/ui_guide_words.gd:156 scripts/ui/ui_guide_words.gd:158
+#: scripts/ui/ui_guide_words.gd:160 scripts/ui/ui_guide_words.gd:162
+#: scripts/ui/ui_guide_words.gd:164 scripts/ui/ui_guide_words.gd:166
+#: scripts/ui/ui_guide_words.gd:168 scripts/ui/ui_guide_words.gd:170
+#: scripts/ui/ui_guide_words.gd:172 scripts/ui/ui_guide_words.gd:174
+#: scripts/ui/ui_guide_words.gd:176 scripts/ui/ui_guide_words.gd:178
+#: scripts/ui/ui_guide_words.gd:179 scripts/ui/ui_guide_words.gd:181
+#: scripts/ui/ui_guide_words.gd:191 scripts/ui/ui_guide_words.gd:193
+#: scripts/ui/ui_guide_words.gd:195 scripts/ui/ui_guide_words.gd:197
+#: scripts/ui/ui_guide_words.gd:200 scripts/ui/ui_guide_words.gd:206
+#: scripts/ui/ui_guide_words.gd:208 scripts/ui/ui_guide_words.gd:210
+#: scripts/ui/ui_guide_words.gd:214 scripts/ui/ui_guide_words.gd:216
+#: scripts/ui/ui_guide_words.gd:22 scripts/ui/ui_guide_words.gd:220
+#: scripts/ui/ui_guide_words.gd:222 scripts/ui/ui_guide_words.gd:226
+#: scripts/ui/ui_guide_words.gd:230 scripts/ui/ui_guide_words.gd:232
+#: scripts/ui/ui_guide_words.gd:236 scripts/ui/ui_guide_words.gd:238
+#: scripts/ui/ui_guide_words.gd:240 scripts/ui/ui_guide_words.gd:245
+#: scripts/ui/ui_guide_words.gd:248 scripts/ui/ui_guide_words.gd:25
+#: scripts/ui/ui_guide_words.gd:251 scripts/ui/ui_guide_words.gd:253
+#: scripts/ui/ui_guide_words.gd:255 scripts/ui/ui_guide_words.gd:257
+#: scripts/ui/ui_guide_words.gd:259 scripts/ui/ui_guide_words.gd:267
+#: scripts/ui/ui_guide_words.gd:269 scripts/ui/ui_guide_words.gd:27
+#: scripts/ui/ui_guide_words.gd:271 scripts/ui/ui_guide_words.gd:273
+#: scripts/ui/ui_guide_words.gd:275 scripts/ui/ui_guide_words.gd:277
+#: scripts/ui/ui_guide_words.gd:279 scripts/ui/ui_guide_words.gd:281
+#: scripts/ui/ui_guide_words.gd:283 scripts/ui/ui_guide_words.gd:288
+#: scripts/ui/ui_guide_words.gd:29 scripts/ui/ui_guide_words.gd:290
+#: scripts/ui/ui_guide_words.gd:291 scripts/ui/ui_guide_words.gd:293
+#: scripts/ui/ui_guide_words.gd:295 scripts/ui/ui_guide_words.gd:298
+#: scripts/ui/ui_guide_words.gd:300 scripts/ui/ui_guide_words.gd:302
+#: scripts/ui/ui_guide_words.gd:304 scripts/ui/ui_guide_words.gd:306
+#: scripts/ui/ui_guide_words.gd:308 scripts/ui/ui_guide_words.gd:31
+#: scripts/ui/ui_guide_words.gd:310 scripts/ui/ui_guide_words.gd:33
+#: scripts/ui/ui_guide_words.gd:39 scripts/ui/ui_guide_words.gd:42
+#: scripts/ui/ui_guide_words.gd:49 scripts/ui/ui_guide_words.gd:502
+#: scripts/ui/ui_guide_words.gd:52 scripts/ui/ui_guide_words.gd:520
+#: scripts/ui/ui_guide_words.gd:534 scripts/ui/ui_guide_words.gd:54
+#: scripts/ui/ui_guide_words.gd:55 scripts/ui/ui_guide_words.gd:561
+#: scripts/ui/ui_guide_words.gd:562 scripts/ui/ui_guide_words.gd:61
+#: scripts/ui/ui_guide_words.gd:64 scripts/ui/ui_guide_words.gd:67
+#: scripts/ui/ui_guide_words.gd:71 scripts/ui/ui_guide_words.gd:74
+#: scripts/ui/ui_guide_words.gd:77 scripts/ui/ui_guide_words.gd:79
+#: scripts/ui/ui_guide_words.gd:85 scripts/ui/ui_guide_words.gd:88
+#: scripts/ui/ui_guide_words.gd:90 scripts/ui/ui_guide_words.gd:92
+#: scripts/ui/ui_guide_words.gd:94 scripts/ui/ui_guide_words.gd:97
+#: scripts/ui/ui_guide_words.gd:98
 msgctxt "script"
 msgid "CLICK"
 msgstr "鼠标点击"
@@ -25765,8 +25786,8 @@ msgid ""
 "how many of them are left and how many of yours."
 msgstr "下一波敌军、来袭方向和到达倒计时。波次进行中，显示敌我双方各剩多少人。"
 
-#: scripts/ui/hotkey_words.gd:47 scripts/ui/key_tips.gd:31
-#: scripts/ui/ui_guide_words.gd:209
+#: scripts/core/hotkey_book.gd:157 scripts/ui/hotkey_words.gd:47
+#: scripts/ui/key_tips.gd:31 scripts/ui/ui_guide_words.gd:209
 msgctxt "script"
 msgid "HOW SUPPLY WORKS"
 msgstr "补给机制"
@@ -25886,8 +25907,8 @@ msgid ""
 "The way down: where a hatch leads, and how your men are getting through it."
 msgstr "查看地道入口通往哪里，以及士兵的通行进度。"
 
-#: scripts/ui/hotkey_words.gd:48 scripts/ui/key_tips.gd:31
-#: scripts/ui/ui_guide_words.gd:241
+#: scripts/core/hotkey_book.gd:166 scripts/ui/hotkey_words.gd:48
+#: scripts/ui/key_tips.gd:31 scripts/ui/ui_guide_words.gd:241
 msgctxt "script"
 msgid "CHAT"
 msgstr "聊天"
@@ -26057,7 +26078,7 @@ msgctxt "script"
 msgid "The railway, your depots and bases, and the roads that feed them."
 msgstr "显示铁路、我方补给站和基地，以及向这些地点运送补给的道路。"
 
-#: scripts/ui/ui_guide_words.gd:26
+#: scripts/core/hotkey_book.gd:160 scripts/ui/ui_guide_words.gd:26
 msgctxt "script"
 msgid "MENU"
 msgstr "菜单"
@@ -26164,7 +26185,7 @@ msgctxt "script"
 msgid "Everything your main base can train, each with its price."
 msgstr "列出主基地可训练的所有单位及各自的费用。"
 
-#: scripts/ui/ui_guide_words.gd:34
+#: scripts/core/hotkey_book.gd:158 scripts/ui/ui_guide_words.gd:34
 msgctxt "script"
 msgid "FRAME RATE"
 msgstr "帧率"
@@ -28241,10 +28262,11 @@ msgctxt "script"
 msgid "READY"
 msgstr "就绪"
 
-#: scripts/mission/mission_menu.gd:131 scripts/ui/after_action.gd:595
-#: scripts/ui/build_ring.gd:917 scripts/ui/campaign_page.gd:358
-#: scripts/ui/map_gen_page.gd:150 scripts/ui/royale_page.gd:693
-#: scripts/ui/royale_page.gd:694 scripts/ui/survival_page.gd:81
+#: scripts/core/hotkey_book.gd:174 scripts/mission/mission_menu.gd:131
+#: scripts/ui/after_action.gd:595 scripts/ui/build_ring.gd:917
+#: scripts/ui/campaign_page.gd:358 scripts/ui/map_gen_page.gd:150
+#: scripts/ui/royale_page.gd:693 scripts/ui/royale_page.gd:694
+#: scripts/ui/survival_page.gd:81
 msgctxt "script"
 msgid "BACK"
 msgstr "返回"
@@ -28370,7 +28392,7 @@ msgctxt "script"
 msgid "UGV"
 msgstr "UGV"
 
-#: scripts/ui/campaign_prisoners_panel.gd:395
+#: scripts/core/hotkey_book.gd:173 scripts/ui/campaign_prisoners_panel.gd:395
 #: scripts/ui/campaign_prisoners_panel.gd:403
 #: scripts/ui/campaign_prisoners_panel.gd:50
 #: scripts/ui/campaign_prisoners_panel.gd:563
@@ -31188,7 +31210,7 @@ msgctxt "script"
 msgid "MOVE IT"
 msgstr "动作快点"
 
-#: Assets/Audio/radio/lines/lines.json
+#: Assets/Audio/radio/lines/lines.json scripts/core/hotkey_book.gd:110
 msgctxt "script"
 msgid "MOVE LEFT"
 msgstr "向左移动"
@@ -31198,7 +31220,7 @@ msgctxt "script"
 msgid "MOVE OUT"
 msgstr "出发"
 
-#: Assets/Audio/radio/lines/lines.json
+#: Assets/Audio/radio/lines/lines.json scripts/core/hotkey_book.gd:111
 msgctxt "script"
 msgid "MOVE RIGHT"
 msgstr "向右移动"
@@ -33953,7 +33975,7 @@ msgid ""
 "drop under a quarter"
 msgstr "1 对 1 时有 3 面旗，任意一方有两名玩家时则有 5 面旗。降至四分之一以下时，你会收到警告"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:197
 msgctxt "script"
 msgid "A BASE'S RALLY POINT"
 msgstr "基地集结点"
@@ -33968,7 +33990,7 @@ msgctxt "script"
 msgid "A BUILDING"
 msgstr "建筑"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:62
 msgctxt "script"
 msgid "A DRONE"
 msgstr "无人机"
@@ -33993,7 +34015,7 @@ msgctxt "script"
 msgid "A PRESET"
 msgstr "预设"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:64
 msgctxt "script"
 msgid "A REPLAY"
 msgstr "回放"
@@ -34009,12 +34031,12 @@ msgctxt "script"
 msgid "A ROUTE (click its points, right-click to end)"
 msgstr "路线（点击路径点，右键结束）"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:169
 msgctxt "script"
 msgid "A STOREY DOWN"
 msgstr "向下一层"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:168
 msgctxt "script"
 msgid "A STOREY UP"
 msgstr "向上一层"
@@ -34057,7 +34079,7 @@ msgid ""
 "works."
 msgstr "用灰色平面替代地面、建筑、树木和工事。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:132
 msgctxt "script"
 msgid "A grenade: then click the spot."
 msgstr "手榴弹：然后点击目标位置。"
@@ -34072,7 +34094,7 @@ msgctxt "script"
 msgid "A new plan must be better by"
 msgstr "新计划至少要提升"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:162
 msgctxt "script"
 msgid "A note about this moment for your match report."
 msgstr "为此刻添加备注，记入你的对局报告。"
@@ -34082,7 +34104,7 @@ msgctxt "script"
 msgid "A note on %s: \"%s\""
 msgstr "关于 %s 的备注：“%s”"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:134
 msgctxt "script"
 msgid ""
 "A rocket: then click the spot. With the classic orders it is the first go "
@@ -34169,7 +34191,7 @@ msgctxt "script"
 msgid "ALONG THE WHOLE LINE"
 msgstr "沿整条战线"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:235
 msgctxt "script"
 msgid "ALT+1-9"
 msgstr "ALT+1-9"
@@ -34424,27 +34446,27 @@ msgctxt "script"
 msgid "BODIES"
 msgstr "尸体"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:179
 msgctxt "script"
 msgid "BOOST"
-msgstr "强化"
+msgstr "油门全开"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "BREAK"
 msgstr "解散"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:118
 msgctxt "script"
 msgid "BREAK SQUAD"
 msgstr "解散小队"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:118
 msgctxt "script"
 msgid "BREAK UP THE SQUAD"
 msgstr "解散小队"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:188
 msgctxt "script"
 msgid "BREATH"
 msgstr "呼吸"
@@ -34469,7 +34491,7 @@ msgctxt "script"
 msgid "BUILDING %s %s   ·   %s   ·   ESC to stop"
 msgstr "正在建造 %s %s   ·   %s   ·   按 ESC 停止"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:47
 msgctxt "script"
 msgid "BUILDING AND TRENCHES"
 msgstr "建造与战壕"
@@ -34545,7 +34567,7 @@ msgctxt "script"
 msgid "Breaks up the line of the barrel."
 msgstr "模糊炮管的轮廓。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:118
 msgctxt "script"
 msgid ""
 "Breaks up the squad you have selected. Vehicles on a number leave their "
@@ -34582,17 +34604,17 @@ msgctxt "script"
 msgid "CAGES"
 msgstr "防护笼"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:193 scripts/core/hotkey_book.gd:44
 msgctxt "script"
 msgid "CAMERA"
 msgstr "镜头"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:198
 msgctxt "script"
 msgid "CANCEL SITE"
 msgstr "取消选址"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:198
 msgctxt "script"
 msgid "CANCEL THE BASE SITE"
 msgstr "取消基地选址"
@@ -34643,10 +34665,10 @@ msgctxt "script"
 msgid "CLIFFS"
 msgstr "悬崖"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:177
 msgctxt "script"
 msgid "CLIMB"
-msgstr "攀爬"
+msgstr "爬升"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -34738,7 +34760,7 @@ msgctxt "script"
 msgid "CREW SAFE"
 msgstr "乘员安全"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:233
 msgctxt "script"
 msgid "CTRL+NUMBER"
 msgstr "CTRL+数字键"
@@ -34781,7 +34803,7 @@ msgctxt "script"
 msgid "Camo net, turret"
 msgstr "伪装网（炮塔）"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:198
 msgctxt "script"
 msgid "Cancels the base site you have selected."
 msgstr "取消已选定的基地位置。"
@@ -34915,7 +34937,7 @@ msgctxt "script"
 msgid "DELIVER"
 msgstr "运送"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:178
 msgctxt "script"
 msgid "DESCEND"
 msgstr "下降"
@@ -34965,7 +34987,7 @@ msgctxt "script"
 msgid "DOWN "
 msgstr "倒地 "
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:152
 msgctxt "script"
 msgid "DOWN INTO THE TUNNELS"
 msgstr "深入坑道"
@@ -35045,12 +35067,12 @@ msgctxt "script"
 msgid "Destroy {groups}."
 msgstr "歼灭 {groups}。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:185
 msgctxt "script"
 msgid "Dials the sight 25 metres further."
 msgstr "将瞄准具距离调远 25 米。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:186
 msgctxt "script"
 msgid "Dials the sight 25 metres nearer."
 msgstr "将瞄准具距离调近 25 米。"
@@ -35302,7 +35324,7 @@ msgctxt "script"
 msgid "FAR"
 msgstr "远"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:191
 msgctxt "script"
 msgid "FASTER"
 msgstr "更快"
@@ -35342,7 +35364,7 @@ msgctxt "script"
 msgid "FILL"
 msgstr "填满"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:134
 msgctxt "script"
 msgid "FIRE A ROCKET"
 msgstr "发射火箭弹"
@@ -35352,12 +35374,12 @@ msgctxt "script"
 msgid "FIRE FIRST"
 msgstr "先开火"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:140
 msgctxt "script"
 msgid "FIRE PLAN"
 msgstr "火力计划"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:140
 msgctxt "script"
 msgid "FIRE PLAN: FIRE"
 msgstr "火力计划：开火"
@@ -35402,7 +35424,7 @@ msgctxt "script"
 msgid "FLIGHT"
 msgstr "飞行"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:52
 msgctxt "script"
 msgid "FLYING A DRONE"
 msgstr "正在操控无人机"
@@ -35455,12 +35477,12 @@ msgctxt "script"
 msgid "FROST"
 msgstr "霜冻"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:159
 msgctxt "script"
 msgid "FULL SCREEN"
 msgstr "全屏"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:179
 msgctxt "script"
 msgid "FULL THROTTLE"
 msgstr "油门全开"
@@ -35490,7 +35512,7 @@ msgctxt "script"
 msgid "Finishes with everything"
 msgstr "最后投入全部兵力"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:140
 msgctxt "script"
 msgid "Fires the plan as it stands."
 msgstr "按当前火力计划开火。"
@@ -35500,7 +35522,7 @@ msgctxt "script"
 msgid "First wave"
 msgstr "第一波"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:193
 msgctxt "script"
 msgid ""
 "Follows the camera of whoever played the match, and gives you yours back."
@@ -35522,12 +35544,12 @@ msgid ""
 "Fuel cans, bags and a log on the back. A little in the way of a hit there."
 msgstr "车尾挂着油桶、背包和一根原木。车尾中弹时，多少能挡一下。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:159
 msgctxt "script"
 msgid "Full screen, or a window."
 msgstr "使用全屏或窗口模式。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:179
 msgctxt "script"
 msgid "Full throttle while it is held."
 msgstr "按住时油门全开。"
@@ -35562,52 +35584,52 @@ msgctxt "script"
 msgid "GRENADE WATCH"
 msgstr "手榴弹警戒"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:119
 msgctxt "script"
 msgid "GROUP 1"
 msgstr "编组 1"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:128
 msgctxt "script"
 msgid "GROUP 10"
 msgstr "编组 10"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:120
 msgctxt "script"
 msgid "GROUP 2"
 msgstr "编组 2"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:121
 msgctxt "script"
 msgid "GROUP 3"
 msgstr "编组 3"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:122
 msgctxt "script"
 msgid "GROUP 4"
 msgstr "编组 4"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:123
 msgctxt "script"
 msgid "GROUP 5"
 msgstr "编组 5"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:124
 msgctxt "script"
 msgid "GROUP 6"
 msgstr "编组 6"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:125
 msgctxt "script"
 msgid "GROUP 7"
 msgstr "编组 7"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:126
 msgctxt "script"
 msgid "GROUP 8"
 msgstr "编组 8"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:127
 msgctxt "script"
 msgid "GROUP 9"
 msgstr "编组 9"
@@ -35706,12 +35728,12 @@ msgctxt "script"
 msgid "HAMMER AND ANVIL"
 msgstr "锤砧战术"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:195
 msgctxt "script"
 msgid "HAND BACK"
 msgstr "交还指挥权"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:195
 msgctxt "script"
 msgid "HAND BACK TO YOUR GENERALS"
 msgstr "交还给你的将军指挥"
@@ -35741,7 +35763,7 @@ msgctxt "script"
 msgid "HAZE AND FOG"
 msgstr "薄雾与浓雾"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:157
 msgctxt "script"
 msgid "HELP"
 msgstr "帮助"
@@ -35751,7 +35773,7 @@ msgctxt "script"
 msgid "HIDDEN"
 msgstr "已隐蔽"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:156
 msgctxt "script"
 msgid "HIDE THE SIDE PANEL"
 msgstr "隐藏侧边面板"
@@ -35771,12 +35793,12 @@ msgctxt "script"
 msgid "HOIST"
 msgstr "吊运"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:133
 msgctxt "script"
 msgid "HOLD FIRE, FIRE FREE"
 msgstr "停火、自由开火"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:188
 msgctxt "script"
 msgid "HOLD HIS BREATH"
 msgstr "屏住呼吸"
@@ -35806,12 +35828,12 @@ msgctxt "script"
 msgid "HQ falls after"
 msgstr "指挥部失守时间"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:195
 msgctxt "script"
 msgid "Hands what you have selected back to your generals."
 msgstr "将选中的单位交还给你的将军指挥。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:188
 msgctxt "script"
 msgid "He holds his breath while it is held, and the reticle steadies."
 msgstr "按住时他会屏住呼吸，准星随之稳定。"
@@ -35826,7 +35848,7 @@ msgctxt "script"
 msgid "Helipad by"
 msgstr "直升机停机坪，邻近"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:155
 msgctxt "script"
 msgid "Hides everything over your units, and brings it back."
 msgstr "隐藏或重新显示单位上方的所有信息。"
@@ -35838,7 +35860,7 @@ msgid ""
 "it stands still."
 msgstr "隐蔽车体。敌军要靠得更近才能发现坦克，尤其是在坦克静止时。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:156
 msgctxt "script"
 msgid "Hides the right-hand panel, and brings it back."
 msgstr "隐藏或重新显示右侧面板。"
@@ -35855,7 +35877,7 @@ msgid ""
 "Tap it twice and they back out along their own tracks."
 msgstr "按住此键并拖动鼠标右键，画出车辆倒车的路线。连按两次此键，车辆就会沿原路倒车。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:138
 msgctxt "script"
 msgid "Hold it to see the ground the enemy you have seen can see."
 msgstr "按住可查看已发现的敌人能看到的区域。"
@@ -35865,7 +35887,7 @@ msgctxt "script"
 msgid "Hold out for {for}."
 msgstr "坚守 {for}。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:135
 msgctxt "script"
 msgid "Hold the key, move the mouse to an order and let go."
 msgstr "按住按键，将鼠标移到指令上再松开。"
@@ -35890,7 +35912,7 @@ msgctxt "script"
 msgid "How long the warning stands before they come on."
 msgstr "来袭前的预警时间。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:130
 msgctxt "script"
 msgid ""
 "How the men you have selected carry themselves: auto, crouch, prone. With "
@@ -35944,7 +35966,7 @@ msgctxt "script"
 msgid "INSIDE %d  %s   %d of %d seats taken"
 msgstr "内有 %d  %s   已占 %d/%d 个座位"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:51
 msgctxt "script"
 msgid "INSIDE A BUILDING"
 msgstr "建筑物内"
@@ -35974,12 +35996,12 @@ msgctxt "script"
 msgid "ITS ORDERS"
 msgstr "当前指令"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:218
 msgctxt "script"
 msgid "In the sandbox it hands the squads you hold back to their general."
 msgstr "在沙盒模式中，将你控制的小队交还给所属将军指挥。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:217
 msgctxt "script"
 msgid "In the sandbox, the build panel."
 msgstr "在沙盒模式中打开建造面板。"
@@ -36056,12 +36078,12 @@ msgctxt "script"
 msgid "KILL"
 msgstr "击杀"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:147
 msgctxt "script"
 msgid "KIND BACK"
 msgstr "上一类"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:148
 msgctxt "script"
 msgid "KIND NEXT"
 msgstr "下一类"
@@ -36116,7 +36138,7 @@ msgctxt "script"
 msgid "LAPSED"
 msgstr "已失效"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:187
 msgctxt "script"
 msgid "LASER"
 msgstr "激光"
@@ -36176,15 +36198,15 @@ msgctxt "script"
 msgid "LOADING"
 msgstr "加载中"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:183
 msgctxt "script"
 msgid "LOOK DOWN"
-msgstr "查看下层"
+msgstr "镜头下俯"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:182
 msgctxt "script"
 msgid "LOOK UP"
-msgstr "查看上层"
+msgstr "镜头上仰"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -36296,17 +36318,17 @@ msgctxt "script"
 msgid "Looks again every"
 msgstr "重新评估间隔"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:171
 msgctxt "script"
 msgid "Looks at the block's roof."
 msgstr "查看该建筑的屋顶。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:169
 msgctxt "script"
 msgid "Looks into the next storey down of the block under the pointer."
 msgstr "查看光标所指建筑的下一层。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:168
 msgctxt "script"
 msgid "Looks into the next storey up of the block under the pointer."
 msgstr "查看光标所指建筑的上一层。"
@@ -36336,7 +36358,7 @@ msgctxt "script"
 msgid "MAKE A ZONE HERE"
 msgstr "在此划定区域"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:117
 msgctxt "script"
 msgid "MAKE SQUAD"
 msgstr "组建小队"
@@ -36358,12 +36380,12 @@ msgctxt "script"
 msgid "MARCH"
 msgstr "行军"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:163
 msgctxt "script"
 msgid "MARK"
 msgstr "标记"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:163
 msgctxt "script"
 msgid "MARK A MOMENT"
 msgstr "标记此刻"
@@ -36493,7 +36515,7 @@ msgctxt "script"
 msgid "MOUNT"
 msgstr "登车"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:109
 msgctxt "script"
 msgid "MOVE DOWN"
 msgstr "向下移动"
@@ -36503,7 +36525,7 @@ msgctxt "script"
 msgid "MOVE IT (click where)"
 msgstr "移动（点击目标位置）"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:108
 msgctxt "script"
 msgid "MOVE UP"
 msgstr "向上移动"
@@ -36528,17 +36550,17 @@ msgctxt "script"
 msgid "Made"
 msgstr "已制作"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:117
 msgctxt "script"
 msgid "Makes a squad of the men you have selected."
 msgstr "将选中的士兵编成一个小队。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:139
 msgctxt "script"
 msgid "Marks the spot under the pointer for your side."
 msgstr "为己方标记光标所指的位置。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:163
 msgctxt "script"
 msgid "Marks this moment in your match report."
 msgstr "在对局报告中标记此刻。"
@@ -36588,22 +36610,22 @@ msgctxt "script"
 msgid "Most of its army on side jobs"
 msgstr "分配给次要任务的兵力比例上限"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:109
 msgctxt "script"
 msgid "Moves the camera down the screen while it is held."
 msgstr "按住时，镜头向屏幕下方移动。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:110
 msgctxt "script"
 msgid "Moves the camera left while it is held."
 msgstr "按住时，镜头向左移动。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:111
 msgctxt "script"
 msgid "Moves the camera right while it is held."
 msgstr "按住时，镜头向右移动。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:108
 msgctxt "script"
 msgid "Moves the camera up the screen while it is held."
 msgstr "按住时，镜头向屏幕上方移动。"
@@ -36648,7 +36670,7 @@ msgctxt "script"
 msgid "NEWSREEL 16MM"
 msgstr "16mm 新闻片"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:203
 msgctxt "script"
 msgid "NEXT SIDE"
 msgstr "下一个阵营"
@@ -36718,7 +36740,7 @@ msgctxt "script"
 msgid "NOT YET"
 msgstr "还不行"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:162
 msgctxt "script"
 msgid "NOTE"
 msgstr "备注"
@@ -36840,7 +36862,7 @@ msgctxt "script"
 msgid "ORBIT"
 msgstr "环绕"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:56
 msgctxt "script"
 msgid "OTHER MODES"
 msgstr "其他模式"
@@ -36927,23 +36949,23 @@ msgctxt "script"
 msgid "One time in {in}"
 msgstr "{in} 次中有一次"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:219
 msgctxt "script"
 msgid "Online it pauses for everyone."
 msgstr "联机对战时会为所有玩家同步暂停。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:166
 msgctxt "script"
 msgid "Opens the chat line, and ENTER sends what you typed."
 msgstr "打开聊天输入框，按 ENTER 发送输入的消息。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:160
 msgctxt "script"
 msgid ""
 "Opens the menu. With anything in hand or open, it backs out of that first."
 msgstr "打开菜单。如果正在操作物体或已打开其他界面，会先退出当前操作或界面。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:200
 msgctxt "script"
 msgid "Opens the shop, and shuts it."
 msgstr "打开或关闭商店。"
@@ -36958,7 +36980,7 @@ msgctxt "script"
 msgid "Options"
 msgstr "选项"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:201
 msgctxt "script"
 msgid "Out of the aircraft."
 msgstr "下机。"
@@ -36980,17 +37002,17 @@ msgctxt "script"
 msgid "PARTS OF THE MAP"
 msgstr "地图各区域"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:149
 msgctxt "script"
 msgid "PATTERN BACK"
-msgstr "上一个图案"
+msgstr "上一种样式"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:150
 msgctxt "script"
 msgid "PATTERN NEXT"
-msgstr "下一个图案"
+msgstr "下一种样式"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:190
 msgctxt "script"
 msgid "PAUSE THE REPLAY"
 msgstr "暂停回放"
@@ -37036,7 +37058,7 @@ msgctxt "script"
 msgid "PINCER (RIGHT)"
 msgstr "钳形攻势（右）"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:139
 msgctxt "script"
 msgid "PING THE MAP"
 msgstr "标记地图"
@@ -37145,7 +37167,7 @@ msgctxt "script"
 msgid "Paused"
 msgstr "已暂停"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:154
 msgctxt "script"
 msgid "Pauses the battle; you can still give orders."
 msgstr "暂停战斗，期间仍可下达命令。"
@@ -37157,12 +37179,12 @@ msgid ""
 "armies take a lot of CPU, the host's most of all."
 msgstr "取消上限后风险自负。游戏会单独模拟每名士兵，部队规模越大，CPU 负担越重，尤其是房主的 CPU。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:191
 msgctxt "script"
 msgid "Plays the replay faster."
 msgstr "加快回放速度。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:192
 msgctxt "script"
 msgid "Plays the replay slower."
 msgstr "放慢回放速度。"
@@ -37202,7 +37224,7 @@ msgctxt "script"
 msgid "Pushes on after a win"
 msgstr "获胜后继续推进"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:141
 msgctxt "script"
 msgid "Puts the air strike's lane up, or down again."
 msgstr "显示或隐藏空袭航线。"
@@ -37222,17 +37244,17 @@ msgctxt "script"
 msgid "Quiet after a point falls"
 msgstr "据点失守后的平静期"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:197
 msgctxt "script"
 msgid "RALLY"
 msgstr "集结"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:186
 msgctxt "script"
 msgid "RANGE DOWN"
 msgstr "缩短射距"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:185
 msgctxt "script"
 msgid "RANGE UP"
 msgstr "增加射距"
@@ -37282,7 +37304,7 @@ msgctxt "script"
 msgid "RECON PULL"
 msgstr "侦察牵引"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:164
 msgctxt "script"
 msgid "RECORD A CLIP"
 msgstr "录制片段"
@@ -37322,7 +37344,7 @@ msgctxt "script"
 msgid "REPAIR KIT  ·  %d CARRIED"
 msgstr "维修包  ·  携带 %d 个"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:49
 msgctxt "script"
 msgid "REPORTS AND CLIPS"
 msgstr "报告与视频片段"
@@ -37476,7 +37498,7 @@ msgid ""
 "little."
 msgstr "炮塔两侧和后部装有反应装甲块。炮塔转速略有下降。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:187
 msgctxt "script"
 msgid "Reads the range under the reticle and dials the sight to it."
 msgstr "测量准星所指位置的距离，并据此调整瞄具。"
@@ -37578,22 +37600,22 @@ msgid ""
 "just watch"
 msgstr "在沙盒模式中，你可以自由选择双方部队，随意部署后亲自参战或观战"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:206
 msgctxt "script"
 msgid "SANDBOX: START THE FIGHT"
 msgstr "沙盒：开始战斗"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:205
 msgctxt "script"
 msgid "SANDBOX: TAKE UNITS OFF"
 msgstr "沙盒：移除单位"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:203
 msgctxt "script"
 msgid "SANDBOX: THE NEXT SIDE"
 msgstr "沙盒：切换阵营"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:204
 msgctxt "script"
 msgid "SANDBOX: THE WHOLE SIDE"
 msgstr "沙盒：整个阵营"
@@ -37620,7 +37642,7 @@ msgid ""
 " a big map"
 msgstr "在“搜索歼灭”模式中，各队先购买部队，再在大型地图上搜寻并歼灭其他队伍"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:202
 msgctxt "script"
 msgid "SEARCH AND DESTROY, once you are out"
 msgstr "搜索歼灭：你出局后"
@@ -37660,12 +37682,12 @@ msgctxt "script"
 msgid "SHARPEST"
 msgstr "最锐利"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:234
 msgctxt "script"
 msgid "SHIFT+NUMBER"
 msgstr "SHIFT+数字键"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:156
 msgctxt "script"
 msgid "SIDE PANEL"
 msgstr "侧边面板"
@@ -37694,7 +37716,7 @@ msgid ""
 " against generals, with friends on your side or against people"
 msgstr "“遭遇战 RTS”包含完整的游戏内容，有基地、补给和全部单位。你可以挑战将军，和好友组队作战，或与其他玩家对战。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:192
 msgctxt "script"
 msgid "SLOWER"
 msgstr "较慢"
@@ -37745,12 +37767,12 @@ msgctxt "script"
 msgid "SPEARHEAD"
 msgstr "尖兵"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:196
 msgctxt "script"
 msgid "SPLIT"
 msgstr "拆分"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:196
 msgctxt "script"
 msgid "SPLIT A VEHICLE OFF"
 msgstr "分出一辆车"
@@ -37790,52 +37812,52 @@ msgctxt "script"
 msgid "SQUAD %s SAYS NO  ·  %s"
 msgstr "小队 %s 拒绝了  ·  %s"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:119
 msgctxt "script"
 msgid "SQUAD OR GROUP 1"
 msgstr "小队或编组 1"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:128
 msgctxt "script"
 msgid "SQUAD OR GROUP 10"
 msgstr "小队或编组 10"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:120
 msgctxt "script"
 msgid "SQUAD OR GROUP 2"
 msgstr "小队或编组 2"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:121
 msgctxt "script"
 msgid "SQUAD OR GROUP 3"
 msgstr "小队或编组 3"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:122
 msgctxt "script"
 msgid "SQUAD OR GROUP 4"
 msgstr "小队或编组 4"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:123
 msgctxt "script"
 msgid "SQUAD OR GROUP 5"
 msgstr "小队或编组 5"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:124
 msgctxt "script"
 msgid "SQUAD OR GROUP 6"
 msgstr "小队或编组 6"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:125
 msgctxt "script"
 msgid "SQUAD OR GROUP 7"
 msgstr "小队或编组 7"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:126
 msgctxt "script"
 msgid "SQUAD OR GROUP 8"
 msgstr "小队或编组 8"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:127
 msgctxt "script"
 msgid "SQUAD OR GROUP 9"
 msgstr "小队或编组 9"
@@ -37847,12 +37869,12 @@ msgid ""
 "wins"
 msgstr "“小队”模式让二十支五人小队同时空降，最后存活的小队获胜"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:200
 msgctxt "script"
 msgid "SQUADS, SEARCH AND DESTROY"
 msgstr "小队、搜索歼灭"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:201
 msgctxt "script"
 msgid "SQUADS, over the drop"
 msgstr "小队，空降区上空"
@@ -37929,12 +37951,12 @@ msgctxt "script"
 msgid "STOPPED EARLY"
 msgstr "提前停止"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:169
 msgctxt "script"
 msgid "STOREY DOWN"
 msgstr "下一层"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:168
 msgctxt "script"
 msgid "STOREY UP"
 msgstr "上一层"
@@ -38029,12 +38051,12 @@ msgctxt "script"
 msgid "Sees further, and sees through the other side's nets."
 msgstr "视野更远，还能看穿敌方的伪装网。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:204
 msgctxt "script"
 msgid "Selects everything the side has on the map."
 msgstr "选中该阵营在地图上的所有单位。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:104
 msgctxt "script"
 msgid ""
 "Selects it; press twice to go there. With CTRL it remembers what you have "
@@ -38066,7 +38088,7 @@ msgctxt "script"
 msgid "Smallest attack"
 msgstr "最小进攻规模"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:131
 msgctxt "script"
 msgid "Smoke: then click the spot."
 msgstr "烟幕：然后点击投放位置。"
@@ -38086,7 +38108,7 @@ msgctxt "script"
 msgid "Spend manpower above"
 msgstr "动用超出此值的人力"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:196
 msgctxt "script"
 msgid "Splits a vehicle off a unit of them."
 msgstr "从车辆编队中单独分出一辆车。"
@@ -38111,12 +38133,12 @@ msgctxt "script"
 msgid "Starts"
 msgstr "起始点"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:164
 msgctxt "script"
 msgid "Starts recording; again stops it, and the clip goes to Defilade Clips."
 msgstr "开始录制；再按一次停止，片段将保存至 Defilade Clips。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:206
 msgctxt "script"
 msgid "Starts the fight."
 msgstr "开始战斗。"
@@ -38145,7 +38167,7 @@ msgctxt "script"
 msgid "Stop {groups} reaching {place}."
 msgstr "阻止 {groups} 抵达 {place}。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:190
 msgctxt "script"
 msgid "Stops the replay where it is, and starts it again."
 msgstr "在当前位置暂停回放，再按一次继续播放。"
@@ -38160,7 +38182,7 @@ msgctxt "script"
 msgid "Supply kept in hand"
 msgstr "预留补给量"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:114
 msgctxt "script"
 msgid ""
 "Switch cinematic view on or off. Press again to return to your previous "
@@ -38189,12 +38211,12 @@ msgctxt "script"
 msgid "TAKE ALIVE"
 msgstr "活捉"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:146
 msgctxt "script"
 msgid "TAKE BACK"
-msgstr "夺回"
+msgstr "撤销"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:205
 msgctxt "script"
 msgid "TAKE OFF"
 msgstr "起飞"
@@ -38254,12 +38276,12 @@ msgctxt "script"
 msgid "THE %s ARE OUT  ·  %s"
 msgstr "%s 已出局  ·  %s"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:207
 msgctxt "script"
 msgid "THE AI PANEL"
 msgstr "AI 面板"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:141
 msgctxt "script"
 msgid "THE AIR STRIKE"
 msgstr "空袭"
@@ -38296,17 +38318,17 @@ msgctxt "script"
 msgid "THE CITY FIGHT: NO TANKS, NO AIR, NO HEAVY GUNS, SMALL MAPS"
 msgstr "城镇战：无坦克、无空中单位、无重炮、小型地图"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:135
 msgctxt "script"
 msgid "THE COMMAND WHEEL"
 msgstr "指令轮盘"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:138
 msgctxt "script"
 msgid "THE DEFILADE LENS"
 msgstr "Defilade 镜头"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:55 scripts/core/hotkey_book.gd:65
 msgctxt "script"
 msgid "THE FRONTLINES MAP"
 msgstr "前线战役地图"
@@ -38326,7 +38348,7 @@ msgctxt "script"
 msgid "THE HULL IS MENDED"
 msgstr "车体已修复"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:187
 msgctxt "script"
 msgid "THE LASER"
 msgstr "激光"
@@ -38343,7 +38365,7 @@ msgctxt "script"
 msgid "THE MEN'S BODIES"
 msgstr "士兵遗体"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:160
 msgctxt "script"
 msgid "THE MENU, BACK"
 msgstr "菜单、返回"
@@ -38368,7 +38390,7 @@ msgctxt "script"
 msgid "THE NEXT WAVE IN %s"
 msgstr "下一波倒计时 %s"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:193
 msgctxt "script"
 msgid "THE PLAYER'S CAMERA"
 msgstr "玩家镜头"
@@ -38398,7 +38420,7 @@ msgctxt "script"
 msgid "THE REST OF THE BATTLE"
 msgstr "战斗剩余时间"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:171
 msgctxt "script"
 msgid "THE ROOF"
 msgstr "屋顶"
@@ -38408,12 +38430,12 @@ msgctxt "script"
 msgid "THE SAME"
 msgstr "保持不变"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:63
 msgctxt "script"
 msgid "THE SCOPE"
 msgstr "瞄准镜"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:200
 msgctxt "script"
 msgid "THE SHOP"
 msgstr "商店"
@@ -38428,7 +38450,7 @@ msgctxt "script"
 msgid "THE WHOLE 3D PICTURE"
 msgstr "完整 3D 画面"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:170
 msgctxt "script"
 msgid "THE WHOLE BUILDING"
 msgstr "整栋建筑"
@@ -38483,7 +38505,7 @@ msgctxt "script"
 msgid "THEY ARE NOT FALLING BACK  ·  HOLD %s"
 msgstr "敌军没有后撤  ·  守住 %s"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:53
 msgctxt "script"
 msgid "THROUGH THE SCOPE"
 msgstr "瞄准镜视野"
@@ -38493,27 +38515,27 @@ msgctxt "script"
 msgid "THROW"
 msgstr "投掷"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:132
 msgctxt "script"
 msgid "THROW A GRENADE"
 msgstr "投掷手榴弹"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:115
 msgctxt "script"
 msgid "TILT SETTINGS"
-msgstr "倾斜设置"
+msgstr "移轴设置"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:114
 msgctxt "script"
 msgid "TILT SHIFT"
 msgstr "移轴效果"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:114
 msgctxt "script"
 msgid "TILT-SHIFT"
 msgstr "移轴效果"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:115
 msgctxt "script"
 msgid "TILT-SHIFT SETTINGS"
 msgstr "移轴设置"
@@ -38609,27 +38631,27 @@ msgctxt "script"
 msgid "TRENCH LINES"
 msgstr "战壕线"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:147
 msgctxt "script"
 msgid "TRENCH TOOL: KIND BEFORE"
 msgstr "战壕工具：上一种类型"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:148
 msgctxt "script"
 msgid "TRENCH TOOL: NEXT KIND"
 msgstr "战壕工具：下一种类型"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:150
 msgctxt "script"
 msgid "TRENCH TOOL: NEXT PATTERN"
 msgstr "战壕工具：下一种样式"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:149
 msgctxt "script"
 msgid "TRENCH TOOL: PATTERN BEFORE"
 msgstr "战壕工具：上一种样式"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:151
 msgctxt "script"
 msgid "TRENCH TOOL: TURN IT ROUND"
 msgstr "战壕工具：调转方向"
@@ -38654,27 +38676,27 @@ msgctxt "script"
 msgid "TRIGGERS"
 msgstr "触发器"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:112 scripts/core/hotkey_book.gd:180
 msgctxt "script"
 msgid "TURN LEFT"
 msgstr "左转"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:113 scripts/core/hotkey_book.gd:181
 msgctxt "script"
 msgid "TURN RIGHT"
 msgstr "右转"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:151
 msgctxt "script"
 msgid "TURN ROUND"
 msgstr "掉头"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:112
 msgctxt "script"
 msgid "TURN THE VIEW LEFT"
 msgstr "视角向左旋转"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:113
 msgctxt "script"
 msgid "TURN THE VIEW RIGHT"
 msgstr "视角向右旋转"
@@ -38724,14 +38746,14 @@ msgctxt "script"
 msgid "Takes a defeat to heart"
 msgstr "对败仗耿耿于怀"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:146
 msgctxt "script"
 msgid ""
 "Takes back the trench marker under the pointer, the last point of a fire "
 "plan, your last line with the map pencil."
 msgstr "撤销鼠标指针下的战壕标记、火力计划的最后一个点，或用地图铅笔画的最后一条线。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:205
 msgctxt "script"
 msgid ""
 "Takes the units you hold off the map. With none held, takes back the last "
@@ -38781,12 +38803,12 @@ msgctxt "script"
 msgid "The air's fog and haze."
 msgstr "空气中的雾气与霾。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:170
 msgctxt "script"
 msgid "The block whole again, roof on."
 msgstr "恢复显示整栋建筑与屋顶。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:145
 msgctxt "script"
 msgid "The build wheel under the pointer."
 msgstr "在鼠标指针处打开建造轮盘。"
@@ -38818,32 +38840,32 @@ msgctxt "script"
 msgid "The commanders stop buying and ordering. Single player."
 msgstr "指挥官停止采购和下达命令。仅限单人游戏。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:177
 msgctxt "script"
 msgid "The drone climbs."
 msgstr "无人机爬升。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:178
 msgctxt "script"
 msgid "The drone descends."
 msgstr "无人机下降。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:174
 msgctxt "script"
 msgid "The drone flies back."
 msgstr "无人机向后飞行。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:173
 msgctxt "script"
 msgid "The drone flies forward."
 msgstr "无人机向前飞行。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:175
 msgctxt "script"
 msgid "The drone slides left."
 msgstr "无人机向左平移。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:176
 msgctxt "script"
 msgid "The drone slides right."
 msgstr "无人机向右平移。"
@@ -38858,7 +38880,7 @@ msgctxt "script"
 msgid "The fog's drawing. Who sees whom is unchanged."
 msgstr "雾气的渲染效果。不影响双方能否发现彼此。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:158
 msgctxt "script"
 msgid "The frame rate in full, in the corner."
 msgstr "在画面角落显示完整帧率信息。"
@@ -38868,7 +38890,7 @@ msgctxt "script"
 msgid "The front is quiet. Look the ground over, then begin."
 msgstr "前线一片平静。先勘察地形，再开始作战。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:147
 msgctxt "script"
 msgid "The kind of trench before this one. With tank traps: one row."
 msgstr "上一种战壕。带防坦克障碍：一排。"
@@ -38905,7 +38927,7 @@ msgctxt "script"
 msgid "The men freeze in their last pose. Single player."
 msgstr "士兵定格在最后的姿势。仅限单人游戏。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:133
 msgctxt "script"
 msgid ""
 "The men you have selected hold their fire, and fire free again. With the "
@@ -38925,17 +38947,17 @@ msgid ""
 "battle is the host's, and no PC changes it alone."
 msgstr "思维滑块仅限单人游戏使用。联机对战时，所有电脑的战况都以主机为准，任何一台电脑都无法单独更改。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:148
 msgctxt "script"
 msgid "The next kind of trench. With tank traps: two rows."
 msgstr "下一种战壕。带防坦克障碍：两排。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:202
 msgctxt "script"
 msgid "The next of your side still in it."
 msgstr "己方下一个仍在战斗中的单位。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:203
 msgctxt "script"
 msgid "The next side, to put its units down."
 msgstr "切换到下一方，部署该方单位。"
@@ -38957,17 +38979,17 @@ msgctxt "script"
 msgid "The pack's own green and brown."
 msgstr "资源包自带的绿色和棕色。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:157
 msgctxt "script"
 msgid "The page that explains supply, lorries, towns and manpower."
 msgstr "说明补给、卡车、城镇和人力的页面。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:150
 msgctxt "script"
 msgid "The pattern the trench is laid in: the next one."
 msgstr "切换至下一种战壕布局。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:149
 msgctxt "script"
 msgid "The pattern the trench is laid in: the one before."
 msgstr "切换至上一种战壕布局。"
@@ -38979,7 +39001,7 @@ msgid ""
 " crew are slower out."
 msgstr "车顶防护笼、炮塔格栅装甲和防护网。可挡住大多数俯冲无人机。乘员撤出较慢。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:207
 msgctxt "script"
 msgid "The sandbox's AI panel, open and shut."
 msgstr "打开或关闭沙盒模式的 AI 面板。"
@@ -39003,14 +39025,14 @@ msgctxt "script"
 msgid "The sun's shadows."
 msgstr "阳光投下的阴影。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:115
 msgctxt "script"
 msgid ""
 "The tilt-shift's settings: the lens, the blur, the colour and the sun, kept "
 "for next time."
 msgstr "保存移轴效果的镜头、模糊、色彩和日照设置，供下次使用。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:208
 msgctxt "script"
 msgid "The tray of units still to place, open and shut."
 msgstr "展开或收起待部署单位面板。"
@@ -39020,7 +39042,7 @@ msgctxt "script"
 msgid "The trees, hedges, bushes and grass."
 msgstr "树木、树篱、灌木和草地。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:152
 msgctxt "script"
 msgid "The view goes down into the tunnels where the camera is, and back up."
 msgstr "将视角切换到镜头所在位置下方的地道，或切回地面。"
@@ -39081,12 +39103,12 @@ msgid ""
 "This war began before the towns and the woods: its ground stays as it was."
 msgstr "这场战争开始时尚未加入城镇和树林，地形将保持原样。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:183
 msgctxt "script"
 msgid "Tilts the camera down."
 msgstr "将镜头向下倾斜。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:182
 msgctxt "script"
 msgid "Tilts the camera up."
 msgstr "将镜头向上倾斜。"
@@ -39121,32 +39143,32 @@ msgctxt "script"
 msgid "Trenches, sandbags, wire, walls, bases and sheds."
 msgstr "战壕、沙袋、铁丝网、围墙、基地和棚屋。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:180
 msgctxt "script"
 msgid "Turns the drone left. The mouse does too."
 msgstr "控制无人机左转。也可使用鼠标。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:181
 msgctxt "script"
 msgid "Turns the drone right. The mouse does too."
 msgstr "控制无人机右转。也可使用鼠标。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:151
 msgctxt "script"
 msgid "Turns the parapet round, or a bunker's front."
 msgstr "旋转胸墙或调整碉堡正面朝向。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:197
 msgctxt "script"
 msgid "Turns the rally point of the base you have selected on and off."
 msgstr "启用或停用所选基地的集结点。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:112
 msgctxt "script"
 msgid "Turns the view a quarter round to the left."
 msgstr "将视角向左旋转四分之一圈。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:113
 msgctxt "script"
 msgid "Turns the view a quarter round to the right."
 msgstr "将视角向右旋转四分之一圈。"
@@ -39171,12 +39193,12 @@ msgstr ""
 "共 20 场预设战斗，所有电脑上的内容都相同。点击即可清空战场，将双方部署在相距 30 米处，立即开战。蓝方由你指挥。每场战斗都会计时 20 "
 "秒，并将计时结果发送给 RBGames。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:155
 msgctxt "script"
 msgid "UNIT UI"
 msgstr "单位界面"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:208
 msgctxt "script"
 msgid "UNITS TO PLACE"
 msgstr "待部署单位"
@@ -39285,7 +39307,7 @@ msgid ""
 msgstr ""
 "“预警”决定敌军出动前你能了解多少敌方计划。可选择“敌军进场位置”、“完整计划”（包括各组的进场路线和目标），或“仅显示敌方边界”（只显示倒计时和敌方阵地边界）"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:202
 msgctxt "script"
 msgid "WATCH NEXT"
 msgstr "观看下一个"
@@ -39295,12 +39317,12 @@ msgctxt "script"
 msgid "WATCH THE AI PLAY gives your side to a general too and you just watch"
 msgstr "选择“观看 AI 对战”后，己方也将交给一名将军指挥，你只需观战"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:202
 msgctxt "script"
 msgid "WATCH THE NEXT MAN"
 msgstr "观看下一名士兵"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:54
 msgctxt "script"
 msgid "WATCHING A REPLAY"
 msgstr "正在观看回放"
@@ -39355,17 +39377,17 @@ msgctxt "script"
 msgid "WHERE THEY COME ON"
 msgstr "敌军进场位置"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:170
 msgctxt "script"
 msgid "WHOLE BLOCK"
-msgstr "整个街区"
+msgstr "整栋建筑"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "WHOLE MAP"
 msgstr "整张地图"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:204
 msgctxt "script"
 msgid "WHOLE SIDE"
 msgstr "整个阵营"
@@ -39390,7 +39412,7 @@ msgctxt "script"
 msgid "WITHDRAW"
 msgstr "撤退"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:162
 msgctxt "script"
 msgid "WRITE A NOTE"
 msgstr "写备注"
@@ -39653,7 +39675,7 @@ msgctxt "script"
 msgid "a barrage on {barrage}"
 msgstr "对 {barrage} 的弹幕射击"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:197
 msgctxt "script"
 msgid "a base selected"
 msgstr "已选中一座基地"
@@ -39668,7 +39690,7 @@ msgctxt "script"
 msgid "a building"
 msgstr "一栋建筑"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:140
 msgctxt "script"
 msgid "a fire plan up"
 msgstr "已打开火力计划"
@@ -39678,12 +39700,12 @@ msgctxt "script"
 msgid "a hull counts as"
 msgstr "一个车体计为"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:228
 msgctxt "script"
 msgid "a line of cover, or the way a vehicle faces"
 msgstr "一排掩体，或车辆的朝向"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:226
 msgctxt "script"
 msgid "a man's whole squad"
 msgstr "该士兵所属的整个小队"
@@ -39717,12 +39739,13 @@ msgid ""
 "is your guys in the streets and the houses"
 msgstr "在一座大城市内展开的遭遇战。没有飞机、没有重炮，也没有核弹，只有你的兄弟们在街巷和房屋间作战"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:147 scripts/core/hotkey_book.gd:148
+#: scripts/core/hotkey_book.gd:149 scripts/core/hotkey_book.gd:150
 msgctxt "script"
 msgid "a trench tool in hand"
 msgstr "已选用战壕工具"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:151
 msgctxt "script"
 msgid "a trench tool or a bunker in hand"
 msgstr "已选用战壕工具或地堡"
@@ -39752,12 +39775,12 @@ msgctxt "script"
 msgid "acting %.1f"
 msgstr "行动 %.1f"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:232
 msgctxt "script"
 msgid "adds a waypoint (ALT does too)"
 msgstr "添加路径点（ALT 也可以）"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:234
 msgctxt "script"
 msgid "adds that group to your selection"
 msgstr "将该编组加入当前选择"
@@ -40158,7 +40181,7 @@ msgctxt "script"
 msgid "go in with them (the unarmed pull back)"
 msgstr "跟他们一起上（未武装人员后撤）"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:238
 msgctxt "script"
 msgid "grabs the map, as SHIFT+DRAG does"
 msgstr "拖动地图，效果与 SHIFT+拖动 相同"
@@ -40247,7 +40270,7 @@ msgid ""
 "WAVES card next to MATCH"
 msgstr "在“多人游戏”大厅的“游戏”行选择“防守”。相关设置在“对局”旁的“波次”卡片上"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:235
 msgctxt "script"
 msgid "in a building: that storey of it"
 msgstr "在建筑内：所在楼层"
@@ -40359,7 +40382,7 @@ msgctxt "script"
 msgid "most men banked"
 msgstr "兵员储备上限"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:227
 msgctxt "script"
 msgid "move there; on an enemy, attack him"
 msgstr "移动到该处；点击敌军则发起攻击"
@@ -40605,7 +40628,7 @@ msgid ""
 "from"
 msgstr "地图上的红色箭头标明本波各支部队的来袭方向"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:233
 msgctxt "script"
 msgid "remembers your selection as that group"
 msgstr "将当前选中单位设为该编组"
@@ -40630,7 +40653,7 @@ msgctxt "script"
 msgid "roof"
 msgstr "屋顶"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:223
 msgctxt "script"
 msgid "selects a man or a vehicle"
 msgstr "选中一名士兵或一辆载具"
@@ -40829,7 +40852,7 @@ msgctxt "script"
 msgid "the city"
 msgstr "城市"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:135
 msgctxt "script"
 msgid "the classic orders"
 msgstr "经典指令"
@@ -40938,22 +40961,23 @@ msgid ""
 "turn down"
 msgstr "每台电脑都运行同一场战斗，方便你了解自己电脑的运行表现，以及该调低哪些设置"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:141 scripts/core/hotkey_book.gd:207
 msgctxt "script"
 msgid "the sandbox"
 msgstr "沙盒"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:206
 msgctxt "script"
 msgid "the sandbox, every side down"
 msgstr "沙盒模式（各方已部署完毕）"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:208
 msgctxt "script"
 msgid "the sandbox, in the fight"
 msgstr "沙盒模式，交战中"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:203 scripts/core/hotkey_book.gd:204
+#: scripts/core/hotkey_book.gd:205
 msgctxt "script"
 msgid "the sandbox, placing"
 msgstr "沙盒模式，部署中"
@@ -41122,7 +41146,7 @@ msgctxt "script"
 msgid "units cheaper per shed"
 msgstr "每座工棚降低单位造价"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:136
 msgctxt "script"
 msgid "vehicles selected"
 msgstr "已选中载具"
@@ -41698,7 +41722,7 @@ msgctxt "script"
 msgid "with friends"
 msgstr "和好友一起玩"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:236
 msgctxt "script"
 msgid "with the build wheel up: that wedge"
 msgstr "建造轮盘打开时：对应的扇区"
@@ -41794,7 +41818,7 @@ msgctxt "script"
 msgid "zoom %d"
 msgstr "缩放 %d"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:237
 msgctxt "script"
 msgid "zooms in and out, as a pinch does"
 msgstr "放大或缩小，效果与双指缩放相同"
@@ -44363,7 +44387,8 @@ msgctxt "script"
 msgid "AFTER ACTION REPORT"
 msgstr "战后报告"
 
-#: scripts/ui/after_action.gd:589 scripts/ui/after_action.gd:598
+#: scripts/core/hotkey_book.gd:61 scripts/ui/after_action.gd:589
+#: scripts/ui/after_action.gd:598
 msgctxt "script"
 msgid "THE BATTLE"
 msgstr "战斗经过"
@@ -46529,7 +46554,7 @@ msgstr "操作说明超出显示区域"
 #: scripts/ui/hotkeys_page.gd:1193
 msgctxt "script"
 msgid "HELD DOWN"
-msgstr "已按住"
+msgstr "需按住"
 
 #: scripts/ui/hotkeys_page.gd:1195
 msgctxt "script"
@@ -46819,7 +46844,8 @@ msgctxt "script"
 msgid "TIME"
 msgstr "时间"
 
-#: scripts/ui/hunt_hud.gd:313 scripts/ui/royale_hud.gd:1077
+#: scripts/core/hotkey_book.gd:200 scripts/ui/hunt_hud.gd:313
+#: scripts/ui/royale_hud.gd:1077
 msgctxt "script"
 msgid "SHOP"
 msgstr "商店"
@@ -46917,7 +46943,8 @@ msgctxt "script"
 msgid "Ping a spot for your team (Y pings where the pointer is)"
 msgstr "为队友标记位置（按 Y 标记鼠标指针所在位置）"
 
-#: scripts/ui/map_ping.gd:793 scripts/ui/ui_guide_words.gd:30
+#: scripts/core/hotkey_book.gd:139 scripts/ui/map_ping.gd:793
+#: scripts/ui/ui_guide_words.gd:30
 msgctxt "script"
 msgid "PING"
 msgstr "标记"
@@ -47686,7 +47713,7 @@ msgctxt "script"
 msgid "IN PLACE"
 msgstr "已就位"
 
-#: scripts/ui/royale_hud.gd:1030
+#: scripts/core/hotkey_book.gd:201 scripts/ui/royale_hud.gd:1030
 msgctxt "script"
 msgid "JUMP"
 msgstr "跳伞"
@@ -60869,7 +60896,7 @@ msgctxt "ui"
 msgid "SOLDIERS"
 msgstr "士兵"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:137
 msgctxt "script"
 msgid "Everyone you have selected stops where they are and holds there."
 msgstr "所有选中的单位都会停下，留在原地。"
@@ -60882,12 +60909,12 @@ msgid ""
 "out along their own tracks."
 msgstr "按住此键并在载具后方右键单击：载具会倒车到该处。按住此键并右键拖动，可画出倒车路线。连按两次，载具会沿原路倒车驶出。"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:136
 msgctxt "script"
 msgid "REVERSE"
 msgstr "倒车"
 
-#: Assets/lang/zh_CN.json
+#: scripts/core/hotkey_book.gd:136
 msgctxt "script"
 msgid "VEHICLES: REVERSE"
 msgstr "载具：倒车"
@@ -67742,7 +67769,7 @@ msgstr "遭遇战中，火炮和火箭炮的射程是其他模式的 2 倍。"
 #: scripts/ui/hotkey_board.gd:27
 msgctxt "script:scripts/ui/hotkey_board.gd"
 msgid "DOWN"
-msgstr "DOWN"
+msgstr "向下"
 
 #: scripts/ui/hotkey_board.gd:27
 msgctxt "script:scripts/ui/hotkey_board.gd"
@@ -67752,17 +67779,17 @@ msgstr "HOME"
 #: scripts/ui/hotkey_board.gd:27
 msgctxt "script:scripts/ui/hotkey_board.gd"
 msgid "UP"
-msgstr "UP"
+msgstr "向上"
 
 #: scripts/ui/hotkey_board.gd:28
 msgctxt "script:scripts/ui/hotkey_board.gd"
 msgid "LEFT"
-msgstr "LEFT"
+msgstr "向左"
 
 #: scripts/ui/hotkey_board.gd:28
 msgctxt "script:scripts/ui/hotkey_board.gd"
 msgid "RIGHT"
-msgstr "RIGHT"
+msgstr "向右"
 
 #: scripts/ui/hotkeys_page.gd:1021
 msgctxt "script:scripts/ui/hotkeys_page.gd"
@@ -67787,7 +67814,7 @@ msgstr "攻占"
 #: scripts/ui/hotkeys_page.gd:1329
 msgctxt "script:scripts/ui/hotkeys_page.gd"
 msgid "DOWN"
-msgstr "DOWN"
+msgstr "向下"
 
 #: scripts/ui/hotkeys_page.gd:1329
 msgctxt "script:scripts/ui/hotkeys_page.gd"
@@ -67797,17 +67824,17 @@ msgstr "HOME"
 #: scripts/ui/hotkeys_page.gd:1329
 msgctxt "script:scripts/ui/hotkeys_page.gd"
 msgid "LEFT"
-msgstr "LEFT"
+msgstr "向左"
 
 #: scripts/ui/hotkeys_page.gd:1329
 msgctxt "script:scripts/ui/hotkeys_page.gd"
 msgid "RIGHT"
-msgstr "RIGHT"
+msgstr "向右"
 
 #: scripts/ui/hotkeys_page.gd:1329
 msgctxt "script:scripts/ui/hotkeys_page.gd"
 msgid "UP"
-msgstr "UP"
+msgstr "向上"
 
 #: scripts/ui/sandbox_mind.gd:1456
 msgctxt "script:scripts/ui/sandbox_mind.gd"
@@ -67956,6 +67983,7 @@ msgid "new, fixes, balance"
 msgstr "新增内容、问题修复、平衡调整"
 
 #: scripts/core/save_game.gd:172 scripts/core/save_game.gd:309
+#: scripts/core/solo_split.gd:1430
 msgctxt "script"
 msgid "this match cannot be saved"
 msgstr "这场对局无法存档"
@@ -68276,7 +68304,8 @@ msgctxt "script"
 msgid "NO ROOM FOR IT HERE"
 msgstr "此处空间不足"
 
-#: scripts/ui/command_rows.gd:83 scripts/ui/hull_card.gd:812
+#: scripts/core/hotkey_book.gd:143 scripts/ui/command_rows.gd:83
+#: scripts/ui/hull_card.gd:812
 msgctxt "script"
 msgid "DIRECT FIRE"
 msgstr "直接射击"
@@ -69131,6 +69160,172 @@ msgid ""
 "1900 for the REBELS, paid when you aim, and at most three are in the air at "
 "once"
 msgstr "无需任何建筑或研究。东方需要 1700 补给，叛军需要 1900 补给，瞄准时扣除。空中同时最多可有 3 架。"
+
+#: scripts/core/hotkey_book.gd:45
+msgctxt "script"
+msgid "SQUADS AND GROUPS"
+msgstr "小队与编组"
+
+#: scripts/core/hotkey_book.gd:136
+msgctxt "script"
+msgid ""
+"No key needed to reverse one: right-drag from the vehicle itself and it "
+"backs up along the line you draw. Or hold it and right-click behind your "
+"vehicles: they reverse to that spot. Hold it and right-drag to draw the way "
+"back. Tap it twice and they reverse out along their own tracks."
+msgstr ""
+"让单辆载具倒车无需按键：从载具本身按住右键拖动，载具就会沿着你画的线倒车。也可以按住此键，右键点击载具后方，让载具倒车到指定位置。按住此键并用右键拖动，可画出倒车路线。连按两次此键，载具就会沿原路倒车撤出。"
+
+#: scripts/core/hotkey_book.gd:143
+msgctxt "script"
+msgid "VEHICLES: DIRECT FIRE"
+msgstr "载具：直接射击"
+
+#: scripts/core/hotkey_book.gd:143
+msgctxt "script"
+msgid ""
+"Your hand on the gun: the turret follows the pointer and a left-click fires "
+"one round there. The right button still drives. Press it again or ESC to "
+"give the gun back to the crew."
+msgstr ""
+"由你亲自操控主炮：炮塔会跟随鼠标指针转动，点击左键就会向指针所在位置发射一发炮弹。右键仍可控制行驶。再次按下此键或按 "
+"ESC，即可将主炮交还车组成员操控。"
+
+#: scripts/core/hotkey_book.gd:143
+msgctxt "script"
+msgid "tanks selected"
+msgstr "已选中坦克时"
+
+#: scripts/core/hotkey_book.gd:164
+msgctxt "script"
+msgid "RECORD"
+msgstr "录制"
+
+#: scripts/core/hotkey_book.gd:231
+msgctxt "script"
+msgid "RIGHT-DRAG A TANK"
+msgstr "右键拖动坦克"
+
+#: scripts/core/hotkey_book.gd:231
+msgctxt "script"
+msgid "or any vehicle: it reverses along the line you draw"
+msgstr "或任意载具，载具会沿着你画的线倒车"
+
+#: scripts/core/hotkey_book.gd:48
+msgctxt "script"
+msgid "INTERFACE"
+msgstr "界面"
+
+#: scripts/core/hotkey_book.gd:50
+msgctxt "script"
+msgid "MULTIPLAYER"
+msgstr "多人游戏"
+
+#: scripts/core/solo_split.gd:1428
+msgctxt "script"
+msgid "the battle was going"
+msgstr "战斗仍在进行，尚未暂停"
+
+#: scripts/core/solo_split.gd:1436
+msgctxt "script"
+msgid "it could not be packed"
+msgstr "无法打包战斗数据"
+
+#: scripts/core/solo_split.gd:1438
+msgctxt "script"
+msgid "it could not be written"
+msgstr "无法写入文件"
+
+#: scripts/logistics/campaign_weather.gd:105
+msgctxt "script"
+msgid "blizzard"
+msgstr "暴风雪"
+
+#: scripts/logistics/campaign_weather.gd:105
+msgctxt "script"
+msgid "fog"
+msgstr "大雾"
+
+#: scripts/logistics/campaign_weather.gd:105
+msgctxt "script"
+msgid "thaw"
+msgstr "融雪期"
+
+#: scripts/logistics/tunnel_quarters.gd:361
+msgctxt "script"
+msgid "NO WAY OUT"
+msgstr "无出口"
+
+#: scripts/logistics/tunnel_quarters.gd:368
+#: scripts/logistics/tunnel_quarters.gd:369
+msgctxt "script"
+msgid "TUNNEL FULL"
+msgstr "地道已满"
+
+#: scripts/ui/campaign_top_bar.gd:244
+msgctxt "script:scripts/ui/campaign_top_bar.gd"
+msgid "BLIZZARD"
+msgstr "暴风雪"
+
+#: scripts/ui/campaign_top_bar.gd:244
+msgctxt "script:scripts/ui/campaign_top_bar.gd"
+msgid "CLEAR"
+msgstr "晴朗"
+
+#: scripts/ui/campaign_top_bar.gd:244
+msgctxt "script:scripts/ui/campaign_top_bar.gd"
+msgid "FOG"
+msgstr "大雾"
+
+#: scripts/ui/campaign_top_bar.gd:244
+msgctxt "script:scripts/ui/campaign_top_bar.gd"
+msgid "OVERCAST"
+msgstr "阴天"
+
+#: scripts/ui/campaign_top_bar.gd:244
+msgctxt "script:scripts/ui/campaign_top_bar.gd"
+msgid "SNOW"
+msgstr "降雪"
+
+#: scripts/ui/campaign_top_bar.gd:244
+msgctxt "script:scripts/ui/campaign_top_bar.gd"
+msgid "THAW"
+msgstr "融雪期"
+
+#: scripts/ui/hotkeys_page.gd:1225
+msgctxt "script:scripts/ui/hotkeys_page.gd"
+msgid "EMPTY"
+msgstr "清除"
+
+#: scripts/ui/hotkeys_page.gd:1307
+msgctxt "script:scripts/ui/hotkeys_page.gd"
+msgid "BACK"
+msgstr "后退"
+
+#: scripts/ui/hotkeys_page.gd:1307
+msgctxt "script:scripts/ui/hotkeys_page.gd"
+msgid "FORWARD"
+msgstr "前进"
+
+#: scripts/ui/hotkey_board.gd:225
+msgctxt "script:scripts/ui/hotkey_board.gd"
+msgid "BACK"
+msgstr "后退"
+
+#: scripts/ui/hotkey_board.gd:225
+msgctxt "script:scripts/ui/hotkey_board.gd"
+msgid "FORWARD"
+msgstr "前进"
+
+#: scripts/ui/hotkey_board.gd:225
+msgctxt "script:scripts/ui/hotkey_board.gd"
+msgid "TAKE OFF"
+msgstr "移除单位"
+
+#: scripts/ui/hotkey_board.gd:225
+msgctxt "script:scripts/ui/hotkey_board.gd"
+msgid "WHEEL"
+msgstr "指令轮盘"
 
 #~ msgctxt "script"
 #~ msgid "Black"
@@ -71881,10 +72076,6 @@ msgstr "无需任何建筑或研究。东方需要 1700 补给，叛军需要 19
 #~ msgctxt "script"
 #~ msgid "RESCUE"
 #~ msgstr "救援"
-
-#~ msgctxt "script"
-#~ msgid "SQUADS AND GROUPS"
-#~ msgstr "小队与编组"
 
 #~ msgctxt "script"
 #~ msgid ""

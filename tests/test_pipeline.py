@@ -796,11 +796,16 @@ def test_composed_hud_and_report_text(lang: str, town: str, village: str, raid: 
     ui = bundle["ui"]
     assert ui["script\u0004END"] == "END"
     assert ui["scripts/ui/royale_pact_panel.gdc\u0004END"] == "解盟"
-    # 熱鍵頁的鍵名經 Dossier 會查兩次：第一次照抄，第二次不能再換成「上來」；鍵盤圖直接畫，照抄即可
-    for key in ("UP", "DOWN", "LEFT", "RIGHT", "HOME"):
-        shown = ui["scripts/ui/hotkeys_page.gdc\u0004" + key]
-        assert shown.strip("\u200b") == key and "script\u0004" + shown not in ui
-        assert ui["scripts/ui/hotkey_board.gdc\u0004" + key] == key
+    # 熱鍵頁的 HOME 經 Dossier 會查兩次：第一次照抄，第二次不能再換成「已返營」；鍵盤圖直接畫，照抄即可
+    shown = ui["scripts/ui/hotkeys_page.gdc\u0004HOME"]
+    assert shown.strip("\u200b") == ui["scripts/ui/hotkey_board.gdc\u0004HOME"] == "HOME" and "script\u0004" + shown not in ui
+    # 方向鍵和操控無人機的 LEFT、RIGHT 指令查到同一條，兩種都要讀得通；清單與鍵盤圖同字
+    for key, way in (("UP", "上"), ("DOWN", "下"), ("LEFT", "左"), ("RIGHT", "右")):
+        assert ui["scripts/ui/hotkeys_page.gdc\u0004" + key] == ui["scripts/ui/hotkey_board.gdc\u0004" + key] == "向" + way
+    # 同字不同義：熱鍵指令和戰俘的「前線」、天氣和「清除」「雪地」
+    page, bar = "scripts/ui/hotkeys_page.gdc\u0004", "scripts/ui/campaign_top_bar.gdc\u0004"
+    assert ui[page + "FORWARD"] == ("前進" if lang == "zh_TW" else "前进") != ui["script\u0004FORWARD"]
+    assert ui[bar + "CLEAR"] != ui["script\u0004CLEAR"] and ui[bar + "SNOW"] != ui["script\u0004SNOW"]
     assert "script\u0004raid" not in ui and "script\u0004over" not in ui
     ps = patterns_mod.PatternSet([patterns_mod.Pattern(**p) for p in rows])
     exact = {k.split("\u0004", 1)[1]: v for k, v in ui.items() if k.startswith("script\u0004")}

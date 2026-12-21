@@ -321,6 +321,7 @@ DISPLAY_BLOCKS: dict[str, str] = {
     "logistics/salvage": "_pay",
     "logistics/shahed_strike": "call_in why_not",
     "logistics/skirmish_cap": "waiting word",
+    "logistics/tunnel_quarters": "held_word",
     "logistics/supply_net": "_on_town_taken",
     "mission/mission_card": "_draw",
     "mission/mission_system": "_judge run_then",
@@ -397,6 +398,7 @@ DISPLAY_BLOCKS: dict[str, str] = {
     "core/card_memory": "note",
     "core/early_access": "SUBTITLE",
     "core/graphics_fallback": "note",
+    "core/hotkey_book": "CTX GESTURES GROUPS GROUP_SAY MORE ROWS TABS",
     "core/kit_presets": "slot_name",
     "core/late_seat": "check",
     "core/lobby_friend": "OVERLAY_OFF WORDS",
@@ -417,7 +419,7 @@ DISPLAY_BLOCKS: dict[str, str] = {
     "core/save_game": "_run_load built load_game load_into pack_now read save save_now setup_check",
     "core/save_session": "LABEL",
     "core/save_store": "_read_all _write_locked delete recover write",
-    "core/solo_split": "save_through",
+    "core/solo_split": "_save_call save_through",
     "core/steam_join": "line",
     "core/versus_leaver": "left",
     "core/zoom_res": "up_word",
@@ -557,9 +559,20 @@ DERIVED_TEXTS: dict[str, list[tuple[str, tuple[str, ...], str]]] = {
     # HotkeysPage 換鍵提示 "%s %s %s." 中間填 get／gets
     "scripts/ui/hotkeys_page.gd": [
         ('"get" if others.size() > 1 else "gets"', ("%s gets %s.", "%s get %s."), "script"),
-        # 左側清單的鍵名來自 Hotkeys.WORDS；這五個字的全域譯文是「上來、倒地、左側、右側、已返營」
+        # 左側清單的鍵名來自 Hotkeys.WORDS；這五個字的全域譯文是「上來、倒地、左側、右側、已返營」。
+        # 操控無人機的指令名稱也叫 LEFT、RIGHT，同一頁分不開，所以方向鍵譯成鍵名和指令都通的「向左、向右」
         ("txt = HOTKEYS.text(k)", ("UP", "DOWN", "LEFT", "RIGHT", "HOME"), "script:scripts/ui/hotkeys_page.gd"),
+        # 指令名稱來自 HotkeyBook.ROWS；全域譯文是戰俘的「前線」與按鈕「返回」
+        ('Dossier.fit(body, String(row.get("name", "")), 13', ("FORWARD", "BACK"), "script:scripts/ui/hotkeys_page.gd"),
     ],
+    "scripts/ui/hotkey_board.gd": [
+        # 鍵帽上的縮寫名；TAKE OFF 是沙盒移除單位，全域譯文是「起飛」，WHEEL 是指令輪盤，全域譯文是「滾動滾輪」
+        ('first.get("short", first.get("name", ""))', ("FORWARD", "BACK", "TAKE OFF", "WHEEL"),
+         "script:scripts/ui/hotkey_board.gd")],
+    # CampaignWeather.SKY_NAME 轉大寫畫在日期旁；CLEAR、SNOW 的全域譯文是「清除」「雪地」
+    "scripts/ui/campaign_top_bar.gd": [('"sky": sky_word.to_upper()',
+        ("CLEAR", "OVERCAST", "SNOW", "BLIZZARD", "FOG", "THAW"), "script:scripts/ui/campaign_top_bar.gd")],
+    "scripts/logistics/campaign_weather.gd": [('"The weather: %s coming in."', ("blizzard", "fog", "thaw"), "script")],
     # HullAim.WORD 的主砲裝填中，由 HullAimTool 畫在游標旁；其他檔的 LOADING 是「載入中」
     "scripts/ui/hull_aim_tool.gd": [("HullAim.word(why)", ("LOADING",), "script:scripts/ui/hull_aim_tool.gd")],
     # AarStory._a(HULL_WORD) 拼出的車種：沒有原大小寫的條目會轉大寫查到 A LORRY（base_worth 的「每輛卡車」）
@@ -577,11 +590,12 @@ SPLIT_CTX: dict[str, set[str]] = {
     "HOLD": {"scripts/ui/command_wheel.gd"},
     "TRAIN": {"scripts/ui/campaign_base_panel.gd"},
     "CLEAR": {"scripts/ui/perf_loads_page.gd"},
-    "UP": {"scripts/ui/hotkey_board.gd"},  # 熱鍵鍵盤圖的鍵名；其他檔是「上來」
-    "DOWN": {"scripts/ui/hotkey_board.gd"},  # 熱鍵鍵盤圖的鍵名；其他檔是「倒地」
-    "LEFT": {"scripts/ui/hotkey_board.gd"},  # 熱鍵鍵盤圖的鍵名；其他檔是「左側」
-    "RIGHT": {"scripts/ui/hotkey_board.gd"},  # 熱鍵鍵盤圖的鍵名；其他檔是「右側」
-    "HOME": {"scripts/ui/hotkey_board.gd"},  # 熱鍵鍵盤圖的鍵名；其他檔是「已返營」
+    "UP": {"scripts/ui/hotkey_board.gd"},  # 熱鍵鍵盤圖的鍵名（與熱鍵頁清單同字）；其他檔是「上來」
+    "DOWN": {"scripts/ui/hotkey_board.gd"},  # 熱鍵鍵盤圖的鍵名（與熱鍵頁清單同字）；其他檔是「倒地」
+    "LEFT": {"scripts/ui/hotkey_board.gd"},  # 熱鍵鍵盤圖的鍵名（與熱鍵頁清單同字）；其他檔是「左側」
+    "RIGHT": {"scripts/ui/hotkey_board.gd"},  # 熱鍵鍵盤圖的鍵名（與熱鍵頁清單同字）；其他檔是「右側」
+    "HOME": {"scripts/ui/hotkey_board.gd"},  # 熱鍵鍵盤圖的鍵名（與熱鍵頁清單同字）；其他檔是「已返營」
+    "EMPTY": {"scripts/ui/hotkeys_page.gd"},  # 清掉按鍵的按鈕；其他檔是沒彈藥或沒人
     "COMMAND": {"scripts/ui/hotkeys_page.gd"},  # 熱鍵頁的欄名；無線電通聯網與沙盒是「指揮」
     "LIVE": {"scripts/ui/perf_lab_panel.gd", "scripts/ui/sandbox_mind.gd"},  # 即時數據；補給線狀態是「暢通」
     "TAKEN": {"scripts/ui/campaign_staff.gd"},  # 將軍攻下的戰區數；戰爭日誌與部隊卡是「被俘」
@@ -1074,7 +1088,7 @@ def classify_gd_file(
                 # 戰役無線電保留句點，前線字幕先去掉句點再轉大寫。
                 lits = lits + [(s[:-1], flag) for s, flag in lits if s.endswith(".")]
             for text, is_key in lits:
-                if is_key or NON_DISPLAY_LINE_RE.search(masked) or re.fullmatch(r"\w+\.\w+|\.saved?|cfg\.|%s/g%d%s|F%d", text):
+                if is_key or NON_DISPLAY_LINE_RE.search(masked) or re.fullmatch(r"\w+\.\w+|\.saved?|\.view|battle\+map|cfg\.|%s/g%d%s|F%d", text):
                     continue
                 if not should_skip_literal(text, keep_lower=keep_lower or text in {
                         "dug", "laid", " lost", "assembling", "exploiting", "consolidating", "nowhere"}):

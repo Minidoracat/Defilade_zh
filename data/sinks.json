@@ -38,6 +38,10 @@
       "words": 3,
       "fit": 1
     },
+    "scripts/ui/campaign_top_bar.gdc": {
+      "width": 1,
+      "words": 3
+    },
     "scripts/ui/campaign_staff.gdc": {
       "width": 1,
       "words": 3
@@ -241,6 +245,7 @@
     "scripts/ui/campaign_note.gdc",
     "scripts/ui/campaign_staff.gdc",
     "scripts/ui/campaign_table.gdc",
+    "scripts/ui/campaign_top_bar.gdc",
     "scripts/ui/chat_box.gdc",
     "scripts/ui/coach.gdc",
     "scripts/ui/command.gdc",

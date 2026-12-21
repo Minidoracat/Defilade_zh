@@ -234,8 +234,8 @@
       "match": [
         {
           "in": "MOVE UP, MOVE DOWN AND LOOK UP GET CTRL+W.",
-          "zh_TW": "向上移動、向下移動與查看上層 改用 CTRL+W。",
-          "zh_CN": "向上移动、向下移动和查看上层 改用 CTRL+W。"
+          "zh_TW": "向上移動、向下移動與鏡頭上仰 改用 CTRL+W。",
+          "zh_CN": "向上移动、向下移动和镜头上仰 改用 CTRL+W。"
         }
       ],
       "no_match": [

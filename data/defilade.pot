@@ -1487,17 +1487,7 @@ msgstr ""
 
 #: Assets/Audio/radio/lines/lines.json
 msgctxt "script"
-msgid "MOVE LEFT"
-msgstr ""
-
-#: Assets/Audio/radio/lines/lines.json
-msgctxt "script"
 msgid "MOVE OUT"
-msgstr ""
-
-#: Assets/Audio/radio/lines/lines.json
-msgctxt "script"
-msgid "MOVE RIGHT"
 msgstr ""
 
 #: Assets/Audio/radio/lines/lines.json
@@ -3513,22 +3503,12 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "A BASE'S RALLY POINT"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "A BRIEFING NOTE   ·   click where it goes   ·   ESC to stop"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "A BUILDING"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "A DRONE"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -3553,11 +3533,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "A REPLAY"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid ""
 "A ROUTE   ·   click its points, RIGHT-CLICK to finish   ·   ESC to stop"
 msgstr ""
@@ -3565,16 +3540,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "A ROUTE (click its points, right-click to end)"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "A STOREY DOWN"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "A STOREY UP"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -3649,11 +3614,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "A grenade: then click the spot."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid ""
 "A line for each general: his rank, his stretch of the front and what it is "
 "doing. At its head, the supreme command's switch: hand him the front and he "
@@ -3706,11 +3666,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "A note about this moment for your match report."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "A note on %s: \"%s\""
 msgstr ""
 
@@ -3736,13 +3691,6 @@ msgctxt "script"
 msgid ""
 "A rocket helicopter. Give it a fire mission and it puts forty rockets on the"
 " circle."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid ""
-"A rocket: then click the spot. With the classic orders it is the first go "
-"code with orders waiting."
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -3836,11 +3784,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "ALONG THE WHOLE LINE"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "ALT+1-9"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -4085,27 +4028,7 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "BOOST"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "BREAK"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "BREAK SQUAD"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "BREAK UP THE SQUAD"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "BREATH"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -4126,11 +4049,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "BUILDING %s %s   ·   %s   ·   ESC to stop"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "BUILDING AND TRENCHES"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -4201,13 +4119,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid ""
-"Breaks up the squad you have selected. Vehicles on a number leave their "
-"group."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "Breather after a big fight"
 msgstr ""
 
@@ -4239,21 +4150,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "CAGES"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "CAMERA"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "CANCEL SITE"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "CANCEL THE BASE SITE"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -4314,11 +4210,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "CLIFFS"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "CLIMB"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -4408,11 +4299,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "CTRL+NUMBER"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "CUFF"
 msgstr ""
 
@@ -4439,11 +4325,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "Camo net, turret"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Cancels the base site you have selected."
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -4575,11 +4456,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "DESCEND"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "DESTROY"
 msgstr ""
 
@@ -4611,11 +4487,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "DOWN "
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "DOWN INTO THE TUNNELS"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -4686,16 +4557,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "Destroy {groups}."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Dials the sight 25 metres further."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Dials the sight 25 metres nearer."
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -4930,11 +4791,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "Everyone you have selected stops where they are and holds there."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "Extra force over what it needs"
 msgstr ""
 
@@ -4953,11 +4809,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "FAR"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "FASTER"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -4997,11 +4848,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "FIRE A ROCKET"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "FIRE FIRST"
 msgstr ""
 
@@ -5019,16 +4865,6 @@ msgid ""
 "FIRE FREE shoots whoever they see. HOLD FIRE holds whatever happens, until "
 "you say: they call out the enemy they see and do not shoot. A rocket or a "
 "grenade you order yourself still goes."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "FIRE PLAN"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "FIRE PLAN: FIRE"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -5064,11 +4900,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "FLIGHT"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "FLYING A DRONE"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -5111,16 +4942,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "FULL SCREEN"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "FULL THROTTLE"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "Factory by"
 msgstr ""
 
@@ -5146,11 +4967,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "Fires the plan as it stands."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "First wave"
 msgstr ""
 
@@ -5158,12 +4974,6 @@ msgstr ""
 msgctxt "script"
 msgid ""
 "Flies FPV drones at what you point at. Out of the fight while he flies."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid ""
-"Follows the camera of whoever played the match, and gives you yours back."
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -5193,16 +5003,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "Full screen, or a window."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Full throttle while it is held."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "GARRISON IT WITH"
 msgstr ""
 
@@ -5219,56 +5019,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "GRENADE WATCH"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "GROUP 1"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "GROUP 10"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "GROUP 2"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "GROUP 3"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "GROUP 4"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "GROUP 5"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "GROUP 6"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "GROUP 7"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "GROUP 8"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "GROUP 9"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -5361,16 +5111,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "HAND BACK"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "HAND BACK TO YOUR GENERALS"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "HAND TO THE GENERAL"
 msgstr ""
 
@@ -5391,32 +5131,12 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "HELP"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "HIDE THE SIDE PANEL"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "HIS OWN HAVE HIM"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "HOIST"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "HOLD FIRE, FIRE FREE"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "HOLD HIS BREATH"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -5446,16 +5166,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "Hands what you have selected back to your generals."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "He holds his breath while it is held, and the reticle steadies."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "Held up by %s"
 msgstr ""
 
@@ -5466,19 +5176,9 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "Hides everything over your units, and brings it back."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid ""
 "Hides the hull. The other side finds the tank closer in, most of all while "
 "it stands still."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Hides the right-hand panel, and brings it back."
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -5515,17 +5215,7 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "Hold it to see the ground the enemy you have seen can see."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "Hold out for {for}."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Hold the key, move the mouse to an order and let go."
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -5569,13 +5259,6 @@ msgctxt "script"
 msgid ""
 "How many frames a second you are getting, and which build you are playing. "
 "SHOW FPS in the settings turns it on and off."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid ""
-"How the men you have selected carry themselves: auto, crouch, prone. With "
-"the classic orders it turns direct control on and off."
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -5644,11 +5327,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "INSIDE A BUILDING"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "INTERDICT"
 msgstr ""
 
@@ -5678,16 +5356,6 @@ msgid ""
 "If a guy gets hit running out for a wounded mate nobody else runs into that "
 "spot, someone throws a rope over the wounded man from cover and hauls him "
 "in."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "In the sandbox it hands the squads you hold back to their general."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "In the sandbox, the build panel."
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -5771,16 +5439,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "KIND BACK"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "KIND NEXT"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "KIT"
 msgstr ""
 
@@ -5831,11 +5489,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "LASER"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "LAST SEEN %dm"
 msgstr ""
 
@@ -5877,16 +5530,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "LINK UP"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "LOOK DOWN"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "LOOK UP"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -5996,21 +5639,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "Looks at the block's roof."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Looks into the next storey down of the block under the pointer."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Looks into the next storey up of the block under the pointer."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "Lorries first"
 msgstr ""
 
@@ -6036,11 +5664,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "MAKE SQUAD"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "MANY"
 msgstr ""
 
@@ -6054,16 +5677,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "MARCH"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "MARK"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "MARK A MOMENT"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -6138,17 +5751,7 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "MOVE DOWN"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "MOVE IT (click where)"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "MOVE UP"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -6169,21 +5772,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "Made"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Makes a squad of the men you have selected."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Marks the spot under the pointer for your side."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Marks this moment in your match report."
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -6233,26 +5821,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "Moves the camera down the screen while it is held."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Moves the camera left while it is held."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Moves the camera right while it is held."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Moves the camera up the screen while it is held."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "Multiplayer"
 msgstr ""
 
@@ -6289,11 +5857,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "NEWSREEL 16MM"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "NEXT SIDE"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -6344,11 +5907,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "NOT YET"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "NOTE"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -6461,11 +6019,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "ORBIT"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "OTHER MODES"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -6628,38 +6181,12 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "Online it pauses for everyone."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Opens the chat line, and ENTER sends what you typed."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid ""
-"Opens the menu. With anything in hand or open, it backs out of that first."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Opens the shop, and shuts it."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "Operations at once"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "Options"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Out of the aircraft."
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -6687,21 +6214,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "PARTS OF THE MAP"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "PATTERN BACK"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "PATTERN NEXT"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "PAUSE THE REPLAY"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -6743,11 +6255,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "PINCER (RIGHT)"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "PING THE MAP"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -6851,11 +6358,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "Pauses the battle; you can still give orders."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid ""
 "Pauses the match. Resume, forfeit, quit to the main menu, and every setting."
 msgstr ""
@@ -6877,16 +6379,6 @@ msgctxt "script"
 msgid ""
 "Play without a cap at your own risk. Every soldier is simulated, so big "
 "armies take a lot of CPU, the host's most of all."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Plays the replay faster."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Plays the replay slower."
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -6921,11 +6413,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "Puts the air strike's lane up, or down again."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "Puts the roll away."
 msgstr ""
 
@@ -6950,21 +6437,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "Quiet after a point falls"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "RALLY"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "RANGE DOWN"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "RANGE UP"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -7009,11 +6481,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "RECORD A CLIP"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "RED: armour"
 msgstr ""
 
@@ -7044,22 +6511,12 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "REPORTS AND CLIPS"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "RESCUE IT"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "RESEARCH GOING UP"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "REVERSE"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -7174,11 +6631,6 @@ msgctxt "script"
 msgid ""
 "Reactive blocks round the turret's sides and back. Slows the turret a "
 "little."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Reads the range under the reticle and dials the sight to it."
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -7303,26 +6755,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "SANDBOX: START THE FIGHT"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "SANDBOX: TAKE UNITS OFF"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "SANDBOX: THE NEXT SIDE"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "SANDBOX: THE WHOLE SIDE"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "SAVE"
 msgstr ""
 
@@ -7341,11 +6773,6 @@ msgctxt "script"
 msgid ""
 "SEARCH AND DESTROY has each team buy an army and then hunt the others across"
 " a big map"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "SEARCH AND DESTROY, once you are out"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -7375,21 +6802,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "SHIFT+NUMBER"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "SHIFT+RIGHT-CLICK"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "SIDE PANEL"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "SIGHT ON EVERY CORE"
 msgstr ""
 
@@ -7410,11 +6822,6 @@ msgctxt "script"
 msgid ""
 "SKIRMISH RTS is the full game with bases, supply and every unit. you play it"
 " against generals, with friends on your side or against people"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "SLOWER"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -7444,16 +6851,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "SPLIT"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "SPLIT A VEHICLE OFF"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "SQUAD %d IS GONE  ·  %d LEFT"
 msgstr ""
 
@@ -7479,69 +6876,9 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "SQUAD OR GROUP 1"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "SQUAD OR GROUP 10"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "SQUAD OR GROUP 2"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "SQUAD OR GROUP 3"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "SQUAD OR GROUP 4"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "SQUAD OR GROUP 5"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "SQUAD OR GROUP 6"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "SQUAD OR GROUP 7"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "SQUAD OR GROUP 8"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "SQUAD OR GROUP 9"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid ""
 "SQUADS drops twenty squads of five in together and the last squad standing "
 "wins"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "SQUADS, SEARCH AND DESTROY"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "SQUADS, over the drop"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -7609,16 +6946,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "STOPPED EARLY"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "STOREY DOWN"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "STOREY UP"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -7698,18 +7025,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "Selects everything the side has on the map."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid ""
-"Selects it; press twice to go there. With CTRL it remembers what you have "
-"selected as that group, with SHIFT it adds to what you have selected."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "Settled after %.1f s, %.1f s lying"
 msgstr ""
 
@@ -7742,17 +7057,7 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "Smoke: then click the spot."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "Spend manpower above"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Splits a vehicle off a unit of them."
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -7768,16 +7073,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "Starts"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Starts recording; again stops it, and the clip goes to Defilade Clips."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Starts the fight."
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -7811,24 +7106,12 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "Stops the replay where it is, and starts it again."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "Strength in numbers"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "Supply kept in hand"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid ""
-"Switch cinematic view on or off. Press again to return to your previous "
-"view."
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -7851,16 +7134,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "TAKE ALIVE"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "TAKE BACK"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "TAKE OFF"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -7905,16 +7178,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "THE AI PANEL"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "THE AIR STRIKE"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "THE ATTACK GOES IN AT %s"
 msgstr ""
 
@@ -7947,21 +7210,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "THE COMMAND WHEEL"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "THE DEFILADE LENS"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "THE FRONTLINES MAP"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "THE GAME'S OWN TICK"
 msgstr ""
 
@@ -7973,11 +7221,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "THE HULL IS MENDED"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "THE LASER"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -7994,22 +7237,12 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "THE MENU, BACK"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "THE MISSION"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "THE NETWORK"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "THE PLAYER'S CAMERA"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -8039,32 +7272,12 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "THE ROOF"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "THE SAME"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "THE SCOPE"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "THE SHOP"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "THE WHOLE 3D PICTURE"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "THE WHOLE BUILDING"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -8114,37 +7327,7 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "THROUGH THE SCOPE"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "THROW"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "THROW A GRENADE"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "TILT SETTINGS"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "TILT SHIFT"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "TILT-SHIFT"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "TILT-SHIFT SETTINGS"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -8204,31 +7387,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "TRENCH TOOL: KIND BEFORE"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "TRENCH TOOL: NEXT KIND"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "TRENCH TOOL: NEXT PATTERN"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "TRENCH TOOL: PATTERN BEFORE"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "TRENCH TOOL: TURN IT ROUND"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "TRENCHES AND BASES"
 msgstr ""
 
@@ -8240,31 +7398,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "TRIGGERS"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "TURN LEFT"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "TURN RIGHT"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "TURN ROUND"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "TURN THE VIEW LEFT"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "TURN THE VIEW RIGHT"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -8315,13 +7448,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid ""
-"Takes back the trench marker under the pointer, the last point of a fire "
-"plan, your last line with the map pencil."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid ""
 "Takes the roof off this house, or puts it back on. Click a house to bring it"
 " up."
 msgstr ""
@@ -8331,13 +7457,6 @@ msgctxt "script"
 msgid ""
 "Takes the roof off this house, or puts it back on. Zoom in and click a house"
 " to bring it up."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid ""
-"Takes the units you hold off the map. With none held, takes back the last "
-"thing you did."
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -8378,16 +7497,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "The air's fog and haze."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "The block whole again, roof on."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "The build wheel under the pointer."
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -8441,47 +7550,12 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "The drone climbs."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "The drone descends."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "The drone flies back."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "The drone flies forward."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "The drone slides left."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "The drone slides right."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "The flashes, the sparks and the bullet hits (their lights stay)."
 msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "The fog's drawing. Who sees whom is unchanged."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "The frame rate in full, in the corner."
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -8497,11 +7571,6 @@ msgctxt "script"
 msgid ""
 "The key for a button, shown beside it while you point at it. Lit while they "
 "are on."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "The kind of trench before this one. With tank traps: one row."
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -8553,13 +7622,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid ""
-"The men you have selected hold their fire, and fire free again. With the "
-"classic orders it is suppress, under direct control."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid ""
 "The men's queued looks worked out on every core at once. Single player."
 msgstr ""
 
@@ -8576,21 +7638,6 @@ msgid ""
 "The nearest man with a launcher fires one rocket at the exact point you "
 "click, on HOLD FIRE too. It stays in hand for the next one. The figure is "
 "the rockets they have left."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "The next kind of trench. With tank traps: two rows."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "The next of your side still in it."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "The next side, to put its units down."
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -8624,21 +7671,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "The page that explains supply, lorries, towns and manpower."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "The pattern the trench is laid in: the next one."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "The pattern the trench is laid in: the one before."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "The railway, your depots and bases, and the roads that feed them."
 msgstr ""
 
@@ -8661,11 +7693,6 @@ msgctxt "script"
 msgid ""
 "The roof cage, the turret's slat and its nets. Beats most diving drones. The"
 " crew are slower out."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "The sandbox's AI panel, open and shut."
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -8696,18 +7723,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid ""
-"The tilt-shift's settings: the lens, the blur, the colour and the sun, kept "
-"for next time."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "The tray of units still to place, open and shut."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "The trees, hedges, bushes and grass."
 msgstr ""
 
@@ -8723,11 +7738,6 @@ msgctxt "script"
 msgid ""
 "The vehicle you have selected: its gunner's rank, what it has destroyed, "
 "where it is hurt, its guns and rounds, and its crew."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "The view goes down into the tunnels where the camera is, and back up."
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -8815,16 +7825,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "Tilts the camera down."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Tilts the camera up."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "Time"
 msgstr ""
 
@@ -8887,36 +7887,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "Turns the drone left. The mouse does too."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Turns the drone right. The mouse does too."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Turns the parapet round, or a bunker's front."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Turns the rally point of the base you have selected on and off."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Turns the view a quarter round to the left."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "Turns the view a quarter round to the right."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "Turret block ring"
 msgstr ""
 
@@ -8929,16 +7899,6 @@ msgstr ""
 msgctxt "script"
 msgid ""
 "Two RPG gunners and a rifleman to guard them: the answer to a tank up close."
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "UNIT UI"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "UNITS TO PLACE"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -8957,11 +7917,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "VEHICLES AND AIRCRAFT"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "VEHICLES: REVERSE"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -9019,22 +7974,7 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "WATCH NEXT"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "WATCH THE AI PLAY gives your side to a general too and you just watch"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "WATCH THE NEXT MAN"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "WATCHING A REPLAY"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -9084,17 +8024,7 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "WHOLE BLOCK"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "WHOLE MAP"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "WHOLE SIDE"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -9110,11 +8040,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "WIDE HOOK, A LITTLE IN THE MIDDLE (RIGHT)"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "WRITE A NOTE"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -9464,11 +8389,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "a base selected"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "a briefing note"
 msgstr ""
 
@@ -9484,17 +8404,7 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "a fire plan up"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "a hull counts as"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "a line of cover, or the way a vehicle faces"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -9510,11 +8420,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "a man selects him and looks at him"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "a man's whole squad"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -9563,16 +8468,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "a trench tool in hand"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "a trench tool or a bunker in hand"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid ""
 "a vehicle of yours, with men selected: take cover behind it, mend it or get "
 "in"
@@ -9610,11 +8505,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "adds a waypoint (ALT does too)"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "adds it to the ones you have"
 msgstr ""
 
@@ -9626,11 +8516,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "adds it without moving the camera"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "adds that group to your selection"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -10051,11 +8936,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "grabs the map, as SHIFT+DRAG does"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "grad  maximum  m"
 msgstr ""
 
@@ -10136,11 +9016,6 @@ msgctxt "script"
 msgid ""
 "in a MULTIPLAYER lobby pick DEFEND on the GAME row. its dials are on the "
 "WAVES card next to MATCH"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "in a building: that storey of it"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -10263,11 +9138,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "most men banked"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "move there; on an enemy, attack him"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -10528,11 +9398,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "remembers your selection as that group"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "renderer %s"
 msgstr ""
 
@@ -10549,11 +9414,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "roof"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "selects a man or a vehicle"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -10848,11 +9708,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "the classic orders"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "the drawing at %s"
 msgstr ""
 
@@ -10974,26 +9829,6 @@ msgctxt "script"
 msgid ""
 "the same battle on every PC, so you can see how yours runs it and what to "
 "turn down"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "the sandbox"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "the sandbox, every side down"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "the sandbox, in the fight"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "the sandbox, placing"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -11163,11 +9998,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "units cheaper per shed"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "vehicles selected"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -11536,11 +10366,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "with the build wheel up: that wedge"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "won words"
 msgstr ""
 
@@ -11628,11 +10453,6 @@ msgstr ""
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "zoom %d"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
-msgid "zooms in and out, as a pinch does"
 msgstr ""
 
 #: Assets/lang/zh_CN.json
@@ -11891,15 +10711,16 @@ msgid "%s %s s%.2f%s%s %s"
 msgstr ""
 
 #: scripts/ai/assault_play.gd:4256 scripts/ai/squad_talk.gd:1085
-#: scripts/ai/squad_talk.gd:1099 scripts/ui/hotkey_board.gd:28
-#: scripts/ui/royale_hud.gd:990 scripts/weapons/scope_view.gd:889
+#: scripts/ai/squad_talk.gd:1099 scripts/core/hotkey_book.gd:175
+#: scripts/ui/hotkey_board.gd:28 scripts/ui/royale_hud.gd:990
+#: scripts/weapons/scope_view.gd:889
 msgctxt "script"
 msgid "LEFT"
 msgstr ""
 
 #: scripts/ai/assault_play.gd:4256 scripts/ai/squad_talk.gd:1085
-#: scripts/ai/squad_talk.gd:1099 scripts/ui/hotkey_board.gd:28
-#: scripts/weapons/scope_view.gd:889
+#: scripts/ai/squad_talk.gd:1099 scripts/core/hotkey_book.gd:176
+#: scripts/ui/hotkey_board.gd:28 scripts/weapons/scope_view.gd:889
 msgctxt "script"
 msgid "RIGHT"
 msgstr ""
@@ -15268,8 +14089,8 @@ msgctxt "script"
 msgid "WALL"
 msgstr ""
 
-#: scripts/ai/squad_talk.gd:1168 scripts/ui/ui_guide_words.gd:231
-#: scripts/ui/ui_guide_words.gd:237
+#: scripts/ai/squad_talk.gd:1168 scripts/core/hotkey_book.gd:171
+#: scripts/ui/ui_guide_words.gd:231 scripts/ui/ui_guide_words.gd:237
 msgctxt "script"
 msgid "ROOF"
 msgstr ""
@@ -19015,6 +17836,1620 @@ msgctxt "script"
 msgid "; older PCs mode, this graphics chip could not run the standard one"
 msgstr ""
 
+#: scripts/core/hotkey_book.gd:104
+msgctxt "script"
+msgid ""
+"Selects it; press twice to go there. With CTRL it remembers what you have "
+"selected as that group, with SHIFT it adds to what you have selected."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:108
+msgctxt "script"
+msgid "MOVE UP"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:108
+msgctxt "script"
+msgid "Moves the camera up the screen while it is held."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:109
+msgctxt "script"
+msgid "MOVE DOWN"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:109
+msgctxt "script"
+msgid "Moves the camera down the screen while it is held."
+msgstr ""
+
+#: Assets/Audio/radio/lines/lines.json scripts/core/hotkey_book.gd:110
+msgctxt "script"
+msgid "MOVE LEFT"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:110
+msgctxt "script"
+msgid "Moves the camera left while it is held."
+msgstr ""
+
+#: Assets/Audio/radio/lines/lines.json scripts/core/hotkey_book.gd:111
+msgctxt "script"
+msgid "MOVE RIGHT"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:111
+msgctxt "script"
+msgid "Moves the camera right while it is held."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:112 scripts/core/hotkey_book.gd:180
+msgctxt "script"
+msgid "TURN LEFT"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:112
+msgctxt "script"
+msgid "TURN THE VIEW LEFT"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:112
+msgctxt "script"
+msgid "Turns the view a quarter round to the left."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:113 scripts/core/hotkey_book.gd:181
+msgctxt "script"
+msgid "TURN RIGHT"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:113
+msgctxt "script"
+msgid "TURN THE VIEW RIGHT"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:113
+msgctxt "script"
+msgid "Turns the view a quarter round to the right."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:114
+msgctxt "script"
+msgid ""
+"Switch cinematic view on or off. Press again to return to your previous "
+"view."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:114
+msgctxt "script"
+msgid "TILT SHIFT"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:114
+msgctxt "script"
+msgid "TILT-SHIFT"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:115
+msgctxt "script"
+msgid "TILT SETTINGS"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:115
+msgctxt "script"
+msgid "TILT-SHIFT SETTINGS"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:115
+msgctxt "script"
+msgid ""
+"The tilt-shift's settings: the lens, the blur, the colour and the sun, kept "
+"for next time."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:117 scripts/ui/sandbox_tray.gd:357
+#: scripts/ui/ui_guide_sandbox.gd:234
+msgctxt "script"
+msgid "MAKE A SQUAD"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:117
+msgctxt "script"
+msgid "MAKE SQUAD"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:117
+msgctxt "script"
+msgid "Makes a squad of the men you have selected."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:118
+msgctxt "script"
+msgid "BREAK SQUAD"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:118
+msgctxt "script"
+msgid "BREAK UP THE SQUAD"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:118
+msgctxt "script"
+msgid ""
+"Breaks up the squad you have selected. Vehicles on a number leave their "
+"group."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:119
+msgctxt "script"
+msgid "GROUP 1"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:119
+msgctxt "script"
+msgid "SQUAD OR GROUP 1"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:120
+msgctxt "script"
+msgid "GROUP 2"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:120
+msgctxt "script"
+msgid "SQUAD OR GROUP 2"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:121
+msgctxt "script"
+msgid "GROUP 3"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:121
+msgctxt "script"
+msgid "SQUAD OR GROUP 3"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:122
+msgctxt "script"
+msgid "GROUP 4"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:122
+msgctxt "script"
+msgid "SQUAD OR GROUP 4"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:123
+msgctxt "script"
+msgid "GROUP 5"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:123
+msgctxt "script"
+msgid "SQUAD OR GROUP 5"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:124
+msgctxt "script"
+msgid "GROUP 6"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:124
+msgctxt "script"
+msgid "SQUAD OR GROUP 6"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:125
+msgctxt "script"
+msgid "GROUP 7"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:125
+msgctxt "script"
+msgid "SQUAD OR GROUP 7"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:126
+msgctxt "script"
+msgid "GROUP 8"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:126
+msgctxt "script"
+msgid "SQUAD OR GROUP 8"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:127
+msgctxt "script"
+msgid "GROUP 9"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:127
+msgctxt "script"
+msgid "SQUAD OR GROUP 9"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:128
+msgctxt "script"
+msgid "GROUP 10"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:128
+msgctxt "script"
+msgid "SQUAD OR GROUP 10"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:130
+msgctxt "script"
+msgid ""
+"How the men you have selected carry themselves: auto, crouch, prone. With "
+"the classic orders it turns direct control on and off."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:130 scripts/ui/stance_menu.gd:556
+#: scripts/ui/ui_guide_words.gd:119 scripts/ui/ui_guide_words.gd:149
+msgctxt "script"
+msgid "STANCE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:131 scripts/ui/command_rows.gd:80
+#: scripts/ui/direct_strip.gd:205 scripts/ui/direct_strip.gd:325
+#: scripts/ui/stance_menu.gd:73 scripts/ui/stance_menu.gd:76
+#: scripts/ui/ui_guide_words.gd:113 scripts/ui/ui_guide_words.gd:153
+#: scripts/units/veterancy.gd:248
+msgctxt "script"
+msgid "SMOKE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:131
+msgctxt "script"
+msgid "Smoke: then click the spot."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:131 scripts/ui/hotkey_words.gd:45
+#: scripts/ui/key_tips.gd:28 scripts/ui/key_tips.gd:61
+#: scripts/ui/stance_menu.gd:51
+msgctxt "script"
+msgid "THROW SMOKE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:132
+msgctxt "script"
+msgid "A grenade: then click the spot."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:132 scripts/ui/command_rows.gd:80
+#: scripts/ui/direct_strip.gd:205 scripts/ui/direct_strip.gd:325
+#: scripts/ui/stance_menu.gd:73 scripts/ui/ui_guide_stats.gd:84
+#: scripts/ui/ui_guide_words.gd:115 scripts/ui/ui_guide_words.gd:155
+#: scripts/ui/unit_stats.gd:270
+msgctxt "script"
+msgid "GRENADE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:132
+msgctxt "script"
+msgid "THROW A GRENADE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:133 scripts/ui/command_rows.gd:79
+#: scripts/ui/direct_strip.gd:35 scripts/ui/dossier.gd:2278
+#: scripts/ui/hold_fire_watch.gd:139 scripts/ui/squad_pips.gd:408
+#: scripts/ui/stance_menu.gd:52
+msgctxt "script"
+msgid "HOLD FIRE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:133
+msgctxt "script"
+msgid "HOLD FIRE, FIRE FREE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:133
+msgctxt "script"
+msgid ""
+"The men you have selected hold their fire, and fire free again. With the "
+"classic orders it is suppress, under direct control."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:134
+msgctxt "script"
+msgid ""
+"A rocket: then click the spot. With the classic orders it is the first go "
+"code with orders waiting."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:134
+msgctxt "script"
+msgid "FIRE A ROCKET"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:134 scripts/ui/command_rows.gd:80
+#: scripts/ui/ui_guide_words.gd:157 scripts/ui/ui_guide_words.gd:358
+#: scripts/units/soldier_class.gd:55
+msgctxt "script"
+msgid "ROCKET"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:135
+msgctxt "script"
+msgid "Hold the key, move the mouse to an order and let go."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:135
+msgctxt "script"
+msgid "THE COMMAND WHEEL"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:135 scripts/core/hotkey_book.gd:237
+#: scripts/ui/ui_guide.gd:1082 scripts/ui/ui_guide_words.gd:128
+#: scripts/ui/ui_guide_words.gd:164 scripts/ui/ui_guide_words.gd:166
+#: scripts/ui/ui_guide_words.gd:306 scripts/ui/ui_guide_words.gd:490
+#: scripts/ui/ui_guide_words.gd:515 scripts/ui/ui_guide_words.gd:54
+msgctxt "script"
+msgid "WHEEL"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:135
+msgctxt "script"
+msgid "the classic orders"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:136
+msgctxt "script"
+msgid ""
+"No key needed to reverse one: right-drag from the vehicle itself and it "
+"backs up along the line you draw. Or hold it and right-click behind your "
+"vehicles: they reverse to that spot. Hold it and right-drag to draw the way "
+"back. Tap it twice and they reverse out along their own tracks."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:136
+msgctxt "script"
+msgid "REVERSE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:136
+msgctxt "script"
+msgid "VEHICLES: REVERSE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:136
+msgctxt "script"
+msgid "vehicles selected"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:137
+msgctxt "script"
+msgid "Everyone you have selected stops where they are and holds there."
+msgstr ""
+
+#: Assets/Audio/radio/lines/lines.json scripts/core/hotkey_book.gd:137
+#: scripts/ui/build_ring.gd:921 scripts/ui/perf_lab_panel.gd:998
+#: scripts/ui/perf_loads_page.gd:163 scripts/ui/perf_loads_page.gd:52
+msgctxt "script"
+msgid "STOP"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:138
+msgctxt "script"
+msgid "Hold it to see the ground the enemy you have seen can see."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:138 scripts/ui/direct_strip.gd:206
+#: scripts/ui/direct_strip.gd:326 scripts/ui/stance_menu.gd:75
+msgctxt "script"
+msgid "LENS"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:138
+msgctxt "script"
+msgid "THE DEFILADE LENS"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:139
+msgctxt "script"
+msgid "Marks the spot under the pointer for your side."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:139 scripts/ui/map_ping.gd:793
+#: scripts/ui/ui_guide_words.gd:30
+msgctxt "script"
+msgid "PING"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:139
+msgctxt "script"
+msgid "PING THE MAP"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:140
+msgctxt "script"
+msgid "FIRE PLAN"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:140
+msgctxt "script"
+msgid "FIRE PLAN: FIRE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:140
+msgctxt "script"
+msgid "Fires the plan as it stands."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:140
+msgctxt "script"
+msgid "a fire plan up"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:141 scripts/modes/sandbox.gd:1926
+#: scripts/ui/command.gd:219 scripts/ui/command.gd:9198
+#: scripts/ui/hotkey_words.gd:47 scripts/ui/key_tips.gd:30
+#: scripts/ui/ui_guide_words.gd:192
+msgctxt "script"
+msgid "AIR STRIKE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:141
+msgctxt "script"
+msgid "Puts the air strike's lane up, or down again."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:141
+msgctxt "script"
+msgid "THE AIR STRIKE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:141 scripts/core/hotkey_book.gd:207
+msgctxt "script"
+msgid "the sandbox"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:143 scripts/ui/command_rows.gd:83
+#: scripts/ui/hull_card.gd:812
+msgctxt "script"
+msgid "DIRECT FIRE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:143
+msgctxt "script"
+msgid "VEHICLES: DIRECT FIRE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:143
+msgctxt "script"
+msgid ""
+"Your hand on the gun: the turret follows the pointer and a left-click fires "
+"one round there. The right button still drives. Press it again or ESC to "
+"give the gun back to the crew."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:143
+msgctxt "script"
+msgid "tanks selected"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:145 scripts/ui/hotkey_words.gd:47
+#: scripts/ui/hunt_hud.gd:313 scripts/ui/key_tips.gd:30
+#: scripts/ui/sandbox_build_panel.gd:192 scripts/ui/sandbox_mind.gd:172
+#: scripts/ui/ui_guide_sandbox.gd:246 scripts/ui/ui_guide_sandbox.gd:29
+msgctxt "script"
+msgid "BUILD"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:145
+msgctxt "script"
+msgid "The build wheel under the pointer."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:146
+msgctxt "script"
+msgid "TAKE BACK"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:146
+msgctxt "script"
+msgid ""
+"Takes back the trench marker under the pointer, the last point of a fire "
+"plan, your last line with the map pencil."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:147
+msgctxt "script"
+msgid "KIND BACK"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:147
+msgctxt "script"
+msgid "TRENCH TOOL: KIND BEFORE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:147
+msgctxt "script"
+msgid "The kind of trench before this one. With tank traps: one row."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:147 scripts/core/hotkey_book.gd:148
+#: scripts/core/hotkey_book.gd:149 scripts/core/hotkey_book.gd:150
+msgctxt "script"
+msgid "a trench tool in hand"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:148
+msgctxt "script"
+msgid "KIND NEXT"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:148
+msgctxt "script"
+msgid "TRENCH TOOL: NEXT KIND"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:148
+msgctxt "script"
+msgid "The next kind of trench. With tank traps: two rows."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:149
+msgctxt "script"
+msgid "PATTERN BACK"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:149
+msgctxt "script"
+msgid "TRENCH TOOL: PATTERN BEFORE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:149
+msgctxt "script"
+msgid "The pattern the trench is laid in: the one before."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:150
+msgctxt "script"
+msgid "PATTERN NEXT"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:150
+msgctxt "script"
+msgid "TRENCH TOOL: NEXT PATTERN"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:150
+msgctxt "script"
+msgid "The pattern the trench is laid in: the next one."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:151
+msgctxt "script"
+msgid "TRENCH TOOL: TURN IT ROUND"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:151
+msgctxt "script"
+msgid "TURN ROUND"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:151
+msgctxt "script"
+msgid "Turns the parapet round, or a bunker's front."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:151
+msgctxt "script"
+msgid "a trench tool or a bunker in hand"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:152
+msgctxt "script"
+msgid "DOWN INTO THE TUNNELS"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:152 scripts/ui/hotkey_words.gd:43
+#: scripts/ui/key_tips.gd:26 scripts/ui/level_tab.gd:216
+#: scripts/ui/level_tab.gd:222 scripts/ui/level_tab.gd:224
+#: scripts/ui/level_tab.gd:226 scripts/ui/ui_guide_words.gd:239
+msgctxt "script"
+msgid "TUNNELS"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:152
+msgctxt "script"
+msgid "The view goes down into the tunnels where the camera is, and back up."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:154 scripts/core/hotkey_book.gd:190
+#: scripts/modes/tactical_pause.gd:504 scripts/ui/ui_guide_words.gd:28
+#: scripts/ui/ui_guide_words.gd:32
+msgctxt "script"
+msgid "PAUSE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:154
+msgctxt "script"
+msgid "Pauses the battle; you can still give orders."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:155
+msgctxt "script"
+msgid "Hides everything over your units, and brings it back."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:155
+msgctxt "script"
+msgid "UNIT UI"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:156
+msgctxt "script"
+msgid "HIDE THE SIDE PANEL"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:156
+msgctxt "script"
+msgid "Hides the right-hand panel, and brings it back."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:156
+msgctxt "script"
+msgid "SIDE PANEL"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:157
+msgctxt "script"
+msgid "HELP"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:157 scripts/ui/hotkey_words.gd:47
+#: scripts/ui/key_tips.gd:31 scripts/ui/ui_guide_words.gd:209
+msgctxt "script"
+msgid "HOW SUPPLY WORKS"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:157
+msgctxt "script"
+msgid "The page that explains supply, lorries, towns and manpower."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:158 scripts/ui/ui_guide_words.gd:34
+msgctxt "script"
+msgid "FRAME RATE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:158
+msgctxt "script"
+msgid "The frame rate in full, in the corner."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:159
+msgctxt "script"
+msgid "FULL SCREEN"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:159
+msgctxt "script"
+msgid "Full screen, or a window."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:160 scripts/ui/ui_guide_words.gd:26
+msgctxt "script"
+msgid "MENU"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:160
+msgctxt "script"
+msgid ""
+"Opens the menu. With anything in hand or open, it backs out of that first."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:160
+msgctxt "script"
+msgid "THE MENU, BACK"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:162
+msgctxt "script"
+msgid "A note about this moment for your match report."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:162
+msgctxt "script"
+msgid "NOTE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:162
+msgctxt "script"
+msgid "WRITE A NOTE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:163
+msgctxt "script"
+msgid "MARK"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:163
+msgctxt "script"
+msgid "MARK A MOMENT"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:163
+msgctxt "script"
+msgid "Marks this moment in your match report."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:164
+msgctxt "script"
+msgid "RECORD"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:164
+msgctxt "script"
+msgid "RECORD A CLIP"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:164
+msgctxt "script"
+msgid "Starts recording; again stops it, and the clip goes to Defilade Clips."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:166 scripts/ui/hotkey_words.gd:48
+#: scripts/ui/key_tips.gd:31 scripts/ui/ui_guide_words.gd:241
+msgctxt "script"
+msgid "CHAT"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:166
+msgctxt "script"
+msgid "Opens the chat line, and ENTER sends what you typed."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:168
+msgctxt "script"
+msgid "A STOREY UP"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:168
+msgctxt "script"
+msgid "Looks into the next storey up of the block under the pointer."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:168
+msgctxt "script"
+msgid "STOREY UP"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:169
+msgctxt "script"
+msgid "A STOREY DOWN"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:169
+msgctxt "script"
+msgid "Looks into the next storey down of the block under the pointer."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:169
+msgctxt "script"
+msgid "STOREY DOWN"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:170
+msgctxt "script"
+msgid "THE WHOLE BUILDING"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:170
+msgctxt "script"
+msgid "The block whole again, roof on."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:170
+msgctxt "script"
+msgid "WHOLE BLOCK"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:171
+msgctxt "script"
+msgid "Looks at the block's roof."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:171
+msgctxt "script"
+msgid "THE ROOF"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:173 scripts/ui/campaign_prisoners_panel.gd:395
+#: scripts/ui/campaign_prisoners_panel.gd:403
+#: scripts/ui/campaign_prisoners_panel.gd:50
+#: scripts/ui/campaign_prisoners_panel.gd:563
+#: scripts/ui/campaign_prisoners_panel.gd:612
+#: scripts/ui/campaign_prisoners_panel.gd:625
+#: scripts/ui/campaign_prisoners_panel.gd:646
+#: scripts/ui/campaign_prisoners_panel.gd:647
+#: scripts/ui/campaign_top_bar.gd:233 scripts/ui/campaign_top_bar.gd:617
+msgctxt "script"
+msgid "FORWARD"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:173
+msgctxt "script"
+msgid "The drone flies forward."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:174 scripts/mission/mission_menu.gd:131
+#: scripts/ui/after_action.gd:595 scripts/ui/build_ring.gd:917
+#: scripts/ui/campaign_page.gd:358 scripts/ui/map_gen_page.gd:150
+#: scripts/ui/royale_page.gd:693 scripts/ui/royale_page.gd:694
+#: scripts/ui/survival_page.gd:81
+msgctxt "script"
+msgid "BACK"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:174
+msgctxt "script"
+msgid "The drone flies back."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:175
+msgctxt "script"
+msgid "The drone slides left."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:176
+msgctxt "script"
+msgid "The drone slides right."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:177
+msgctxt "script"
+msgid "CLIMB"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:177
+msgctxt "script"
+msgid "The drone climbs."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:178
+msgctxt "script"
+msgid "DESCEND"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:178
+msgctxt "script"
+msgid "The drone descends."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:179
+msgctxt "script"
+msgid "BOOST"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:179
+msgctxt "script"
+msgid "FULL THROTTLE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:179
+msgctxt "script"
+msgid "Full throttle while it is held."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:180
+msgctxt "script"
+msgid "Turns the drone left. The mouse does too."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:181
+msgctxt "script"
+msgid "Turns the drone right. The mouse does too."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:182
+msgctxt "script"
+msgid "LOOK UP"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:182
+msgctxt "script"
+msgid "Tilts the camera up."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:183
+msgctxt "script"
+msgid "LOOK DOWN"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:183
+msgctxt "script"
+msgid "Tilts the camera down."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:185
+msgctxt "script"
+msgid "Dials the sight 25 metres further."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:185
+msgctxt "script"
+msgid "RANGE UP"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:186
+msgctxt "script"
+msgid "Dials the sight 25 metres nearer."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:186
+msgctxt "script"
+msgid "RANGE DOWN"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:187
+msgctxt "script"
+msgid "LASER"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:187
+msgctxt "script"
+msgid "Reads the range under the reticle and dials the sight to it."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:187
+msgctxt "script"
+msgid "THE LASER"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:188
+msgctxt "script"
+msgid "BREATH"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:188
+msgctxt "script"
+msgid "HOLD HIS BREATH"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:188
+msgctxt "script"
+msgid "He holds his breath while it is held, and the reticle steadies."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:190
+msgctxt "script"
+msgid "PAUSE THE REPLAY"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:190
+msgctxt "script"
+msgid "Stops the replay where it is, and starts it again."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:191
+msgctxt "script"
+msgid "FASTER"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:191
+msgctxt "script"
+msgid "Plays the replay faster."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:192
+msgctxt "script"
+msgid "Plays the replay slower."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:192
+msgctxt "script"
+msgid "SLOWER"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:193
+msgctxt "script"
+msgid ""
+"Follows the camera of whoever played the match, and gives you yours back."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:193
+msgctxt "script"
+msgid "THE PLAYER'S CAMERA"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:195
+msgctxt "script"
+msgid "HAND BACK"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:195
+msgctxt "script"
+msgid "HAND BACK TO YOUR GENERALS"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:195
+msgctxt "script"
+msgid "Hands what you have selected back to your generals."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:196
+msgctxt "script"
+msgid "SPLIT"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:196
+msgctxt "script"
+msgid "SPLIT A VEHICLE OFF"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:196
+msgctxt "script"
+msgid "Splits a vehicle off a unit of them."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:197
+msgctxt "script"
+msgid "A BASE'S RALLY POINT"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:197
+msgctxt "script"
+msgid "RALLY"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:197
+msgctxt "script"
+msgid "Turns the rally point of the base you have selected on and off."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:197
+msgctxt "script"
+msgid "a base selected"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:198
+msgctxt "script"
+msgid "CANCEL SITE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:198
+msgctxt "script"
+msgid "CANCEL THE BASE SITE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:198
+msgctxt "script"
+msgid "Cancels the base site you have selected."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:200
+msgctxt "script"
+msgid "Opens the shop, and shuts it."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:200 scripts/ui/hunt_hud.gd:313
+#: scripts/ui/royale_hud.gd:1077
+msgctxt "script"
+msgid "SHOP"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:200
+msgctxt "script"
+msgid "SQUADS, SEARCH AND DESTROY"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:200
+msgctxt "script"
+msgid "THE SHOP"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:201 scripts/ui/royale_hud.gd:1030
+msgctxt "script"
+msgid "JUMP"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:201
+msgctxt "script"
+msgid "Out of the aircraft."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:201
+msgctxt "script"
+msgid "SQUADS, over the drop"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:202
+msgctxt "script"
+msgid "SEARCH AND DESTROY, once you are out"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:202
+msgctxt "script"
+msgid "The next of your side still in it."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:202
+msgctxt "script"
+msgid "WATCH NEXT"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:202
+msgctxt "script"
+msgid "WATCH THE NEXT MAN"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:203
+msgctxt "script"
+msgid "NEXT SIDE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:203
+msgctxt "script"
+msgid "SANDBOX: THE NEXT SIDE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:203
+msgctxt "script"
+msgid "The next side, to put its units down."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:203 scripts/core/hotkey_book.gd:204
+#: scripts/core/hotkey_book.gd:205
+msgctxt "script"
+msgid "the sandbox, placing"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:204
+msgctxt "script"
+msgid "SANDBOX: THE WHOLE SIDE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:204
+msgctxt "script"
+msgid "Selects everything the side has on the map."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:204
+msgctxt "script"
+msgid "WHOLE SIDE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:205
+msgctxt "script"
+msgid "SANDBOX: TAKE UNITS OFF"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:205
+msgctxt "script"
+msgid "TAKE OFF"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:205
+msgctxt "script"
+msgid ""
+"Takes the units you hold off the map. With none held, takes back the last "
+"thing you did."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:206
+msgctxt "script"
+msgid "SANDBOX: START THE FIGHT"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:206 scripts/modes/sandbox.gd:2477
+#: scripts/ui/campaign_page.gd:363 scripts/ui/lobby_page.gd:983
+#: scripts/ui/royale_page.gd:721 scripts/ui/ui_guide_sandbox.gd:263
+msgctxt "script"
+msgid "START"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:206
+msgctxt "script"
+msgid "Starts the fight."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:206
+msgctxt "script"
+msgid "the sandbox, every side down"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:207 scripts/ui/sandbox_mind.gd:1113
+#: scripts/ui/sandbox_mind.gd:160 scripts/ui/ui_guide_sandbox.gd:25
+#: scripts/ui/ui_guide_sandbox.gd:37
+msgctxt "script"
+msgid "AI PANEL"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:207
+msgctxt "script"
+msgid "THE AI PANEL"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:207
+msgctxt "script"
+msgid "The sandbox's AI panel, open and shut."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:208
+msgctxt "script"
+msgid "The tray of units still to place, open and shut."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:208 scripts/ui/campaign_map_pens.gd:242
+#: scripts/ui/sandbox_mind.gd:166 scripts/ui/ui_guide_sandbox.gd:214
+#: scripts/ui/ui_guide_sandbox.gd:27
+msgctxt "script"
+msgid "UNITS"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:208
+msgctxt "script"
+msgid "UNITS TO PLACE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:208
+msgctxt "script"
+msgid "the sandbox, in the fight"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:217
+msgctxt "script"
+msgid "In the sandbox, the build panel."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:218
+msgctxt "script"
+msgid "In the sandbox it hands the squads you hold back to their general."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:219
+msgctxt "script"
+msgid "Online it pauses for everyone."
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:223 scripts/ui/command.gd:3337
+#: scripts/ui/command.gd:3345 scripts/ui/command.gd:3356
+#: scripts/ui/command.gd:3366 scripts/ui/ui_guide.gd:1082
+#: scripts/ui/ui_guide.gd:123 scripts/ui/ui_guide_sandbox.gd:109
+#: scripts/ui/ui_guide_sandbox.gd:111 scripts/ui/ui_guide_sandbox.gd:113
+#: scripts/ui/ui_guide_sandbox.gd:115 scripts/ui/ui_guide_sandbox.gd:117
+#: scripts/ui/ui_guide_sandbox.gd:119 scripts/ui/ui_guide_sandbox.gd:134
+#: scripts/ui/ui_guide_sandbox.gd:139 scripts/ui/ui_guide_sandbox.gd:141
+#: scripts/ui/ui_guide_sandbox.gd:160 scripts/ui/ui_guide_sandbox.gd:187
+#: scripts/ui/ui_guide_sandbox.gd:199 scripts/ui/ui_guide_sandbox.gd:201
+#: scripts/ui/ui_guide_sandbox.gd:203 scripts/ui/ui_guide_sandbox.gd:205
+#: scripts/ui/ui_guide_sandbox.gd:207 scripts/ui/ui_guide_sandbox.gd:209
+#: scripts/ui/ui_guide_sandbox.gd:211 scripts/ui/ui_guide_sandbox.gd:219
+#: scripts/ui/ui_guide_sandbox.gd:221 scripts/ui/ui_guide_sandbox.gd:223
+#: scripts/ui/ui_guide_sandbox.gd:226 scripts/ui/ui_guide_sandbox.gd:228
+#: scripts/ui/ui_guide_sandbox.gd:230 scripts/ui/ui_guide_sandbox.gd:232
+#: scripts/ui/ui_guide_sandbox.gd:235 scripts/ui/ui_guide_sandbox.gd:236
+#: scripts/ui/ui_guide_sandbox.gd:238 scripts/ui/ui_guide_sandbox.gd:240
+#: scripts/ui/ui_guide_sandbox.gd:242 scripts/ui/ui_guide_sandbox.gd:243
+#: scripts/ui/ui_guide_sandbox.gd:250 scripts/ui/ui_guide_sandbox.gd:253
+#: scripts/ui/ui_guide_sandbox.gd:259 scripts/ui/ui_guide_sandbox.gd:26
+#: scripts/ui/ui_guide_sandbox.gd:262 scripts/ui/ui_guide_sandbox.gd:264
+#: scripts/ui/ui_guide_sandbox.gd:28 scripts/ui/ui_guide_sandbox.gd:30
+#: scripts/ui/ui_guide_sandbox.gd:33 scripts/ui/ui_guide_sandbox.gd:40
+#: scripts/ui/ui_guide_sandbox.gd:42 scripts/ui/ui_guide_sandbox.gd:44
+#: scripts/ui/ui_guide_sandbox.gd:46 scripts/ui/ui_guide_sandbox.gd:48
+#: scripts/ui/ui_guide_sandbox.gd:50 scripts/ui/ui_guide_sandbox.gd:52
+#: scripts/ui/ui_guide_sandbox.gd:54 scripts/ui/ui_guide_sandbox.gd:56
+#: scripts/ui/ui_guide_sandbox.gd:80 scripts/ui/ui_guide_words.gd:102
+#: scripts/ui/ui_guide_words.gd:104 scripts/ui/ui_guide_words.gd:105
+#: scripts/ui/ui_guide_words.gd:107 scripts/ui/ui_guide_words.gd:112
+#: scripts/ui/ui_guide_words.gd:114 scripts/ui/ui_guide_words.gd:116
+#: scripts/ui/ui_guide_words.gd:118 scripts/ui/ui_guide_words.gd:120
+#: scripts/ui/ui_guide_words.gd:122 scripts/ui/ui_guide_words.gd:124
+#: scripts/ui/ui_guide_words.gd:126 scripts/ui/ui_guide_words.gd:128
+#: scripts/ui/ui_guide_words.gd:130 scripts/ui/ui_guide_words.gd:132
+#: scripts/ui/ui_guide_words.gd:134 scripts/ui/ui_guide_words.gd:136
+#: scripts/ui/ui_guide_words.gd:142 scripts/ui/ui_guide_words.gd:146
+#: scripts/ui/ui_guide_words.gd:148 scripts/ui/ui_guide_words.gd:150
+#: scripts/ui/ui_guide_words.gd:152 scripts/ui/ui_guide_words.gd:154
+#: scripts/ui/ui_guide_words.gd:156 scripts/ui/ui_guide_words.gd:158
+#: scripts/ui/ui_guide_words.gd:160 scripts/ui/ui_guide_words.gd:162
+#: scripts/ui/ui_guide_words.gd:164 scripts/ui/ui_guide_words.gd:166
+#: scripts/ui/ui_guide_words.gd:168 scripts/ui/ui_guide_words.gd:170
+#: scripts/ui/ui_guide_words.gd:172 scripts/ui/ui_guide_words.gd:174
+#: scripts/ui/ui_guide_words.gd:176 scripts/ui/ui_guide_words.gd:178
+#: scripts/ui/ui_guide_words.gd:179 scripts/ui/ui_guide_words.gd:181
+#: scripts/ui/ui_guide_words.gd:191 scripts/ui/ui_guide_words.gd:193
+#: scripts/ui/ui_guide_words.gd:195 scripts/ui/ui_guide_words.gd:197
+#: scripts/ui/ui_guide_words.gd:200 scripts/ui/ui_guide_words.gd:206
+#: scripts/ui/ui_guide_words.gd:208 scripts/ui/ui_guide_words.gd:210
+#: scripts/ui/ui_guide_words.gd:214 scripts/ui/ui_guide_words.gd:216
+#: scripts/ui/ui_guide_words.gd:22 scripts/ui/ui_guide_words.gd:220
+#: scripts/ui/ui_guide_words.gd:222 scripts/ui/ui_guide_words.gd:226
+#: scripts/ui/ui_guide_words.gd:230 scripts/ui/ui_guide_words.gd:232
+#: scripts/ui/ui_guide_words.gd:236 scripts/ui/ui_guide_words.gd:238
+#: scripts/ui/ui_guide_words.gd:240 scripts/ui/ui_guide_words.gd:245
+#: scripts/ui/ui_guide_words.gd:248 scripts/ui/ui_guide_words.gd:25
+#: scripts/ui/ui_guide_words.gd:251 scripts/ui/ui_guide_words.gd:253
+#: scripts/ui/ui_guide_words.gd:255 scripts/ui/ui_guide_words.gd:257
+#: scripts/ui/ui_guide_words.gd:259 scripts/ui/ui_guide_words.gd:267
+#: scripts/ui/ui_guide_words.gd:269 scripts/ui/ui_guide_words.gd:27
+#: scripts/ui/ui_guide_words.gd:271 scripts/ui/ui_guide_words.gd:273
+#: scripts/ui/ui_guide_words.gd:275 scripts/ui/ui_guide_words.gd:277
+#: scripts/ui/ui_guide_words.gd:279 scripts/ui/ui_guide_words.gd:281
+#: scripts/ui/ui_guide_words.gd:283 scripts/ui/ui_guide_words.gd:288
+#: scripts/ui/ui_guide_words.gd:29 scripts/ui/ui_guide_words.gd:290
+#: scripts/ui/ui_guide_words.gd:291 scripts/ui/ui_guide_words.gd:293
+#: scripts/ui/ui_guide_words.gd:295 scripts/ui/ui_guide_words.gd:298
+#: scripts/ui/ui_guide_words.gd:300 scripts/ui/ui_guide_words.gd:302
+#: scripts/ui/ui_guide_words.gd:304 scripts/ui/ui_guide_words.gd:306
+#: scripts/ui/ui_guide_words.gd:308 scripts/ui/ui_guide_words.gd:31
+#: scripts/ui/ui_guide_words.gd:310 scripts/ui/ui_guide_words.gd:33
+#: scripts/ui/ui_guide_words.gd:39 scripts/ui/ui_guide_words.gd:42
+#: scripts/ui/ui_guide_words.gd:49 scripts/ui/ui_guide_words.gd:502
+#: scripts/ui/ui_guide_words.gd:52 scripts/ui/ui_guide_words.gd:520
+#: scripts/ui/ui_guide_words.gd:534 scripts/ui/ui_guide_words.gd:54
+#: scripts/ui/ui_guide_words.gd:55 scripts/ui/ui_guide_words.gd:561
+#: scripts/ui/ui_guide_words.gd:562 scripts/ui/ui_guide_words.gd:61
+#: scripts/ui/ui_guide_words.gd:64 scripts/ui/ui_guide_words.gd:67
+#: scripts/ui/ui_guide_words.gd:71 scripts/ui/ui_guide_words.gd:74
+#: scripts/ui/ui_guide_words.gd:77 scripts/ui/ui_guide_words.gd:79
+#: scripts/ui/ui_guide_words.gd:85 scripts/ui/ui_guide_words.gd:88
+#: scripts/ui/ui_guide_words.gd:90 scripts/ui/ui_guide_words.gd:92
+#: scripts/ui/ui_guide_words.gd:94 scripts/ui/ui_guide_words.gd:97
+#: scripts/ui/ui_guide_words.gd:98
+msgctxt "script"
+msgid "CLICK"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:223
+msgctxt "script"
+msgid "selects a man or a vehicle"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:224 scripts/ui/ui_guide.gd:1082
+#: scripts/ui/ui_guide_sandbox.gd:60 scripts/ui/ui_guide_sandbox.gd:62
+#: scripts/ui/ui_guide_sandbox.gd:64 scripts/ui/ui_guide_sandbox.gd:66
+#: scripts/ui/ui_guide_sandbox.gd:68 scripts/ui/ui_guide_sandbox.gd:70
+#: scripts/ui/ui_guide_sandbox.gd:72 scripts/ui/ui_guide_sandbox.gd:74
+#: scripts/ui/ui_guide_sandbox.gd:76 scripts/ui/ui_guide_words.gd:49
+#: scripts/ui/ui_guide_words.gd:504 scripts/ui/ui_guide_words.gd:52
+#: scripts/ui/ui_guide_words.gd:521 scripts/ui/ui_guide_words.gd:535
+#: scripts/ui/ui_guide_words.gd:54
+msgctxt "script"
+msgid "DRAG"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:224 scripts/ui/ui_guide_words.gd:521
+#: scripts/ui/ui_guide_words.gd:535
+msgctxt "script"
+msgid "selects everyone in the box"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:225 scripts/ui/ui_guide_sandbox.gd:223
+#: scripts/ui/ui_guide_words.gd:503 scripts/ui/ui_guide_words.gd:522
+#: scripts/ui/ui_guide_words.gd:536 scripts/ui/ui_guide_words.gd:557
+#: scripts/ui/ui_guide_words.gd:71 scripts/ui/ui_guide_words.gd:74
+#: scripts/ui/ui_guide_words.gd:79
+msgctxt "script"
+msgid "SHIFT+CLICK"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:225 scripts/ui/ui_guide_words.gd:522
+#: scripts/ui/ui_guide_words.gd:536
+msgctxt "script"
+msgid "adds one, or takes him out"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:226 scripts/ui/ui_guide_words.gd:49
+#: scripts/ui/ui_guide_words.gd:507 scripts/ui/ui_guide_words.gd:523
+#: scripts/ui/ui_guide_words.gd:537 scripts/ui/ui_guide_words.gd:563
+#: scripts/ui/ui_guide_words.gd:71
+msgctxt "script"
+msgid "DOUBLE-CLICK"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:226
+msgctxt "script"
+msgid "a man's whole squad"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:227 scripts/ui/ui_guide_sandbox.gd:215
+#: scripts/ui/ui_guide_sandbox.gd:223 scripts/ui/ui_guide_sandbox.gd:226
+#: scripts/ui/ui_guide_sandbox.gd:232 scripts/ui/ui_guide_sandbox.gd:247
+#: scripts/ui/ui_guide_sandbox.gd:253 scripts/ui/ui_guide_words.gd:114
+#: scripts/ui/ui_guide_words.gd:116 scripts/ui/ui_guide_words.gd:124
+#: scripts/ui/ui_guide_words.gd:126 scripts/ui/ui_guide_words.gd:130
+#: scripts/ui/ui_guide_words.gd:136 scripts/ui/ui_guide_words.gd:142
+#: scripts/ui/ui_guide_words.gd:148 scripts/ui/ui_guide_words.gd:154
+#: scripts/ui/ui_guide_words.gd:156 scripts/ui/ui_guide_words.gd:158
+#: scripts/ui/ui_guide_words.gd:160 scripts/ui/ui_guide_words.gd:162
+#: scripts/ui/ui_guide_words.gd:212 scripts/ui/ui_guide_words.gd:218
+#: scripts/ui/ui_guide_words.gd:251 scripts/ui/ui_guide_words.gd:253
+#: scripts/ui/ui_guide_words.gd:286 scripts/ui/ui_guide_words.gd:505
+#: scripts/ui/ui_guide_words.gd:506 scripts/ui/ui_guide_words.gd:508
+#: scripts/ui/ui_guide_words.gd:524 scripts/ui/ui_guide_words.gd:527
+#: scripts/ui/ui_guide_words.gd:528 scripts/ui/ui_guide_words.gd:538
+#: scripts/ui/ui_guide_words.gd:543 scripts/ui/ui_guide_words.gd:560
+#: scripts/ui/ui_guide_words.gd:61 scripts/ui/ui_guide_words.gd:64
+#: scripts/ui/ui_guide_words.gd:67
+msgctxt "script"
+msgid "RIGHT-CLICK"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:227
+msgctxt "script"
+msgid "move there; on an enemy, attack him"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:228 scripts/ui/ui_guide_words.gd:164
+#: scripts/ui/ui_guide_words.gd:187 scripts/ui/ui_guide_words.gd:525
+#: scripts/ui/ui_guide_words.gd:539 scripts/ui/ui_guide_words.gd:540
+#: scripts/ui/ui_guide_words.gd:541 scripts/ui/ui_guide_words.gd:550
+#: scripts/ui/ui_guide_words.gd:88
+msgctxt "script"
+msgid "RIGHT-DRAG"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:228
+msgctxt "script"
+msgid "a line of cover, or the way a vehicle faces"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:231
+msgctxt "script"
+msgid "RIGHT-DRAG A TANK"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:231
+msgctxt "script"
+msgid "or any vehicle: it reverses along the line you draw"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:232
+msgctxt "script"
+msgid "SHIFT+RIGHT-CLICK"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:232
+msgctxt "script"
+msgid "adds a waypoint (ALT does too)"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:233
+msgctxt "script"
+msgid "CTRL+NUMBER"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:233
+msgctxt "script"
+msgid "remembers your selection as that group"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:234
+msgctxt "script"
+msgid "SHIFT+NUMBER"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:234
+msgctxt "script"
+msgid "adds that group to your selection"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:235
+msgctxt "script"
+msgid "ALT+1-9"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:235
+msgctxt "script"
+msgid "in a building: that storey of it"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:236
+msgctxt "script"
+msgid "with the build wheel up: that wedge"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:237
+msgctxt "script"
+msgid "zooms in and out, as a pinch does"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:238 scripts/ui/ui_guide_words.gd:517
+msgctxt "script"
+msgid "MIDDLE-DRAG"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:238
+msgctxt "script"
+msgid "grabs the map, as SHIFT+DRAG does"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:193 scripts/core/hotkey_book.gd:44
+msgctxt "script"
+msgid "CAMERA"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:45
+msgctxt "script"
+msgid "SQUADS AND GROUPS"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:46 scripts/ui/command_wheel.gd:305
+#: scripts/ui/stance_menu.gd:556 scripts/ui/ui_guide_words.gd:138
+#: scripts/ui/ui_guide_words.gd:254
+msgctxt "script"
+msgid "ORDERS"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:47
+msgctxt "script"
+msgid "BUILDING AND TRENCHES"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:48
+msgctxt "script"
+msgid "INTERFACE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:49
+msgctxt "script"
+msgid "REPORTS AND CLIPS"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:50
+msgctxt "script"
+msgid "MULTIPLAYER"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:51
+msgctxt "script"
+msgid "INSIDE A BUILDING"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:52
+msgctxt "script"
+msgid "FLYING A DRONE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:53
+msgctxt "script"
+msgid "THROUGH THE SCOPE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:54
+msgctxt "script"
+msgid "WATCHING A REPLAY"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:55 scripts/core/hotkey_book.gd:65
+msgctxt "script"
+msgid "THE FRONTLINES MAP"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:56
+msgctxt "script"
+msgid "OTHER MODES"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:61 scripts/ui/after_action.gd:589
+#: scripts/ui/after_action.gd:598
+msgctxt "script"
+msgid "THE BATTLE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:62
+msgctxt "script"
+msgid "A DRONE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:63
+msgctxt "script"
+msgid "THE SCOPE"
+msgstr ""
+
+#: scripts/core/hotkey_book.gd:64
+msgctxt "script"
+msgid "A REPLAY"
+msgstr ""
+
 #: scripts/core/hotkeys.gd:372
 msgctxt "script"
 msgid "MOUSE %d"
@@ -21072,6 +21507,7 @@ msgid "it could not be read"
 msgstr ""
 
 #: scripts/core/save_game.gd:172 scripts/core/save_game.gd:309
+#: scripts/core/solo_split.gd:1430
 msgctxt "script"
 msgid "this match cannot be saved"
 msgstr ""
@@ -21374,6 +21810,21 @@ msgstr ""
 #: scripts/core/solo_split.gd:1401
 msgctxt "script"
 msgid "its battle's save is not this match's"
+msgstr ""
+
+#: scripts/core/solo_split.gd:1428
+msgctxt "script"
+msgid "the battle was going"
+msgstr ""
+
+#: scripts/core/solo_split.gd:1436
+msgctxt "script"
+msgid "it could not be packed"
+msgstr ""
+
+#: scripts/core/solo_split.gd:1438
+msgctxt "script"
+msgid "it could not be written"
 msgstr ""
 
 #: scripts/core/steam_join.gd:66
@@ -23595,6 +24046,21 @@ msgstr ""
 #: scripts/logistics/campaign_weather.gd:105
 msgctxt "script"
 msgid "The weather: %s coming in."
+msgstr ""
+
+#: scripts/logistics/campaign_weather.gd:105
+msgctxt "script"
+msgid "blizzard"
+msgstr ""
+
+#: scripts/logistics/campaign_weather.gd:105
+msgctxt "script"
+msgid "fog"
+msgstr ""
+
+#: scripts/logistics/campaign_weather.gd:105
+msgctxt "script"
+msgid "thaw"
 msgstr ""
 
 #: scripts/logistics/campaign_weather.gd:25
@@ -26278,6 +26744,17 @@ msgctxt "script"
 msgid "+%d%%"
 msgstr ""
 
+#: scripts/logistics/tunnel_quarters.gd:361
+msgctxt "script"
+msgid "NO WAY OUT"
+msgstr ""
+
+#: scripts/logistics/tunnel_quarters.gd:368
+#: scripts/logistics/tunnel_quarters.gd:369
+msgctxt "script"
+msgid "TUNNEL FULL"
+msgstr ""
+
 #: scripts/mission/mission_card.gd:101
 msgctxt "script"
 msgid "MISSION"
@@ -26306,14 +26783,6 @@ msgstr ""
 #: scripts/mission/mission_menu.gd:129
 msgctxt "script"
 msgid "NEW MISSION"
-msgstr ""
-
-#: scripts/mission/mission_menu.gd:131 scripts/ui/after_action.gd:595
-#: scripts/ui/build_ring.gd:917 scripts/ui/campaign_page.gd:358
-#: scripts/ui/map_gen_page.gd:150 scripts/ui/royale_page.gd:693
-#: scripts/ui/royale_page.gd:694 scripts/ui/survival_page.gd:81
-msgctxt "script"
-msgid "BACK"
 msgstr ""
 
 #: scripts/mission/mission_system.gd:278
@@ -28566,13 +29035,6 @@ msgctxt "script"
 msgid "a route takes %d waypoints at most"
 msgstr ""
 
-#: scripts/modes/sandbox.gd:1926 scripts/ui/command.gd:219
-#: scripts/ui/command.gd:9198 scripts/ui/hotkey_words.gd:47
-#: scripts/ui/key_tips.gd:30 scripts/ui/ui_guide_words.gd:192
-msgctxt "script"
-msgid "AIR STRIKE"
-msgstr ""
-
 #: scripts/modes/sandbox.gd:2005 scripts/ui/ui_guide_words.gd:194
 #: scripts/ui/ui_guide_words.gd:401
 msgctxt "script"
@@ -28703,13 +29165,6 @@ msgctxt "script"
 msgid ""
 "Click a unit or drag a box to select. Drag a unit to turn it. Right-click "
 "picks %s up."
-msgstr ""
-
-#: scripts/modes/sandbox.gd:2477 scripts/ui/campaign_page.gd:363
-#: scripts/ui/lobby_page.gd:983 scripts/ui/royale_page.gd:721
-#: scripts/ui/ui_guide_sandbox.gd:263
-msgctxt "script"
-msgid "START"
 msgstr ""
 
 #: scripts/modes/sandbox.gd:2485 scripts/ui/ui_guide_sandbox.gd:261
@@ -29029,12 +29484,6 @@ msgstr ""
 #: scripts/ui/ui_guide_words.gd:600 scripts/ui/ui_guide_words.gd:615
 msgctxt "script"
 msgid "SPACE"
-msgstr ""
-
-#: scripts/modes/tactical_pause.gd:504 scripts/ui/ui_guide_words.gd:28
-#: scripts/ui/ui_guide_words.gd:32
-msgctxt "script"
-msgid "PAUSE"
 msgstr ""
 
 #: scripts/modes/tactical_pause.gd:504
@@ -30643,11 +31092,6 @@ msgctxt "script"
 msgid "AFTER ACTION REPORT"
 msgstr ""
 
-#: scripts/ui/after_action.gd:589 scripts/ui/after_action.gd:598
-msgctxt "script"
-msgid "THE BATTLE"
-msgstr ""
-
 #: scripts/ui/after_action.gd:595
 msgctxt "script"
 msgid "THE MEN"
@@ -30961,13 +31405,6 @@ msgstr ""
 #: scripts/ui/ui_guide_words.gd:98
 msgctxt "script"
 msgid "CLOSE"
-msgstr ""
-
-#: Assets/Audio/radio/lines/lines.json scripts/ui/build_ring.gd:921
-#: scripts/ui/perf_lab_panel.gd:998 scripts/ui/perf_loads_page.gd:163
-#: scripts/ui/perf_loads_page.gd:52
-msgctxt "script"
-msgid "STOP"
 msgstr ""
 
 #: scripts/ui/campaign_arrivals.gd:100 scripts/ui/onemap_reinf_tags.gd:97
@@ -31777,12 +32214,6 @@ msgctxt "script"
 msgid "UNIT"
 msgstr ""
 
-#: scripts/ui/campaign_map_pens.gd:242 scripts/ui/sandbox_mind.gd:166
-#: scripts/ui/ui_guide_sandbox.gd:214 scripts/ui/ui_guide_sandbox.gd:27
-msgctxt "script"
-msgid "UNITS"
-msgstr ""
-
 #: scripts/ui/campaign_map_pens.gd:91
 #: scripts/ui/campaign_prisoners_panel.gd:655
 msgctxt "script"
@@ -32384,19 +32815,6 @@ msgstr ""
 #: scripts/ui/campaign_prisoners_panel.gd:394
 msgctxt "script"
 msgid "WALKING|"
-msgstr ""
-
-#: scripts/ui/campaign_prisoners_panel.gd:395
-#: scripts/ui/campaign_prisoners_panel.gd:403
-#: scripts/ui/campaign_prisoners_panel.gd:50
-#: scripts/ui/campaign_prisoners_panel.gd:563
-#: scripts/ui/campaign_prisoners_panel.gd:612
-#: scripts/ui/campaign_prisoners_panel.gd:625
-#: scripts/ui/campaign_prisoners_panel.gd:646
-#: scripts/ui/campaign_prisoners_panel.gd:647
-#: scripts/ui/campaign_top_bar.gd:233 scripts/ui/campaign_top_bar.gd:617
-msgctxt "script"
-msgid "FORWARD"
 msgstr ""
 
 #: scripts/ui/campaign_prisoners_panel.gd:391
@@ -33946,95 +34364,6 @@ msgctxt "script"
 msgid "IN THE AIR"
 msgstr ""
 
-#: scripts/ui/command.gd:3337 scripts/ui/command.gd:3345
-#: scripts/ui/command.gd:3356 scripts/ui/command.gd:3366
-#: scripts/ui/ui_guide.gd:1082 scripts/ui/ui_guide.gd:123
-#: scripts/ui/ui_guide_sandbox.gd:109 scripts/ui/ui_guide_sandbox.gd:111
-#: scripts/ui/ui_guide_sandbox.gd:113 scripts/ui/ui_guide_sandbox.gd:115
-#: scripts/ui/ui_guide_sandbox.gd:117 scripts/ui/ui_guide_sandbox.gd:119
-#: scripts/ui/ui_guide_sandbox.gd:134 scripts/ui/ui_guide_sandbox.gd:139
-#: scripts/ui/ui_guide_sandbox.gd:141 scripts/ui/ui_guide_sandbox.gd:160
-#: scripts/ui/ui_guide_sandbox.gd:187 scripts/ui/ui_guide_sandbox.gd:199
-#: scripts/ui/ui_guide_sandbox.gd:201 scripts/ui/ui_guide_sandbox.gd:203
-#: scripts/ui/ui_guide_sandbox.gd:205 scripts/ui/ui_guide_sandbox.gd:207
-#: scripts/ui/ui_guide_sandbox.gd:209 scripts/ui/ui_guide_sandbox.gd:211
-#: scripts/ui/ui_guide_sandbox.gd:219 scripts/ui/ui_guide_sandbox.gd:221
-#: scripts/ui/ui_guide_sandbox.gd:223 scripts/ui/ui_guide_sandbox.gd:226
-#: scripts/ui/ui_guide_sandbox.gd:228 scripts/ui/ui_guide_sandbox.gd:230
-#: scripts/ui/ui_guide_sandbox.gd:232 scripts/ui/ui_guide_sandbox.gd:235
-#: scripts/ui/ui_guide_sandbox.gd:236 scripts/ui/ui_guide_sandbox.gd:238
-#: scripts/ui/ui_guide_sandbox.gd:240 scripts/ui/ui_guide_sandbox.gd:242
-#: scripts/ui/ui_guide_sandbox.gd:243 scripts/ui/ui_guide_sandbox.gd:250
-#: scripts/ui/ui_guide_sandbox.gd:253 scripts/ui/ui_guide_sandbox.gd:259
-#: scripts/ui/ui_guide_sandbox.gd:26 scripts/ui/ui_guide_sandbox.gd:262
-#: scripts/ui/ui_guide_sandbox.gd:264 scripts/ui/ui_guide_sandbox.gd:28
-#: scripts/ui/ui_guide_sandbox.gd:30 scripts/ui/ui_guide_sandbox.gd:33
-#: scripts/ui/ui_guide_sandbox.gd:40 scripts/ui/ui_guide_sandbox.gd:42
-#: scripts/ui/ui_guide_sandbox.gd:44 scripts/ui/ui_guide_sandbox.gd:46
-#: scripts/ui/ui_guide_sandbox.gd:48 scripts/ui/ui_guide_sandbox.gd:50
-#: scripts/ui/ui_guide_sandbox.gd:52 scripts/ui/ui_guide_sandbox.gd:54
-#: scripts/ui/ui_guide_sandbox.gd:56 scripts/ui/ui_guide_sandbox.gd:80
-#: scripts/ui/ui_guide_words.gd:102 scripts/ui/ui_guide_words.gd:104
-#: scripts/ui/ui_guide_words.gd:105 scripts/ui/ui_guide_words.gd:107
-#: scripts/ui/ui_guide_words.gd:112 scripts/ui/ui_guide_words.gd:114
-#: scripts/ui/ui_guide_words.gd:116 scripts/ui/ui_guide_words.gd:118
-#: scripts/ui/ui_guide_words.gd:120 scripts/ui/ui_guide_words.gd:122
-#: scripts/ui/ui_guide_words.gd:124 scripts/ui/ui_guide_words.gd:126
-#: scripts/ui/ui_guide_words.gd:128 scripts/ui/ui_guide_words.gd:130
-#: scripts/ui/ui_guide_words.gd:132 scripts/ui/ui_guide_words.gd:134
-#: scripts/ui/ui_guide_words.gd:136 scripts/ui/ui_guide_words.gd:142
-#: scripts/ui/ui_guide_words.gd:146 scripts/ui/ui_guide_words.gd:148
-#: scripts/ui/ui_guide_words.gd:150 scripts/ui/ui_guide_words.gd:152
-#: scripts/ui/ui_guide_words.gd:154 scripts/ui/ui_guide_words.gd:156
-#: scripts/ui/ui_guide_words.gd:158 scripts/ui/ui_guide_words.gd:160
-#: scripts/ui/ui_guide_words.gd:162 scripts/ui/ui_guide_words.gd:164
-#: scripts/ui/ui_guide_words.gd:166 scripts/ui/ui_guide_words.gd:168
-#: scripts/ui/ui_guide_words.gd:170 scripts/ui/ui_guide_words.gd:172
-#: scripts/ui/ui_guide_words.gd:174 scripts/ui/ui_guide_words.gd:176
-#: scripts/ui/ui_guide_words.gd:178 scripts/ui/ui_guide_words.gd:179
-#: scripts/ui/ui_guide_words.gd:181 scripts/ui/ui_guide_words.gd:191
-#: scripts/ui/ui_guide_words.gd:193 scripts/ui/ui_guide_words.gd:195
-#: scripts/ui/ui_guide_words.gd:197 scripts/ui/ui_guide_words.gd:200
-#: scripts/ui/ui_guide_words.gd:206 scripts/ui/ui_guide_words.gd:208
-#: scripts/ui/ui_guide_words.gd:210 scripts/ui/ui_guide_words.gd:214
-#: scripts/ui/ui_guide_words.gd:216 scripts/ui/ui_guide_words.gd:22
-#: scripts/ui/ui_guide_words.gd:220 scripts/ui/ui_guide_words.gd:222
-#: scripts/ui/ui_guide_words.gd:226 scripts/ui/ui_guide_words.gd:230
-#: scripts/ui/ui_guide_words.gd:232 scripts/ui/ui_guide_words.gd:236
-#: scripts/ui/ui_guide_words.gd:238 scripts/ui/ui_guide_words.gd:240
-#: scripts/ui/ui_guide_words.gd:245 scripts/ui/ui_guide_words.gd:248
-#: scripts/ui/ui_guide_words.gd:25 scripts/ui/ui_guide_words.gd:251
-#: scripts/ui/ui_guide_words.gd:253 scripts/ui/ui_guide_words.gd:255
-#: scripts/ui/ui_guide_words.gd:257 scripts/ui/ui_guide_words.gd:259
-#: scripts/ui/ui_guide_words.gd:267 scripts/ui/ui_guide_words.gd:269
-#: scripts/ui/ui_guide_words.gd:27 scripts/ui/ui_guide_words.gd:271
-#: scripts/ui/ui_guide_words.gd:273 scripts/ui/ui_guide_words.gd:275
-#: scripts/ui/ui_guide_words.gd:277 scripts/ui/ui_guide_words.gd:279
-#: scripts/ui/ui_guide_words.gd:281 scripts/ui/ui_guide_words.gd:283
-#: scripts/ui/ui_guide_words.gd:288 scripts/ui/ui_guide_words.gd:29
-#: scripts/ui/ui_guide_words.gd:290 scripts/ui/ui_guide_words.gd:291
-#: scripts/ui/ui_guide_words.gd:293 scripts/ui/ui_guide_words.gd:295
-#: scripts/ui/ui_guide_words.gd:298 scripts/ui/ui_guide_words.gd:300
-#: scripts/ui/ui_guide_words.gd:302 scripts/ui/ui_guide_words.gd:304
-#: scripts/ui/ui_guide_words.gd:306 scripts/ui/ui_guide_words.gd:308
-#: scripts/ui/ui_guide_words.gd:31 scripts/ui/ui_guide_words.gd:310
-#: scripts/ui/ui_guide_words.gd:33 scripts/ui/ui_guide_words.gd:39
-#: scripts/ui/ui_guide_words.gd:42 scripts/ui/ui_guide_words.gd:49
-#: scripts/ui/ui_guide_words.gd:502 scripts/ui/ui_guide_words.gd:52
-#: scripts/ui/ui_guide_words.gd:520 scripts/ui/ui_guide_words.gd:534
-#: scripts/ui/ui_guide_words.gd:54 scripts/ui/ui_guide_words.gd:55
-#: scripts/ui/ui_guide_words.gd:561 scripts/ui/ui_guide_words.gd:562
-#: scripts/ui/ui_guide_words.gd:61 scripts/ui/ui_guide_words.gd:64
-#: scripts/ui/ui_guide_words.gd:67 scripts/ui/ui_guide_words.gd:71
-#: scripts/ui/ui_guide_words.gd:74 scripts/ui/ui_guide_words.gd:77
-#: scripts/ui/ui_guide_words.gd:79 scripts/ui/ui_guide_words.gd:85
-#: scripts/ui/ui_guide_words.gd:88 scripts/ui/ui_guide_words.gd:90
-#: scripts/ui/ui_guide_words.gd:92 scripts/ui/ui_guide_words.gd:94
-#: scripts/ui/ui_guide_words.gd:97 scripts/ui/ui_guide_words.gd:98
-msgctxt "script"
-msgid "CLICK"
-msgstr ""
-
 #: scripts/ui/command.gd:3388
 msgctxt "script"
 msgid "CLICK, THEN DRAG"
@@ -34889,13 +35218,6 @@ msgctxt "script"
 msgid "FIRE FREE"
 msgstr ""
 
-#: scripts/ui/command_rows.gd:79 scripts/ui/direct_strip.gd:35
-#: scripts/ui/dossier.gd:2278 scripts/ui/hold_fire_watch.gd:139
-#: scripts/ui/squad_pips.gd:408 scripts/ui/stance_menu.gd:52
-msgctxt "script"
-msgid "HOLD FIRE"
-msgstr ""
-
 #: scripts/ui/command_rows.gd:80 scripts/ui/direct_strip.gd:205
 #: scripts/ui/direct_strip.gd:325 scripts/ui/stance_menu.gd:75
 #: scripts/ui/ui_guide_words.gd:161
@@ -34916,32 +35238,10 @@ msgctxt "script"
 msgid "CLEAR BUILDING"
 msgstr ""
 
-#: scripts/ui/command_rows.gd:80 scripts/ui/direct_strip.gd:205
-#: scripts/ui/direct_strip.gd:325 scripts/ui/stance_menu.gd:73
-#: scripts/ui/ui_guide_stats.gd:84 scripts/ui/ui_guide_words.gd:115
-#: scripts/ui/ui_guide_words.gd:155 scripts/ui/unit_stats.gd:270
-msgctxt "script"
-msgid "GRENADE"
-msgstr ""
-
-#: scripts/ui/command_rows.gd:80 scripts/ui/ui_guide_words.gd:157
-#: scripts/ui/ui_guide_words.gd:358 scripts/units/soldier_class.gd:55
-msgctxt "script"
-msgid "ROCKET"
-msgstr ""
-
 #: scripts/ui/command_rows.gd:80 scripts/ui/stance_menu.gd:72
 #: scripts/ui/ui_guide_words.gd:163
 msgctxt "script"
 msgid "SECURE"
-msgstr ""
-
-#: scripts/ui/command_rows.gd:80 scripts/ui/direct_strip.gd:205
-#: scripts/ui/direct_strip.gd:325 scripts/ui/stance_menu.gd:73
-#: scripts/ui/stance_menu.gd:76 scripts/ui/ui_guide_words.gd:113
-#: scripts/ui/ui_guide_words.gd:153 scripts/units/veterancy.gd:248
-msgctxt "script"
-msgid "SMOKE"
 msgstr ""
 
 #: scripts/ui/command_rows.gd:81 scripts/ui/stance_menu.gd:40
@@ -35039,11 +35339,6 @@ msgctxt "script"
 msgid "DEPLOY ATGM"
 msgstr ""
 
-#: scripts/ui/command_rows.gd:83 scripts/ui/hull_card.gd:812
-msgctxt "script"
-msgid "DIRECT FIRE"
-msgstr ""
-
 #: scripts/ui/command_rows.gd:83 scripts/ui/squad_card.gd:543
 msgctxt "script"
 msgid "TACTICAL RETREAT"
@@ -35060,12 +35355,6 @@ msgstr ""
 #: scripts/ui/command_rows.gd:84 scripts/ui/stance_menu.gd:76
 msgctxt "script"
 msgid "ON TOP"
-msgstr ""
-
-#: scripts/ui/command_wheel.gd:305 scripts/ui/stance_menu.gd:556
-#: scripts/ui/ui_guide_words.gd:138 scripts/ui/ui_guide_words.gd:254
-msgctxt "script"
-msgid "ORDERS"
 msgstr ""
 
 #: scripts/ui/conquest_hud.gd:116
@@ -35382,12 +35671,6 @@ msgstr ""
 #: scripts/ui/stance_menu.gd:75
 msgctxt "script"
 msgid "FIELD"
-msgstr ""
-
-#: scripts/ui/direct_strip.gd:206 scripts/ui/direct_strip.gd:326
-#: scripts/ui/stance_menu.gd:75
-msgctxt "script"
-msgid "LENS"
 msgstr ""
 
 #: scripts/ui/direct_strip.gd:212
@@ -35944,14 +36227,6 @@ msgctxt "script"
 msgid "SURFACE"
 msgstr ""
 
-#: scripts/ui/hotkey_words.gd:43 scripts/ui/key_tips.gd:26
-#: scripts/ui/level_tab.gd:216 scripts/ui/level_tab.gd:222
-#: scripts/ui/level_tab.gd:224 scripts/ui/level_tab.gd:226
-#: scripts/ui/ui_guide_words.gd:239
-msgctxt "script"
-msgid "TUNNELS"
-msgstr ""
-
 #: scripts/ui/hotkey_words.gd:44 scripts/ui/key_tips.gd:27
 #: scripts/ui/key_tips.gd:61 scripts/ui/stance_menu.gd:51
 msgctxt "script"
@@ -35970,12 +36245,6 @@ msgctxt "script"
 msgid "THROW GRENADE"
 msgstr ""
 
-#: scripts/ui/hotkey_words.gd:45 scripts/ui/key_tips.gd:28
-#: scripts/ui/key_tips.gd:61 scripts/ui/stance_menu.gd:51
-msgctxt "script"
-msgid "THROW SMOKE"
-msgstr ""
-
 #: scripts/ui/hotkey_words.gd:46 scripts/ui/key_tips.gd:29
 #: scripts/ui/key_tips.gd:62
 msgctxt "script"
@@ -35989,20 +36258,6 @@ msgctxt "script"
 msgid "DEFILADE LENS"
 msgstr ""
 
-#: scripts/ui/hotkey_words.gd:47 scripts/ui/hunt_hud.gd:313
-#: scripts/ui/key_tips.gd:30 scripts/ui/sandbox_build_panel.gd:192
-#: scripts/ui/sandbox_mind.gd:172 scripts/ui/ui_guide_sandbox.gd:246
-#: scripts/ui/ui_guide_sandbox.gd:29
-msgctxt "script"
-msgid "BUILD"
-msgstr ""
-
-#: scripts/ui/hotkey_words.gd:47 scripts/ui/key_tips.gd:31
-#: scripts/ui/ui_guide_words.gd:209
-msgctxt "script"
-msgid "HOW SUPPLY WORKS"
-msgstr ""
-
 #: scripts/ui/hotkey_words.gd:47 scripts/ui/key_tips.gd:31
 #: scripts/ui/squad_card.gd:333 scripts/ui/squad_pips.gd:401
 #: scripts/ui/ui_guide_sandbox.gd:231 scripts/ui/ui_guide_sandbox.gd:398
@@ -36010,12 +36265,6 @@ msgstr ""
 #: scripts/ui/unit_figures.gd:51
 msgctxt "script"
 msgid "SQUAD"
-msgstr ""
-
-#: scripts/ui/hotkey_words.gd:48 scripts/ui/key_tips.gd:31
-#: scripts/ui/ui_guide_words.gd:241
-msgctxt "script"
-msgid "CHAT"
 msgstr ""
 
 #: scripts/ui/hotkey_words.gd:52 scripts/ui/key_tips.gd:30
@@ -37239,11 +37488,6 @@ msgctxt "script"
 msgid "TIME"
 msgstr ""
 
-#: scripts/ui/hunt_hud.gd:313 scripts/ui/royale_hud.gd:1077
-msgctxt "script"
-msgid "SHOP"
-msgstr ""
-
 #: scripts/ui/hunt_hud.gd:411
 msgctxt "script"
 msgid "Click a player to follow his men, Tab for the next"
@@ -37515,11 +37759,6 @@ msgstr ""
 #: scripts/ui/map_pick.gd:92
 msgctxt "script"
 msgid "and no heavy guns."
-msgstr ""
-
-#: scripts/ui/map_ping.gd:793 scripts/ui/ui_guide_words.gd:30
-msgctxt "script"
-msgid "PING"
 msgstr ""
 
 #: scripts/ui/menu_film.gd:60
@@ -38843,11 +39082,6 @@ msgctxt "script"
 msgid "AUTO  %d x %d"
 msgstr ""
 
-#: scripts/ui/royale_hud.gd:1030
-msgctxt "script"
-msgid "JUMP"
-msgstr ""
-
 #: scripts/ui/royale_hud.gd:1167
 msgctxt "script"
 msgid "YOU CAME %d"
@@ -39390,12 +39624,6 @@ msgctxt "script"
 msgid "GIVE BACK TO THE AI"
 msgstr ""
 
-#: scripts/ui/sandbox_mind.gd:1113 scripts/ui/sandbox_mind.gd:160
-#: scripts/ui/ui_guide_sandbox.gd:25 scripts/ui/ui_guide_sandbox.gd:37
-msgctxt "script"
-msgid "AI PANEL"
-msgstr ""
-
 #: scripts/ui/sandbox_mind.gd:1646 scripts/ui/ui_guide_sandbox.gd:184
 #: scripts/ui/ui_guide_words.gd:309 scripts/ui/ui_guide_words.gd:82
 msgctxt "script"
@@ -39801,11 +40029,6 @@ msgstr ""
 #: scripts/ui/sandbox_tray.gd:337
 msgctxt "script"
 msgid "%d MEN  %d VEH"
-msgstr ""
-
-#: scripts/ui/sandbox_tray.gd:357 scripts/ui/ui_guide_sandbox.gd:234
-msgctxt "script"
-msgid "MAKE A SQUAD"
 msgstr ""
 
 #: scripts/ui/sandbox_tray.gd:366
@@ -40900,12 +41123,6 @@ msgctxt "script"
 msgid "Fight your way there and take it"
 msgstr ""
 
-#: scripts/ui/stance_menu.gd:556 scripts/ui/ui_guide_words.gd:119
-#: scripts/ui/ui_guide_words.gd:149
-msgctxt "script"
-msgid "STANCE"
-msgstr ""
-
 #: scripts/ui/stance_menu.gd:56
 msgctxt "script"
 msgid "Hands off the grips, rifle back"
@@ -41803,29 +42020,9 @@ msgctxt "script"
 msgid "THE CORNER BUTTON STOPS THIS"
 msgstr ""
 
-#: scripts/ui/ui_guide.gd:1082 scripts/ui/ui_guide_sandbox.gd:60
-#: scripts/ui/ui_guide_sandbox.gd:62 scripts/ui/ui_guide_sandbox.gd:64
-#: scripts/ui/ui_guide_sandbox.gd:66 scripts/ui/ui_guide_sandbox.gd:68
-#: scripts/ui/ui_guide_sandbox.gd:70 scripts/ui/ui_guide_sandbox.gd:72
-#: scripts/ui/ui_guide_sandbox.gd:74 scripts/ui/ui_guide_sandbox.gd:76
-#: scripts/ui/ui_guide_words.gd:49 scripts/ui/ui_guide_words.gd:504
-#: scripts/ui/ui_guide_words.gd:52 scripts/ui/ui_guide_words.gd:521
-#: scripts/ui/ui_guide_words.gd:535 scripts/ui/ui_guide_words.gd:54
-msgctxt "script"
-msgid "DRAG"
-msgstr ""
-
 #: scripts/ui/ui_guide.gd:1082
 msgctxt "script"
 msgid "PAN"
-msgstr ""
-
-#: scripts/ui/ui_guide.gd:1082 scripts/ui/ui_guide_words.gd:128
-#: scripts/ui/ui_guide_words.gd:164 scripts/ui/ui_guide_words.gd:166
-#: scripts/ui/ui_guide_words.gd:306 scripts/ui/ui_guide_words.gd:490
-#: scripts/ui/ui_guide_words.gd:515 scripts/ui/ui_guide_words.gd:54
-msgctxt "script"
-msgid "WHEEL"
 msgstr ""
 
 #: scripts/ui/ui_guide.gd:122
@@ -42539,28 +42736,6 @@ msgid ""
 "it."
 msgstr ""
 
-#: scripts/ui/ui_guide_sandbox.gd:215 scripts/ui/ui_guide_sandbox.gd:223
-#: scripts/ui/ui_guide_sandbox.gd:226 scripts/ui/ui_guide_sandbox.gd:232
-#: scripts/ui/ui_guide_sandbox.gd:247 scripts/ui/ui_guide_sandbox.gd:253
-#: scripts/ui/ui_guide_words.gd:114 scripts/ui/ui_guide_words.gd:116
-#: scripts/ui/ui_guide_words.gd:124 scripts/ui/ui_guide_words.gd:126
-#: scripts/ui/ui_guide_words.gd:130 scripts/ui/ui_guide_words.gd:136
-#: scripts/ui/ui_guide_words.gd:142 scripts/ui/ui_guide_words.gd:148
-#: scripts/ui/ui_guide_words.gd:154 scripts/ui/ui_guide_words.gd:156
-#: scripts/ui/ui_guide_words.gd:158 scripts/ui/ui_guide_words.gd:160
-#: scripts/ui/ui_guide_words.gd:162 scripts/ui/ui_guide_words.gd:212
-#: scripts/ui/ui_guide_words.gd:218 scripts/ui/ui_guide_words.gd:251
-#: scripts/ui/ui_guide_words.gd:253 scripts/ui/ui_guide_words.gd:286
-#: scripts/ui/ui_guide_words.gd:505 scripts/ui/ui_guide_words.gd:506
-#: scripts/ui/ui_guide_words.gd:508 scripts/ui/ui_guide_words.gd:524
-#: scripts/ui/ui_guide_words.gd:527 scripts/ui/ui_guide_words.gd:528
-#: scripts/ui/ui_guide_words.gd:538 scripts/ui/ui_guide_words.gd:543
-#: scripts/ui/ui_guide_words.gd:560 scripts/ui/ui_guide_words.gd:61
-#: scripts/ui/ui_guide_words.gd:64 scripts/ui/ui_guide_words.gd:67
-msgctxt "script"
-msgid "RIGHT-CLICK"
-msgstr ""
-
 #: scripts/ui/ui_guide_sandbox.gd:215 scripts/ui/ui_guide_sandbox.gd:247
 msgctxt "script"
 msgid "puts down what you picked up"
@@ -42611,14 +42786,6 @@ msgstr ""
 #: scripts/ui/ui_guide_sandbox.gd:223
 msgctxt "script"
 msgid "CTRL+CLICK"
-msgstr ""
-
-#: scripts/ui/ui_guide_sandbox.gd:223 scripts/ui/ui_guide_words.gd:503
-#: scripts/ui/ui_guide_words.gd:522 scripts/ui/ui_guide_words.gd:536
-#: scripts/ui/ui_guide_words.gd:557 scripts/ui/ui_guide_words.gd:71
-#: scripts/ui/ui_guide_words.gd:74 scripts/ui/ui_guide_words.gd:79
-msgctxt "script"
-msgid "SHIFT+CLICK"
 msgstr ""
 
 #: scripts/ui/ui_guide_sandbox.gd:223
@@ -45035,11 +45202,6 @@ msgstr ""
 
 #: scripts/ui/ui_guide_words.gd:26
 msgctxt "script"
-msgid "MENU"
-msgstr ""
-
-#: scripts/ui/ui_guide_words.gd:26
-msgctxt "script"
 msgid ""
 "The game menu, where you can resume, forfeit, quit to the main menu or "
 "change the settings."
@@ -45531,11 +45693,6 @@ msgstr ""
 #: scripts/ui/ui_guide_words.gd:391
 msgctxt "script"
 msgid "A main battle tank."
-msgstr ""
-
-#: scripts/ui/ui_guide_words.gd:34
-msgctxt "script"
-msgid "FRAME RATE"
 msgstr ""
 
 #: scripts/ui/ui_guide_words.gd:34
@@ -46139,13 +46296,6 @@ msgctxt "script"
 msgid "moves the map, so do the arrows"
 msgstr ""
 
-#: scripts/ui/ui_guide_words.gd:49 scripts/ui/ui_guide_words.gd:507
-#: scripts/ui/ui_guide_words.gd:523 scripts/ui/ui_guide_words.gd:537
-#: scripts/ui/ui_guide_words.gd:563 scripts/ui/ui_guide_words.gd:71
-msgctxt "script"
-msgid "DOUBLE-CLICK"
-msgstr ""
-
 #: scripts/ui/ui_guide_words.gd:49 scripts/ui/ui_guide_words.gd:52
 #: scripts/ui/ui_guide_words.gd:54 scripts/ui/ui_guide_words.gd:71
 msgctxt "script"
@@ -46291,27 +46441,12 @@ msgstr ""
 
 #: scripts/ui/ui_guide_words.gd:517
 msgctxt "script"
-msgid "MIDDLE-DRAG"
-msgstr ""
-
-#: scripts/ui/ui_guide_words.gd:517
-msgctxt "script"
 msgid "grabs the map, so does SHIFT+DRAG"
 msgstr ""
 
 #: scripts/ui/ui_guide_words.gd:520
 msgctxt "script"
 msgid "a man or a vehicle selects it"
-msgstr ""
-
-#: scripts/ui/ui_guide_words.gd:521 scripts/ui/ui_guide_words.gd:535
-msgctxt "script"
-msgid "selects everyone in the box"
-msgstr ""
-
-#: scripts/ui/ui_guide_words.gd:522 scripts/ui/ui_guide_words.gd:536
-msgctxt "script"
-msgid "adds one, or takes him out"
 msgstr ""
 
 #: scripts/ui/ui_guide_words.gd:523 scripts/ui/ui_guide_words.gd:537
@@ -46783,14 +46918,6 @@ msgstr ""
 #: scripts/ui/ui_guide_words.gd:87
 msgctxt "script"
 msgid "The missile team's launcher: set up to fire, or packed up to move."
-msgstr ""
-
-#: scripts/ui/ui_guide_words.gd:164 scripts/ui/ui_guide_words.gd:187
-#: scripts/ui/ui_guide_words.gd:525 scripts/ui/ui_guide_words.gd:539
-#: scripts/ui/ui_guide_words.gd:540 scripts/ui/ui_guide_words.gd:541
-#: scripts/ui/ui_guide_words.gd:550 scripts/ui/ui_guide_words.gd:88
-msgctxt "script"
-msgid "RIGHT-DRAG"
 msgstr ""
 
 #: scripts/ui/ui_guide_words.gd:88
@@ -48854,6 +48981,36 @@ msgctxt "script:scripts/ui/campaign_staff.gd"
 msgid "TAKEN"
 msgstr ""
 
+#: scripts/ui/campaign_top_bar.gd:244
+msgctxt "script:scripts/ui/campaign_top_bar.gd"
+msgid "BLIZZARD"
+msgstr ""
+
+#: scripts/ui/campaign_top_bar.gd:244
+msgctxt "script:scripts/ui/campaign_top_bar.gd"
+msgid "CLEAR"
+msgstr ""
+
+#: scripts/ui/campaign_top_bar.gd:244
+msgctxt "script:scripts/ui/campaign_top_bar.gd"
+msgid "FOG"
+msgstr ""
+
+#: scripts/ui/campaign_top_bar.gd:244
+msgctxt "script:scripts/ui/campaign_top_bar.gd"
+msgid "OVERCAST"
+msgstr ""
+
+#: scripts/ui/campaign_top_bar.gd:244
+msgctxt "script:scripts/ui/campaign_top_bar.gd"
+msgid "SNOW"
+msgstr ""
+
+#: scripts/ui/campaign_top_bar.gd:244
+msgctxt "script:scripts/ui/campaign_top_bar.gd"
+msgid "THAW"
+msgstr ""
+
 #: scripts/ui/command_wheel.gd:296
 msgctxt "script:scripts/ui/command_wheel.gd"
 msgid "FREE"
@@ -48862,6 +49019,26 @@ msgstr ""
 #: scripts/ui/command_wheel.gd:296
 msgctxt "script:scripts/ui/command_wheel.gd"
 msgid "HOLD"
+msgstr ""
+
+#: scripts/ui/hotkey_board.gd:225
+msgctxt "script:scripts/ui/hotkey_board.gd"
+msgid "BACK"
+msgstr ""
+
+#: scripts/ui/hotkey_board.gd:225
+msgctxt "script:scripts/ui/hotkey_board.gd"
+msgid "FORWARD"
+msgstr ""
+
+#: scripts/ui/hotkey_board.gd:225
+msgctxt "script:scripts/ui/hotkey_board.gd"
+msgid "TAKE OFF"
+msgstr ""
+
+#: scripts/ui/hotkey_board.gd:225
+msgctxt "script:scripts/ui/hotkey_board.gd"
+msgid "WHEEL"
 msgstr ""
 
 #: scripts/ui/hotkey_board.gd:27
@@ -48892,6 +49069,21 @@ msgstr ""
 #: scripts/ui/hotkeys_page.gd:1021
 msgctxt "script:scripts/ui/hotkeys_page.gd"
 msgid "COMMAND"
+msgstr ""
+
+#: scripts/ui/hotkeys_page.gd:1225
+msgctxt "script:scripts/ui/hotkeys_page.gd"
+msgid "EMPTY"
+msgstr ""
+
+#: scripts/ui/hotkeys_page.gd:1307
+msgctxt "script:scripts/ui/hotkeys_page.gd"
+msgid "BACK"
+msgstr ""
+
+#: scripts/ui/hotkeys_page.gd:1307
+msgctxt "script:scripts/ui/hotkeys_page.gd"
+msgid "FORWARD"
 msgstr ""
 
 #: scripts/ui/hotkeys_page.gd:1329
