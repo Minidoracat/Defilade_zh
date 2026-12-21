@@ -69585,6 +69585,41 @@ msgid ""
 "in a skirmish artillery and rockets reach twice as far as in the other modes"
 msgstr "遭遇战中，火炮和火箭炮的射程是其他模式的 2 倍。"
 
+#: scripts/ui/hotkey_board.gd:27
+msgctxt "script:scripts/ui/hotkey_board.gd"
+msgid "DOWN"
+msgstr "DOWN"
+
+#: scripts/ui/hotkey_board.gd:27
+msgctxt "script:scripts/ui/hotkey_board.gd"
+msgid "HOME"
+msgstr "HOME"
+
+#: scripts/ui/hotkey_board.gd:27
+msgctxt "script:scripts/ui/hotkey_board.gd"
+msgid "UP"
+msgstr "UP"
+
+#: scripts/ui/hotkey_board.gd:28
+msgctxt "script:scripts/ui/hotkey_board.gd"
+msgid "LEFT"
+msgstr "LEFT"
+
+#: scripts/ui/hotkey_board.gd:28
+msgctxt "script:scripts/ui/hotkey_board.gd"
+msgid "RIGHT"
+msgstr "RIGHT"
+
+#: scripts/ui/hotkeys_page.gd:1015
+msgctxt "script:scripts/ui/hotkeys_page.gd"
+msgid "COMMAND"
+msgstr "指令"
+
+#: scripts/ui/perf_lab_panel.gd:39
+msgctxt "script:scripts/ui/perf_lab_panel.gd"
+msgid "LIVE"
+msgstr "实时"
+
 #~ msgctxt "script"
 #~ msgid "the snow village, frontlines, villages"
 #~ msgstr "雪地村庄、前线、村庄"

@@ -421,7 +421,7 @@
     "tests": {
       "match": [
         {"in": "1V1  ·  ANY GAME", "zh_TW": "1V1  ·  不限模式", "zh_CN": "1V1  ·  不限模式"},
-        {"in": "2V2  ·  FRONTLINES", "zh_TW": "2V2  ·  前線戰役", "zh_CN": "2V2  ·  前线战役"}
+        {"in": "2V2  ·  FRONTLINES", "zh_TW": "2V2  ·  前線", "zh_CN": "2V2  ·  前线战役"}
       ],
       "no_match": ["1V1  ·  Alice", "2v2  ·  CLASSIC"]
     }
@@ -522,7 +522,7 @@
     "replace_zh_CN": "$1  ·  $T2",
     "tests": {
       "match": [
-        {"in": "1v1  ·  ECHELON", "zh_TW": "1v1  ·  梯隊", "zh_CN": "1v1  ·  梯队"},
+        {"in": "1v1  ·  ECHELON", "zh_TW": "1v1  ·  步車協同派", "zh_CN": "1v1  ·  梯队"},
         {"in": "2v2  ·  3 BOTS", "zh_TW": "2v2  ·  3 名電腦玩家", "zh_CN": "2v2  ·  3 名电脑玩家"}
       ],
       "no_match": ["1v1  ·  Player", "Alice  ·  CLASSIC"]
@@ -1528,12 +1528,12 @@
         },
         {
           "in": "REBELS'S GENERAL   ·   ECHELON",
-          "zh_TW": "叛軍的將軍   ·   梯隊",
+          "zh_TW": "叛軍的將軍   ·   步車協同派",
           "zh_CN": "叛军的将军   ·   梯队"
         },
         {
           "in": "WEST'S GENERAL   ·   ECHELON",
-          "zh_TW": "西方的將軍   ·   梯隊",
+          "zh_TW": "西方的將軍   ·   步車協同派",
           "zh_CN": "西方的将军   ·   梯队"
         }
       ],
@@ -1551,7 +1551,7 @@
       "match": [
         {
           "in": "BARRAGE   H 06:00",
-          "zh_TW": "彈幕砲擊   H 06:00",
+          "zh_TW": "砲火覆蓋   H 06:00",
           "zh_CN": "弹幕炮击   H 06:00"
         }
       ],

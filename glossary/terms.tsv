@@ -37,7 +37,7 @@ Options	選項	选项	approved	主選單按鈕
 Settings	設定	设置	approved	介面設定
 Resolution	解析度	分辨率	approved	畫面設定
 Fullscreen	全螢幕	全屏	approved	畫面設定
-Default	預設	默认	approved	介面預設值
+Default	預設/標準型	默认	approved	介面預設值；zh_TW 的 AI 將軍名 THE DEFAULT 譯「標準型」
 Replays	重播	回放	approved	重播／回放錄影
 Credits	製作群	制作人员	draft	主選單製作名單；徵召頁的 credits 是點數，不適用
 Tutorial	教學	教程	approved	新手教學
@@ -69,3 +69,18 @@ Hold fire	停止射擊/停火	停火/停止射击	draft	交戰控制指令
 Fire free	自由射擊	自由开火	draft	交戰控制指令
 Squad	小隊/班	小队/班	draft	視語境與 Section 區分
 Garrison	進駐/駐守	进驻/驻守	draft	建築與工事駐防
+Railhead	鐵路轉運點	铁路转运点	draft	鐵路卸車轉公路的地點；zh_TW 不用終點站、補給站、卸載站
+Tunnel	地道	地道	draft	地道系統；zh_TW 不用坑道、隧道
+Repair kit	維修包	维修工具包	draft	可拾取的維修道具
+Runner	運補兵	运补兵/补给运输兵	draft	沿壕溝運彈藥的兵；zh_TW 不用傳令兵、補給員
+Capture point	據點	控制点	draft	占領點
+Fire team	戰鬥小組	火力组	draft	班底下的小組
+Search and Destroy	搜索殲滅	搜索并歼灭	draft	遊戲模式名
+High command	最高指揮部	最高指挥部	draft	上級指揮機構；Supreme command 另譯「最高統帥部」
+General	將軍	将军	draft	AI 指揮官；zh_TW 不用將領
+Grad	冰雹火箭車/冰雹	冰雹火箭炮/冰雹	draft	BM-21；短 HUD 計數可只寫「冰雹」
+Echelon	步車協同派	梯队	draft	zh_TW 的 AI 將軍名（舊名 FRONTAL）；隊形 ECHELON L/R 仍是「左梯隊／右梯隊」，防守模式進攻計畫是「梯次進攻」
+Spearhead	先轟	先锋	draft	zh_TW 的 AI 將軍名：先砲擊再推進
+DEM	反玩家	DEM	draft	zh_TW 的 AI 將軍名：專門針對真人玩家
+The Experimental	穩紮派	实验型将军	draft	zh_TW 的 AI 將軍名
+Player 1	開發者流	玩家 1	draft	zh_TW 的 AI 將軍名（照開發者的開局建的將軍）；指 1 號玩家席位時不適用
