@@ -69,6 +69,7 @@ Hold fire	停止射擊/停火	停火/停止射击	draft	交戰控制指令
 Fire free	自由射擊	自由开火	draft	交戰控制指令
 Squad	小隊/班	小队/班	draft	視語境與 Section 區分
 Garrison	進駐/駐守	进驻/驻守	draft	建築與工事駐防
+Tank trench	戰車掩體	坦克掩体	draft	供一輛載具開火的挖掘坑位（hull-down），不是阻擋戰車的反戰車壕（anti-tank ditch）；長詞先比對，不受 Trench 須含「壕」限制
 Railhead	鐵路轉運點	铁路转运点	draft	鐵路卸車轉公路的地點；zh_TW 不用終點站、補給站、卸載站
 Tunnel	地道	地道	draft	地道系統；zh_TW 不用坑道、隧道
 Repair kit	維修包	维修工具包	draft	可拾取的維修道具

@@ -8046,7 +8046,7 @@ msgstr "地雷"
 #: scripts/ui/command.gd:196
 msgctxt "script"
 msgid "TANK TRENCH"
-msgstr "反戰車壕"
+msgstr "戰車掩體"
 
 #: scripts/ui/command.gd:196 scripts/ui/ui_guide_words.gd:321
 msgctxt "script"
@@ -9060,7 +9060,7 @@ msgid ""
 "Hold and drag to face it, then draw it. A trench with its guns, nets and a "
 "bunker, then wire, tank traps, tank trenches and mines. Your men nearby "
 "build it, a stage at a time."
-msgstr "按住並拖曳決定朝向，再畫出防線。先挖壕溝，配置槍位、護網與掩體，再布設鐵絲網、反戰車障礙、反戰車壕與地雷。附近的士兵會分階段施工。"
+msgstr "按住並拖曳決定朝向，再畫出防線。先挖壕溝，配置槍位、護網與掩體，再布設鐵絲網、反戰車障礙、戰車掩體與地雷。附近的士兵會分階段施工。"
 
 #: scripts/ui/command.gd:795
 msgctxt "script"
@@ -24572,7 +24572,7 @@ msgid ""
 "trench or a line of wire, click a tower down, turn a tank trench to face the"
 " enemy."
 msgstr ""
-"你指揮的一方在此可建造的所有防禦工事，全部免費。選一張卡，再像遭遇戰那樣放到地圖上：畫出壕溝或鐵絲網、點擊放下哨塔、轉動反戰車壕使其朝向敵人。"
+"你指揮的一方在此可建造的所有防禦工事，全部免費。選一張卡，再像遭遇戰那樣放到地圖上：畫出壕溝或鐵絲網、點擊放下哨塔、轉動戰車掩體使其朝向敵人。"
 
 #: scripts/ui/ui_guide_sandbox.gd:249
 msgctxt "script"
@@ -38251,7 +38251,7 @@ msgstr "戰車鐵拳"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "TANK TRENCHES"
-msgstr "反戰車壕"
+msgstr "戰車掩體"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -53160,7 +53160,7 @@ msgctxt "ui"
 msgid ""
 "the digger no longer gets stuck inside the factory or building it just "
 "built, or in the tank trench, tank traps or wall it just laid"
-msgstr "挖土機不再卡在剛建好的工廠或建築物內，也不會卡在剛挖好的反戰車壕、剛布設的反戰車障礙物或牆內"
+msgstr "挖土機不再卡在剛建好的工廠或建築物內，也不會卡在剛挖好的戰車掩體、剛布設的反戰車障礙物或牆內"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -67378,7 +67378,7 @@ msgstr "構築工事"
 #: scripts/ui/wiki/wiki_words.gd:168 scripts/ui/wiki/wiki_words.gd:73
 msgctxt "ui"
 msgid "TANK TRENCH"
-msgstr "反戰車壕"
+msgstr "戰車掩體"
 
 #: scripts/ui/wiki/wiki_words.gd:169 scripts/ui/wiki/wiki_words.gd:73
 msgctxt "ui"
@@ -67398,7 +67398,7 @@ msgid ""
 "a tank trench is a dug hole for one vehicle to fight from. its earth takes "
 "30% off hits on the front and the sides, and nothing at the ramp or from "
 "above"
-msgstr "反戰車壕是供一輛載具作戰的掩體坑。土堤可使正面和兩側受到的傷害降低 30%，但無法防護來自坡道方向或上方的攻擊。"
+msgstr "戰車掩體是挖給一輛載具作戰的坑。土堤可使正面和兩側受到的傷害降低 30%，但無法防護來自坡道方向或上方的攻擊。"
 
 #: scripts/ui/wiki/wiki_words.gd:73
 msgctxt "ui"
@@ -67434,7 +67434,7 @@ msgstr "只能架在已挖掘的地面上。附近的爆炸會撕破偽裝網，
 #: scripts/ui/wiki/wiki_words.gd:73
 msgctxt "ui"
 msgid "it cannot go on a road, on a trench or too near another tank trench"
-msgstr "不能挖在道路或壕溝上，也不能離其他反戰車壕太近。"
+msgstr "不能挖在道路或壕溝上，也不能離其他戰車掩體太近。"
 
 #: scripts/ui/wiki/wiki_words.gd:73
 msgctxt "ui"
