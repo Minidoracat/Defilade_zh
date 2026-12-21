@@ -981,7 +981,7 @@ msgstr "2 輛 Kozak-5 + 步槍兵"
 #: Assets/Campaign/book/units.json:manpads
 msgctxt "script"
 msgid "MANPADS team"
-msgstr "肩射防空飛彈組"
+msgstr "肩射防空飛彈小組"
 
 #: Assets/Campaign/book/units.json:maxxpro
 msgctxt "script"
@@ -8151,7 +8151,7 @@ msgstr "機槍"
 #: scripts/modes/hunt_shop.gd:35 scripts/ui/command.gd:200
 msgctxt "script"
 msgid "MORTAR TEAM"
-msgstr "迫擊砲組"
+msgstr "迫擊砲小組"
 
 #: scripts/ui/command.gd:200
 msgctxt "script"
@@ -8445,17 +8445,17 @@ msgstr "工兵班"
 #: scripts/ui/command.gd:280 scripts/ui/unit_figures.gd:37
 msgctxt "script"
 msgid "MANPADS TEAM"
-msgstr "肩射防空飛彈組"
+msgstr "肩射防空飛彈小組"
 
 #: scripts/ui/command.gd:280 scripts/ui/unit_figures.gd:36
 msgctxt "script"
 msgid "MG TEAM"
-msgstr "機槍組"
+msgstr "機槍小組"
 
 #: scripts/ui/command.gd:280 scripts/ui/unit_figures.gd:36
 msgctxt "script"
 msgid "RECON TEAM"
-msgstr "偵察組"
+msgstr "偵察小組"
 
 #: scripts/ui/command.gd:280 scripts/ui/unit_figures.gd:36
 msgctxt "script"
@@ -8692,7 +8692,7 @@ msgstr "此帳篷已有一輛救護車"
 #: scripts/ui/command.gd:4888 scripts/ui/command.gd:4915
 msgctxt "script"
 msgid "NO MEN"
-msgstr "人力不足"
+msgstr "人員不足"
 
 #: scripts/modes/royale_shop.gd:232 scripts/ui/command.gd:4911
 msgctxt "script"
@@ -9487,7 +9487,7 @@ msgstr "每運抵一車可得 %s"
 #: scripts/ui/console_look.gd:391
 msgctxt "script"
 msgid "MANPOWER %d / %d"
-msgstr "兵力 %d / %d"
+msgstr "人力 %d / %d"
 
 #: scripts/ui/console_look.gd:394
 msgctxt "script"
@@ -17621,7 +17621,7 @@ msgid ""
 "the capture points. Out of men, a card says NO MEN and how long until you "
 "have them. A tank crew that gets out of a wreck alive comes back into it."
 msgstr ""
-"每招募一名士兵，控制台上方的「人力」就會扣除一人；購買載具則扣除整組乘員的人數。無論補給多寡，人力都會緩慢自動恢復。基地不會增加人力，多數人力來自占領據點。人力用盡時，單位卡會顯示「人力不足」，並標出還要等多久。戰車遭擊毀時，成功逃生的乘員會歸還到你的人力中。"
+"每招募一名士兵，控制台上方的「人員」就會扣除一人；購買載具則扣除整組乘員的人數。無論補給多寡，人力都會緩慢自動恢復。基地不會增加人力，多數人力來自占領據點。人力用盡時，單位卡會顯示「人員不足」，並標出還要等多久。戰車遭擊毀時，成功逃生的乘員會歸還到你的人力中。"
 
 #: scripts/ui/help_panel.gd:173
 msgctxt "ui"
@@ -17642,7 +17642,7 @@ msgid ""
 " top of the console."
 msgstr ""
 "地圖中央分布著 A、B、C 三處沙包據點。據點內沒有敵軍時，讓徒步士兵在裡面駐留 %d 秒即可占領。每控制一處，每分鐘就能增加 %d "
-"名人力，增額會顯示在控制台上方的「人力」旁。"
+"名人力，增額會顯示在控制台上方的「人員」旁。"
 
 #: scripts/ui/help_panel.gd:185
 msgctxt "ui"
@@ -18642,7 +18642,7 @@ msgid ""
 "train gunners, an observer, a mortar crew and a drone pilot right there at "
 "the post."
 msgstr ""
-"在前進作戰基地前方建造觀測所，就會自動挖出一條通回基地的壕溝。運補兵每趟送上兩箱彈藥。你還能直接在觀測所訓練射手、觀測兵、迫擊砲組和無人機操作手。"
+"在前進作戰基地前方建造觀測所，就會自動挖出一條通回基地的壕溝。運補兵每趟送上兩箱彈藥。你還能直接在觀測所訓練射手、觀測兵、迫擊砲小組和無人機操作員。"
 
 #: scripts/ui/loading_tips.gd:105
 msgctxt "ui"
@@ -22554,7 +22554,7 @@ msgstr "前哨站沒有運補兵了。"
 #: scripts/fx/hq_voice.gd:227
 msgctxt "script"
 msgid "Mortar crew in position."
-msgstr "迫擊砲組已就位。"
+msgstr "迫擊砲小組已就位。"
 
 #: scripts/fx/hq_voice.gd:227
 msgctxt "script"
@@ -25404,12 +25404,12 @@ msgstr "戰鬥小組"
 #: scripts/ui/ui_guide_words.gd:105
 msgctxt "script"
 msgid "One of the squad's two teams."
-msgstr "小隊兩個火力組之一。"
+msgstr "小隊兩個戰鬥小組之一。"
 
 #: scripts/ui/ui_guide_words.gd:105
 msgctxt "script"
 msgid "selects that team alone"
-msgstr "單獨選取該火力組"
+msgstr "單獨選取該戰鬥小組"
 
 #: scripts/ui/ui_guide_words.gd:106
 msgctxt "script"
@@ -25793,7 +25793,7 @@ msgstr "補給機制"
 msgctxt "script"
 msgid ""
 "How the money works: supply, lorries, towns, manpower, bases and ammunition."
-msgstr "說明遊戲的經濟機制，包括補給、卡車、城鎮、兵力、基地與彈藥。"
+msgstr "說明遊戲的經濟機制，包括補給、卡車、城鎮、人力、基地與彈藥。"
 
 #: scripts/ui/ui_guide_words.gd:210
 msgctxt "script"
@@ -26447,7 +26447,7 @@ msgstr "混凝土牆，耐打的掩體。"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "A mortar team: fire over walls and into trenches."
-msgstr "迫擊砲組：越過牆壁射擊、打進壕溝。"
+msgstr "迫擊砲小組：越過牆壁射擊、打進壕溝。"
 
 #: scripts/ui/ui_guide_words.gd:348
 msgctxt "script"
@@ -26704,7 +26704,7 @@ msgctxt "script"
 msgid ""
 "Your manpower. Every man you buy takes one, a vehicle its crew. It fills "
 "back up by itself, faster for each capture point you hold."
-msgstr "你的兵力。每買一名士兵占用 1 點，載具占用其乘員數。兵力會自動恢復，每控制一個據點就恢復得更快。"
+msgstr "你的人力。每買一名士兵占用 1 點，載具占用其乘員數。人力會自動恢復，每控制一個據點就恢復得更快。"
 
 #: scripts/ui/ui_guide_words.gd:413
 msgctxt "script"
@@ -26767,7 +26767,7 @@ msgctxt "script"
 msgid ""
 "A, B and C on the map. Stand men on one with none of the enemy there to take"
 " it. Each one you hold adds {pts} men a minute."
-msgstr "地圖上的 A、B、C。讓士兵站上去且附近沒有敵人即可占領。每控制一個，每分鐘增加 {pts} 名兵力。"
+msgstr "地圖上的 A、B、C。讓士兵站上去且附近沒有敵人即可占領。每控制一個，每分鐘增加 {pts} 名人員。"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -29630,7 +29630,7 @@ msgstr "無人機操作手"
 #: scripts/logistics/outpost_garrison.gd:72
 msgctxt "script"
 msgid "MORTAR CREW"
-msgstr "迫擊砲組"
+msgstr "迫擊砲小組"
 
 #: scripts/logistics/outpost_garrison.gd:72
 msgctxt "script"
@@ -36424,7 +36424,7 @@ msgstr "醫療物資  ·  %s 是你的醫護兵"
 #: scripts/modes/skirmish_sheet.gd:38
 msgctxt "script"
 msgid "MEN AT THE START"
-msgstr "初始兵力"
+msgstr "初始人員"
 
 #: scripts/core/perf_loads.gd:52
 msgctxt "script"
@@ -36499,7 +36499,7 @@ msgstr "更多敵軍將於 %s 後抵達"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "MORTAR CREW  %d / %d"
-msgstr "迫擊砲組  %d / %d"
+msgstr "迫擊砲小組  %d / %d"
 
 #: scripts/modes/royale_shop.gd:31 scripts/modes/royale_shop.gd:51
 msgctxt "script"
@@ -40366,7 +40366,7 @@ msgstr "醫護兵"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "men a minute"
-msgstr "每分鐘兵員數"
+msgstr "每分鐘人員數"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -40381,7 +40381,7 @@ msgstr "迫擊砲手"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "most men banked"
-msgstr "兵力儲備上限"
+msgstr "人員儲備上限"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -42281,12 +42281,12 @@ msgstr "砲兵，向標記區域開火。"
 #: scripts/fx/hq_voice.gd:237
 msgctxt "script"
 msgid "Manpower is running low."
-msgstr "兵力快不夠了。"
+msgstr "人力快不夠了。"
 
 #: scripts/fx/hq_voice.gd:237
 msgctxt "script"
 msgid "We're out of manpower."
-msgstr "我們已無兵力可用。"
+msgstr "我們已無人力可用。"
 
 #: scripts/fx/hq_voice.gd:238
 msgctxt "script"
@@ -42987,7 +42987,7 @@ msgid ""
 "A squad costs supply and it costs men. MEN up here is your manpower, every "
 "soldier you train comes out of it and it fills back up by itself, faster for"
 " each capture point you hold."
-msgstr "訓練一個班需要消耗補給和兵力。上方的「兵力」就是你可用的人力，每訓練一名士兵就會扣掉一人。兵力會自動回補，占領的據點越多，回補越快。"
+msgstr "訓練一個班需要消耗補給和人力。上方的「人員」就是你可用的人力，每訓練一名士兵就會扣掉一人。人力會自動回補，占領的據點越多，回補越快。"
 
 #: scripts/modes/first_battle_lines.gd:85
 msgctxt "script"
@@ -43014,7 +43014,7 @@ msgctxt "script"
 msgid ""
 "The capture point is yours and it shows up here. Each point you hold adds "
 "men to your manpower, next to it."
-msgstr "你已占領據點，這裡會顯示你占領的據點數。每占領一處據點，都能增加旁邊顯示的兵力。"
+msgstr "你已占領據點，這裡會顯示你占領的據點數。每占領一處據點，都能增加旁邊顯示的人力。"
 
 #: scripts/modes/first_battle_lines.gd:89
 msgctxt "script"
@@ -44022,7 +44022,7 @@ msgstr "敵軍一個班"
 #: scripts/ui/aar_story.gd:1398
 msgctxt "script"
 msgid "machine-gun teams"
-msgstr "機槍組"
+msgstr "機槍小組"
 
 #: scripts/ui/aar_story.gd:1400
 msgctxt "script"
@@ -44032,12 +44032,12 @@ msgstr "反戰車小組"
 #: scripts/ui/aar_story.gd:1402
 msgctxt "script"
 msgid "recon teams"
-msgstr "偵察組"
+msgstr "偵察小組"
 
 #: scripts/ui/aar_story.gd:1404
 msgctxt "script"
 msgid "mortar teams"
-msgstr "迫擊砲組"
+msgstr "迫擊砲小組"
 
 #: scripts/ui/aar_story.gd:1422
 msgctxt "script"
@@ -44518,7 +44518,7 @@ msgstr "需要 "
 #: scripts/ui/campaign_base_panel.gd:1071
 msgctxt "script"
 msgid "NEEDS MEN"
-msgstr "需要兵員"
+msgstr "需要人員"
 
 #: scripts/ui/campaign_base_panel.gd:1071
 msgctxt "script"
@@ -45597,7 +45597,7 @@ msgstr "下一班火車"
 #: scripts/ui/campaign_supply_card.gd:820
 msgctxt "script"
 msgid "MEN AN HOUR"
-msgstr "兵員／小時"
+msgstr "人員／小時"
 
 #: scripts/ui/campaign_supply_card.gd:821
 #: scripts/ui/campaign_supply_card.gd:828
@@ -48740,7 +48740,7 @@ msgstr "每趟運來"
 #: scripts/ui/fob_menu.gd:219
 msgctxt "ui"
 msgid "+%d SUPPLY  +%.1f MEN"
-msgstr "+%d 補給  +%.1f 兵力"
+msgstr "+%d 補給  +%.1f 人員"
 
 #: scripts/ui/fob_menu.gd:221
 msgctxt "ui"
@@ -50584,7 +50584,7 @@ msgctxt "ui"
 msgid ""
 "FRONTLINES squads are smaller and cheaper, a rifle squad is 5 men at 250, "
 "the MG team 3 at 225 and the engineers 3 at 250"
-msgstr "「前線」的小隊編制縮小，費用也降低了。步槍班 5 人，費用 250；機槍組 3 人，費用 225；工兵組 3 人，費用 250"
+msgstr "「前線」的小隊編制縮小，費用也降低了。步槍班 5 人，費用 250；機槍小組 3 人，費用 225；工兵小組 3 人，費用 250"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -51471,7 +51471,7 @@ msgctxt "ui"
 msgid ""
 "drone operators and mortar crews already in a trench launch and fire from "
 "there instead of climbing out into the open"
-msgstr "已在壕溝內的無人機操作員和迫擊砲班會直接在壕溝內放飛無人機或開砲，不再爬出去暴露在空曠處。"
+msgstr "已在壕溝內的無人機操作員和迫擊砲小組會直接在壕溝內放飛無人機或開砲，不再爬出去暴露在空曠處。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -51749,7 +51749,7 @@ msgstr "開火時會顯示從射手到彈著點的曳光，我軍使用我方代
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "he tells you when your manpower is running low and when you are out"
-msgstr "兵力即將耗盡和完全耗盡時，他都會通知你。"
+msgstr "人力即將耗盡和完全耗盡時，他都會通知你。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -52219,7 +52219,7 @@ msgid ""
 "doing in the units list"
 msgstr ""
 "根據中文玩家在 Discord "
-"上回報的內容，遊戲有更多部分已翻成中文：「效能」面板、右上角的補給、兵力與佔領點標籤、「防守」設定頁及其中的戰術與兵種組合、該頁正面的波次牌、載入文字、「選項」中的圖形說明、載具上方的搭乘標籤、單位卡上「資料」與「觀察」的提示、小隊卡上的兩個編組、突擊命令，以及單位列表中士兵目前的動態"
+"上回報的內容，遊戲有更多部分已翻成中文：「效能」面板、右上角的補給、人員與佔領點標籤、「防守」設定頁及其中的戰術與兵種組合、該頁正面的波次牌、載入文字、「選項」中的圖形說明、載具上方的搭乘標籤、單位卡上「資料」與「觀察」的提示、小隊卡上的兩個編組、突擊命令，以及單位列表中士兵目前的動態"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -52228,7 +52228,7 @@ msgid ""
 " can spare and go to a base that can actually give them ammo, before they "
 "could stand next to a base full of ammo and never rearm"
 msgstr ""
-"迫擊砲組現在會從前進作戰基地可撥出的彈藥中，每次領取 3 發砲彈，也會前往確實能供應彈藥的基地。以前他們可能就站在彈藥充足的基地旁，卻始終不補充彈藥"
+"迫擊砲小組現在會從前進作戰基地可撥出的彈藥中，每次領取 3 發砲彈，也會前往確實能供應彈藥的基地。以前他們可能就站在彈藥充足的基地旁，卻始終不補充彈藥"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -53255,7 +53255,7 @@ msgctxt "ui"
 msgid ""
 "the further forward a FOB stands the more supply and manpower its lorry "
 "brings in, a FOB near a town square brings in more again"
-msgstr "前進作戰基地越靠近前線，補給卡車運來的補給和兵員就越多。基地若靠近城鎮廣場，還能再多運一些"
+msgstr "前進作戰基地越靠近前線，補給卡車運來的補給和人力就越多。基地若靠近城鎮廣場，還能再多運一些"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -53438,7 +53438,7 @@ msgstr "無論面板展開或收合，即使關閉「顯示 FPS」，這行文�
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "the line under MEN that looked like a cap is gone, ARMY is the cap"
-msgstr "「人數」下方那條看似代表上限的線已移除。「兵力」才是上限。"
+msgstr "「人員」下方那條看似代表上限的線已移除。「兵力」才是上限。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -53508,7 +53508,7 @@ msgstr "人力現在會以可用於訓練的點數補充，不再是坐在卡車
 msgctxt "ui"
 msgid ""
 "the manpower tag at the top right no longer runs off the edge of the screen"
-msgstr "右上角的人力標籤不會再超出畫面邊緣。"
+msgstr "右上角的人員標籤不會再超出畫面邊緣。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -53976,7 +53976,7 @@ msgctxt "ui"
 msgid ""
 "units trained at an outpost now cost double the supply, gunner and observer "
 "68, mortar crew 250, drone pilot 204, medevacs 84"
-msgstr "現在於前哨站訓練單位所需的補給加倍：射手和觀測兵各 68、迫擊砲組 250、無人機操作員 204、醫療後送單位 84。"
+msgstr "現在於前哨站訓練單位所需的補給加倍：射手和觀測兵各 68、迫擊砲小組 250、無人機操作員 204、醫療後送單位 84。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -54267,7 +54267,7 @@ msgid ""
 "numbers get big the small per minute figures step aside to make room, hover "
 "SUPPLY or MEN to see them"
 msgstr ""
-"右上方資訊列的「兵力」會顯示兵力上限。下方的橫條會逐漸填滿，接近上限時轉為琥珀色，無法再購買單位時則顯示「兵力已滿」。數字變大時，每分鐘收入的小字會自動隱藏以騰出空間，把滑鼠游標移到「補給」或「兵員」上就能查看。"
+"右上方資訊列的「兵力」會顯示兵力上限。下方的橫條會逐漸填滿，接近上限時轉為琥珀色，無法再購買單位時則顯示「兵力已滿」。數字變大時，每分鐘收入的小字會自動隱藏以騰出空間，把滑鼠游標移到「補給」或「人員」上就能查看。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -54319,7 +54319,7 @@ msgstr "你的士兵只會奉命下車。連按兩下車輛或按「下車」即
 msgctxt "ui"
 msgid ""
 "your supply and manpower coming in a minute now shows beside SUPPLY and MEN"
-msgstr "現在「補給」和「兵員」旁會分別顯示你每分鐘獲得的補給和兵員數量。"
+msgstr "現在「補給」和「人員」旁會分別顯示你每分鐘獲得的補給和人力數量。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -57915,7 +57915,7 @@ msgstr "據點失守"
 #: scripts/logistics/capture_points.gd:1056
 msgctxt "script"
 msgid "MEN/MIN  POINT %s"
-msgstr "兵員/分  據點 %s"
+msgstr "人員/分  據點 %s"
 
 #: scripts/logistics/capture_points.gd:1059
 msgctxt "script"
@@ -58524,7 +58524,7 @@ msgstr "那裡沒有開闊地"
 #: scripts/logistics/para_drop.gd:302 scripts/logistics/para_drop.gd:312
 msgctxt "script"
 msgid "NOT ENOUGH MEN"
-msgstr "兵員不足"
+msgstr "人員不足"
 
 #: scripts/logistics/para_drop.gd:328
 msgctxt "script"
@@ -59478,7 +59478,7 @@ msgstr "各陣營開局時可徵召的人數。"
 #: scripts/modes/skirmish_sheet.gd:39
 msgctxt "script"
 msgid "MEN A MINUTE"
-msgstr "每分鐘兵員"
+msgstr "每分鐘人員"
 
 #: scripts/modes/skirmish_sheet.gd:39
 msgctxt "script"
@@ -59490,7 +59490,7 @@ msgstr "各陣營每分鐘新增的可徵召人數。遭遇戰開局前幾分鐘
 #: scripts/modes/skirmish_sheet.gd:40
 msgctxt "script"
 msgid "MOST MEN BANKED"
-msgstr "兵員儲備上限"
+msgstr "人員儲備上限"
 
 #: scripts/modes/skirmish_sheet.gd:40
 msgctxt "script"
@@ -63555,7 +63555,7 @@ msgstr "提供堅實掩護的混凝土牆。"
 #: scripts/ui/ui_guide_words.gd:347
 msgctxt "script"
 msgid "A mortar team that fires over walls and into trenches."
-msgstr "能越過牆壁、轟擊壕溝內目標的迫擊砲組。"
+msgstr "能越過牆壁、轟擊壕溝內目標的迫擊砲小組。"
 
 #: scripts/ui/ui_guide_words.gd:35
 msgctxt "script"
@@ -63654,7 +63654,7 @@ msgstr "由 2 名 RPG 射手與 1 名負責掩護的步槍兵組成，擅長近�
 #: scripts/ui/ui_guide_words.gd:415
 msgctxt "script"
 msgid "A scouting team of a marksman, a drone operator and two riflemen."
-msgstr "由一名特等射手、一名無人機操作員與兩名步槍兵組成的偵察組。"
+msgstr "由一名特等射手、一名無人機操作員與兩名步槍兵組成的偵察小組。"
 
 #: scripts/ui/ui_guide_words.gd:416
 msgctxt "script"
@@ -65000,7 +65000,7 @@ msgctxt "ui"
 msgid ""
 "the wounded and soldiers in a vehicle never break either. neither do mortar "
 "crews, ATGM teams, snipers, spotters and special forces"
-msgstr "傷兵和車上的士兵也不會潰退。迫擊砲組、反戰車飛彈小組、狙擊手、觀測手和特種部隊亦同。"
+msgstr "傷兵和車上的士兵也不會潰退。迫擊砲小組、反戰車飛彈小組、狙擊手、觀測手和特種部隊亦同。"
 
 #: scripts/ui/wiki/wiki_words.gd:112
 msgctxt "ui"
@@ -65367,7 +65367,7 @@ msgctxt "ui"
 msgid ""
 "soldiers under your direct control never surrender, and neither do mortar "
 "crews, ATGM teams, snipers, spotters and special forces"
-msgstr "受你直接控制的士兵絕不投降，迫擊砲組、反戰車飛彈小組、狙擊手、觀測手與特種部隊也一樣。"
+msgstr "受你直接控制的士兵絕不投降，迫擊砲小組、反戰車飛彈小組、狙擊手、觀測手與特種部隊也一樣。"
 
 #: scripts/ui/wiki/wiki_words.gd:120
 msgctxt "ui"
@@ -66026,7 +66026,7 @@ msgstr "沒有冰雹火箭車、榴彈砲、TOS、飛毛腿或喀秋莎。"
 #: scripts/ui/wiki/wiki_words.gd:54
 msgctxt "ui"
 msgid "there is no air defence, the MANPADS team included, as nothing flies"
-msgstr "由於沒有空中單位，因此也沒有防空單位，包括肩射防空飛彈組。"
+msgstr "由於沒有空中單位，因此也沒有防空單位，包括肩射防空飛彈小組。"
 
 #: scripts/ui/wiki/wiki_words.gd:54
 msgctxt "ui"
@@ -66169,7 +66169,7 @@ msgctxt "ui"
 msgid ""
 "players on the same side share nothing. every player has his own SUPPLY and "
 "MEN"
-msgstr "同陣營的玩家不共用任何資源。每位玩家都有自己的「補給」與「兵員」。"
+msgstr "同陣營的玩家不共用任何資源。每位玩家都有自己的「補給」與「人員」。"
 
 #: scripts/ui/wiki/wiki_words.gd:55
 msgctxt "ui"
@@ -66994,26 +66994,26 @@ msgstr "頂端列的「部隊」顯示目前兵力與上限。每名士兵算 1�
 #: scripts/ui/wiki/wiki_words.gd:64
 msgctxt "ui"
 msgid "MEN AND THE ARMY CAP"
-msgstr "兵員與兵力上限"
+msgstr "人員與兵力上限"
 
 #: scripts/ui/wiki/wiki_words.gd:64
 msgctxt "ui"
 msgid ""
 "MEN on the top bar is how many more soldiers you can put on the map. a squad"
 " takes one for each soldier in it, and a vehicle one for each of its crew"
-msgstr "頂端列的「兵員」顯示你還能派多少名士兵上場。小隊有幾名士兵就消耗多少兵員，載具則按乘員人數消耗兵員。"
+msgstr "頂端列的「人員」顯示你還能派多少名士兵上場。小隊有幾名士兵就消耗多少人員，載具則按乘員人數消耗人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:64
 msgctxt "ui"
 msgid ""
 "MEN refills by itself, about 3 a minute in the first minutes and slower "
 "after ten minutes. every flag you hold adds 3 a minute"
-msgstr "「兵員」會自動恢復：開局頭幾分鐘每分鐘約恢復 3 名，10 分鐘後速度會放慢。每控制 1 面旗幟，每分鐘可多恢復 3 名。"
+msgstr "「人員」會自動恢復：開局頭幾分鐘每分鐘約恢復 3 名，10 分鐘後速度會放慢。每控制 1 面旗幟，每分鐘可多恢復 3 名。"
 
 #: scripts/ui/wiki/wiki_words.gd:64
 msgctxt "ui"
 msgid "a crew that gets out of a wreck alive goes back into MEN"
-msgstr "乘員若能活著逃出載具殘骸，就會重新計入可用「兵員」。"
+msgstr "乘員若能活著逃出載具殘骸，就會重新計入可用「人員」。"
 
 #: scripts/ui/wiki/wiki_words.gd:64
 msgctxt "ui"
@@ -67025,7 +67025,7 @@ msgctxt "ui"
 msgid ""
 "in a skirmish the West starts with 30, the East with 36 and the REBELS with "
 "45"
-msgstr "遭遇戰的起始兵員：西方 30 名、東方 36 名、叛軍 45 名。"
+msgstr "遭遇戰的起始人員：西方 30 名、東方 36 名、叛軍 45 名。"
 
 #: scripts/ui/wiki/wiki_words.gd:64
 msgctxt "ui"
@@ -67033,12 +67033,12 @@ msgid ""
 "it refills only up to 16 for the West, 20 for the East and 26 for the REBELS"
 " in a 1v1. you start above that, so it refills only once you have spent "
 "below it"
-msgstr "1 對 1 時，兵員恢復上限為西方 16 名、東方 20 名、叛軍 26 名。起始兵員高於上限，必須消耗到低於上限才會開始恢復。"
+msgstr "1 對 1 時，人員恢復上限為西方 16 名、東方 20 名、叛軍 26 名。起始人員高於上限，必須消耗到低於上限才會開始恢復。"
 
 #: scripts/ui/wiki/wiki_words.gd:64
 msgctxt "ui"
 msgid "the lorry, the ammo truck and air strikes take none"
-msgstr "補給卡車、彈藥車與空襲都不消耗兵員。"
+msgstr "補給卡車、彈藥車與空襲都不消耗人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:64
 msgctxt "ui"
@@ -67055,14 +67055,14 @@ msgstr "部隊達到上限時，單位卡片會顯示「部隊已滿編」。"
 #: scripts/ui/wiki/wiki_words.gd:64
 msgctxt "ui"
 msgid "with too few MEN a card says NO MEN and how long until you have enough"
-msgstr "「兵員」不足時，單位卡片會顯示「人力不足」，並列出還要多久才能補足兵員。"
+msgstr "「人員」不足時，單位卡片會顯示「人員不足」，並列出還要多久才能補足人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:64
 msgctxt "ui"
 msgid ""
 "with two players on a side, each side can hold up to 100, shared between its"
 " players"
-msgstr "每方有 2 名玩家時，兵員上限為每方 100，由同陣營的玩家共用。"
+msgstr "每方有 2 名玩家時，人員上限為每方 100，由同陣營的玩家共用。"
 
 #: scripts/ui/wiki/wiki_words.gd:67
 msgctxt "ui"
@@ -67859,7 +67859,7 @@ msgctxt "ui"
 msgid ""
 "in FRONTLINES soldiers are trained at a main base, under TRAIN, and cost "
 "supply and MEN. the prices are on each page here"
-msgstr "在「前線」中，可在主基地的「訓練」項目訓練士兵，需消耗補給與人力。各單位的費用列在本百科的對應頁面。"
+msgstr "在「前線」中，可在主基地的「訓練」項目訓練士兵，需消耗補給與人員。各單位的費用列在本百科的對應頁面。"
 
 #: scripts/ui/wiki/wiki_words.gd:82
 msgctxt "ui"
@@ -67878,7 +67878,7 @@ msgstr "士兵以小隊編制於「兵營」訓練，卡片位於「步兵」分
 #: scripts/ui/wiki/wiki_words.gd:82
 msgctxt "ui"
 msgid "the INFANTRY mode has no MANPADS team"
-msgstr "「步兵」模式沒有肩射防空飛彈組。"
+msgstr "「步兵」模式沒有肩射防空飛彈小組。"
 
 #: scripts/ui/wiki/wiki_words.gd:82
 msgctxt "ui"
@@ -67896,7 +67896,7 @@ msgstr "叛軍在兵營訓練部隊只需半價，反戰車飛彈小組除外。
 #: scripts/ui/wiki/wiki_words.gd:192 scripts/ui/wiki/wiki_words.gd:83
 msgctxt "ui"
 msgid "MG TEAM"
-msgstr "機槍組"
+msgstr "機槍小組"
 
 #: scripts/ui/wiki/wiki_words.gd:193 scripts/ui/wiki/wiki_words.gd:83
 msgctxt "ui"
@@ -67922,17 +67922,17 @@ msgstr "每名機槍手配備 1 挺 PKM 機槍，使用 100 發彈鏈，裝填�
 #: scripts/ui/wiki/wiki_words.gd:83
 msgctxt "ui"
 msgid "in FRONTLINES it costs 150 supply and 3 MEN"
-msgstr "「前線」費用：150 補給、3 人力。"
+msgstr "「前線」費用：150 補給、3 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:83
 msgctxt "ui"
 msgid "in FRONTLINES it costs 375 supply and 5 MEN"
-msgstr "「前線」費用：375 補給、5 人力。"
+msgstr "「前線」費用：375 補給、5 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:83
 msgctxt "ui"
 msgid "in FRONTLINES it costs 450 supply and 9 MEN"
-msgstr "「前線」費用：450 補給、9 人力。"
+msgstr "「前線」費用：450 補給、9 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:83
 msgctxt "ui"
@@ -68016,7 +68016,7 @@ msgstr ""
 #: scripts/ui/wiki/wiki_words.gd:185 scripts/ui/wiki/wiki_words.gd:84
 msgctxt "ui"
 msgid "MANPADS TEAM"
-msgstr "肩射防空飛彈組"
+msgstr "肩射防空飛彈小組"
 
 #: scripts/ui/wiki/wiki_words.gd:84
 msgctxt "ui"
@@ -68042,17 +68042,17 @@ msgstr ""
 #: scripts/ui/wiki/wiki_words.gd:84
 msgctxt "ui"
 msgid "in FRONTLINES it costs 300 supply and 3 MEN"
-msgstr "在「前線」中需花費 300 補給與 3 人力。"
+msgstr "在「前線」中需花費 300 補給與 3 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:84
 msgctxt "ui"
 msgid "in FRONTLINES it costs 320 supply and 2 MEN"
-msgstr "在「前線」中需花費 320 補給與 2 人力。"
+msgstr "在「前線」中需花費 320 補給與 2 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:84
 msgctxt "ui"
 msgid "in FRONTLINES it costs 450 supply and 3 MEN"
-msgstr "在「前線」中需花費 450 補給與 3 人力。"
+msgstr "在「前線」中需花費 450 補給與 3 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:84
 msgctxt "ui"
@@ -68128,7 +68128,7 @@ msgstr "偵察與狙擊手"
 #: scripts/ui/wiki/wiki_words.gd:189 scripts/ui/wiki/wiki_words.gd:85
 msgctxt "ui"
 msgid "RECON TEAM"
-msgstr "偵察組"
+msgstr "偵察小組"
 
 #: scripts/ui/wiki/wiki_words.gd:85
 msgctxt "ui"
@@ -68167,12 +68167,12 @@ msgstr "每人攜帶 10 個彈匣、4 枚手榴彈與 2 枚煙霧彈。他們絕
 #: scripts/ui/wiki/wiki_words.gd:85
 msgctxt "ui"
 msgid "in FRONTLINES it costs 350 supply and 4 MEN"
-msgstr "在「前線」中需花費 350 補給與 4 人力。"
+msgstr "在「前線」中需花費 350 補給與 4 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:85
 msgctxt "ui"
 msgid "in FRONTLINES it is the RECON SQUAD and costs 300 supply and 2 MEN"
-msgstr "在「前線」中名為「偵察班」，需花費 300 補給與 2 人力。"
+msgstr "在「前線」中名為「偵察班」，需花費 300 補給與 2 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:85
 msgctxt "ui"
@@ -68259,13 +68259,13 @@ msgstr "他將傷患與陣亡者送回帳篷，傷患會在那裡接受治療。
 #: scripts/ui/wiki/wiki_words.gd:86
 msgctxt "ui"
 msgid "in FRONTLINES it costs 500 supply and 6 MEN"
-msgstr "在「前線」中需花費 500 補給與 6 人力。"
+msgstr "在「前線」中需花費 500 補給與 6 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:86
 msgctxt "ui"
 msgid ""
 "in FRONTLINES it is MORTARS and costs 450 supply and 4 MEN, with 72 rounds"
-msgstr "在「前線」中名為「迫擊砲」，需花費 450 補給與 4 人力，附帶 72 發砲彈。"
+msgstr "在「前線」中名為「迫擊砲」，需花費 450 補給與 4 人員，附帶 72 發砲彈。"
 
 #: scripts/ui/wiki/wiki_words.gd:86
 msgctxt "ui"
@@ -68400,14 +68400,14 @@ msgstr "各陣營都有補給卡車。「叛軍」使用小貨卡或老舊的平
 #: scripts/ui/wiki/wiki_words.gd:90
 msgctxt "ui"
 msgid "in FRONTLINES it costs 1100 supply and 1 MEN"
-msgstr "在「前線」中需花費 1100 補給與 1 人力。"
+msgstr "在「前線」中需花費 1100 補給與 1 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:90
 msgctxt "ui"
 msgid ""
 "it can be built only while you have a RESEARCH building standing, and costs "
 "240 supply. in FRONTLINES it costs 800 supply and 2 MEN"
-msgstr "必須有「研究所」才能生產，需花費 240 補給。在「前線」中需花費 800 補給與 2 人力。"
+msgstr "必須有「研究所」才能生產，需花費 240 補給。在「前線」中需花費 800 補給與 2 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:90
 msgctxt "ui"
@@ -68508,12 +68508,12 @@ msgid ""
 "costs 1950, with 13 MEN each"
 msgstr ""
 "在「前線」中，「2 輛 KOZAK-5 + 步槍兵」需花費 1850 補給，「2 輛 MAXXPRO + 步槍兵」需花費 1950 補給，兩者各需 13"
-" 人力。"
+" 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:91
 msgctxt "ui"
 msgid "in FRONTLINES CARRIERS are two of them for 1300 supply and 4 MEN"
-msgstr "在「前線」中，「裝甲運兵車」每組 2 輛，需花費 1300 補給與 4 人力。"
+msgstr "在「前線」中，「裝甲運兵車」每組 2 輛，需花費 1300 補給與 4 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:91
 msgctxt "ui"
@@ -68628,7 +68628,7 @@ msgctxt "ui"
 msgid ""
 "in FRONTLINES the MOTOR SQUAD is a carrier with its soldiers. it costs 1400 "
 "supply and 17 MEN"
-msgstr "在「前線」中，「摩托化步兵班」由一輛裝甲運兵車與隨車步兵組成，需花費 1400 補給與 17 人力。"
+msgstr "在「前線」中，「摩托化步兵班」由一輛裝甲運兵車與隨車步兵組成，需花費 1400 補給與 17 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:92
 msgctxt "ui"
@@ -68733,7 +68733,7 @@ msgstr "兩款車的乘員都是 3 人，正面命中 3 發火箭彈即可摧毀
 #: scripts/ui/wiki/wiki_words.gd:94
 msgctxt "ui"
 msgid "in FRONTLINES it costs 1500 supply and 3 MEN"
-msgstr "在「前線」中需花費 1500 補給與 3 人力。"
+msgstr "在「前線」中需花費 1500 補給與 3 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:94
 msgctxt "ui"
@@ -68861,12 +68861,12 @@ msgstr "若遭摧毀時車上還有至少 2 枚火箭彈，就會爆炸，不留
 #: scripts/ui/wiki/wiki_words.gd:98
 msgctxt "ui"
 msgid "in FRONTLINES GRADS are two of them for 2600 supply and 6 MEN"
-msgstr "在「前線」中，2 輛冰雹火箭車合計需 2600 補給與 6 人力。"
+msgstr "在「前線」中，2 輛冰雹火箭車合計需 2600 補給與 6 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:98
 msgctxt "ui"
 msgid "in FRONTLINES it costs 6000 supply and 3 MEN, and it reaches 220 m"
-msgstr "在「前線」中需花費 6000 補給與 3 人力，射程為 220 公尺。"
+msgstr "在「前線」中需花費 6000 補給與 3 人員，射程為 220 公尺。"
 
 #: scripts/ui/wiki/wiki_words.gd:98
 msgctxt "ui"
@@ -68880,7 +68880,7 @@ msgctxt "ui"
 msgid ""
 "it can be built only while a RESEARCH building stands. in FRONTLINES two "
 "guns cost 3000 supply and 8 MEN"
-msgstr "必須保有「研究所」才能生產。在「前線」中，2 門砲合計需 3000 補給與 8 人力。"
+msgstr "必須保有「研究所」才能生產。在「前線」中，2 門砲合計需 3000 補給與 8 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:98
 msgctxt "ui"
@@ -68995,12 +68995,12 @@ msgstr "下達「射擊任務」並圈出目標區。直升機會在距目標 15
 #: scripts/ui/wiki/wiki_words.gd:99
 msgctxt "ui"
 msgid "in FRONTLINES it costs 3000 supply and 3 MEN"
-msgstr "在「前線」中需花費 3000 補給與 3 人力。"
+msgstr "在「前線」中需花費 3000 補給與 3 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:99
 msgctxt "ui"
 msgid "in FRONTLINES it costs 6000 supply and 3 MEN"
-msgstr "在「前線」中需花費 6000 補給與 3 人力。"
+msgstr "在「前線」中需花費 6000 補給與 3 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:99
 msgctxt "ui"
@@ -69503,7 +69503,7 @@ msgctxt "ui"
 msgid ""
 "DEFEND sells it as the AMMO DROP. in FRONTLINES it costs 750 supply and 2 "
 "MEN"
-msgstr "在「防守」中以「彈藥空投」的名稱販售。在「前線」中需花費 750 補給與 2 人力。"
+msgstr "在「防守」中以「彈藥空投」的名稱販售。在「前線」中需花費 750 補給與 2 人員。"
 
 #: scripts/ui/wiki/wiki_words.gd:92
 msgctxt "ui"
@@ -69519,7 +69519,7 @@ msgid ""
 "costs 1700 supply and 17 MEN, and there the cannon reaches 184 m and the "
 "missile 345 m"
 msgstr ""
-"在「前線」中，「機步班」由一輛步兵戰車與隨車步兵組成，需花費 1700 補給與 17 人力。在此模式下，機砲射程為 184 公尺，飛彈射程為 345 "
+"在「前線」中，「機步班」由一輛步兵戰車與隨車步兵組成，需花費 1700 補給與 17 人員。在此模式下，機砲射程為 184 公尺，飛彈射程為 345 "
 "公尺。"
 
 #: scripts/ui/wiki/wiki_words.gd:92
@@ -69559,7 +69559,7 @@ msgctxt "ui"
 msgid ""
 "in FRONTLINES a tank costs 1600 supply and 3 MEN. there its gun reaches 184 "
 "m at soldiers and 422 m at vehicles"
-msgstr "在「前線」中，每輛戰車需花費 1600 補給與 3 人力。在此模式下，主砲對士兵的射程為 184 公尺，對載具為 422 公尺。"
+msgstr "在「前線」中，每輛戰車需花費 1600 補給與 3 人員。在此模式下，主砲對士兵的射程為 184 公尺，對載具為 422 公尺。"
 
 #: scripts/ui/wiki/wiki_words.gd:93
 msgctxt "ui"
