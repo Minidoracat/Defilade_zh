@@ -826,6 +826,12 @@ def test_composed_hud_and_report_text(lang: str, town: str, village: str, raid: 
     assert ps.resolve("Raid called off", exact) == raid + "已取消"
     report = ps.resolve("The raid is called off: it was not strong enough to win. Nobody came.", exact)
     assert report == raid + "已取消：" + exact["it was not strong enough to win."] + exact["Nobody came."]
+    # 存檔頁：清單右欄整行大寫、失敗理由轉大寫後接在前句後面
+    exact.update({k: v for k, v in ui.items() if "\u0004" not in k})
+    row = ps.resolve("NEWEST DAMAGED · SKIRMISH RTS · VILLAGE · 12:30 · TODAY 06:12", exact)
+    assert row == f"{exact['NEWEST DAMAGED · ']}{exact['SKIRMISH RTS']} · {village} · 12:30 · 今天 06:12"
+    why = ps.resolve("NOT SAVED: CANNOT WRITE (12).", exact)
+    assert why == ("存檔失敗：無法寫入（12）。" if lang == "zh_TW" else "存档失败：无法写入（12）。")
 
 
 def test_auto_patterns_cover_plural_slots_numbers_and_skip_loose_templates() -> None:

@@ -3346,6 +3346,88 @@
     }
   },
   {
+    "id": "list_today",
+    "regex": "^TODAY (\\d{2}:\\d{2})$",
+    "replace_zh_TW": "今天 $1",
+    "replace_zh_CN": "今天 $1",
+    "tests": {
+      "match": [
+        {
+          "in": "TODAY 06:12",
+          "zh_TW": "今天 06:12",
+          "zh_CN": "今天 06:12"
+        }
+      ],
+      "no_match": [
+        "TODAY",
+        "TODAY 6"
+      ]
+    },
+    "key": "TODAY"
+  },
+  {
+    "id": "list_yesterday",
+    "regex": "^YESTERDAY (\\d{2}:\\d{2})$",
+    "replace_zh_TW": "昨天 $1",
+    "replace_zh_CN": "昨天 $1",
+    "tests": {
+      "match": [
+        {
+          "in": "YESTERDAY 23:10",
+          "zh_TW": "昨天 23:10",
+          "zh_CN": "昨天 23:10"
+        }
+      ],
+      "no_match": [
+        "YESTERDAY"
+      ]
+    },
+    "key": "YESTERDAY"
+  },
+  {
+    "id": "list_date",
+    "regex": "^(\\d{1,2}) (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC) (\\d{2}:\\d{2})$",
+    "replace_zh_TW": "$T2$1日 $3",
+    "replace_zh_CN": "$T2$1日 $3",
+    "tests": {
+      "match": [
+        {
+          "in": "21 DEC 10:47",
+          "zh_TW": "12月21日 10:47",
+          "zh_CN": "12月21日 10:47"
+        },
+        {
+          "in": "3 MAY 08:05",
+          "zh_TW": "5月3日 08:05",
+          "zh_CN": "5月3日 08:05"
+        }
+      ],
+      "no_match": [
+        "21 DEC",
+        "DEC 10:47"
+      ]
+    }
+  },
+  {
+    "id": "save_newest_damaged",
+    "regex": "^NEWEST DAMAGED · (.+)$",
+    "replace_zh_TW": "最新一份已損毀 · $T1",
+    "replace_zh_CN": "最新一份已损坏 · $T1",
+    "tests": {
+      "match": [
+        {
+          "in": "NEWEST DAMAGED · SANDBOX · TODAY 06:12",
+          "zh_TW": "最新一份已損毀 · 沙盒模式 · 今天 06:12",
+          "zh_CN": "最新一份已损坏 · 沙盒模式 · 今天 06:12"
+        }
+      ],
+      "no_match": [
+        "NEWEST DAMAGED"
+      ]
+    },
+    "key": "NEWEST"
+  },
+  {
     "id": "morale_delta",
     "last": true,
     "regex": "^(.+) ([+-]\\d+(?:\\.\\d)?)$",

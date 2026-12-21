@@ -8,6 +8,9 @@
     "get_multiline_string_size": 0
   },
   "file_calls": {
+    "scripts/ui/hull_aim_tool.gdc": {
+      "plate": 2
+    },
     "scripts/ui/perf_loads_page.gdc": {
       "width": 1,
       "words": 3
@@ -255,6 +258,7 @@
     "scripts/ui/hotkeys_page.gdc",
     "scripts/ui/hover_plate.gdc",
     "scripts/ui/hq_caption.gdc",
+    "scripts/ui/hull_aim_tool.gdc",
     "scripts/ui/jdam_aim.gdc",
     "scripts/ui/jet_aim.gdc",
     "scripts/ui/key_tips.gdc",

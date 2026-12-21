@@ -259,6 +259,7 @@ DISPLAY_BLOCKS: dict[str, str] = {
     "ai/direct_control": "word",
     "ai/front_assault": "_launch",
     "ai/mech_squad": "load_text",
+    "ai/order_why": "WORDS",
     "ai/prisoner_pens": "_flush_freed _pay",
     "ai/prisoner_walk": "arrive",
     "ai/soldier_brain": "state_name status_word",
@@ -316,6 +317,7 @@ DISPLAY_BLOCKS: dict[str, str] = {
     "logistics/outpost_medics": "can_buy",
     "logistics/outpost_runners": "can_buy",
     "logistics/para_drop": "call_down",
+    "logistics/quarters_room": "error_for why_not",
     "logistics/salvage": "_pay",
     "logistics/shahed_strike": "call_in why_not",
     "logistics/skirmish_cap": "waiting word",
@@ -366,11 +368,13 @@ DISPLAY_BLOCKS: dict[str, str] = {
     "vehicles/heli_land": "word",
     "vehicles/helicopter": "_show_rearm",
     "vehicles/howitzer_launcher": "label order_note refusal",
+    "vehicles/hull_aim": "WORD",
     "vehicles/kit_armour": "THREAT_NAME",
     "vehicles/radar_truck": "placement_error",
     "vehicles/scud_launcher": "label refusal",
     "vehicles/tos_launcher": "refusal",
     "vehicles/vehicle_crew": "status",
+    "vehicles/way_pace": "WORDS",
     "weapons/ied_field": "place_error",
     "weapons/mine_field": "call_in why_not",
     "world/bunker": "GEOMETRIC _fit_n fit unpack",
@@ -395,11 +399,13 @@ DISPLAY_BLOCKS: dict[str, str] = {
     "core/graphics_fallback": "note",
     "core/kit_presets": "slot_name",
     "core/late_seat": "check",
+    "core/lobby_friend": "OVERLAY_OFF WORDS",
     "core/lobby_games": "map_line map_name",
     "core/lobby_host": "speeds_words",
     "core/lost_card": "note",
     "core/net_game": "_lobby_starting _menu_copy_invite _menu_copy_return _menu_host _menu_mode _on_client_left _refresh_menu _tick_overlay on_round_built",
     "core/net_garrison": "WHY",
+    "core/net_order_ledger": "WORDS",
     "core/net_post_runners": "WHY",
     "core/perf_lab_switches": "missing",
     "core/perf_loads": "ROWS busy missing reading_words why_not",
@@ -407,6 +413,11 @@ DISPLAY_BLOCKS: dict[str, str] = {
     "core/perf_map_pick": "note why_not",
     "core/perf_zoom": "ROWS _check_done _check_tick _process reach_words why_not",
     "core/replay_file": "head_of read",
+    # 存檔頁把失敗理由轉大寫接在「NOT SAVED: %s.」等句後
+    "core/save_game": "_run_load built load_game load_into pack_now read save save_now setup_check",
+    "core/save_session": "LABEL",
+    "core/save_store": "_read_all _write_locked delete recover write",
+    "core/solo_split": "save_through",
     "core/steam_join": "line",
     "core/versus_leaver": "left",
     "core/zoom_res": "up_word",
@@ -549,6 +560,8 @@ DERIVED_TEXTS: dict[str, list[tuple[str, tuple[str, ...], str]]] = {
         # 左側清單的鍵名來自 Hotkeys.WORDS；這五個字的全域譯文是「上來、倒地、左側、右側、已返營」
         ("txt = HOTKEYS.text(k)", ("UP", "DOWN", "LEFT", "RIGHT", "HOME"), "script:scripts/ui/hotkeys_page.gd"),
     ],
+    # HullAim.WORD 的主砲裝填中，由 HullAimTool 畫在游標旁；其他檔的 LOADING 是「載入中」
+    "scripts/ui/hull_aim_tool.gd": [("HullAim.word(why)", ("LOADING",), "script:scripts/ui/hull_aim_tool.gd")],
     # AarStory._a(HULL_WORD) 拼出的車種：沒有原大小寫的條目會轉大寫查到 A LORRY（base_worth 的「每輛卡車」）
     "scripts/ui/aar_story.gd": [('"TRUCK": "lorry"', ("a lorry",), "script")],
 }
@@ -587,7 +600,7 @@ NON_DISPLAY_LINE_RE = re.compile(
     r"|^\s*preload\s*\("
     r"|^\s*(?:const|var)\s+[A-Za-z0-9_]+\s*:\s*=\s*preload\s*\("
     r"|ScreenFit\.allow_over\s*\("
-    r"|\bfont_names\s*=|\.name\s*=\s*\""
+    r"|\bfont_names\s*=|(?:\.|^\s*)name\s*=\s*\""
 )
 
 # 邏輯／鍵值／技術用途偵測（在抹去字串字面值後的程式碼行上比對；只用在這類行的值要長得像顯示字才收）
@@ -1061,7 +1074,7 @@ def classify_gd_file(
                 # 戰役無線電保留句點，前線字幕先去掉句點再轉大寫。
                 lits = lits + [(s[:-1], flag) for s, flag in lits if s.endswith(".")]
             for text, is_key in lits:
-                if is_key or NON_DISPLAY_LINE_RE.search(masked) or re.fullmatch(r"\w+\.\w+|F%d", text):
+                if is_key or NON_DISPLAY_LINE_RE.search(masked) or re.fullmatch(r"\w+\.\w+|\.saved?|cfg\.|%s/g%d%s|F%d", text):
                     continue
                 if not should_skip_literal(text, keep_lower=keep_lower or text in {
                         "dug", "laid", " lost", "assembling", "exploiting", "consolidating", "nowhere"}):
