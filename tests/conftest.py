@@ -19,7 +19,8 @@ def installer_site():
 
     class Handler(http.server.BaseHTTPRequestHandler):
         def do_GET(self):
-            hits.append(self.path)
+            if self.path != "/":  # Orca 會對新開的本機連接埠送 GET /，不是安裝腳本的請求
+                hits.append(self.path)
             path = self.path.partition("?")[0]
             is_api = path.startswith("/api/")
             mime = "application/vnd.github.raw+json" if is_api else "text/plain"
