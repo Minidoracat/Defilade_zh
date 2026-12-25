@@ -243,7 +243,7 @@ DISPLAY_FUNCS: dict[str, set[str]] = {
     "scripts/core/net_game.gd": {"_status_words"},  # 多人狀態列的長版、短版與等待提示
     "scripts/core/net_lobby.gd": {"host", "join", "_on_created", "enter_words", "can_start"},
     "scripts/core/watch_seat.gd": {"LINE", "ROW", "row_words"},
-    "scripts/core/lobby_host.gd": {"busy_words", "mirror", "ack_due", "loading_words", "wait_words"},
+    "scripts/core/lobby_host.gd": {"busy_words", "mirror", "ack_due", "left_words", "loading_words", "wait_words"},
     "scripts/core/match_seats.gd": {"nobody_word"},
     "scripts/units/recon_team.gd": {"status"},  # 戰場的 HIDDEN 與大廳的密碼篩選不同義
 }
@@ -321,6 +321,7 @@ DISPLAY_BLOCKS: dict[str, str] = {
     "logistics/salvage": "_pay",
     "logistics/shahed_strike": "call_in why_not",
     "logistics/skirmish_cap": "waiting word",
+    "logistics/squad_cards": "men_line",
     "logistics/tunnel_quarters": "held_word",
     "logistics/supply_net": "_on_town_taken",
     "mission/mission_card": "_draw",
@@ -405,6 +406,8 @@ DISPLAY_BLOCKS: dict[str, str] = {
     "core/lobby_games": "map_line map_name",
     "core/lobby_host": "speeds_words",
     "core/lost_card": "note",
+    "core/mp_split": "BATTLE_GONE NOT_UP",
+    "core/new_content": "BOT_REFUSED REFUSED",
     "core/net_game": "_lobby_starting _menu_copy_invite _menu_copy_return _menu_host _menu_mode _on_client_left _refresh_menu _tick_overlay on_round_built",
     "core/net_garrison": "WHY",
     "core/net_order_ledger": "WORDS",
@@ -415,12 +418,14 @@ DISPLAY_BLOCKS: dict[str, str] = {
     "core/perf_map_pick": "note why_not",
     "core/perf_zoom": "ROWS _check_done _check_tick _process reach_words why_not",
     "core/replay_file": "head_of read",
+    "core/save_codec": "SAY_NO_ROOM SAY_TOO_BIG",
     # 存檔頁把失敗理由轉大寫接在「NOT SAVED: %s.」等句後
     "core/save_game": "_run_load built load_game load_into pack_now read save save_now setup_check",
     "core/save_session": "LABEL",
     "core/save_store": "_read_all _write_locked delete recover write",
-    "core/solo_split": "_save_call save_through",
-    "core/steam_join": "line",
+    "core/solo_split": "_save_asked _save_call _save_ended _save_word quiet_word save_through",
+    "core/split_life": "DIED",
+    "core/steam_join": "gave_up_words line",
     "core/versus_leaver": "left",
     "core/zoom_res": "up_word",
     "ui/perf_overlay": "_place_off _text",
@@ -488,6 +493,7 @@ DISPLAY_LITERALS: dict[str, set[str]] = {
         "The host stopped answering.",
         "The macOS firewall blocks ALL incoming connections: System Settings > Network > Firewall > Options, turn off Block all incoming connections.",
         "The macOS firewall blocks this game: System Settings > Network > Firewall > Options, set it to Allow incoming connections.",
+        "Your map came out different from the host's (%s). Both players need the same build.",
         "no network address found", "no router answered, UPnP may be off", "the router refused (UPnP error %d)",
     },
     "scripts/core/perf_lab.gd": {"acting", "animation", "bases", "blasts", "blood", "blood marks", "cover spots",
@@ -538,9 +544,16 @@ DISPLAY_LITERALS: dict[str, set[str]] = {
     "scripts/logistics/rts_force.gd": {"their structure", "their gate", "a sweep of their ground", "where they were seen",
         "their guns, %d crews"},
     # MapGen.summary 與 InfantryMode.map_line 接上的城市產生器欄位
+    # 全大寫的是步兵征服的據點名，由佔領列與據點牌畫出（infantry_flags → pt.word）
     "scripts/world/city_gen.gd": {"a river", "two rivers", "a few parks", "parks", "parks everywhere", "works on its flanks",
-        "big works on its flanks", "few houses round it", "houses round it", "old towns all round it"},
+        "big works on its flanks", "few houses round it", "houses round it", "old towns all round it",
+        "NORTH MALL", "SOUTH MALL", "WEST WORKS", "EAST WORKS", "WEST PARK", "EAST PARK", "NORTH TOWN", "SOUTH TOWN"},
     "scripts/world/infantry_city.gd": {", the sea all round it", ", cliffs all round it"},
+    "scripts/world/borgo_plan.gd": {"PIAZZA DELLA FONTE", "VIA DEI FIORI", "MERCATO", "MERCATO DEL PORTO", "PIAZZA DEL SOLE",
+        "IL FRUTTETO", "PORTA NORD", "PORTA SUD"},
+    "scripts/world/italian_valleys.gd": {"RIVA OVEST", "RIVA EST", "SAN LUCA", "PRATO LUNGO", "OLMO", "VIGNA", "PINETA", "LE FONTI"},
+    "scripts/world/breakthrough_valley.gd": {"LE FORNAIE", "LIMONAIA", "I GELSI"},
+    "scripts/world/mall_gen.gd": {"CENTRE COURT", "FOOD COURT", "CINEMA"},
 }
 
 # 遊戲畫出前才改寫（取代、切段、轉大寫）的字串，原始碼裡沒有字面：該行含錨點時一併收這些衍生 msgid。
@@ -556,6 +569,10 @@ DERIVED_TEXTS: dict[str, list[tuple[str, tuple[str, ...], str]]] = {
     "scripts/modes/rts_lobby.gd": [('"EMPTY SEATS   ·   %s"', ("EMPTY SEATS",), "ui")],
     # MapGen.summary 以 " · " 接上海岸欄位；分欄翻譯時是不帶 " · " 的短語
     "scripts/world/infantry_city.gd": [("const RING_SUMMARY", ("by the sea", "walled by cliffs"), "script")],
+    # MapGen.summary 的湖泊、山脊兩欄用 %s 接複數 s，和其他欄一樣逐欄翻譯；大廳的說明句尾多一個句點
+    "scripts/world/map_gen.gd": [('" · %d lake%s · %d ridges"', ("%d lake", "%d lakes", "%d ridges", "%d ridges.", "dusk."), "script")],
+    # 理由後面另接 ", try once more"，整串再轉大寫畫出
+    "scripts/core/save_store.gd": [('", try once more"', ("the written save did not read back, try once more",), "script")],
     # HotkeysPage 換鍵提示 "%s %s %s." 中間填 get／gets
     "scripts/ui/hotkeys_page.gd": [
         ('"get" if others.size() > 1 else "gets"', ("%s gets %s.", "%s get %s."), "script"),
@@ -575,6 +592,10 @@ DERIVED_TEXTS: dict[str, list[tuple[str, tuple[str, ...], str]]] = {
     "scripts/logistics/campaign_weather.gd": [('"The weather: %s coming in."', ("blizzard", "fog", "thaw"), "script")],
     # HullAim.WORD 的主砲裝填中，由 HullAimTool 畫在游標旁；其他檔的 LOADING 是「載入中」
     "scripts/ui/hull_aim_tool.gd": [("HullAim.word(why)", ("LOADING",), "script:scripts/ui/hull_aim_tool.gd")],
+    # 兵牌只畫人數後面那一段，窄的時候再從 " · " 拆行
+    "scripts/ui/rts_sidebar.gd": [("static func _wrap_men", ("TRACKED SHIELD · RIFLES", "TRACKED SHIELD"), "script")],
+    # 商場的據點名：方位字接 " COURT"
+    "scripts/world/mall_arcade.gd": [('word + " COURT"', ("NORTH COURT", "SOUTH COURT", "WEST COURT", "EAST COURT"), "script")],
     # AarStory._a(HULL_WORD) 拼出的車種：沒有原大小寫的條目會轉大寫查到 A LORRY（base_worth 的「每輛卡車」）
     "scripts/ui/aar_story.gd": [('"TRUCK": "lorry"', ("a lorry",), "script")],
 }
@@ -941,7 +962,7 @@ def classify_gd_file(
     uses: dict[str, set[str]] = defaultdict(set)
     locs: dict[str, list[tuple[str, str]]] = defaultdict(list)
     content = _flatten_triple_quotes(content)
-    wiki_words = rel_path == "scripts/ui/wiki/wiki_words.gd"
+    wiki_words = rel_path in ("scripts/ui/wiki/wiki_words.gd", "scripts/ui/wiki/wiki_before.gd")
     if wiki_words:
         # 卡片只顯示陣營、名稱與生產地；keys 是查表用的單位代號。
         content = re.sub(r'"keys"\s*:\s*\[[^\]\n]*\]', "", content)
@@ -1002,7 +1023,7 @@ def classify_gd_file(
             ("return w.get(", "return _baked(", "name = ", "if ResourceLoader.load_threaded_request(")
         ):
             continue  # 常數名稱、節點名稱與資源型別
-        if wiki_words and cur_const == "CHAPTERS":
+        if wiki_words and cur_const in ("CHAPTERS", "BEFORE"):
             # 頁面標題原樣顯示，內文和公告共用 PatchNotes.parse，從不顯示整頁字串。
             for text, is_key in lits:
                 if not is_key:

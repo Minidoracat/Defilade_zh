@@ -383,7 +383,9 @@ def run_verify(root: Path = ROOT, allow_fuzzy: bool = False) -> tuple[list[str],
                     fails.append(f"[自動樣板/{lang}] {p.src!r} 的樣本 {p.sample!r} {other}")
                 elif p.sample not in exact:
                     expected = expand(p.replace, p.compiled.search(p.sample), lambda s: ps.resolve(s, exact, 1))
-                    if ps.resolve(p.sample, exact) != expected:
+                    # 兩句各自有譯文時會切句拼回，句間空白照原文留著，不算誤譯
+                    actual = re.sub(r"(?<=[。！？]) +", "", ps.resolve(p.sample, exact))
+                    if actual != re.sub(r"(?<=[。！？]) +", "", expected):
                         fails.append(f"[自動樣板/{lang}] {p.src!r} 的樣本 {p.sample!r} 遭拆句或切欄誤譯")
 
     # 9. data/sinks.json：繪製呼叫表、切字函式掛鉤表、要修補的 .gdc 清單

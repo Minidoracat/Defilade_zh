@@ -25,6 +25,8 @@ TEXT, NUM, DROP = "text", "num", "drop"
 _PLAYER_NAME_GROUP = {
     "Waiting for %s to be ready.": 1,
     "%s left the lobby. Press START again.": 1,
+    "%s left the lobby.": 1,
+    "%s %s starts the match when everybody is ready.": 2,
     "%s starts the match when everybody is ready.": 1,
     "Ask %s for it.": 1,
     "%s Try again, or ask %s.": 2,

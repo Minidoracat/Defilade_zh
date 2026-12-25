@@ -181,6 +181,9 @@ const CARDS := {
             "FIELD GUIDE", "AT A BASE", "keep this", "NEXT", "nobody here", "use this", "WEST", "FIELD HOSPITAL",
         )
     }
+    before = 'const BEFORE := {\n\t"GAME MODES": "overview\\n- one city\\n\\nmodes\\n- no aircraft",\n}\n'
+    items, _ = extract_mod.classify_gd_file("scripts/ui/wiki/wiki_before.gd", before)
+    assert {(i.msgctxt, i.msgid) for i in items} == {("ui", t) for t in ("OVERVIEW", "one city", "MODES", "no aircraft")}
 
 
 def test_extract_lobby_display_fragments_and_status_only() -> None:

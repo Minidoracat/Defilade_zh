@@ -3428,6 +3428,25 @@
     "key": "NEWEST"
   },
   {
+    "id": "map_code",
+    "regex": "^CODE  ([0-9A-Z-]+)$",
+    "replace_zh_TW": "代碼  $1",
+    "replace_zh_CN": "代码  $1",
+    "tests": {
+      "match": [
+        {
+          "in": "CODE  A2-1C4T-R0L2H1W0-F-BV49Z",
+          "zh_TW": "代碼  A2-1C4T-R0L2H1W0-F-BV49Z",
+          "zh_CN": "代码  A2-1C4T-R0L2H1W0-F-BV49Z"
+        }
+      ],
+      "no_match": [
+        "CODE  "
+      ]
+    },
+    "key": "CODE"
+  },
+  {
     "id": "morale_delta",
     "last": true,
     "regex": "^(.+) ([+-]\\d+(?:\\.\\d)?)$",

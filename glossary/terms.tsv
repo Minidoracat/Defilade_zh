@@ -2,6 +2,7 @@ en	zh_TW	zh_CN	status	note
 Rifleman	步槍兵	步枪兵	approved	基礎步兵
 Medic	醫護兵	医疗兵/卫生员	approved	戰地醫療人員
 Medic tent	醫療帳篷	医疗帐篷	approved	野戰醫療設施，不是兵種
+Medic tents	醫療帳篷	医疗帐篷	approved	複數形；閘門逐字比對，不列會誤當成醫護兵
 Engineer	工兵	工兵	approved	工程與載具維修兵種
 Soldier	士兵	士兵	approved	通用單兵
 Infantry	步兵	步兵	approved	步兵兵種

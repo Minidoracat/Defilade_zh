@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MOD_SRC = ROOT / "mod" / "defilade_zh"
 DLL_SRC = ROOT / "dist" / "hid.dll"
 PLACED = ".placed_by_dump"  # 只有暫放的 defilade_zh/ 才有；內容是 "dll" 表示 hid.dll 也是這次放的
+DUMP_TIMEOUT = 600  # 平常 20～60 秒；Steam 剛更新完第一次讀 pck 會慢好幾倍，90 秒不夠（2026-12-18、12-26 各超過一次）
 
 
 def clean_sentry_runs() -> None:
@@ -77,7 +78,7 @@ def mod_in_game(game_dir: Path, mod_src: Path = MOD_SRC, dll_src: Path = DLL_SRC
         _remove_placed(dll, mod)
 
 
-def run_dump(game_dir: Path, out: Path, timeout: int = 90, log_dir: Path = ROOT / "temp") -> dict:
+def run_dump(game_dir: Path, out: Path, timeout: int = DUMP_TIMEOUT, log_dir: Path = ROOT / "temp") -> dict:
     """傾印到 out，回傳 _meta.json。log 寫在 log_dir 的 dump_run.log 與 dump_loader.log；失敗丟 RuntimeError。"""
     exe = game_dir / "Defilade.exe"
     if not exe.exists():
@@ -127,7 +128,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="以 headless 模式傾印遊戲文字與腳本資源到本機 temp/dump")
     ap.add_argument("--game-dir", type=Path, help="手動指定 Defilade 安裝目錄")
     ap.add_argument("--out", type=Path, default=ROOT / "temp" / "dump")
-    ap.add_argument("--timeout", type=int, default=90)
+    ap.add_argument("--timeout", type=int, default=DUMP_TIMEOUT)
     args = ap.parse_args()
 
     if args.game_dir:
