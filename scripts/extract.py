@@ -39,6 +39,13 @@ EXCLUDED_FILES: set[str] = {
     "scripts/ai/bridge_head.gd",  # 狀態與診斷理由；玩家通報在 defend_bridge._word
     "scripts/core/net_stop_test.gd",
     "scripts/core/net_hull_attack_test.gd",
+    # v0.1.277 新檔：只有對局紀錄、錯誤回報附件與節點名稱
+    "scripts/ai/strike_on.gd",
+    "scripts/core/net_facts.gd",
+    "scripts/core/report_facts.gd",
+    "scripts/core/same_player.gd",
+    "scripts/modes/base_gone.gd",
+    "scripts/modes/war_keeps.gd",
     "scripts/core/net_mark_strength.gd",  # 只有 [nettest] 日誌
     "scripts/fx/sheet_cell.gd",  # 只有 [sheetcell] 日誌
     "scripts/ui/dev_panel.gd",
@@ -423,6 +430,7 @@ DISPLAY_BLOCKS: dict[str, str] = {
     "core/save_game": "_run_load built load_game load_into pack_now read save save_now setup_check",
     "core/save_session": "LABEL",
     "core/save_store": "_read_all _write_locked delete recover write",
+    "core/save_watch": "SAY",
     "core/solo_split": "_save_asked _save_call _save_ended _save_word quiet_word save_through",
     "core/split_life": "DIED",
     "core/steam_join": "gave_up_words line",
@@ -713,7 +721,7 @@ SKIP_VALUE_RE = re.compile(
     r"|[A-Za-z0-9_.%\-]+\.(?:gd|gdc|png|jpg|wav|ogg|json|res|scn|cfg|gdshader|ttf|woff2|import|zip|log|txt|csv|tsv)"
     # 非顯示字串：技術模板（fob:%d、v_%s:%d、%d,%d,%d,%d;）、格式鍵、節點標記、模型檔、事件與語音代號、管線分隔鍵
     r"|(?=[^%]*%)(?=.*[_:;,|])(?:%[-+0]*\d*(?:\.\d+)?[sdif]|[a-z0-9_,:;|/.\-])+"
-    r"|\{[A-Za-z_]+\}|@[a-z_]+|.*\.glb"
+    r"|\{[A-Za-z_]+\}|@[a-z_]+|.*\.glb|\.[a-z]+"  # 末項是接在路徑後的副檔名，如 .at
     r"|[A-Z]+(?:_[A-Z]+)+|[A-Z]\d{2}[a-z]"
     r"|[a-z_]+(?:\|[a-z_]+)+|[a-z_]+/"
     r"|[a-z]{1,8}=%.*"  # 狀態摘要如 cq=%s f%s
@@ -993,6 +1001,8 @@ def classify_gd_file(
             func_name = m_hq.group(1) if m_hq else None
         if 'front_lorry_supply.gd").hq(' in ln:
             hq_funcs.add(func_name)
+    if rel_path == "scripts/ui/front_line_bar.gd":
+        hq_funcs |= {"_gate_word", "_still_word"}  # 先由這兩個函式挑句子，呼叫端再改寫
     hq_texts: set[str] = set()
     derived_hit: set[str] = set()
     cur_func: str | None = None

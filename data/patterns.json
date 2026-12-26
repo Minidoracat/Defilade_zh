@@ -3447,6 +3447,126 @@
     "key": "CODE"
   },
   {
+    "id": "partner_plate",
+    "regex": "^PARTNER'S   (.+)$",
+    "replace_zh_TW": "隊友的   $t1",
+    "replace_zh_CN": "队友的   $t1",
+    "tests": {
+      "match": [
+        {
+          "in": "PARTNER'S   OUTPOST",
+          "zh_TW": "隊友的   前哨站",
+          "zh_CN": "队友的   前哨站"
+        },
+        {
+          "in": "PARTNER'S   Sgt. Miller   RIFLEMAN",
+          "zh_TW": "隊友的   Sgt. Miller   步槍兵",
+          "zh_CN": "队友的   Sgt. Miller   步枪兵"
+        }
+      ],
+      "no_match": [
+        "YOUR PARTNER'S OUTPOST"
+      ]
+    },
+    "key": "PARTNER'S"
+  },
+  {
+    "id": "crew_seats",
+    "regex": "^(NO (?:DRIVER|GUNNER))( -- MAN COMING)?(?:( / )(NO (?:DRIVER|GUNNER))( -- MAN COMING)?)?(, NEEDS A SOLDIER)?$",
+    "replace_zh_TW": "$T1$t2$3$t4$t5$t6",
+    "replace_zh_CN": "$T1$t2$3$t4$t5$t6",
+    "tests": {
+      "match": [
+        {
+          "in": "NO DRIVER / NO GUNNER, NEEDS A SOLDIER",
+          "zh_TW": "缺駕駛 / 無砲手，需要士兵",
+          "zh_CN": "缺驾驶员 / 无炮手，需要士兵"
+        }
+      ],
+      "no_match": [
+        "NO DRIVER  ·  FULL"
+      ]
+    },
+    "key": "NO"
+  },
+  {
+    "id": "hull_gear",
+    "contains": ", ",
+    "regex": "^(.+ (?:OFF|BLOWN|GONE))(, SLOWED|, NEEDS AN ENGINEER|, ENGINEER AT WORK)$",
+    "replace_zh_TW": "$T1$T2",
+    "replace_zh_CN": "$T1$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "LEFT TRACK OFF, RIGHT TRACK OFF, SLOWED",
+          "zh_TW": "左履帶脫落，右履帶脫落，減速",
+          "zh_CN": "左履带脱落，右履带脱落，减速"
+        }
+      ],
+      "no_match": [
+        "TRACK COMING OFF"
+      ]
+    }
+  },
+  {
+    "id": "wave_per_buddy",
+    "regex": "^x([0-9.]+) A BUDDY$",
+    "replace_zh_TW": "每名隊友 x$1",
+    "replace_zh_CN": "每名队友 x$1",
+    "tests": {
+      "match": [
+        {
+          "in": "x1.5 A BUDDY",
+          "zh_TW": "每名隊友 x1.5",
+          "zh_CN": "每名队友 x1.5"
+        }
+      ],
+      "no_match": [
+        "HEY BUDDY"
+      ]
+    },
+    "key": "BUDDY"
+  },
+  {
+    "id": "keypad_sign",
+    "regex": "^KEYPAD ([-+*/.])$",
+    "replace_zh_TW": "數字鍵盤 $1",
+    "replace_zh_CN": "小键盘 $1",
+    "tests": {
+      "match": [
+        {
+          "in": "KEYPAD +",
+          "zh_TW": "數字鍵盤 +",
+          "zh_CN": "小键盘 +"
+        }
+      ],
+      "no_match": [
+        "KEYPAD ENTER"
+      ]
+    },
+    "key": "KEYPAD"
+  },
+  {
+    "id": "soldier_plate",
+    "contains": "   ",
+    "last": true,
+    "regex": "^((?=.*[a-z])\\S.*?)   ([A-Z][A-Z -]+)$",
+    "replace_zh_TW": "$1   $T2",
+    "replace_zh_CN": "$1   $T2",
+    "tests": {
+      "match": [
+        {
+          "in": "Sgt. Miller   RIFLEMAN",
+          "zh_TW": "Sgt. Miller   步槍兵",
+          "zh_CN": "Sgt. Miller   步枪兵"
+        }
+      ],
+      "no_match": [
+        "Sgt. Miller"
+      ]
+    }
+  },
+  {
     "id": "morale_delta",
     "last": true,
     "regex": "^(.+) ([+-]\\d+(?:\\.\\d)?)$",

@@ -224,6 +224,22 @@ func f(v, why: String) -> void:
     assert "fitter" not in by_msg
 
 
+def test_extract_front_line_bar_keeps_the_hq_wording() -> None:
+    # 畫面上的 RAILHEAD 一律先換成 HQ 才查表，兩種寫法都要有詞條
+    gd = '''
+extends Control
+static func _still_word(why: int) -> String:
+\tmatch why:
+\t\t1:
+\t\t\treturn "THEIR RAILHEAD FALLS WITH %d SOLDIERS IN IT" % 3
+\treturn "THEIR RAILHEAD FALLS"
+'''
+    items, _ = extract_mod.classify_gd_file("scripts/ui/front_line_bar.gd", gd)
+    msgs = {i.msgid for i in items}
+    assert {"THEIR RAILHEAD FALLS WITH %d SOLDIERS IN IT", "THEIR HQ FALLS WITH %d SOLDIERS IN IT", "THEIR HQ FALLS"} <= msgs
+    assert extract_mod.should_skip_literal(".at") and not extract_mod.should_skip_literal("... IT IS STILL SAVING")
+
+
 def test_extract_folds_multiline_ui_concats_and_uppercases_menu_heading() -> None:
     gd = '''
 extends Control
