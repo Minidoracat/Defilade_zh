@@ -45929,13 +45929,13 @@ msgstr "第 %d 波"
 #: scripts/ui/front_line_bar.gd:429
 msgctxt "script"
 msgid "OUR HQ FALLS"
-msgstr "我方指挥部失守"
+msgstr "我方指挥部失守倒计时"
 
 #: scripts/ui/defend_front_plate.gd:144 scripts/ui/front_line_bar.gd:431
 #: scripts/ui/front_line_bar.gd:534
 msgctxt "script"
 msgid "THEIR HQ FALLS"
-msgstr "敌方指挥部失守"
+msgstr "敌方指挥部失守倒计时"
 
 #: scripts/ui/defend_front_plate.gd:149
 msgctxt "script"
@@ -46121,22 +46121,22 @@ msgstr "正在绘制地图…"
 #: scripts/ui/front_line_bar.gd:266 scripts/ui/front_line_bar.gd:429
 msgctxt "script"
 msgid "OUR RAILHEAD FALLS"
-msgstr "我方铁路补给站失守"
+msgstr "我方铁路转运点失守倒计时"
 
 #: scripts/ui/front_line_bar.gd:431 scripts/ui/front_line_bar.gd:534
 msgctxt "script"
 msgid "THEIR RAILHEAD FALLS"
-msgstr "敌方铁路补给站失守"
+msgstr "敌方铁路转运点失守倒计时"
 
 #: scripts/ui/front_line_bar.gd:271 scripts/ui/front_line_bar.gd:433
 msgctxt "script"
 msgid "OUR LINE BREAKS"
-msgstr "我方防线崩溃"
+msgstr "我方防线崩溃倒计时"
 
 #: scripts/ui/front_line_bar.gd:273 scripts/ui/front_line_bar.gd:435
 msgctxt "script"
 msgid "THEIR LINE BREAKS"
-msgstr "敌方防线崩溃"
+msgstr "敌方防线崩溃倒计时"
 
 #: scripts/ui/front_line_bar.gd:279 scripts/ui/front_line_bar.gd:437
 msgctxt "script"
@@ -71082,7 +71082,7 @@ msgstr "关闭（单位界面）"
 #: scripts/ui/mark_words.gd:17
 msgctxt "script"
 msgid "UNIT UI IS OFF.  %s BRINGS IT BACK"
-msgstr "单位界面已关闭。  按 %s 可恢复显示"
+msgstr "单位界面已关闭  按 %s 可恢复显示"
 
 #: scripts/ui/outpost_place.gd:190
 msgctxt "script"
@@ -71422,7 +71422,7 @@ msgctxt "ui"
 msgid ""
 "In DEFEND, the FOB setting FAR now puts your forward base in front of your "
 "own HQ."
-msgstr "在“防守”模式中，将“FOB”设为“远”时，前进基地现在会设在你自己的指挥部前方"
+msgstr "在“防守”模式中，将“前进作战基地”设为“远”时，前进基地现在会设在你自己的指挥部前方"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"

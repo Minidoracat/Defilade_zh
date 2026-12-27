@@ -71080,7 +71080,7 @@ msgstr "關閉（單位介面）"
 #: scripts/ui/mark_words.gd:17
 msgctxt "script"
 msgid "UNIT UI IS OFF.  %s BRINGS IT BACK"
-msgstr "單位介面已關閉。  按 %s 可恢復顯示"
+msgstr "單位介面已關閉  按 %s 可恢復顯示"
 
 #: scripts/ui/outpost_place.gd:190
 msgctxt "script"
@@ -71420,7 +71420,7 @@ msgctxt "ui"
 msgid ""
 "In DEFEND, the FOB setting FAR now puts your forward base in front of your "
 "own HQ."
-msgstr "在「防守」模式中，將「FOB」設為「遠」時，前進基地現在會設在你自己的指揮部前方"
+msgstr "在「防守」模式中，將「前進作戰基地」設為「遠」時，前進基地現在會設在你自己的指揮部前方"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
