@@ -56,6 +56,9 @@
     "scripts/ui/perf_lab_panel.gdc": {
       "width": 1,
       "words": 3
+    },
+    "scripts/ui/patch_notes_view.gdc": {
+      "_label": 0
     }
   },
   "hooks": {

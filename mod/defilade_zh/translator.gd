@@ -13,6 +13,7 @@ const NO_START := "，。、？！；：」』）》】.,?!:;…—–·%％)]}�
 const NO_END := "「『（《【([{“‘"
 const WORD_CHARS := "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_./+-',:"
 const CHAT_CTX := "scripts/ui/chat_box.gdc"     # 玩家打的字：不做大小寫回退
+const NOTES_CTX := "scripts/ui/patch_notes_view.gdc"  # 更新說明：只查逐檔譯文
 # 製作名單頁用 Label 顯示的人名（credits_page.gd 的 _names、_row）：類別 -> 常數名
 const CREDIT_NAMES := {
 	&"CreditsPatrons": ["NAMES"],
@@ -171,6 +172,9 @@ func _resolve(src: String, ctx: String) -> StringName:
 		return &""
 	# Language.as_word 的 kind 是原版術語分類；不讓通用 UI 詞或樣板先占用自繪詞。
 	if ctx != "" and not ctx.begins_with("scripts/") and ctx != "script" and not ctx.ends_with(WRAP_SUFFIX):
+		return StringName(exact_ctx.get(ctx + "\u0004" + src, ""))
+	# 更新說明是 Control，翻不到的會照一般 ui 條目再查一次；這裡只給逐檔譯文，小標 SAVES、SOLDIERS 才不會先查到自繪文字的意思。
+	if ctx == NOTES_CTX:
 		return StringName(exact_ctx.get(ctx + "\u0004" + src, ""))
 	if ctx == CHAT_CTX:
 		for suffix in [" left", " joined"]:

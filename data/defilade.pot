@@ -50479,6 +50479,11 @@ msgctxt "script:scripts/ui/language.gd"
 msgid "SQUADS"
 msgstr ""
 
+#: scripts/ui/patch_notes_view.gd:404
+msgctxt "script:scripts/ui/patch_notes_view.gd"
+msgid "NEW"
+msgstr ""
+
 #: scripts/ui/perf_lab_panel.gd:39
 msgctxt "script:scripts/ui/perf_lab_panel.gd"
 msgid "LIVE"

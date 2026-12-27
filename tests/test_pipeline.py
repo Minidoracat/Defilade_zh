@@ -603,6 +603,7 @@ def test_translator_lookup_chain_patterns_wrap_and_misses(tmp_path: Path) -> Non
             "      reading back, PAGE DOWN for the newest": "      按 PAGE DOWN 回到最新",
             "%s left": "%s 已離開",
             "scripts/ui/a.gdc\u0004OVER": "結束",
+            "scripts/ui/patch_notes_view.gdc\u0004NEW": "新增",
             "script\u0004LONG": "按 ESC 開啟「戰術選單」，並輸入代碼。",
             "script\u0004CLOCK": "剩下1,000人（約12:30）。",
             **{"script\u0004" + k: v for k, v in FALLBACK_EXACT.items()},
@@ -613,6 +614,8 @@ def test_translator_lookup_chain_patterns_wrap_and_misses(tmp_path: Path) -> Non
     (tmp_path / "p.json").write_text(json.dumps(pats, ensure_ascii=False), encoding="utf-8")
     cases = [
         ["OPTIONS", ""], ["NEEDS A MEDIC", ""], ["OPTIONS", "scripts/ui/b.gdc"], ["OVER", "scripts/ui/a.gdc"],
+        ["NEW", "scripts/ui/patch_notes_view.gdc"], ["NEEDS A MEDIC", "scripts/ui/patch_notes_view.gdc"],
+        ["NEEDS A MEDIC", "scripts/ui/patch_notes_view.gdc#w"],
         ["OVER", "scripts/ui/b.gdc"], ["3 TYRES BLOWN", "scripts/ui/b.gdc"], ["TANK 12", ""], ["NOPE 12", ""],
         ["UNKNOWN WORDS", "scripts/ui/b.gdc"], ["HELLO WORLD", "scripts/ui/a.gdc#w"], ["LONG", "scripts/ui/a.gdc#w"],
         ["已是中文", "scripts/ui/b.gdc"], ["王小明 joined", "scripts/ui/chat_box.gdc"], ["CLOCK", "scripts/ui/a.gdc#w"],
@@ -646,6 +649,9 @@ func _init():
     assert got["OPTIONS|scripts/ui/b.gdc"] == "選項"  # 自繪文字查不到 script 時退到 ui
     assert got["OVER|scripts/ui/a.gdc"] == "結束"  # 逐檔譯文優先
     assert got["OVER|scripts/ui/b.gdc"] == "越過"
+    assert got["NEW|scripts/ui/patch_notes_view.gdc"] == "新增"
+    assert got["NEEDS A MEDIC|scripts/ui/patch_notes_view.gdc"] == ""  # 更新說明只換逐檔條目，其他字留給 Control 翻
+    assert got["NEEDS A MEDIC|scripts/ui/patch_notes_view.gdc#w"].replace("\u200b", "") == "需要醫護兵"  # 主選單卡片的自繪內文照常翻
     assert got["3 TYRES BLOWN|scripts/ui/b.gdc"] == "爆胎 3 個"
     assert got["TANK 12|"] == "戰車 12"  # $t1 再翻一次
     assert got["NOPE 12|"] == "NOPE 12"  # $t1 翻不到就用原文

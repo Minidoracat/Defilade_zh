@@ -71898,6 +71898,11 @@ msgctxt "script"
 msgid "THEIR HQ FALLS WITH %d SOLDIERS IN IT"
 msgstr "有 %d 名我方士兵在內，敵方指揮部才會失守"
 
+#: scripts/ui/patch_notes_view.gd:404
+msgctxt "script:scripts/ui/patch_notes_view.gd"
+msgid "NEW"
+msgstr "新增"
+
 #~ msgctxt "script"
 #~ msgid ".at"
 #~ msgstr ""

@@ -566,6 +566,8 @@ DISPLAY_LITERALS: dict[str, set[str]] = {
 
 # 遊戲畫出前才改寫（取代、切段、轉大寫）的字串，原始碼裡沒有字面：該行含錨點時一併收這些衍生 msgid。
 DERIVED_TEXTS: dict[str, list[tuple[str, tuple[str, ...], str]]] = {
+    # 更新說明的小標 New 是「新增」，同字的 ui 條目是「指令配置」的值「新版」；translator.gd 的 NOTES_CTX 只查這個逐檔條目
+    "scripts/ui/patch_notes_view.gd": [("(b.t as String).to_upper()", ("NEW",), "script:scripts/ui/patch_notes_view.gd")],
     # ThreeSides.said_reason：出局理由去掉隊名和 has／have 再轉大寫，ITS 依身分換成 YOUR／THEIR
     "scripts/modes/three_sides.gd": [("static func said_reason", (
         "LOST ITS LAST BASE", "LOST YOUR LAST BASE", "LOST THEIR LAST BASE", "NO INFANTRY LEFT AND NO BASE",
