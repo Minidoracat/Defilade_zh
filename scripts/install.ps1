@@ -80,6 +80,7 @@ $Texts = @{
     foreign_hid      = @{ tw = "{0} 是其他模組的 hid.dll，為了不覆蓋它，已停止安裝。"; cn = "{0} 是其他模组的 hid.dll，为了不覆盖它，已停止安装。"; en = "{0} belongs to another mod; installation stopped so it is not overwritten." }
     installed_to     = @{ tw = "已安裝到 {0}（補丁語言：{1}；沒有修改任何遊戲原檔）"; cn = "已安装到 {0}（补丁语言：{1}；没有修改任何游戏原文件）"; en = "Installed to {0} (patch language: {1}; no game files were modified)" }
     done_install     = @{ tw = "完成！直接從 Steam 啟動遊戲即可。之後要更新，再執行同一個指令。"; cn = "完成！直接从 Steam 启动游戏即可。之后要更新，再运行同一个命令。"; en = "Done! Start the game from Steam. Run the same command again to update." }
+    sac_on           = @{ tw = "這台電腦開著「智慧型應用程式控制」，可能會擋下中文化，讓遊戲打不開。遇到時請先用安裝指令的選單移除中文化，遊戲就能照常玩；怎麼確認原因請看 {0} 。不建議為了中文化關掉它。"; cn = '这台电脑开着“智能应用控制”，可能会拦截汉化补丁，让游戏打不开。遇到时请先用安装命令的菜单卸载汉化补丁，游戏就能照常玩；怎么确认原因请看 {0} 。不建议为了汉化关掉它。'; en = "Smart App Control is on for this PC and may block the patch, which stops the game from starting. If that happens, uninstall the patch from this installer's menu and the game will run as usual. How to check the cause: {0} . We do not recommend turning it off for this patch." }
     lang_set         = @{ tw = "下次啟動遊戲時生效：{0}"; cn = "下次启动游戏时生效：{0}"; en = "Next time you start the game: {0}" }
     confirm_remove   = @{ tw = "只移除 {0} 的中文化與補丁設定？輸入 y 移除，按 Enter 取消"; cn = "仅移除 {0} 的汉化和补丁设置？输入 y 移除，按 Enter 取消"; en = "Remove the patch and its settings from {0} only? Type y to remove or press Enter to cancel" }
     removed          = @{ tw = "已從 {0} 移除中文化，遊戲恢復原版。"; cn = "已从 {0} 移除汉化，游戏恢复原版。"; en = "Removed from {0}; the game is back to the original." }
@@ -217,6 +218,14 @@ function Get-InstallState($game) {
         if ($cfg.Contains("lang")) { $state.Lang = $cfg["lang"].Trim('"') }
     }
     return $state
+}
+
+# Windows 11 的智慧型應用程式控制（0 關閉、1 開啟、2 評估），只有「開啟」會擋檔案。只讀；讀不到就當作沒開，不能影響安裝
+function Test-SmartAppControlOn {
+    try {
+        $policy = Get-ItemProperty -LiteralPath "HKLM:\SYSTEM\CurrentControlSet\Control\CI\Policy" -Name VerifiedAndReputablePolicyState -ErrorAction Stop
+        return $policy.VerifiedAndReputablePolicyState -eq 1
+    } catch { return $false }
 }
 
 function Assert-GameClosed {
@@ -363,6 +372,7 @@ function Install-Localization($games, $release, [string]$newLang) {
         }
         Write-Host ""
         Write-Tint (T "done_install") Yellow
+        if (Test-SmartAppControlOn) { Write-Tint ("[!] " + (T "sac_on" "https://github.com/Minidoracat/Defilade_zh#win11-sac")) Yellow }
     } finally {
         if (Test-Path $tmpDir) { Remove-Item -Path $tmpDir -Recurse -Force -ErrorAction SilentlyContinue }
     }

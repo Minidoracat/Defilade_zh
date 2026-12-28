@@ -1448,6 +1448,55 @@ Set-Content -Path '{game / "hid.dll"}' -Value defilade_zh_loader_version
     assert cache.exists()  # 手動指定目錄，無法排除其他安裝仍在使用
 
 
+@pytest.mark.parametrize("shell", ["powershell", "pwsh"])
+def test_install_ps1_smart_app_control_notice(tmp_path: Path, shell: str) -> None:
+    import zipfile
+
+    if not shutil.which(shell):
+        pytest.skip(f"需要 {shell}")
+    with zipfile.ZipFile(tmp_path / "pkg.zip", "w") as zf:
+        zf.writestr("hid.dll", b"MZ defilade_zh_loader_version")
+        zf.writestr("defilade_zh/bootstrap.gd", "")
+        zf.writestr("defilade_zh/config.cfg", 'lang = "auto"\n')
+    game = tmp_path / "game"
+    game.mkdir()
+    (game / "Defilade.exe").touch()
+    # 用替身餵登錄值，不讀也不改真的設定；missing 走真的 cmdlet，拿到真的「值不存在」錯誤
+    driver = tmp_path / "drive.ps1"
+    driver.write_text(f"""$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+$env:APPDATA = '{tmp_path / "appdata"}'
+function Get-Culture {{ @{{Name = 'en-US'}} }}
+function Get-ItemProperty($Path, $LiteralPath, $Name, $ErrorAction) {{
+    if ($Path -like '*Control Panel\\Desktop') {{ return @{{PreferredUILanguages = @($ui)}} }}
+    if ("$LiteralPath|$Name" -ne 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\CI\\Policy|VerifiedAndReputablePolicyState') {{ throw "unexpected: $LiteralPath|$Name" }}
+    if ($state -eq 'denied') {{ throw [Security.SecurityException]::new('denied') }}
+    if ($state -eq 'missing') {{ return Microsoft.PowerShell.Management\\Get-ItemProperty -LiteralPath HKCU:\\Software -Name $Name -ErrorAction $ErrorAction }}
+    return [pscustomobject]@{{VerifiedAndReputablePolicyState = [int]$state}}
+}}
+$code = [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes('{ROOT / "scripts" / "install.ps1"}'))
+foreach ($ui in 'zh-TW', 'zh-CN', 'en-US') {{
+    foreach ($state in '0', '1', '2', 'missing', 'denied') {{
+        "@@$ui $state"
+        & ([scriptblock]::Create($code)) -GameDir '{game}' -ZipPath '{tmp_path / "pkg.zip"}' -NoMenu *>&1 | ForEach-Object {{ "$_" }}
+    }}
+}}
+""", encoding="utf-8-sig")
+    out = subprocess.run(
+        [shell, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(driver)],
+        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120,
+    )
+    assert out.returncode == 0 and not out.stderr, out.stdout + out.stderr
+    runs = {head: lines for head, *lines in (part.splitlines() for part in out.stdout.split("@@")[1:])}
+    assert len(runs) == 15, out.stdout
+    for ui, name in (("zh-TW", "「智慧型應用程式控制」"), ("zh-CN", "“智能应用控制”"), ("en-US", "Smart App Control")):
+        off = runs[f"{ui} 0"]
+        assert off and name not in "".join(off), off
+        assert runs[f"{ui} 2"] == runs[f"{ui} missing"] == runs[f"{ui} denied"] == off, out.stdout
+        *rest, notice = runs[f"{ui} 1"]
+        assert rest == off and name in notice and "https://github.com/Minidoracat/Defilade_zh#win11-sac" in notice, out.stdout
+
+
 @pytest.fixture
 def windows_menu(tmp_path: Path):
     if not shutil.which("powershell"):

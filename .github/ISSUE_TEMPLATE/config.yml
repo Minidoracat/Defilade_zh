@@ -5,4 +5,4 @@ contact_links:
     about: 想先問問看，或不確定是不是中文化的問題，可以到 Discord 聊。
   - name: 遊戲本身的問題請回報給開發者 RBGames
     url: https://steamcommunity.com/app/5246700/discussions/
-    about: 在安裝工具停用補丁並重新啟動遊戲後，若原版仍有相同問題，請到 Steam 討論區回報給開發者。
+    about: 遊戲完全打不開時，先用安裝工具移除中文化；進得去但有問題時，先停用補丁。重新啟動遊戲後，若原版仍有相同問題，請到 Steam 討論區回報給開發者。

@@ -8,7 +8,9 @@ body:
       value: |
         感謝回報！只要上傳**截圖**就能送出：安裝指令的視窗、錯誤提示或遊戲畫面都可以。
         感谢反馈！简体中文用户可以直接用简体填写。
-        遊戲打不開或閃退時，請在安裝工具選「切換補丁語言」→「停用補丁」後重新啟動遊戲。若原版仍有相同問題，請回報給開發者 RBGames。
+        **遊戲完全打不開**：請再執行一次安裝指令，選「移除中文化與設定」後重新啟動遊戲。要選「移除」，停用補丁時檔案還在，測不出來。
+        **進得去但有問題（例如玩到一半閃退）**：選「切換補丁語言或停用補丁」→「停用補丁」後重新啟動遊戲。
+        若原版仍有相同問題，請回報給開發者 RBGames。Windows 11 打不開時，可以照 [README 的步驟](https://github.com/Minidoracat/Defilade_zh#win11-sac)查原因。
   - type: upload
     id: screenshots
     attributes:
@@ -39,6 +41,17 @@ body:
       options:
         - Windows
         - macOS
+  - type: dropdown
+    id: smart_app_control
+    attributes:
+      label: 智慧型應用程式控制 / 智能应用控制
+      description: 選填，Windows 11 打不開時才需要。在「Windows 安全性」→「應用程式與瀏覽器控制」裡。照現在的狀態填，不用為了回報去改它。
+      options:
+        - 開啟 / 开启
+        - 評估 / 评估
+        - 關閉 / 关闭
+        - 找不到
+        - 不確定 / 不确定
   - type: input
     id: version
     attributes:
