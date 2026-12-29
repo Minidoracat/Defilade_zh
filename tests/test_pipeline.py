@@ -224,6 +224,16 @@ func f(v, why: String) -> void:
     assert "fitter" not in by_msg
 
 
+def test_extract_moved_because_codes_but_not_play_log_reasons() -> None:
+    # 沙盒「小隊」面板把 _why 轉大寫畫出，查的是大寫鍵
+    items, _ = extract_mod.classify_gd_file("scripts/ai/post_home.gd", 'func f(b) -> void:\n\tb._why = "post-home"\n')
+    assert [(i.msgctxt, i.msgid) for i in items] == [("script", "POST-HOME")]
+    # WHOLE_SQUAD.all_in 的理由只進對局紀錄
+    items, _ = extract_mod.classify_gd_file("scripts/ai/assault_play.gd",
+        'func step() -> void:\n\tif WHOLE_SQUAD.all_in(self, live, "caught in the open"):\n\t\treturn\n')
+    assert items == []
+
+
 def test_extract_front_line_bar_keeps_the_hq_wording() -> None:
     # 畫面上的 RAILHEAD 一律先換成 HQ 才查表，兩種寫法都要有詞條
     gd = '''

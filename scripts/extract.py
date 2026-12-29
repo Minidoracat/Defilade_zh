@@ -624,6 +624,13 @@ DERIVED_TEXTS: dict[str, list[tuple[str, tuple[str, ...], str]]] = {
         ("MINE DROP  ONLY WHERE YOU CAN SEE", "MINE DROP  THE ROCK STOPS IT"), "script")],
     "scripts/ui/napalm_aim.gd": [('"NAPALM  " + MountainShield.why(',
         ("NAPALM  ONLY WHERE YOU CAN SEE", "NAPALM  THE ROCK STOPS IT"), "script")],
+    # 士兵上次移動的原因：沙盒「小隊」面板的 LAST MOVED BECAUSE 欄把 SoldierBrain._why 轉大寫畫出。
+    # shortcut: 只收 build 27764010 新增、預設會出現的代碼；更早的約百個（SHOT-FROM 等）仍是英文，要補時一起收
+    "scripts/ai/snap_shot.gd": [('_why = "bay-shot"', ("BAY-SHOT",), "script")],
+    "scripts/ai/hatch_up.gd": [('_why = "hatch-up"', ("HATCH-UP",), "script")],
+    "scripts/ai/house_shot.gd": [('_why = "house-shot"', ("HOUSE-SHOT",), "script")],
+    "scripts/ai/loose_go.gd": [('_why = "loose-go"', ("LOOSE-GO",), "script")],
+    "scripts/ai/post_home.gd": [('_why = "post-home"', ("POST-HOME",), "script")],
 }
 
 FUNC_DECL_RE = re.compile(r"^(?:static\s+)?func\s+([A-Za-z0-9_]+)")
@@ -654,7 +661,7 @@ SPLIT_CTX: dict[str, set[str]] = {
 # 整行屬於日誌、斷言、除錯、著色器、正規表示式或引擎設定的語句（直接跳過）
 NON_DISPLAY_LINE_RE = re.compile(
     r"^\s*(?:print|print_rich|print_debug|printerr|push_error|push_warning|assert|_log|log_)\s*\("
-    r"|\b(?:_no|_call_off)\s*\("  # assault_play 的診斷理由：顯示的是 WAIT_WORDS 表裡的值
+    r"|\b(?:_no|_call_off|WHOLE_SQUAD\.all_in)\s*\("  # assault_play 的診斷理由：顯示的是 WAIT_WORDS 表裡的值
     r"|^\s*(?:PlayLog|SentryReport|ReportBudget)\."
     r"|RegEx\.create_from_string\s*\("
     r"|shader_type\s+"
