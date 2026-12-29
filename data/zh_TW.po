@@ -7473,7 +7473,7 @@ msgstr "STEEP"
 #: scripts/world/trench_fit.gd:589 scripts/world/trench_fit.gd:604
 msgctxt "script"
 msgid "WATER"
-msgstr "WATER"
+msgstr "水域"
 
 #: scripts/ui/base_worth.gd:95
 msgctxt "script"
