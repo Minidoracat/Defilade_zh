@@ -20938,6 +20938,11 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "script"
+msgid "Changes"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "script"
 msgid "GRAPHICS, menu, ECHELON"
 msgstr ""
 
@@ -21054,11 +21059,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "script"
 msgid "the performance lab, fixes, frontal"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "script"
-msgid "trenches, bridge tank, multiplayer lobby"
 msgstr ""
 
 #: scripts/core/perf_lab.gd:1061 scripts/core/perf_lab.gd:1486
@@ -51075,7 +51075,7 @@ msgctxt "ui"
 msgid "SKIRMISH"
 msgstr ""
 
-#: scripts/core/match_config.gd:78 scripts/core/patch_notes.gd:43
+#: scripts/core/match_config.gd:78
 msgctxt "ui"
 msgid "TRENCHES"
 msgstr ""
@@ -51338,6 +51338,11 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
+msgid "29 DEC"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
 msgid ""
 "A 2v2v2 or 1v1v1 no longer ends for everyone when the players of a beaten "
 "side leave, unless the host is the one who leaves."
@@ -51361,6 +51366,14 @@ msgctxt "ui"
 msgid ""
 "A barracks now tells you when your rally point makes your soldiers come out "
 "of another one."
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"A base keeps up to 4 drones ready, so a pilot who comes home empty still "
+"fills up. The enemy plays by the same rule. Ammo, grenades and rockets come "
+"back as fast as before."
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -51765,6 +51778,11 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
+msgid "CHANGES"
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
 msgid "CHINESE"
 msgstr ""
 
@@ -51813,13 +51831,6 @@ msgid ""
 "DEFEND is now on the GAME row in multiplayer, after SEARCH AND DESTROY. pick"
 " it there and the lobby goes to a generated map with the DEFEND settings, "
 "and the list of open games shows it as DEFEND"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"DEFEND. dig in at the start, the enemy wave coming in, the wave cleared, "
-"hold the line, fall back to the next point and hold the last one"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -51898,6 +51909,15 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
+msgid ""
+"FPV drones come back slower at a base. A base now gives its drone pilots one"
+" new drone every 15 seconds, and all the pilots there share it. Before, "
+"every pilot got a new one each second, so a few pilots parked at a base "
+"could send drones without end."
+msgstr ""
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
 msgid "FRONTAL"
 msgstr ""
 
@@ -51941,14 +51961,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "FRONTLINES INFANTRY"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"FRONTLINES. a town captured or lost, a breakthrough, H-hour and an operation"
-" called off, the army breaking and the front holding again, the war won or "
-"lost"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -52040,11 +52052,6 @@ msgctxt "ui"
 msgid ""
 "Graphics cards with 4 GB of memory or less keep the old desert. So do Macs "
 "with 8 GB and very old graphics cards."
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "HIGH COMMAND"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -52190,13 +52197,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid ""
-"LOAD THIS MAP works in SINGLE PLAYER again. it kept saying SINGLE PLAYER "
-"ONLY there"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "LOBBY"
 msgstr ""
 
@@ -52212,17 +52212,7 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "MACHINE GUN NESTS"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "MOVEMENT"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "MULTIPLAYER LOBBY"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -52477,13 +52467,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid ""
-"SEARCH AND DESTROY. the zone closing, get inside the zone, you are outside "
-"the zone, and a team wiped out"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "SHAHED"
 msgstr ""
 
@@ -52504,11 +52487,6 @@ msgctxt "ui"
 msgid ""
 "SQUADS is its own entry on the GAME row too and says COMING IN EARLY ACCESS."
 " it no longer shows as a line under every game"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "SQUADS. he tells you when a squad is wiped out"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -52708,11 +52686,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "THE A-10"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "THE CHRISTMAS UPDATE"
 msgstr ""
 
@@ -52738,11 +52711,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "THE EAST SPEAKS"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "THE NEW DESERT"
 msgstr ""
 
@@ -52764,11 +52732,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "THE ZOOM OUT"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "THREE SIDES. one side out of the fight"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -53399,12 +53362,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"a bit less of a stutter in the moment the bridge tank puts its bridge down"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "a bot on your side wont drive off with your ammo trucks any more, and if you"
 " drop out and come back your army is yours again"
 msgstr ""
@@ -53412,21 +53369,7 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"a bridge tank sent to lay a bridge from far away no longer gives up and "
-"turns back halfway while it is still getting there"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "a c-ram on a base you raised during the match lost its tower after a load"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"a carpet bomb run down a trench line now batters it and caves it in. about "
-"100 bombs along one line cave in nearly all of it"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -53478,11 +53421,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "a game with a password says so in the open games list"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid ""
 "a grenade that goes off inside a room now bursts like a BMP cannon round "
 "hitting a tank. a hard flash that lights up the room and a shower of sparks "
@@ -53502,13 +53440,6 @@ msgctxt "ui"
 msgid ""
 "a long save now counts its seconds on the page, so you can see it is still "
 "saving"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"a machine gun put down out in the open gets a horseshoe of sandbags round it"
-" and a platform of bags under it"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -53746,24 +53677,8 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"anyone who joins after that gets the password page first. a wrong password "
-"tells them so and they can try again. until they get it right they get no "
-"seat, no chat and no way into the match"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "big battles keep up better on slower pcs. soldiers far off your screen now "
 "cost the game much less"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"big shells and bombs now break a trench when they land next to it, not only "
-"when they land right in it. before, a carpet bomb or a barrage could cover "
-"the ground round a trench line in craters and leave the trench standing"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -53790,27 +53705,8 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"east high command has its own voice with the same radio sound as the west, "
-"and the subtitle types what he says"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "east soldiers shout in three different voices now instead of one"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "even with the bridges standing, from the second wave on a wave can lay a "
 "bridge of its own away from them and come at you from the side"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"every east squad, tank crew, helicopter pilot and supply driver has its own "
-"voice on the radio"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -53819,13 +53715,6 @@ msgid ""
 "every game in the list now shows its version. a game on an older or newer "
 "version than yours is marked older or newer with both numbers, so you can "
 "see straight away whose game needs updating"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"every machine gun uses our real sandbags now, laid side by side and on top "
-"of each other like bricks, round the pit and in front of the gun"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -53845,14 +53734,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"every warning has its own line. when the enemy is taking one of your bases "
-"he says so, and when a building of your base is hit he names it, barracks, "
-"factory, research block, helipad, medic tent, docks or missile silo"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "everything locked in the menu and the multiplayer lobby now says COMING SOON"
 msgstr ""
 
@@ -53861,13 +53742,6 @@ msgctxt "ui"
 msgid ""
 "expect the ai to come back for flags you took behind it and to keep pushing "
 "after a capture"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"explosions are a little cheaper to draw too, the empty parts of every "
-"fireball are skipped"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -53938,18 +53812,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "he tells you when your manpower is running low and when you are out"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"he warns you about enemy air strikes and missile launches, and in FRONTLINES"
-" about your supply trucks under fire"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid ""
 "heavy artillery, a bomb, a TOS, a GRAD or a Shahed drone going off next to a"
 " house now blows smoke out of the other side of the house only, a few puffs "
@@ -53976,13 +53838,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"high command talks about a lot more of the battle now, all through the same "
-"radio sound as before"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "hits on props can now throw out scraps of paper, sparks and bits of debris"
 msgstr ""
 
@@ -53991,13 +53846,6 @@ msgctxt "ui"
 msgid ""
 "hotkeys is now a big button right at the top of options, in the main menu "
 "and in the pause menu"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"if RESOLUTION is set to FULL in the options it still draws every pixel at "
-"every zoom"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -54178,11 +54026,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "in multiplayer everyone hears their own side"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid ""
 "in the match, everyone now sees a waiting for players card while the others "
 "are still loading in. it shows each player and whether they are in, loading "
@@ -54226,11 +54069,6 @@ msgctxt "ui"
 msgid ""
 "long moves across a river are shorter and your men get there sooner, on "
 "every map with a river and in multiplayer too"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "machine guns that start on the map get the new sandbags too"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -54432,14 +54270,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"prisoners. he tells you when you take a prisoner and when one of yours is "
-"captured, when a prisoner talks and gives away a base, when your guys are "
-"freed and when an exchange is done"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "quick matches hosted on windows now run the battle inside the game itself. "
 "before, nobody could get into the match while the host was still loading, so"
 " the match was called off"
@@ -54600,29 +54430,8 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"tanks, carriers, rocket launchers and the hind answer in their own words "
-"when you select them"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "thanks to the chinese players on the discord who went through the words with"
 " us. some words may still change as the new lines get checked"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the A-10 is slower than the SU-35 and never breaks the sound barrier, so no "
-"sonic boom and no afterburner. it comes in low and steady"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the AI general on the west calls in the A-10 the same way the east calls in "
-"the SU-35"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -54778,14 +54587,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"the bridge tank sets its bridge down exactly where its outline showed. it "
-"used to roll on a little before the bridge came down, so a base right across"
-" the river could stay cut off beside the new bridge"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "the bright flicker some of you have seen in the desert market is still being"
 " hunted. we could not make it show yet. if you see it, a note pressed with "
 "the camera on it is what lets us find it"
@@ -54818,13 +54619,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"the card, the ring and the guide say A-10 STRIKE when you play the west, and"
-" the card shows the A-10"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "the chat no longer says a player left at the same moment they join your next"
 " match"
 msgstr ""
@@ -54839,21 +54633,8 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"the closer a hit lands the more it counts, out to the edge of its crater. a "
-"bomb from the air reaches about 9 m, a big shell about 7, a mortar bomb "
-"about 2 and still counts as a third of a big shell"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "the computers in the research centre office are gone. their screens were "
 "facing out of the windows the wrong way"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "the credits name reasonloc and every east voice actor now"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -54879,13 +54660,6 @@ msgctxt "ui"
 msgid ""
 "the east has its own buildings now and they no longer look like the west "
 "ones"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the east has its own voice actors now, on the radio, in the fight and at "
-"high command"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -54953,39 +54727,9 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"the ground takes a lot less work to draw now. when a match starts the game "
-"builds the ground for the map you are on, so your graphics card does less "
-"every frame for the same picture. it helps most when the ground fills the "
-"screen, zoomed out"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "the help box that comes up when you point at a button or a part of the "
 "screen now works in every mode, not just the sandbox and the tutorial. TIPS "
 "in the corner still turns it off"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the host can kick players. click a players seat and it says KICK, click "
-"again to CONFIRM KICK. they are out of the lobby straight away and that "
-"lobby will not take them back"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the host can put a password on the lobby. click the PASSWORD row on the "
-"MATCH card, type it and press ENTER. everyone already in the lobby stays in,"
-" and clicking the row again turns it off"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "the host sees who is waiting on the AT THE DOOR card"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -54999,13 +54743,6 @@ msgstr ""
 msgctxt "ui"
 msgid ""
 "the hotkeys page opens full size in a match now, ui size was shrinking it"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the jet cannon on both jets is the real thing now, a real A-10 GAU-8 firing "
-"on the range. the brrrt"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -55173,16 +54910,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "the old box sandbags are gone from every machine gun"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "the old east radio voice is gone from the east, the rebels keep theirs"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid ""
 "the one-way drone costs 1700 supply for the east and 1900 for the rebels"
 msgstr ""
@@ -55315,15 +55042,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"the west flies its own jet now. wherever the east calls in the SU-35, the "
-"west calls in an A-10 warthog. same card under VEHICLES, same price, built "
-"on the helipad after the research centre, same ring, two missiles on "
-"vehicles and the cannon on men, and it drops the JDAM too"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "the wiki has pictures with arrows showing what each part is talking about. "
 "it is in english for now"
 msgstr ""
@@ -55434,13 +55152,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"when a machine gun on a trench is finished it gets its own short trench "
-"running out to a round pit, and the gun stands at the front of the pit"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "when a newer version is out, the multiplayer page tells you to restart the "
 "game from steam to update"
 msgstr ""
@@ -55508,22 +55219,6 @@ msgstr ""
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid ""
-"when you zoom out most of the way the game now draws the battle at a little "
-"less resolution than up close, so the frame rate holds up better when you "
-"can see the whole fight. it only does this on HIGH and below, the buttons "
-"and text stay sharp, and up close nothing changes"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"where two caved in stretches of a trench meet there is no more pale flat "
-"patch in the ground, the earth is filled in all the way across"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "you can change the key under HOTKEYS in the camera section"
 msgstr ""
 
@@ -55537,14 +55232,6 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "you can leave from that card while you wait"
-msgstr ""
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"you can pick the map in PERFORMANCE now. open it from SINGLE PLAYER, go to "
-"the MAP page, pick a map and a size and hit LOAD THIS MAP. the same battle "
-"gets set up on that map, men, tanks and bases on both sides"
 msgstr ""
 
 #: scripts/core/patch_notes.gd:43
@@ -70657,7 +70344,7 @@ msgid ""
 "order costs three times as much"
 msgstr ""
 
-#: scripts/core/patch_notes.gd:43 scripts/ui/wiki/wiki_words.gd:90
+#: scripts/ui/wiki/wiki_words.gd:90
 msgctxt "ui"
 msgid "BRIDGE TANK"
 msgstr ""

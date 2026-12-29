@@ -15581,7 +15581,7 @@ msgctxt "ui"
 msgid "SKIRMISH"
 msgstr "遭遇戰"
 
-#: scripts/core/match_config.gd:78 scripts/core/patch_notes.gd:43
+#: scripts/core/match_config.gd:78
 msgctxt "ui"
 msgid "TRENCHES"
 msgstr "壕溝戰"
@@ -50257,11 +50257,6 @@ msgid "the performance lab, fixes, frontal"
 msgstr "效能實驗室、問題修正、FRONTAL"
 
 #: scripts/core/patch_notes.gd:43
-msgctxt "script"
-msgid "trenches, bridge tank, multiplayer lobby"
-msgstr "壕溝、架橋戰車、多人遊戲大廳"
-
-#: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid "12 DEC"
 msgstr "12月12日"
@@ -50286,7 +50281,7 @@ msgctxt "ui"
 msgid "BIG BATTLES"
 msgstr "大規模戰鬥"
 
-#: scripts/core/patch_notes.gd:43 scripts/ui/wiki/wiki_words.gd:90
+#: scripts/ui/wiki/wiki_words.gd:90
 msgctxt "ui"
 msgid "BRIDGE TANK"
 msgstr "架橋戰車"
@@ -50324,13 +50319,6 @@ msgid ""
 "and the list of open games shows it as DEFEND"
 msgstr ""
 "多人遊戲的「遊戲」列現在多了「防守」，排在「搜索殲滅」之後。選取後，大廳就會改用依照「防守」設定產生的地圖，開放中的對戰清單也會將這場對戰標示為「防守」"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"DEFEND. dig in at the start, the enemy wave coming in, the wave cleared, "
-"hold the line, fall back to the next point and hold the last one"
-msgstr "防守。開局構築陣地、敵軍來襲、殲滅這波敵軍、堅守防線、後撤至下一個據點，以及死守最後一個據點"
 
 #: scripts/ui/credits_roll.gd
 msgctxt "ui"
@@ -50403,14 +50391,6 @@ msgstr "前線步兵"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid ""
-"FRONTLINES. a town captured or lost, a breakthrough, H-hour and an operation"
-" called off, the army breaking and the front holding again, the war won or "
-"lost"
-msgstr "前線。攻下或丟失城鎮、突破防線、進攻發起時刻到來、作戰行動取消、部隊潰敗、防線重新穩住，以及戰爭的勝敗"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "GRAPHICS"
 msgstr "畫面"
 
@@ -50431,25 +50411,8 @@ msgstr "直升機"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "HIGH COMMAND"
-msgstr "最高指揮部"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"LOAD THIS MAP works in SINGLE PLAYER again. it kept saying SINGLE PLAYER "
-"ONLY there"
-msgstr "「單人遊戲」中的「載入此地圖」又能用了。之前在這裡總會顯示「僅限單人遊戲」"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "MAC"
 msgstr "Mac"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "MACHINE GUN NESTS"
-msgstr "機槍陣地"
 
 #: scripts/ui/wiki/wiki_words.gd:100 scripts/ui/wiki/wiki_words.gd:213
 msgctxt "ui"
@@ -50460,11 +50423,6 @@ msgstr "空投佈雷"
 msgctxt "ui"
 msgid "MOVEMENT"
 msgstr "移動"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "MULTIPLAYER LOBBY"
-msgstr "多人遊戲大廳"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -50493,13 +50451,6 @@ msgstr "「搜索殲滅」目前在多人遊戲中仍為鎖定狀態。「遊戲
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid ""
-"SEARCH AND DESTROY. the zone closing, get inside the zone, you are outside "
-"the zone, and a team wiped out"
-msgstr "「搜索殲滅」：安全區正在縮小、請進入安全區、你已在安全區外，以及隊伍全滅等提示"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "SHAHED"
 msgstr "見證者"
 
@@ -50522,18 +50473,8 @@ msgstr "「小隊」現在也是「遊戲」列的獨立選項，標示為「搶
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "SQUADS. he tells you when a squad is wiped out"
-msgstr "「小隊」：有小隊全滅時，他會通知你"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "STILL ON THE LIST"
 msgstr "待辦事項"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "THE A-10"
-msgstr "A-10"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -50557,11 +50498,6 @@ msgstr "東方陣營"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "THE EAST SPEAKS"
-msgstr "東方陣營開口了"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "THE PERFORMANCE LAB"
 msgstr "效能實驗室"
 
@@ -50577,11 +50513,6 @@ msgstr "視角拉遠"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "THREE SIDES. one side out of the fight"
-msgstr "三方交戰，一方出局"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "YOUR MEN"
 msgstr "你的部隊"
 
@@ -50589,31 +50520,6 @@ msgstr "你的部隊"
 msgctxt "ui"
 msgid "ZOOMING OUT"
 msgstr "拉遠視角"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"a bit less of a stutter in the moment the bridge tank puts its bridge down"
-msgstr "架橋戰車放下橋樑的瞬間，卡頓稍微減少"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"a bridge tank sent to lay a bridge from far away no longer gives up and "
-"turns back halfway while it is still getting there"
-msgstr "從遠處奉命前往架橋的架橋戰車，不會再沒到目的地就半途折返"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"a carpet bomb run down a trench line now batters it and caves it in. about "
-"100 bombs along one line cave in nearly all of it"
-msgstr "現在沿著壕溝實施地毯式轟炸，會把壕溝炸得嚴重受損並塌陷。沿線投下約 100 枚炸彈，幾乎能炸塌整條壕溝"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "a game with a password says so in the open games list"
-msgstr "開放加入的對戰清單會標示哪些對戰設有密碼"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -50631,13 +50537,6 @@ msgid ""
 "stay stuck at the same base it slows down on new infantry orders and tries "
 "to get the squads moving again"
 msgstr "部隊群組即使判斷形勢不利，也可能照樣推進。若兩個班一直卡在同一個基地，它會放緩下達新的步兵指令，並設法讓這些班重新動起來"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"a machine gun put down out in the open gets a horseshoe of sandbags round it"
-" and a platform of bags under it"
-msgstr "架設在空曠處的機槍，周圍會堆起馬蹄形沙包牆，下方也會以沙包墊成平台"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -50692,60 +50591,9 @@ msgstr "友軍將軍不再能調用你閒置的挖土機去做自己的工程。
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"anyone who joins after that gets the password page first. a wrong password "
-"tells them so and they can try again. until they get it right they get no "
-"seat, no chat and no way into the match"
-msgstr "之後加入的玩家會先看到密碼頁面。輸入錯誤時會收到提示，可以再試一次。輸入正確前，玩家無法取得席位、聊天或進入對戰。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"big shells and bombs now break a trench when they land next to it, not only "
-"when they land right in it. before, a carpet bomb or a barrage could cover "
-"the ground round a trench line in craters and leave the trench standing"
-msgstr "大型砲彈和炸彈現在落在壕溝旁就能炸毀壕溝，不必直接落入溝內。先前即使地毯式轟炸或密集砲擊把整條壕溝周圍炸得滿是彈坑，壕溝仍可能完好無損。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"east high command has its own voice with the same radio sound as the west, "
-"and the subtitle types what he says"
-msgstr "東方最高指揮部有了專屬配音，無線電音效與西方相同，字幕也會逐字顯示他的話。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "east soldiers shout in three different voices now instead of one"
-msgstr "東方士兵現在有三種不同的呼喊聲線，不再只有一種"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"every east squad, tank crew, helicopter pilot and supply driver has its own "
-"voice on the radio"
-msgstr "每個東方小隊、戰車車組、直升機飛行員與補給車駕駛都有各自的無線電語音"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"every machine gun uses our real sandbags now, laid side by side and on top "
-"of each other like bricks, round the pit and in front of the gun"
-msgstr "現在每挺機槍都用上了我們的實體沙包，像砌磚一樣並排堆疊在掩體四周和機槍前方。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "every one of them has its own look on snow, desert and grass, and shows the "
 "damage as it gets hit, scorched and torn until only the wreck is left"
 msgstr "每一種在雪地、沙漠和草地上都有不同的外觀，中彈後也會逐漸顯露損傷，從焦黑、破裂到最後只剩殘骸。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"every warning has its own line. when the enemy is taking one of your bases "
-"he says so, and when a building of your base is hit he names it, barracks, "
-"factory, research block, helipad, medic tent, docks or missile silo"
-msgstr ""
-"每種警報都有專屬語音。敵軍正在占領你的某座基地時，他會出聲示警；基地內的建築遭到攻擊時，他還會指明是哪棟建築：兵營、工廠、研究大樓、直升機坪、醫療帳篷、碼頭或飛彈發射井。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -50759,13 +50607,6 @@ msgid ""
 "expect the ai to come back for flags you took behind it and to keep pushing "
 "after a capture"
 msgstr "你在 AI 後方奪下旗點後，它會回頭反攻；拿下旗點後，它也會繼續推進。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"explosions are a little cheaper to draw too, the empty parts of every "
-"fireball are skipped"
-msgstr "爆炸效果的繪製負擔也稍微減輕了，現在會略過每個火球中的空白部分。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -50815,18 +50656,6 @@ msgstr "鏡頭拉遠約一半後，士兵就會改用遠景模型顯示。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "he tells you when your manpower is running low and when you are out"
-msgstr "人力即將耗盡和完全耗盡時，他都會通知你。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"he warns you about enemy air strikes and missile launches, and in FRONTLINES"
-" about your supply trucks under fire"
-msgstr "敵軍發動空襲或發射飛彈時，他會向你示警。在「前線」模式中，我方補給卡車遭受火力壓制時，他也會示警。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid ""
 "heavy artillery, a bomb, a TOS, a GRAD or a Shahed drone going off next to a"
 " house now blows smoke out of the other side of the house only, a few puffs "
@@ -50850,22 +50679,8 @@ msgstr ""
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"high command talks about a lot more of the battle now, all through the same "
-"radio sound as before"
-msgstr "現在最高指揮部會通報更多戰況，無線電音效維持不變。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "hits on props can now throw out scraps of paper, sparks and bits of debris"
 msgstr "場景物件被擊中時，現在可能會飛出紙屑、火花和碎片。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"if RESOLUTION is set to FULL in the options it still draws every pixel at "
-"every zoom"
-msgstr "若在選項中將「解析度」設為「完整」，在任何縮放倍率下依然會繪製每一個像素"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -50967,20 +50782,10 @@ msgstr "合作模式中，所有玩家都加入西方陣營。找好友一起玩
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "in multiplayer everyone hears their own side"
-msgstr "多人遊戲中每個人都會聽到自己陣營的聲音"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid ""
 "in the quiet before a wave there is one arrow in from their edge. once a "
 "wave is called there is an arrow in from each place it comes in at"
 msgstr "每波攻勢前的空檔，敵方那一側的地圖邊緣會有一個朝內的箭頭。一旦收到攻勢來襲的通知，這波敵軍的每個進場點都會出現朝內的箭頭。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "machine guns that start on the map get the new sandbags too"
-msgstr "開戰時就部署在地圖上的機槍也換上了新沙包。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -51069,14 +50874,6 @@ msgstr "在對戰中按 F8 開啟移軸效果，再按一次即可回到先前�
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid ""
-"prisoners. he tells you when you take a prisoner and when one of yours is "
-"captured, when a prisoner talks and gives away a base, when your guys are "
-"freed and when an exchange is done"
-msgstr "戰俘動態。你俘虜敵軍、我軍有人被俘、戰俘開口洩露基地位置、我軍人員獲釋或雙方完成交換戰俘時，他都會通知你"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "russian and ukrainian are next"
 msgstr "接下來是俄文與烏克蘭文"
 
@@ -51126,30 +50923,9 @@ msgstr "在大廳切離「防守」模式時，只要原本的席位還空著，
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"tanks, carriers, rocket launchers and the hind answer in their own words "
-"when you select them"
-msgstr "選取戰車、運兵車、火箭發射車和雌鹿直升機時，各單位都會用專屬台詞回應"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "thanks to the chinese players on the discord who went through the words with"
 " us. some words may still change as the new lines get checked"
 msgstr "感謝 Discord 上和我們一起校對文字的中文玩家。隨著新台詞陸續校對，部分用詞可能還會調整"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the A-10 is slower than the SU-35 and never breaks the sound barrier, so no "
-"sonic boom and no afterburner. it comes in low and steady"
-msgstr "A-10 比 SU-35 慢，且從不突破音障，因此沒有音爆也沒有後燃器。它會以低空平穩進場"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the AI general on the west calls in the A-10 the same way the east calls in "
-"the SU-35"
-msgstr "西方的 AI 將軍呼叫 A-10 的方式，與東方呼叫 SU-35 相同"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -51258,14 +51034,6 @@ msgstr "「前線」所有有河流的地圖現在都能使用架橋戰車，不
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"the bridge tank sets its bridge down exactly where its outline showed. it "
-"used to roll on a little before the bridge came down, so a base right across"
-" the river could stay cut off beside the new bridge"
-msgstr "架橋戰車現在會將橋精確放在預覽輪廓所示的位置。先前戰車會在放下橋前多往前開一小段，導致河對岸的基地即使就在新橋旁，也可能仍然無路可通。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "the bright patch on the ground round every date palm is gone. it flickered "
 "as you moved the camera, most of all in the market of the desert city. the "
 "sand round a palm is just a little darker now, and it holds still. on older "
@@ -51284,13 +51052,6 @@ msgstr "每座指揮部塔樓上的 C-RAM 都換了新的機砲模型，近看�
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"the card, the ring and the guide say A-10 STRIKE when you play the west, and"
-" the card shows the A-10"
-msgstr "遊玩西方陣營時，卡片、環形選單和指南都會顯示「A-10 空襲」，卡片上也會顯示 A-10"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "the circle around a town now goes around the houses of that town, so a "
 "village no longer runs out past its own circle"
 msgstr "城鎮周圍的圓圈現在會圈住該城鎮的所有房屋，村落不會再延伸到圈外"
@@ -51298,23 +51059,9 @@ msgstr "城鎮周圍的圓圈現在會圈住該城鎮的所有房屋，村落不
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"the closer a hit lands the more it counts, out to the edge of its crater. a "
-"bomb from the air reaches about 9 m, a big shell about 7, a mortar bomb "
-"about 2 and still counts as a third of a big shell"
-msgstr ""
-"落點越近，影響越大，範圍延伸至彈坑邊緣。航空炸彈的影響範圍約為 9 公尺，大口徑砲彈約 7 公尺，迫擊砲彈約 2 公尺，影響力仍為大口徑砲彈的三分之一"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "the computers in the research centre office are gone. their screens were "
 "facing out of the windows the wrong way"
 msgstr "移除了研究中心辦公室裡的電腦，因為螢幕方向擺反了，朝著窗外"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "the credits name reasonloc and every east voice actor now"
-msgstr "製作群名單現在列出了 reasonloc 和東方陣營的所有配音員"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -51342,13 +51089,6 @@ msgid ""
 "the east has its own buildings now and they no longer look like the west "
 "ones"
 msgstr "東方陣營現在有專屬建築，外觀不再和西方陣營相同"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the east has its own voice actors now, on the radio, in the fight and at "
-"high command"
-msgstr "東方陣營現在有專屬配音員，負責無線電通訊、戰場喊話和最高指揮部的語音"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -51391,47 +51131,9 @@ msgstr "過去三個版本加入的地表繪製加速功能在 Steam 版本中�
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"the ground takes a lot less work to draw now. when a match starts the game "
-"builds the ground for the map you are on, so your graphics card does less "
-"every frame for the same picture. it helps most when the ground fills the "
-"screen, zoomed out"
-msgstr ""
-"現在繪製地面所需的運算量大幅減少。對戰開始時，遊戲會先建構目前地圖的地面，讓顯示卡以更少的運算量繪製每個影格，畫面效果維持不變。拉遠視角、地面占滿螢幕時，效能提升最明顯。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the host can kick players. click a players seat and it says KICK, click "
-"again to CONFIRM KICK. they are out of the lobby straight away and that "
-"lobby will not take them back"
-msgstr "房主現在可以踢除玩家。點選玩家的席位就會顯示「踢除」，再點一次即可「確認踢除」。該玩家會立刻離開大廳，且無法再加入這個大廳。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the host can put a password on the lobby. click the PASSWORD row on the "
-"MATCH card, type it and press ENTER. everyone already in the lobby stays in,"
-" and clicking the row again turns it off"
-msgstr "房主可以為大廳設定密碼。點擊「對戰」卡片上的「密碼」列，輸入密碼後按 ENTER。已在大廳中的玩家不受影響，再次點擊該列即可關閉密碼"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "the host sees who is waiting on the AT THE DOOR card"
-msgstr "房主可以在「等候入場」卡片上看到有哪些玩家正在等候。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "the hosts MAP button no longer steps a lobby onto SEARCH AND DESTROY while "
 "it is locked"
 msgstr "「搜索殲滅」尚未解鎖時，房主按下「地圖」按鈕不會再讓大廳切換到該模式。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the jet cannon on both jets is the real thing now, a real A-10 GAU-8 firing "
-"on the range. the brrrt"
-msgstr "兩架戰機的機砲音效現已換成真實錄音——真正的 A-10 GAU-8 靶場實彈射擊聲，那標誌性的「brrrt」"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -51552,16 +51254,6 @@ msgstr "擁有空軍的陣營可以使用「凝固汽油彈」卡片。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid "the old box sandbags are gone from every machine gun"
-msgstr "所有機槍旁的舊式方塊狀沙包都已移除。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid "the old east radio voice is gone from the east, the rebels keep theirs"
-msgstr "東方陣營不再使用原本的無線電語音，叛軍則保留原有語音。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid ""
 "the radar truck is gone and the rebels build a FACTORY instead. it is a "
 "vehicle tunnel dug into the ground and every vehicle it builds drives up a "
@@ -51607,18 +51299,6 @@ msgstr "「防守」模式中的城鎮現在只顯示名稱，周圍不再有圓
 msgctxt "ui"
 msgid "the two computers on the desk in the HQ command tent are gone too"
 msgstr "指揮部指揮帳篷內桌上的兩台電腦也已移除"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"the west flies its own jet now. wherever the east calls in the SU-35, the "
-"west calls in an A-10 warthog. same card under VEHICLES, same price, built "
-"on the helipad after the research centre, same ring, two missiles on "
-"vehicles and the cannon on men, and it drops the JDAM too"
-msgstr ""
-"西方陣營現在有自己的噴射機了。凡是東方能呼叫 SU-35 的場合，西方都能呼叫 A-10 "
-"疣豬。使用「載具」分頁下的同一張卡片，價格相同，蓋好研究中心後就能在直升機起降坪建造。範圍圈也一樣，會用兩枚飛彈攻擊載具、用機砲攻擊步兵，也能投放 "
-"JDAM"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -51690,13 +51370,6 @@ msgstr "現在房屋倒塌時，煙塵會隨著樓層塌落，逐層從牆面噴
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
-"when a machine gun on a trench is finished it gets its own short trench "
-"running out to a round pit, and the gun stands at the front of the pit"
-msgstr "壕溝上的機槍陣地完工後，會有一條專屬的短壕溝通往一個圓形掩體坑，機槍就架在坑的前緣。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
 "when a section of an apartment block comes down every floor blows smoke out "
 "of both sides of the block as it lands on the one under it, and out of the "
 "end too when nothing stands next to it"
@@ -51730,34 +51403,8 @@ msgstr "加入遊戲時，已經熄滅的凝固汽油彈火焰不再於你的螢
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
-msgid ""
-"when you zoom out most of the way the game now draws the battle at a little "
-"less resolution than up close, so the frame rate holds up better when you "
-"can see the whole fight. it only does this on HIGH and below, the buttons "
-"and text stay sharp, and up close nothing changes"
-msgstr ""
-"鏡頭拉到接近最遠時，遊戲現在會以比近距離稍低的解析度繪製戰場，讓你在綜觀全局時也能維持較穩定的影格率。這項調整只適用於「高」及以下的畫質設定，按鈕和文字依然清晰，近看時則完全不變。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"where two caved in stretches of a trench meet there is no more pale flat "
-"patch in the ground, the earth is filled in all the way across"
-msgstr "兩段坍塌的壕溝交會處不再出現一塊顏色偏淺的平地，整個交會處都會填滿泥土。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
 msgid "you can change the key under HOTKEYS in the camera section"
 msgstr "你可以在「熱鍵」的「鏡頭」區段變更按鍵。"
-
-#: scripts/core/patch_notes.gd:43
-msgctxt "ui"
-msgid ""
-"you can pick the map in PERFORMANCE now. open it from SINGLE PLAYER, go to "
-"the MAP page, pick a map and a size and hit LOAD THIS MAP. the same battle "
-"gets set up on that map, men, tanks and bases on both sides"
-msgstr ""
-"現在可以在「效能」中選擇地圖。從「單人遊戲」開啟「效能」，切換到「地圖」頁面，選好地圖和尺寸，再按「載入這張地圖」。遊戲會在該地圖上重現同一場戰鬥，雙方都會部署士兵、戰車和基地。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -72166,6 +71813,341 @@ msgid ""
 "Your saved desert matches and FRONTLINES wars stay on the old desert. Start "
 "a new one to see the new map."
 msgstr "你先前儲存的沙漠對戰和「前線」戰局仍會使用舊版沙漠地圖。開啟新對戰或新戰局才能看到新地圖"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "script"
+msgid "Changes"
+msgstr "變更"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid "29 DEC"
+msgstr "12 月 29 日"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"A base keeps up to 4 drones ready, so a pilot who comes home empty still "
+"fills up. The enemy plays by the same rule. Ammo, grenades and rockets come "
+"back as fast as before."
+msgstr "每座基地最多會備妥 4 架無人機，所以操作手即使空手回到基地，仍能一次補滿。敵方也適用同樣的規則。彈藥、手榴彈和火箭彈的補給速度則維持不變"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid "CHANGES"
+msgstr "變更"
+
+#: scripts/core/patch_notes.gd:43
+msgctxt "ui"
+msgid ""
+"FPV drones come back slower at a base. A base now gives its drone pilots one"
+" new drone every 15 seconds, and all the pilots there share it. Before, "
+"every pilot got a new one each second, so a few pilots parked at a base "
+"could send drones without end."
+msgstr ""
+"基地補充 FPV 無人機的速度變慢了。現在每座基地每 15 秒只補充 1 架無人機，供該基地的所有無人機操作手共用。以前每名操作手每秒都能補到 1 "
+"架，所以只要讓幾名操作手留在基地，就能不停地派出無人機"
+
+#~ msgctxt "script"
+#~ msgid "trenches, bridge tank, multiplayer lobby"
+#~ msgstr "壕溝、架橋戰車、多人遊戲大廳"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "DEFEND. dig in at the start, the enemy wave coming in, the wave cleared, "
+#~ "hold the line, fall back to the next point and hold the last one"
+#~ msgstr "防守。開局構築陣地、敵軍來襲、殲滅這波敵軍、堅守防線、後撤至下一個據點，以及死守最後一個據點"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "FRONTLINES. a town captured or lost, a breakthrough, H-hour and an operation"
+#~ " called off, the army breaking and the front holding again, the war won or "
+#~ "lost"
+#~ msgstr "前線。攻下或丟失城鎮、突破防線、進攻發起時刻到來、作戰行動取消、部隊潰敗、防線重新穩住，以及戰爭的勝敗"
+
+#~ msgctxt "ui"
+#~ msgid "HIGH COMMAND"
+#~ msgstr "最高指揮部"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "LOAD THIS MAP works in SINGLE PLAYER again. it kept saying SINGLE PLAYER "
+#~ "ONLY there"
+#~ msgstr "「單人遊戲」中的「載入此地圖」又能用了。之前在這裡總會顯示「僅限單人遊戲」"
+
+#~ msgctxt "ui"
+#~ msgid "MACHINE GUN NESTS"
+#~ msgstr "機槍陣地"
+
+#~ msgctxt "ui"
+#~ msgid "MULTIPLAYER LOBBY"
+#~ msgstr "多人遊戲大廳"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "SEARCH AND DESTROY. the zone closing, get inside the zone, you are outside "
+#~ "the zone, and a team wiped out"
+#~ msgstr "「搜索殲滅」：安全區正在縮小、請進入安全區、你已在安全區外，以及隊伍全滅等提示"
+
+#~ msgctxt "ui"
+#~ msgid "SQUADS. he tells you when a squad is wiped out"
+#~ msgstr "「小隊」：有小隊全滅時，他會通知你"
+
+#~ msgctxt "ui"
+#~ msgid "THE A-10"
+#~ msgstr "A-10"
+
+#~ msgctxt "ui"
+#~ msgid "THE EAST SPEAKS"
+#~ msgstr "東方陣營開口了"
+
+#~ msgctxt "ui"
+#~ msgid "THREE SIDES. one side out of the fight"
+#~ msgstr "三方交戰，一方出局"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "a bit less of a stutter in the moment the bridge tank puts its bridge down"
+#~ msgstr "架橋戰車放下橋樑的瞬間，卡頓稍微減少"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "a bridge tank sent to lay a bridge from far away no longer gives up and "
+#~ "turns back halfway while it is still getting there"
+#~ msgstr "從遠處奉命前往架橋的架橋戰車，不會再沒到目的地就半途折返"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "a carpet bomb run down a trench line now batters it and caves it in. about "
+#~ "100 bombs along one line cave in nearly all of it"
+#~ msgstr "現在沿著壕溝實施地毯式轟炸，會把壕溝炸得嚴重受損並塌陷。沿線投下約 100 枚炸彈，幾乎能炸塌整條壕溝"
+
+#~ msgctxt "ui"
+#~ msgid "a game with a password says so in the open games list"
+#~ msgstr "開放加入的對戰清單會標示哪些對戰設有密碼"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "a machine gun put down out in the open gets a horseshoe of sandbags round it"
+#~ " and a platform of bags under it"
+#~ msgstr "架設在空曠處的機槍，周圍會堆起馬蹄形沙包牆，下方也會以沙包墊成平台"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "anyone who joins after that gets the password page first. a wrong password "
+#~ "tells them so and they can try again. until they get it right they get no "
+#~ "seat, no chat and no way into the match"
+#~ msgstr "之後加入的玩家會先看到密碼頁面。輸入錯誤時會收到提示，可以再試一次。輸入正確前，玩家無法取得席位、聊天或進入對戰。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "big shells and bombs now break a trench when they land next to it, not only "
+#~ "when they land right in it. before, a carpet bomb or a barrage could cover "
+#~ "the ground round a trench line in craters and leave the trench standing"
+#~ msgstr "大型砲彈和炸彈現在落在壕溝旁就能炸毀壕溝，不必直接落入溝內。先前即使地毯式轟炸或密集砲擊把整條壕溝周圍炸得滿是彈坑，壕溝仍可能完好無損。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "east high command has its own voice with the same radio sound as the west, "
+#~ "and the subtitle types what he says"
+#~ msgstr "東方最高指揮部有了專屬配音，無線電音效與西方相同，字幕也會逐字顯示他的話。"
+
+#~ msgctxt "ui"
+#~ msgid "east soldiers shout in three different voices now instead of one"
+#~ msgstr "東方士兵現在有三種不同的呼喊聲線，不再只有一種"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "every east squad, tank crew, helicopter pilot and supply driver has its own "
+#~ "voice on the radio"
+#~ msgstr "每個東方小隊、戰車車組、直升機飛行員與補給車駕駛都有各自的無線電語音"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "every machine gun uses our real sandbags now, laid side by side and on top "
+#~ "of each other like bricks, round the pit and in front of the gun"
+#~ msgstr "現在每挺機槍都用上了我們的實體沙包，像砌磚一樣並排堆疊在掩體四周和機槍前方。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "every warning has its own line. when the enemy is taking one of your bases "
+#~ "he says so, and when a building of your base is hit he names it, barracks, "
+#~ "factory, research block, helipad, medic tent, docks or missile silo"
+#~ msgstr ""
+#~ "每種警報都有專屬語音。敵軍正在占領你的某座基地時，他會出聲示警；基地內的建築遭到攻擊時，他還會指明是哪棟建築：兵營、工廠、研究大樓、直升機坪、醫療帳篷、碼頭或飛彈發射井。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "explosions are a little cheaper to draw too, the empty parts of every "
+#~ "fireball are skipped"
+#~ msgstr "爆炸效果的繪製負擔也稍微減輕了，現在會略過每個火球中的空白部分。"
+
+#~ msgctxt "ui"
+#~ msgid "he tells you when your manpower is running low and when you are out"
+#~ msgstr "人力即將耗盡和完全耗盡時，他都會通知你。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "he warns you about enemy air strikes and missile launches, and in FRONTLINES"
+#~ " about your supply trucks under fire"
+#~ msgstr "敵軍發動空襲或發射飛彈時，他會向你示警。在「前線」模式中，我方補給卡車遭受火力壓制時，他也會示警。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "high command talks about a lot more of the battle now, all through the same "
+#~ "radio sound as before"
+#~ msgstr "現在最高指揮部會通報更多戰況，無線電音效維持不變。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "if RESOLUTION is set to FULL in the options it still draws every pixel at "
+#~ "every zoom"
+#~ msgstr "若在選項中將「解析度」設為「完整」，在任何縮放倍率下依然會繪製每一個像素"
+
+#~ msgctxt "ui"
+#~ msgid "in multiplayer everyone hears their own side"
+#~ msgstr "多人遊戲中每個人都會聽到自己陣營的聲音"
+
+#~ msgctxt "ui"
+#~ msgid "machine guns that start on the map get the new sandbags too"
+#~ msgstr "開戰時就部署在地圖上的機槍也換上了新沙包。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "prisoners. he tells you when you take a prisoner and when one of yours is "
+#~ "captured, when a prisoner talks and gives away a base, when your guys are "
+#~ "freed and when an exchange is done"
+#~ msgstr "戰俘動態。你俘虜敵軍、我軍有人被俘、戰俘開口洩露基地位置、我軍人員獲釋或雙方完成交換戰俘時，他都會通知你"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "tanks, carriers, rocket launchers and the hind answer in their own words "
+#~ "when you select them"
+#~ msgstr "選取戰車、運兵車、火箭發射車和雌鹿直升機時，各單位都會用專屬台詞回應"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the A-10 is slower than the SU-35 and never breaks the sound barrier, so no "
+#~ "sonic boom and no afterburner. it comes in low and steady"
+#~ msgstr "A-10 比 SU-35 慢，且從不突破音障，因此沒有音爆也沒有後燃器。它會以低空平穩進場"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the AI general on the west calls in the A-10 the same way the east calls in "
+#~ "the SU-35"
+#~ msgstr "西方的 AI 將軍呼叫 A-10 的方式，與東方呼叫 SU-35 相同"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the bridge tank sets its bridge down exactly where its outline showed. it "
+#~ "used to roll on a little before the bridge came down, so a base right across"
+#~ " the river could stay cut off beside the new bridge"
+#~ msgstr "架橋戰車現在會將橋精確放在預覽輪廓所示的位置。先前戰車會在放下橋前多往前開一小段，導致河對岸的基地即使就在新橋旁，也可能仍然無路可通。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the card, the ring and the guide say A-10 STRIKE when you play the west, and"
+#~ " the card shows the A-10"
+#~ msgstr "遊玩西方陣營時，卡片、環形選單和指南都會顯示「A-10 空襲」，卡片上也會顯示 A-10"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the closer a hit lands the more it counts, out to the edge of its crater. a "
+#~ "bomb from the air reaches about 9 m, a big shell about 7, a mortar bomb "
+#~ "about 2 and still counts as a third of a big shell"
+#~ msgstr ""
+#~ "落點越近，影響越大，範圍延伸至彈坑邊緣。航空炸彈的影響範圍約為 9 公尺，大口徑砲彈約 7 公尺，迫擊砲彈約 2 公尺，影響力仍為大口徑砲彈的三分之一"
+
+#~ msgctxt "ui"
+#~ msgid "the credits name reasonloc and every east voice actor now"
+#~ msgstr "製作群名單現在列出了 reasonloc 和東方陣營的所有配音員"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the east has its own voice actors now, on the radio, in the fight and at "
+#~ "high command"
+#~ msgstr "東方陣營現在有專屬配音員，負責無線電通訊、戰場喊話和最高指揮部的語音"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the ground takes a lot less work to draw now. when a match starts the game "
+#~ "builds the ground for the map you are on, so your graphics card does less "
+#~ "every frame for the same picture. it helps most when the ground fills the "
+#~ "screen, zoomed out"
+#~ msgstr ""
+#~ "現在繪製地面所需的運算量大幅減少。對戰開始時，遊戲會先建構目前地圖的地面，讓顯示卡以更少的運算量繪製每個影格，畫面效果維持不變。拉遠視角、地面占滿螢幕時，效能提升最明顯。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the host can kick players. click a players seat and it says KICK, click "
+#~ "again to CONFIRM KICK. they are out of the lobby straight away and that "
+#~ "lobby will not take them back"
+#~ msgstr "房主現在可以踢除玩家。點選玩家的席位就會顯示「踢除」，再點一次即可「確認踢除」。該玩家會立刻離開大廳，且無法再加入這個大廳。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the host can put a password on the lobby. click the PASSWORD row on the "
+#~ "MATCH card, type it and press ENTER. everyone already in the lobby stays in,"
+#~ " and clicking the row again turns it off"
+#~ msgstr "房主可以為大廳設定密碼。點擊「對戰」卡片上的「密碼」列，輸入密碼後按 ENTER。已在大廳中的玩家不受影響，再次點擊該列即可關閉密碼"
+
+#~ msgctxt "ui"
+#~ msgid "the host sees who is waiting on the AT THE DOOR card"
+#~ msgstr "房主可以在「等候入場」卡片上看到有哪些玩家正在等候。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the jet cannon on both jets is the real thing now, a real A-10 GAU-8 firing "
+#~ "on the range. the brrrt"
+#~ msgstr "兩架戰機的機砲音效現已換成真實錄音——真正的 A-10 GAU-8 靶場實彈射擊聲，那標誌性的「brrrt」"
+
+#~ msgctxt "ui"
+#~ msgid "the old box sandbags are gone from every machine gun"
+#~ msgstr "所有機槍旁的舊式方塊狀沙包都已移除。"
+
+#~ msgctxt "ui"
+#~ msgid "the old east radio voice is gone from the east, the rebels keep theirs"
+#~ msgstr "東方陣營不再使用原本的無線電語音，叛軍則保留原有語音。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "the west flies its own jet now. wherever the east calls in the SU-35, the "
+#~ "west calls in an A-10 warthog. same card under VEHICLES, same price, built "
+#~ "on the helipad after the research centre, same ring, two missiles on "
+#~ "vehicles and the cannon on men, and it drops the JDAM too"
+#~ msgstr ""
+#~ "西方陣營現在有自己的噴射機了。凡是東方能呼叫 SU-35 的場合，西方都能呼叫 A-10 "
+#~ "疣豬。使用「載具」分頁下的同一張卡片，價格相同，蓋好研究中心後就能在直升機起降坪建造。範圍圈也一樣，會用兩枚飛彈攻擊載具、用機砲攻擊步兵，也能投放 "
+#~ "JDAM"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "when a machine gun on a trench is finished it gets its own short trench "
+#~ "running out to a round pit, and the gun stands at the front of the pit"
+#~ msgstr "壕溝上的機槍陣地完工後，會有一條專屬的短壕溝通往一個圓形掩體坑，機槍就架在坑的前緣。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "when you zoom out most of the way the game now draws the battle at a little "
+#~ "less resolution than up close, so the frame rate holds up better when you "
+#~ "can see the whole fight. it only does this on HIGH and below, the buttons "
+#~ "and text stay sharp, and up close nothing changes"
+#~ msgstr ""
+#~ "鏡頭拉到接近最遠時，遊戲現在會以比近距離稍低的解析度繪製戰場，讓你在綜觀全局時也能維持較穩定的影格率。這項調整只適用於「高」及以下的畫質設定，按鈕和文字依然清晰，近看時則完全不變。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "where two caved in stretches of a trench meet there is no more pale flat "
+#~ "patch in the ground, the earth is filled in all the way across"
+#~ msgstr "兩段坍塌的壕溝交會處不再出現一塊顏色偏淺的平地，整個交會處都會填滿泥土。"
+
+#~ msgctxt "ui"
+#~ msgid ""
+#~ "you can pick the map in PERFORMANCE now. open it from SINGLE PLAYER, go to "
+#~ "the MAP page, pick a map and a size and hit LOAD THIS MAP. the same battle "
+#~ "gets set up on that map, men, tanks and bases on both sides"
+#~ msgstr ""
+#~ "現在可以在「效能」中選擇地圖。從「單人遊戲」開啟「效能」，切換到「地圖」頁面，選好地圖和尺寸，再按「載入這張地圖」。遊戲會在該地圖上重現同一場戰鬥，雙方都會部署士兵、戰車和基地。"
 
 #~ msgctxt "ui"
 #~ msgid "11 DEC"
