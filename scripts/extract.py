@@ -625,7 +625,7 @@ DERIVED_TEXTS: dict[str, list[tuple[str, tuple[str, ...], str]]] = {
     "scripts/ui/napalm_aim.gd": [('"NAPALM  " + MountainShield.why(',
         ("NAPALM  ONLY WHERE YOU CAN SEE", "NAPALM  THE ROCK STOPS IT"), "script")],
     # 士兵上次移動的原因：沙盒「小隊」面板的 LAST MOVED BECAUSE 欄把 SoldierBrain._why 轉大寫畫出。
-    # shortcut: 只收 build 27764010 新增、預設會出現的代碼；更早的約百個（SHOT-FROM 等）仍是英文，要補時一起收
+    # shortcut: 只收 build 27764010 新增、預設會出現的代碼；更早的（SHOT-FROM 等，至少 31 個）仍是英文，要補時一起收
     "scripts/ai/snap_shot.gd": [('_why = "bay-shot"', ("BAY-SHOT",), "script")],
     "scripts/ai/hatch_up.gd": [('_why = "hatch-up"', ("HATCH-UP",), "script")],
     "scripts/ai/house_shot.gd": [('_why = "house-shot"', ("HOUSE-SHOT",), "script")],
