@@ -71830,7 +71830,7 @@ msgid ""
 "A base keeps up to 4 drones ready, so a pilot who comes home empty still "
 "fills up. The enemy plays by the same rule. Ammo, grenades and rockets come "
 "back as fast as before."
-msgstr "每座基地最多會備妥 4 架無人機，所以操作手即使空手回到基地，仍能一次補滿。敵方也適用同樣的規則。彈藥、手榴彈和火箭彈的補給速度則維持不變"
+msgstr "每座基地最多會備妥 4 架無人機，所以操作手即使空手回到基地，仍能補滿。敵方也適用同樣的規則。彈藥、手榴彈和火箭彈的補給速度則維持不變"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
