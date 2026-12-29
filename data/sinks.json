@@ -274,6 +274,7 @@
     "scripts/ui/lighting_switch.gdc",
     "scripts/ui/lobby_map_card.gdc",
     "scripts/ui/lobby_parts.gdc",
+    "scripts/ui/map_mountains.gdc",
     "scripts/ui/map_pencil.gdc",
     "scripts/ui/map_ping.gdc",
     "scripts/ui/menu.gdc",

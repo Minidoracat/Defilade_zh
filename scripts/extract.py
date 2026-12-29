@@ -562,6 +562,14 @@ DISPLAY_LITERALS: dict[str, set[str]] = {
     "scripts/world/italian_valleys.gd": {"RIVA OVEST", "RIVA EST", "SAN LUCA", "PRATO LUNGO", "OLMO", "VIGNA", "PINETA", "LE FONTI"},
     "scripts/world/breakthrough_valley.gd": {"LE FORNAIE", "LIMONAIA", "I GELSI"},
     "scripts/world/mall_gen.gd": {"CENTRE COURT", "FOOD COURT", "CINEMA"},
+    # 空心山：地圖標記兼據點名、轟炸被山擋下的理由（前面另接 "AIR STRIKE  " 等，見 DERIVED_TEXTS）
+    "scripts/world/mountain_flag.gd": {"THE HOLLOW MOUNTAIN"},
+    "scripts/world/mountain_shield.gd": {"THE ROCK STOPS IT", "ONLY WHERE YOU CAN SEE"},
+    # 不能蓋在這裡的理由，由 command.gd 畫在游標旁
+    "scripts/world/old_stones.gd": {"ON OLD RUINS"},
+    "scripts/logistics/supply_net.gd": {"AGAINST THE CLIFF", "TOO NEAR THE CLIFF EDGE", "BLOCKS THE WAY UP", "ON THE RUINS",
+        "NO ROAD UP THIS HILL", "NO ROAD UP HERE", "NOT ON HIGH GROUND", "ON A FACILITY", "ON A BUNKER", "ENTRANCE BLOCKED",
+        "BLOCKS THE DEPOT"},
 }
 
 # 遊戲畫出前才改寫（取代、切段、轉大寫）的字串，原始碼裡沒有字面：該行含錨點時一併收這些衍生 msgid。
@@ -608,6 +616,14 @@ DERIVED_TEXTS: dict[str, list[tuple[str, tuple[str, ...], str]]] = {
     "scripts/world/mall_arcade.gd": [('word + " COURT"', ("NORTH COURT", "SOUTH COURT", "WEST COURT", "EAST COURT"), "script")],
     # AarStory._a(HULL_WORD) 拼出的車種：沒有原大小寫的條目會轉大寫查到 A LORRY（base_worth 的「每輛卡車」）
     "scripts/ui/aar_story.gd": [('"TRUCK": "lorry"', ("a lorry",), "script")],
+    # MountainShield.why 的理由直接接在指令名後面，中間兩個空格不是切句點
+    "scripts/ui/strike_clicks.gd": [('"AIR STRIKE  " + MountainShield.why(',
+        ("AIR STRIKE  ONLY WHERE YOU CAN SEE", "AIR STRIKE  THE ROCK STOPS IT"), "script")],
+    "scripts/ui/command.gd": [('MountainShield.why(from, "NOT IN SIGHT")', ("AIR STRIKE  NOT IN SIGHT",), "script")],
+    "scripts/ui/mine_drop_aim.gd": [('"MINE DROP  " + MountainShield.why(',
+        ("MINE DROP  ONLY WHERE YOU CAN SEE", "MINE DROP  THE ROCK STOPS IT"), "script")],
+    "scripts/ui/napalm_aim.gd": [('"NAPALM  " + MountainShield.why(',
+        ("NAPALM  ONLY WHERE YOU CAN SEE", "NAPALM  THE ROCK STOPS IT"), "script")],
 }
 
 FUNC_DECL_RE = re.compile(r"^(?:static\s+)?func\s+([A-Za-z0-9_]+)")
