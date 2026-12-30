@@ -28,7 +28,7 @@ import build
 import dump
 import extract
 import gdc_const
-from game_paths import GameInstall, find_game_installs, launch_blocked, require_launch
+from game_paths import GameInstall, LaunchBlocked, find_game_installs, launch_blocked, require_launch
 from steam_watch import MAX_BODY, is_newer, load_builds
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -421,7 +421,7 @@ def pick_base(appid: str, builds: dict) -> tuple[Path, str] | None:
 def _step(stage: str, fn, *args, **kw):
     try:
         return fn(*args, **kw)
-    except AnalysisError:
+    except (AnalysisError, LaunchBlocked):
         raise
     except Exception as e:  # noqa: BLE001 — 任何失敗都記成這個階段，下一輪重試
         raise AnalysisError(stage, f"{type(e).__name__}: {e}") from e
@@ -506,25 +506,27 @@ def process(inst: GameInstall, builds: dict, force: bool = False, post: bool = T
         return None
     work = work_dir(appid, buildid)
     if force:
+        if why := launch_blocked():
+            log(f"{appid} build {buildid} 沒有重新分析，舊結果留著：{why}")
+            return None
         shutil.rmtree(work, ignore_errors=True)
-    res_path, err_path = work / "result.json", work / "error.json"
+    res_path, err_path, wait_path = work / "result.json", work / "error.json", work / "waiting.json"
     if res_path.exists():
         res = json.loads(res_path.read_text(encoding="utf-8"))
     else:
         errs = json.loads(err_path.read_text(encoding="utf-8")) if err_path.exists() else {"count": 0}
         if errs["count"] >= MAX_TRIES:
             return None
-        if why := launch_blocked():  # 不算失敗、不寫 result.json：這一版一直留著待分析，能開遊戲的那一輪會補做
-            wait_path = work / "waiting.json"
-            if not wait_path.exists():
-                work.mkdir(parents=True, exist_ok=True)
-                _write_json(wait_path, {"why": why})
-                log(f"{appid} build {buildid} 還沒分析：{why}")
-            return None
-        log(f"分析 {appid} build {buildid}")
         work.mkdir(parents=True, exist_ok=True)
         try:
+            require_launch()
+            log(f"分析 {appid} build {buildid}")
             report = analyze(appid, inst.path, buildid, builds)
+        except LaunchBlocked as e:  # 不算失敗、不寫 result.json：這一版留著待分析，能開遊戲的那一輪會補做
+            if not wait_path.exists():
+                _write_json(wait_path, {"why": str(e)})
+                log(f"{appid} build {buildid} 還沒分析：{e}")
+            return None
         except Exception as e:  # noqa: BLE001 — 排程沒有主控台，失敗要記下來
             stage, msg = (e.stage, e.msg) if isinstance(e, AnalysisError) else ("分析", f"{type(e).__name__}: {e}")
             errs = {"count": errs["count"] + 1, "stage": stage, "message": msg}
@@ -539,6 +541,7 @@ def process(inst: GameInstall, builds: dict, force: bool = False, post: bool = T
             return None
         res = {"report": report, "post": is_newer(buildid, builds[appid]["buildid"]), "posted": False}
         _write_json(res_path, res)
+        wait_path.unlink(missing_ok=True)
         log(f"{appid} build {buildid} 分析完成：文本{'需要' if report['text'] else '不需要'}補譯，"
             f"程式{'需要' if report['code'] else '不需要'}修改")
     if post and res["post"] and not res["posted"]:
@@ -608,9 +611,6 @@ def main() -> int:
         except Exception as e:  # noqa: BLE001 — 同上，排程沒有主控台
             log(f"排程失敗：{type(e).__name__}: {e}")
             return 1
-    if why := launch_blocked():
-        print(f"[ERROR] 沒有分析：{why}", file=sys.stderr)
-        return 1
     if game_running():
         print("[ERROR] 遊戲正在執行，關掉再跑。", file=sys.stderr)
         return 1
@@ -624,7 +624,8 @@ def main() -> int:
         return 1
     res = process(installs[0], load_builds(), force=args.force, post=not args.no_post)
     if res is None:
-        print("[ERROR] 沒有分析：Steam 還沒更新完、找不到 appmanifest，或已連續失敗（見 temp/watch/watch.log）", file=sys.stderr)
+        why = launch_blocked() or "Steam 還沒更新完、找不到 appmanifest，或已連續失敗（見 temp/watch/watch.log）"
+        print(f"[ERROR] 沒有分析：{why}", file=sys.stderr)
         return 1
     rep = res["report"]
     print(rep["summary"])

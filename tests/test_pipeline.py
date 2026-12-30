@@ -1999,6 +1999,12 @@ def test_game_watch_process_retries_and_resends(tmp_path: Path, monkeypatch: pyt
     assert game_watch.process(inst, builds)["post"] is False and len(sent) == 2
 
 
+@pytest.fixture(autouse=True)
+def no_launch_rule(tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch) -> None:
+    """跑測試的電腦可能放了「不開遊戲」的設定，不讓它影響測試。"""
+    monkeypatch.setattr(game_paths, "LAUNCH_RULE", tmp_path_factory.getbasetemp() / "no-launch-rule.json")
+
+
 def test_launch_rule_stops_every_tool_that_opens_the_game(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     game = tmp_path / "game"
     game.mkdir()
@@ -2026,14 +2032,15 @@ def test_launch_rule_stops_every_tool_that_opens_the_game(tmp_path: Path, monkey
         rule.write_text(json.dumps({"lease": str(lease)}), encoding="utf-8")
         lease.write_text(json.dumps({"granted": [grant] if grant else []}), encoding="utf-8")
 
-    now, mine = time.time(), {"occupy": True, "run": "非 PZ 遊戲：Defilade：傾印"}
+    now = time.time()
+    mine = {"occupy": True, "run": "非 PZ 遊戲：Defilade：傾印", "start": now - 60}
     blocked = {
         "這台不開": lambda: rule.write_text('{"deny": "另一台會被登出"}', encoding="utf-8"),
         "設定檔壞掉": lambda: rule.write_text("{", encoding="utf-8"),
         "沒人排到": granted,
-        "還沒輪到": lambda: granted(**mine),
+        "有名額但還在等計時輪": lambda: granted(occupy=True, run=mine["run"], until=now + 3600),
         "過期": lambda: granted(**mine, until=now - 1),
-        "別的遊戲": lambda: granted(occupy=True, run="非 PZ 遊戲：矮人要塞", until=now + 60),
+        "別的遊戲": lambda: granted(**mine | {"run": "非 PZ 遊戲：矮人要塞"}, until=now + 60),
     }
     for name, setup in blocked.items():
         setup()
@@ -2048,11 +2055,24 @@ def test_launch_rule_stops_every_tool_that_opens_the_game(tmp_path: Path, monkey
     assert [p.name for p in work.iterdir()] == ["waiting.json"]  # 記成待分析，不算失敗
     assert (tmp_path / "watch" / "watch.log").read_text(encoding="utf-8").count("還沒分析") == 1  # 每 15 分鐘一輪，只記一次
 
+    def lapse(*_: object) -> dict:  # 傾印完名額到期，自檢才被擋
+        granted()
+        return game_watch._step("自檢", game_watch.run_selfcheck, game, work)
+
     granted(**mine, until=now + 60)
     assert game_paths.launch_blocked() is None
+    monkeypatch.setattr(game_watch, "analyze", lapse)
+    assert game_watch.process(inst, builds) is None and not (work / "error.json").exists() and not opened
+
+    granted(**mine, until=now + 60)
     monkeypatch.setattr(game_watch, "analyze", lambda appid, *_: {"appid": appid, "text": None, "code": None})
     monkeypatch.setattr(game_watch, "dispatch", lambda *_: None)
     assert game_watch.process(inst, builds)["posted"]  # 能開之後同一版照常補做
+    assert [p.name for p in work.iterdir()] == ["result.json"]
+
+    granted()
+    assert game_watch.process(inst, builds, force=True) is None and (work / "result.json").exists()  # 不能重跑就別刪舊結果
+    assert game_watch.process(inst, builds)["posted"]  # 已有結果的照常讀得到
 
 
 def test_mirror_watch_flags_broken_mirror() -> None:
