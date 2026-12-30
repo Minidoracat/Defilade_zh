@@ -475,16 +475,25 @@ def analyze(appid: str, game_dir: Path, buildid: str, builds: dict) -> dict:
     return report
 
 
-def dispatch(report: dict, game_dir: Path) -> None:
-    """交給 game-watch workflow 開 issue（由 github-actions[bot] 寫，維護者才收得到通知）。"""
-    clean = {k: sanitize(v, game_dir) if isinstance(v, str) else v for k, v in report.items()}
+def _run_workflow(inputs: dict) -> None:
     r = subprocess.run(
-        ["gh", "workflow", "run", "game-watch.yml", "--json"],
-        input=json.dumps({"report": json.dumps(clean, ensure_ascii=False)}, ensure_ascii=False),
+        ["gh", "workflow", "run", "game-watch.yml", "--json"], input=json.dumps(inputs, ensure_ascii=False),
         cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", creationflags=NO_WINDOW,
     )
     if r.returncode:
         raise RuntimeError(f"gh workflow run 失敗：{r.stderr.strip()}")
+
+
+def dispatch(report: dict, game_dir: Path) -> None:
+    """交給 game-watch workflow 開 issue（由 github-actions[bot] 寫，維護者才收得到通知）。"""
+    clean = {k: sanitize(v, game_dir) if isinstance(v, str) else v for k, v in report.items()}
+    _run_workflow({"report": json.dumps(clean, ensure_ascii=False)})
+
+
+def request_detect() -> None:
+    """請 workflow 現在就查 Steam、開「遊戲更新」issue：它自己的排程實際隔好幾小時才跑一次。
+    直接問 Steam（steamcmd）；api.steamcmd.net 剛更新時可能還是舊資料。"""
+    _run_workflow({"source": "steamcmd"})
 
 
 def _write_json(path: Path, data: dict) -> None:
@@ -523,9 +532,20 @@ def process(inst: GameInstall, builds: dict, force: bool = False, post: bool = T
             log(f"分析 {appid} build {buildid}")
             report = analyze(appid, inst.path, buildid, builds)
         except LaunchBlocked as e:  # 不算失敗、不寫 result.json：這一版留著待分析，能開遊戲的那一輪會補做
-            if not wait_path.exists():
-                _write_json(wait_path, {"why": str(e)})
+            if wait_path.exists():
+                wait = json.loads(wait_path.read_text(encoding="utf-8"))
+            else:
+                wait = {"why": str(e), "notified": False}
+                _write_json(wait_path, wait)
                 log(f"{appid} build {buildid} 還沒分析：{e}")
+            if post and not wait.get("notified") and is_newer(buildid, builds[appid]["buildid"]):
+                try:
+                    request_detect()
+                except Exception as err:  # noqa: BLE001 — 下一輪再試
+                    log(f"{appid} build {buildid} 觸發更新偵測失敗：{err}")
+                    return None
+                _write_json(wait_path, wait | {"notified": True})
+                log(f"{appid} build {buildid} 已觸發更新偵測")
             return None
         except Exception as e:  # noqa: BLE001 — 排程沒有主控台，失敗要記下來
             stage, msg = (e.stage, e.msg) if isinstance(e, AnalysisError) else ("分析", f"{type(e).__name__}: {e}")

@@ -78,7 +78,7 @@ v0.3.1 起兩個平台共用同一個 Release。`scripts/install.sh` 讀取套�
 | 補譯 | 新增原文（相對 repo 的 pot）、extract 分不出的新字串、抽取規則沒涵蓋的新腳本 |
 | 程式 | 遊戲引擎版本（ICU 斷行資料要同版）、`.gdc` 格式、切字函式掛鉤、要修補的檔案清單、抽不到原文的來源檔（資料檔格式變了時 extract 會靜默回空）、新的 `split(" ")` 自繪換行函式、修補器沒處理的文字繪製 API、掛上中文化後的腳本自檢 |
 
-**不能隨便開遊戲的電腦**：同一個 Steam 帳號在兩台電腦同時開遊戲，另一台會被登出。家目錄放 `.config/defilade-zh/launch.json`，`dump.py`、`dev_game.py probe`、`game_watch.py` 就會先看它：`{"deny": "原因"}` 一律不開；`{"lease": "<排隊狀態檔>"}` 要排到名額才開，登記的名稱要帶 Defilade。沒有這個檔就不限制。被擋下時監測不算失敗，在 `temp/watch/<appid>/<buildid>/waiting.json` 和 `watch.log` 記成「還沒分析」，等能開的那一輪補做。
+**不能隨便開遊戲的電腦**：同一個 Steam 帳號在兩台電腦同時開遊戲，另一台會被登出。家目錄放 `.config/defilade-zh/launch.json`，`dump.py`、`dev_game.py probe`、`game_watch.py` 就會先看它：`{"deny": "原因"}` 一律不開；`{"lease": "<排隊狀態檔>"}` 要排到名額才開，登記的名稱要帶 Defilade。沒有這個檔就不限制。被擋下時監測不算失敗，在 `temp/watch/<appid>/<buildid>/waiting.json` 和 `watch.log` 記成「還沒分析」，等能開的那一輪補做；比已支援版本新的 build 會同時觸發一次 workflow 的偵測（`source=steamcmd`），馬上開「遊戲更新」issue，觸發失敗就下一輪再試。不靠 workflow 自己的排程，因為它寫每 30 分鐘、實際間隔中位 6.1 小時、最長 11.1 小時（最近 60 次，2026-12-31 查）。
 
 **補跑「還沒分析」的 build**：在排得到名額的電腦（下面叫測試機）跑完整個分析，把結果傳回原本的電腦，排程會接著送出報告。指令都在 Git Bash 執行。不開遊戲的部分 2026-12-31 都試過：打包、解開、沒名額時擋下、反編譯到比對、收回結果、排程讀到後送出（用現成的傾印代替，送出沒有真的寄）。**第 3 步裡開遊戲的傾印和自檢還沒在測試機實跑過。**
 

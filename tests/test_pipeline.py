@@ -2020,6 +2020,7 @@ def test_launch_rule_stops_every_tool_that_opens_the_game(tmp_path: Path, monkey
     man.write_text('"buildid" "200"\n"StateFlags" "4"', encoding="utf-8")
     monkeypatch.setattr(game_watch, "WATCH", tmp_path / "watch")
     monkeypatch.setattr(game_watch, "manifest_of", lambda inst: man)
+    monkeypatch.setattr(game_watch, "request_detect", lambda: None)
     inst, builds = game_watch.GameInstall(5246700, "正式版", game), {"5246700": {"name": "正式版", "buildid": "100"}}
     out = tmp_path / "probe.json"
     out.touch()
@@ -2073,6 +2074,36 @@ def test_launch_rule_stops_every_tool_that_opens_the_game(tmp_path: Path, monkey
     granted()
     assert game_watch.process(inst, builds, force=True) is None and (work / "result.json").exists()  # 不能重跑就別刪舊結果
     assert game_watch.process(inst, builds)["posted"]  # 已有結果的照常讀得到
+
+
+def test_blocked_build_asks_for_detection_until_it_works_once(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    rule, man = tmp_path / "launch.json", tmp_path / "appmanifest_5246700.acf"
+    rule.write_text('{"deny": "另一台會被登出"}', encoding="utf-8")
+    monkeypatch.setattr(game_paths, "LAUNCH_RULE", rule)
+    monkeypatch.setattr(game_watch, "WATCH", tmp_path / "watch")
+    monkeypatch.setattr(game_watch, "manifest_of", lambda inst: man)
+    inst, builds = game_watch.GameInstall(5246700, "正式版", tmp_path / "game"), {"5246700": {"name": "正式版", "buildid": "100"}}
+    calls: list[tuple[list[str], dict]] = []
+    online = False
+
+    def gh(cmd: list[str], **kw: object) -> subprocess.CompletedProcess:
+        calls.append((cmd, json.loads(kw["input"])))
+        return subprocess.CompletedProcess(cmd, 0 if online else 1, "", "連不上")
+
+    monkeypatch.setattr(game_watch.subprocess, "run", gh)
+
+    def tick(buildid: str, **kw: bool) -> int:
+        man.write_text(f'"buildid" "{buildid}"\n"StateFlags" "4"', encoding="utf-8")
+        assert game_watch.process(inst, builds, **kw) is None
+        return len(calls)
+
+    assert tick("100") == 0  # 已支援的 build 不用開單
+    assert tick("200", post=False) == 0  # --no-post 不對外
+    assert tick("200") == 1 and tick("200") == 2  # 斷網或 gh 失敗：下一輪再試
+    online = True
+    assert tick("200") == 3 and tick("200") == 3  # 成功一次就不再觸發
+    assert tick("201") == 4 and tick("201") == 4  # 下一版另外算
+    assert calls[-1] == (["gh", "workflow", "run", "game-watch.yml", "--json"], {"source": "steamcmd"})
 
 
 def test_mirror_watch_flags_broken_mirror() -> None:
