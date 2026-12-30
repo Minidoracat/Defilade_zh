@@ -2103,6 +2103,9 @@ def test_blocked_build_asks_for_detection_until_it_works_once(tmp_path: Path, mo
     online = True
     assert tick("200") == 3 and tick("200") == 3  # 成功一次就不再觸發
     assert tick("201") == 4 and tick("201") == 4  # 下一版另外算
+    assert tick("202") == 5
+    game_watch.cleanup(builds)
+    assert tick("200") == 5  # 遊戲退回舊版，清理過也記得通知過了
     assert calls[-1] == (["gh", "workflow", "run", "game-watch.yml", "--json"], {"source": "steamcmd"})
 
 

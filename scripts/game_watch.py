@@ -577,7 +577,8 @@ def process(inst: GameInstall, builds: dict, force: bool = False, post: bool = T
 
 
 def cleanup(builds: dict) -> None:
-    """每個 appid 保留 data/game_builds.json 指到的基準與最新 2 版，其他刪掉（一版約 200 MB）。"""
+    """每個 appid 保留 data/game_builds.json 指到的基準、最新 2 版與還沒分析的（只有一個小檔），其他刪掉（一版約 200 MB）。
+    還沒分析的刪掉就忘了已經通知過：遊戲退回舊版時會每輪都再觸發一次偵測。"""
     for appid, info in builds.items():
         app_dir = WATCH / appid
         if not app_dir.exists():
@@ -585,7 +586,7 @@ def cleanup(builds: dict) -> None:
         dirs = sorted((d for d in app_dir.iterdir() if d.is_dir() and d.name.isdigit()), key=lambda d: int(d.name))
         keep = {info["buildid"]} | {d.name for d in dirs[-KEEP_LATEST:]}
         for d in dirs:
-            if d.name not in keep:
+            if d.name not in keep and not (d / "waiting.json").exists():
                 shutil.rmtree(d, ignore_errors=True)
 
 
