@@ -236,6 +236,10 @@ def test_extract_skips_name_tables_and_warns_when_a_word_matches_a_name(tmp_path
         path.write_text(src, encoding="utf-8")
         got = {i.msgid for i in extract_mod.classify_gd_file(rel, src)[0]}
         assert not got & {"PRICE", "KERR", "PETROV", "KOVAL", "KIM", "James"}, rel
+    # 真的當單字用的 PRICE 只收成那一頁的逐檔條目
+    page = "scripts/ui/workshop_page.gd"
+    items = extract_mod.classify_gd_file(page, 'func _draw() -> void:\n\tDossier.words(self, f, at, "PRICE", 12)\n')[0]
+    assert [i.msgctxt for i in items if i.msgid == "PRICE"] == ["script:" + page]
     pot = polib.POFile()
     for ctx, msgid in (("script", "PRICE"), ("ui", "Price list"), ("script", "JAMES"), ("script:scripts/ui/workshop_page.gd", "KIM")):
         pot.append(polib.POEntry(msgctxt=ctx, msgid=msgid, occurrences=[("scripts/ui/a.gd", "1")]))
@@ -912,13 +916,15 @@ def test_names_command_sides_and_report_lines(lang: str) -> None:
     # 遊戲姓名表裡曾經有同字詞條的姓和名；名單大寫、戰後報告首字大寫
     for name in ("REYES KOWALSKI OKAFOR SANTOS BAKER DUBOIS HANSEN NOVAK LINDQVIST BRENNAN SCHMIDT TANAKA ADEBAYO MORENO ROSSI KIM"
                  " OSEI MARTIN PRICE PETROV JAMES DMITRI IVAN SERGEI NIKOLAI PAVEL ANDREI MIKHAIL YURI OLEG VIKTOR FYODOR"
-                 " AKHTAR HAIDER ILIC KOVAL SOUSA ARTHUR RICHARD").split():
+                 " AKHTAR HAIDER ILIC KOVAL SOUSA ARTHUR CHARLES EDWARD FRANCIS GEORGE HENRY HUGH LEV RICHARD ROBERT THOMAS WALTER").split():
         for form in (name, name.capitalize()):
             assert show(form, card) == "" and show(form) == "", form
             assert show(f"PVT {form}", card) == f"{pvt} {form}"
     assert show("SCHMIDT. DOES IT MATTER?", card).startswith("SCHMIDT。")
     assert show("RECRUIT KARIM", card) == f"{recruit} KARIM" and show("Recruit Karim", aar) == f"{recruit} Karim"
     assert show("LT PETROV", card) == f"{lt} PETROV" and show("LT COL", card) == "中校"
+    # 戰後報告照片下面是軍階加全名
+    assert show("Recruit Karim Aliyev", aar) == f"{recruit} Karim Aliyev" and show("LT Ivan Petrov", aar) == f"{lt} Ivan Petrov"
     # 真的當單字用的地方照翻
     assert show("PRICE", "scripts/ui/workshop_page.gdc") == ("價格" if tw else "价格")
 
@@ -938,6 +944,8 @@ def test_names_command_sides_and_report_lines(lang: str) -> None:
         ("Squad 2   01:09", "第 2 小隊   01:09", "第 2 小队   01:09"),
         # 地點為空、字母結尾、「附近」三種，前後空格都要對
         ("We lost our base at our base.", "我方的基地失守。", "我方的基地失守。"),
+        ("Their base north-east of B fell.", "敵方的基地在據點 B 的東北方被攻陷。", "敌方的基地在据点 B 的东北方被攻陷。"),
+        ("PFC Price took 3 prisoners, the first.", "一等兵 Price 前後共俘虜了 3 人。", "一等兵 Price 先后共俘虏 3 人。"),
         ("They took PVT Price prisoner at B.", "敵軍在據點 B 俘虜了 二兵 Price。", "敌军在据点 B 俘虏了 列兵 Price。"),
         ("They took one of ours prisoner near B.", "敵軍在據點 B 附近俘虜了 我方一名士兵。", "敌军在据点 B 附近俘虏了 我方一名士兵。"),
         # 陣亡句套戰績、連續擊倒套晉升：最深的巢狀
@@ -947,8 +955,12 @@ def test_names_command_sides_and_report_lines(lang: str) -> None:
         ("Recruit Karim put down 4 men in 12 seconds at B. Karim rose to Fighter for it.",
          "12 秒內，新兵 Karim 在據點 B 連續擊倒了 4 人。Karim 因此晉升為戰士。",
          "12 秒内，新兵 Karim 在据点 B 接连击倒了 4 人。Karim 因此晋升为战士。"),
-        ("Made Corporal at 01:09 at B, for a share in a tank destroyed", "於 01:09在據點 B，因參與摧毀 一輛戰車，獲任命為下士",
-         "于 01:09在据点 B，因参与摧毁 一辆坦克，被任命为下士"),
+        # 車種自己也要套樣板，多一層
+        ("Made Corporal at 01:09 at B, for a share in an M1A2 destroyed", "於 01:09在據點 B，因參與摧毀 一輛 M1A2，獲任命為下士",
+         "于 01:09在据点 B，因参与摧毁 一辆 M1A2，被任命为下士"),
+        ("JR SGT Petrov was made Sergeant at 01:09 at B, for a share in an M119 Howitzer destroyed.",
+         "下士 Petrov 於 01:09在據點 B，因參與摧毀 一門M119 榴彈砲，獲任命為中士。",
+         "下士 Petrov 于 01:09在据点 B，因参与摧毁 一门M119 榴弹炮，被任命为中士。"),
     ):
         assert show(src, aar) == (zh_tw if tw else zh_cn)
 

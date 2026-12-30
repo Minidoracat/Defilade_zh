@@ -3066,6 +3066,19 @@
     }
   },
   {
+    "id": "aar_promo_how_share",
+    "prefix": ", for a share in ",
+    "regex": "^, for a share in (an? .+) destroyed$",
+    "replace_zh_TW": "，因參與摧毀 $T1",
+    "replace_zh_CN": "，因参与摧毁 $T1",
+    "tests": {
+      "match": [
+        {"in": ", for a share in a utility vehicle destroyed", "zh_TW": "，因參與摧毀 一輛多用途車", "zh_CN": "，因参与摧毁 一辆通用车辆"}
+      ],
+      "no_match": [", for a tank destroyed"]
+    }
+  },
+  {
     "id": "aar_promo_how",
     "prefix": ", ",
     "regex": "^, ((?:for|when) .+)$",
@@ -3708,9 +3721,22 @@
     }
   },
   {
+    "id": "aar_pow_total",
+    "contains": " prisoners, the first.",
+    "regex": "^(.+?) took (\\d+) prisoners, the first\\.$",
+    "replace_zh_TW": "$t1 前後共俘虜了 $2 人。",
+    "replace_zh_CN": "$t1 先后共俘虏 $2 人。",
+    "tests": {
+      "match": [
+        {"in": "PFC Kerr took 3 prisoners, the first.", "zh_TW": "一等兵 Kerr 前後共俘虜了 3 人。", "zh_CN": "一等兵 Kerr 先后共俘虏 3 人。"}
+      ],
+      "no_match": ["PFC Kerr took 3 prisoners, the first at B."]
+    }
+  },
+  {
     "id": "aar_pow_many",
     "contains": " prisoners, the first",
-    "regex": "^(.+?) took (\\d+) prisoners, the first((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base)\\.)?)\\.?$",
+    "regex": "^(.+?) took (\\d+) prisoners, the first( (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base)\\.)$",
     "replace_zh_TW": "$t1 $t3俘虜了第一名敵軍，前後共俘虜了 $2 人。",
     "replace_zh_CN": "$t1 $t3俘虏了第一名敌军，先后共俘虏 $2 人。",
     "tests": {
@@ -3803,12 +3829,12 @@
     "id": "aar_base_lost",
     "prefix": "We lost our base",
     "regex": "^We lost our base(?: at our base)?((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base)\\.)?)\\.?$",
-    "replace_zh_TW": "我方$t1的基地失守。",
-    "replace_zh_CN": "我方$t1的基地失守。",
+    "replace_zh_TW": "我方的基地$t1失守。",
+    "replace_zh_CN": "我方的基地$t1失守。",
     "tests": {
       "match": [
         {"in": "We lost our base at our base.", "zh_TW": "我方的基地失守。", "zh_CN": "我方的基地失守。"},
-        {"in": "We lost our base near B.", "zh_TW": "我方在據點 B 附近的基地失守。", "zh_CN": "我方在据点 B 附近的基地失守。"}
+        {"in": "We lost our base near B.", "zh_TW": "我方的基地在據點 B 附近失守。", "zh_CN": "我方的基地在据点 B 附近失守。"}
       ],
       "no_match": ["Base lost"]
     }
@@ -3817,12 +3843,12 @@
     "id": "aar_base_theirs",
     "prefix": "Their base",
     "regex": "^Their base(?: at their base)?((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base) )?) ?fell\\.$",
-    "replace_zh_TW": "敵方$t1的基地被攻陷。",
-    "replace_zh_CN": "敌方$t1的基地被攻陷。",
+    "replace_zh_TW": "敵方的基地$t1被攻陷。",
+    "replace_zh_CN": "敌方的基地$t1被攻陷。",
     "tests": {
       "match": [
         {"in": "Their base at their base fell.", "zh_TW": "敵方的基地被攻陷。", "zh_CN": "敌方的基地被攻陷。"},
-        {"in": "Their base at B fell.", "zh_TW": "敵方在據點 B 的基地被攻陷。", "zh_CN": "敌方在据点 B 的基地被攻陷。"}
+        {"in": "Their base at B fell.", "zh_TW": "敵方的基地在據點 B 被攻陷。", "zh_CN": "敌方的基地在据点 B 被攻陷。"}
       ],
       "no_match": ["Their base"]
     }
@@ -4241,7 +4267,7 @@
   {
     "id": "rank_name",
     "last": true,
-    "regex": "^(RECRUIT|FIGHTER|HARDENED|VETERAN|CHIEF|Recruit|Fighter|Hardened|Veteran|Chief|LT) ([A-Z]{4,}|[A-Z][a-z]{3,})$",
+    "regex": "^(RECRUIT|FIGHTER|HARDENED|VETERAN|CHIEF|Recruit|Fighter|Hardened|Veteran|Chief|LT) ([A-Z]{4,}|[A-Z][a-z]{3,}(?: [A-Z][a-z]{3,})?)$",
     "replace_zh_TW": "$T1 $2",
     "replace_zh_CN": "$T1 $2",
     "contains": " ",
@@ -4249,6 +4275,7 @@
       "match": [
         {"in": "RECRUIT KARIM", "zh_TW": "新兵 KARIM", "zh_CN": "新兵 KARIM"},
         {"in": "Fighter Karim", "zh_TW": "戰士 Karim", "zh_CN": "战士 Karim"},
+        {"in": "Recruit Karim Aliyev", "zh_TW": "新兵 Karim Aliyev", "zh_CN": "新兵 Karim Aliyev"},
         {"in": "LT PETROV", "zh_TW": "中尉 PETROV", "zh_CN": "中尉 PETROV"}
       ],
       "no_match": ["LT COL", "VETERAN CREW  ·  2"]

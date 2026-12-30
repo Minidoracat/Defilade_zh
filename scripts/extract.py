@@ -624,7 +624,7 @@ DERIVED_TEXTS: dict[str, list[tuple[str, tuple[str, ...], str]]] = {
     "scripts/world/mall_arcade.gd": [('word + " COURT"', ("NORTH COURT", "SOUTH COURT", "WEST COURT", "EAST COURT"), "script")],
     # AarStory._a(HULL_WORD) 拼出的車種：沒有原大小寫的條目會轉大寫查到 A LORRY（base_worth 的「每輛卡車」）
     "scripts/ui/aar_story.gd": [('"TRUCK": "lorry"', ("a lorry",), "script")],
-    # AarStory 的標題 Taken 是士兵被俘；同字的全域譯文是「已奪取」
+    # AarStory 的標題 Taken 是士兵被俘；沒有這條會轉大寫查到全域 TAKEN（簡中是「攻占」）
     "scripts/ui/after_action.gd": [('var hd: Array = b.get("hd"', ("Taken",), "script:scripts/ui/after_action.gd")],
     # 只給這頁用：PRICE 也是士兵的姓，全域有譯文的話名單會出現「二兵 價格」
     "scripts/ui/workshop_page.gd": [('"PRICE"', ("PRICE",), "script:scripts/ui/workshop_page.gd")],

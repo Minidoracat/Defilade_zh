@@ -33121,7 +33121,7 @@ msgstr "%d 座城市"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "%d in %d seconds"
-msgstr "%d（%d 秒內）"
+msgstr "%d 人（%d 秒內）"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
