@@ -2281,126 +2281,6 @@ msgctxt "script"
 msgid "YOU'RE ALL RIGHT. STAY CLOSE."
 msgstr "你没事了。跟紧。"
 
-#: scripts/ai/interrogation.gd:312
-msgctxt "script"
-msgid "DUBOIS"
-msgstr "杜布瓦"
-
-#: scripts/ai/interrogation.gd:312
-msgctxt "script"
-msgid "HANSEN"
-msgstr "汉森"
-
-#: scripts/ai/interrogation.gd:312
-msgctxt "script"
-msgid "KOVAL"
-msgstr "科瓦尔"
-
-#: scripts/ai/interrogation.gd:312
-msgctxt "script"
-msgid "MARTIN"
-msgstr "马丁"
-
-#: scripts/ai/interrogation.gd:312
-msgctxt "script"
-msgid "NOVAK"
-msgstr "诺瓦克"
-
-#: scripts/ai/interrogation.gd:312
-msgctxt "script"
-msgid "OKAFOR"
-msgstr "奥卡福"
-
-#: scripts/ai/interrogation.gd:312
-msgctxt "script"
-msgid "REYES"
-msgstr "雷耶斯"
-
-#: scripts/ai/interrogation.gd:312
-msgctxt "script"
-msgid "SANTOS"
-msgstr "桑托斯"
-
-#: scripts/ai/interrogation.gd:313
-msgctxt "script"
-msgid "ADEBAYO"
-msgstr "阿德巴约"
-
-#: scripts/ai/interrogation.gd:313
-msgctxt "script"
-msgid "AKHTAR"
-msgstr "阿赫塔尔"
-
-#: scripts/ai/interrogation.gd:313
-msgctxt "script"
-msgid "BRENNAN"
-msgstr "布伦南"
-
-#: scripts/ai/interrogation.gd:313
-msgctxt "script"
-msgid "ILIC"
-msgstr "伊利奇"
-
-#: scripts/ai/interrogation.gd:313
-msgctxt "script"
-msgid "PETROV"
-msgstr "彼得罗夫"
-
-#: scripts/ai/interrogation.gd:313
-msgctxt "script"
-msgid "SCHMIDT"
-msgstr "施密特"
-
-#: scripts/ai/interrogation.gd:313
-msgctxt "script"
-msgid "SOUSA"
-msgstr "索萨"
-
-#: scripts/ai/interrogation.gd:313
-msgctxt "script"
-msgid "TANAKA"
-msgstr "田中"
-
-#: scripts/ai/interrogation.gd:314
-msgctxt "script"
-msgid "BAKER"
-msgstr "贝克"
-
-#: scripts/ai/interrogation.gd:314
-msgctxt "script"
-msgid "HAIDER"
-msgstr "海德尔"
-
-#: scripts/ai/interrogation.gd:314
-msgctxt "script"
-msgid "KIM"
-msgstr "金"
-
-#: scripts/ai/interrogation.gd:314
-msgctxt "script"
-msgid "KOWALSKI"
-msgstr "科瓦尔斯基"
-
-#: scripts/ai/interrogation.gd:314
-msgctxt "script"
-msgid "LINDQVIST"
-msgstr "林德奎斯特"
-
-#: scripts/ai/interrogation.gd:314
-msgctxt "script"
-msgid "MORENO"
-msgstr "莫雷诺"
-
-#: scripts/ai/interrogation.gd:314
-msgctxt "script"
-msgid "OSEI"
-msgstr "奥塞伊"
-
-#: scripts/ai/interrogation.gd:314
-msgctxt "script"
-msgid "ROSSI"
-msgstr "罗西"
-
 #: scripts/ai/interrogation.gd:317
 msgctxt "script"
 msgid "B COMPANY"
@@ -7663,126 +7543,6 @@ msgstr "反坦克"
 msgctxt "script"
 msgid "AS IT COMES"
 msgstr "不限兵种"
-
-#: scripts/ui/campaign_staff.gd:45
-msgctxt "script"
-msgid "Arthur"
-msgstr "亚瑟"
-
-#: scripts/ui/campaign_staff.gd:45
-msgctxt "script"
-msgid "Edward"
-msgstr "爱德华"
-
-#: scripts/ui/campaign_staff.gd:45
-msgctxt "script"
-msgid "George"
-msgstr "乔治"
-
-#: scripts/ui/campaign_staff.gd:45
-msgctxt "script"
-msgid "Henry"
-msgstr "亨利"
-
-#: scripts/ui/campaign_staff.gd:45
-msgctxt "script"
-msgid "James"
-msgstr "詹姆斯"
-
-#: scripts/ui/campaign_staff.gd:45
-msgctxt "script"
-msgid "Richard"
-msgstr "理查德"
-
-#: scripts/ui/campaign_staff.gd:45
-msgctxt "script"
-msgid "Robert"
-msgstr "罗伯特"
-
-#: scripts/ui/campaign_staff.gd:45
-msgctxt "script"
-msgid "Thomas"
-msgstr "托马斯"
-
-#: scripts/ui/campaign_staff.gd:45
-msgctxt "script"
-msgid "Walter"
-msgstr "沃尔特"
-
-#: scripts/ui/campaign_staff.gd:46
-msgctxt "script"
-msgid "Andrei"
-msgstr "安德烈"
-
-#: scripts/ui/campaign_staff.gd:46
-msgctxt "script"
-msgid "Charles"
-msgstr "查尔斯"
-
-#: scripts/ui/campaign_staff.gd:46
-msgctxt "script"
-msgid "Francis"
-msgstr "弗朗西斯"
-
-#: scripts/ui/campaign_staff.gd:46
-msgctxt "script"
-msgid "Hugh"
-msgstr "休"
-
-#: scripts/ui/campaign_staff.gd:46
-msgctxt "script"
-msgid "Ivan"
-msgstr "伊万"
-
-#: scripts/ui/campaign_staff.gd:46
-msgctxt "script"
-msgid "Mikhail"
-msgstr "米哈伊尔"
-
-#: scripts/ui/campaign_staff.gd:46
-msgctxt "script"
-msgid "Oleg"
-msgstr "奥列格"
-
-#: scripts/ui/campaign_staff.gd:46
-msgctxt "script"
-msgid "Pavel"
-msgstr "帕维尔"
-
-#: scripts/ui/campaign_staff.gd:46
-msgctxt "script"
-msgid "Sergei"
-msgstr "谢尔盖"
-
-#: scripts/ui/campaign_staff.gd:46
-msgctxt "script"
-msgid "Viktor"
-msgstr "维克托"
-
-#: scripts/ui/campaign_staff.gd:46
-msgctxt "script"
-msgid "Yuri"
-msgstr "尤里"
-
-#: scripts/ui/campaign_staff.gd:47
-msgctxt "script"
-msgid "Dmitri"
-msgstr "德米特里"
-
-#: scripts/ui/campaign_staff.gd:47
-msgctxt "script"
-msgid "Fyodor"
-msgstr "费奥多尔"
-
-#: scripts/ui/campaign_staff.gd:47
-msgctxt "script"
-msgid "Lev"
-msgstr "列夫"
-
-#: scripts/ui/campaign_staff.gd:47
-msgctxt "script"
-msgid "Nikolai"
-msgstr "尼古拉"
 
 #: scripts/ui/campaign_supply_card.gd:59
 msgctxt "script"
@@ -38695,11 +38455,6 @@ msgstr "夺取 {place}。"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "Taken"
-msgstr "已夺取"
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "Takes a defeat to heart"
 msgstr "对败仗耿耿于怀"
 
@@ -48248,11 +48003,6 @@ msgstr "战斗中建造"
 msgctxt "script"
 msgid "THIS ONE"
 msgstr "这款"
-
-#: scripts/ui/workshop_page.gd:465
-msgctxt "script"
-msgid "PRICE"
-msgstr "价格"
 
 #: scripts/ui/workshop_page.gd:473
 msgctxt "script"
@@ -72105,6 +71855,216 @@ msgstr "返回原岗位"
 msgctxt "script"
 msgid "BAY-SHOT"
 msgstr "换壕段射击"
+
+#: scripts/ui/after_action.gd:561
+msgctxt "script:scripts/ui/after_action.gd"
+msgid "Taken"
+msgstr "被俘"
+
+#: scripts/ui/workshop_page.gd:465
+msgctxt "script:scripts/ui/workshop_page.gd"
+msgid "PRICE"
+msgstr "价格"
+
+#~ msgctxt "script"
+#~ msgid "DUBOIS"
+#~ msgstr "杜布瓦"
+
+#~ msgctxt "script"
+#~ msgid "HANSEN"
+#~ msgstr "汉森"
+
+#~ msgctxt "script"
+#~ msgid "KOVAL"
+#~ msgstr "科瓦尔"
+
+#~ msgctxt "script"
+#~ msgid "MARTIN"
+#~ msgstr "马丁"
+
+#~ msgctxt "script"
+#~ msgid "NOVAK"
+#~ msgstr "诺瓦克"
+
+#~ msgctxt "script"
+#~ msgid "OKAFOR"
+#~ msgstr "奥卡福"
+
+#~ msgctxt "script"
+#~ msgid "REYES"
+#~ msgstr "雷耶斯"
+
+#~ msgctxt "script"
+#~ msgid "SANTOS"
+#~ msgstr "桑托斯"
+
+#~ msgctxt "script"
+#~ msgid "ADEBAYO"
+#~ msgstr "阿德巴约"
+
+#~ msgctxt "script"
+#~ msgid "AKHTAR"
+#~ msgstr "阿赫塔尔"
+
+#~ msgctxt "script"
+#~ msgid "BRENNAN"
+#~ msgstr "布伦南"
+
+#~ msgctxt "script"
+#~ msgid "ILIC"
+#~ msgstr "伊利奇"
+
+#~ msgctxt "script"
+#~ msgid "PETROV"
+#~ msgstr "彼得罗夫"
+
+#~ msgctxt "script"
+#~ msgid "SCHMIDT"
+#~ msgstr "施密特"
+
+#~ msgctxt "script"
+#~ msgid "SOUSA"
+#~ msgstr "索萨"
+
+#~ msgctxt "script"
+#~ msgid "TANAKA"
+#~ msgstr "田中"
+
+#~ msgctxt "script"
+#~ msgid "BAKER"
+#~ msgstr "贝克"
+
+#~ msgctxt "script"
+#~ msgid "HAIDER"
+#~ msgstr "海德尔"
+
+#~ msgctxt "script"
+#~ msgid "KIM"
+#~ msgstr "金"
+
+#~ msgctxt "script"
+#~ msgid "KOWALSKI"
+#~ msgstr "科瓦尔斯基"
+
+#~ msgctxt "script"
+#~ msgid "LINDQVIST"
+#~ msgstr "林德奎斯特"
+
+#~ msgctxt "script"
+#~ msgid "MORENO"
+#~ msgstr "莫雷诺"
+
+#~ msgctxt "script"
+#~ msgid "OSEI"
+#~ msgstr "奥塞伊"
+
+#~ msgctxt "script"
+#~ msgid "ROSSI"
+#~ msgstr "罗西"
+
+#~ msgctxt "script"
+#~ msgid "Arthur"
+#~ msgstr "亚瑟"
+
+#~ msgctxt "script"
+#~ msgid "Edward"
+#~ msgstr "爱德华"
+
+#~ msgctxt "script"
+#~ msgid "George"
+#~ msgstr "乔治"
+
+#~ msgctxt "script"
+#~ msgid "Henry"
+#~ msgstr "亨利"
+
+#~ msgctxt "script"
+#~ msgid "James"
+#~ msgstr "詹姆斯"
+
+#~ msgctxt "script"
+#~ msgid "Richard"
+#~ msgstr "理查德"
+
+#~ msgctxt "script"
+#~ msgid "Robert"
+#~ msgstr "罗伯特"
+
+#~ msgctxt "script"
+#~ msgid "Thomas"
+#~ msgstr "托马斯"
+
+#~ msgctxt "script"
+#~ msgid "Walter"
+#~ msgstr "沃尔特"
+
+#~ msgctxt "script"
+#~ msgid "Andrei"
+#~ msgstr "安德烈"
+
+#~ msgctxt "script"
+#~ msgid "Charles"
+#~ msgstr "查尔斯"
+
+#~ msgctxt "script"
+#~ msgid "Francis"
+#~ msgstr "弗朗西斯"
+
+#~ msgctxt "script"
+#~ msgid "Hugh"
+#~ msgstr "休"
+
+#~ msgctxt "script"
+#~ msgid "Ivan"
+#~ msgstr "伊万"
+
+#~ msgctxt "script"
+#~ msgid "Mikhail"
+#~ msgstr "米哈伊尔"
+
+#~ msgctxt "script"
+#~ msgid "Oleg"
+#~ msgstr "奥列格"
+
+#~ msgctxt "script"
+#~ msgid "Pavel"
+#~ msgstr "帕维尔"
+
+#~ msgctxt "script"
+#~ msgid "Sergei"
+#~ msgstr "谢尔盖"
+
+#~ msgctxt "script"
+#~ msgid "Viktor"
+#~ msgstr "维克托"
+
+#~ msgctxt "script"
+#~ msgid "Yuri"
+#~ msgstr "尤里"
+
+#~ msgctxt "script"
+#~ msgid "Dmitri"
+#~ msgstr "德米特里"
+
+#~ msgctxt "script"
+#~ msgid "Fyodor"
+#~ msgstr "费奥多尔"
+
+#~ msgctxt "script"
+#~ msgid "Lev"
+#~ msgstr "列夫"
+
+#~ msgctxt "script"
+#~ msgid "Nikolai"
+#~ msgstr "尼古拉"
+
+#~ msgctxt "script"
+#~ msgid "Taken"
+#~ msgstr "已夺取"
+
+#~ msgctxt "script"
+#~ msgid "PRICE"
+#~ msgstr "价格"
 
 #~ msgctxt "ui"
 #~ msgid "AI supply"

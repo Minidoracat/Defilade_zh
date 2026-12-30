@@ -224,6 +224,25 @@ func f(v, why: String) -> void:
     assert "fitter" not in by_msg
 
 
+def test_extract_skips_name_tables_and_warns_when_a_word_matches_a_name(tmp_path: Path) -> None:
+    for rel, const, table in (
+        ("scripts/units/veterancy.gd", "LAST", '[\n\t["PRICE", "KERR"],\n\t["PETROV"]]'),
+        ("scripts/ai/interrogation.gd", "NAMES", '["PRICE", "KOVAL",\n\t"KIM"]'),
+        ("scripts/ui/campaign_staff.gd", "GIVEN", '[\n\t["James"]]'),
+    ):
+        src = f'const {const}: = {table}\n\nfunc f() -> void:\n\t_row("", "NEEDS A MEDIC")\n'
+        path = tmp_path / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(src, encoding="utf-8")
+        got = {i.msgid for i in extract_mod.classify_gd_file(rel, src)[0]}
+        assert not got & {"PRICE", "KERR", "PETROV", "KOVAL", "KIM", "James"}, rel
+    pot = polib.POFile()
+    for ctx, msgid in (("script", "PRICE"), ("ui", "Price list"), ("script", "JAMES"), ("script:scripts/ui/workshop_page.gd", "KIM")):
+        pot.append(polib.POEntry(msgctxt=ctx, msgid=msgid, occurrences=[("scripts/ui/a.gd", "1")]))
+    # 不分大小寫；逐檔條目只在那個檔查得到，不算撞名
+    assert extract_mod.name_clashes([tmp_path], pot) == ["PRICE（scripts/ui/a.gd）", "JAMES（scripts/ui/a.gd）"]
+
+
 def test_extract_moved_because_codes_but_not_play_log_reasons() -> None:
     # 沙盒「小隊」面板把 _why 轉大寫畫出，查的是大寫鍵
     items, _ = extract_mod.classify_gd_file("scripts/ai/post_home.gd", 'func f(b) -> void:\n\tb._why = "post-home"\n')
@@ -872,6 +891,66 @@ def test_composed_hud_and_report_text(lang: str, town: str, village: str, raid: 
     assert row == f"{exact['NEWEST DAMAGED · ']}{exact['SKIRMISH RTS']} · {village} · 12:30 · 今天 06:12"
     why = ps.resolve("NOT SAVED: CANNOT WRITE (12).", exact)
     assert why == ("存檔失敗：無法寫入（12）。" if lang == "zh_TW" else "存档失败：无法写入（12）。")
+
+
+@pytest.mark.parametrize("lang", ["zh_TW", "zh_CN"])
+def test_names_command_sides_and_report_lines(lang: str) -> None:
+    """issue 58：士兵姓名和詞條同字、陣營按鈕只翻一邊、戰後報告整句英文。查表順序同 translator.gd _exact。"""
+    tw = lang == "zh_TW"
+    bundle, rows = build_mod.compile_lang_bundle(ROOT, lang)
+    ui = bundle["ui"]
+    ps = patterns_mod.PatternSet([patterns_mod.Pattern(**p) for p in rows])
+
+    def show(src: str, file: str = "") -> str:
+        view = {k: v for k, v in ui.items() if "\u0004" not in k}
+        for ctx in ("script", file):
+            view.update({k.split("\u0004", 1)[1]: v for k, v in ui.items() if ctx and k.startswith(ctx + "\u0004")})
+        return ps.resolve(src, view)
+
+    aar, card = "scripts/ui/after_action.gdc", "scripts/ui/dossier.gdc"
+    pvt, recruit, lt = ("二兵", "新兵", "中尉") if tw else ("列兵", "新兵", "中尉")
+    # 遊戲姓名表裡曾經有同字詞條的姓和名；名單大寫、戰後報告首字大寫
+    for name in ("REYES KOWALSKI OKAFOR SANTOS BAKER DUBOIS HANSEN NOVAK LINDQVIST BRENNAN SCHMIDT TANAKA ADEBAYO MORENO ROSSI KIM"
+                 " OSEI MARTIN PRICE PETROV JAMES DMITRI IVAN SERGEI NIKOLAI PAVEL ANDREI MIKHAIL YURI OLEG VIKTOR FYODOR"
+                 " AKHTAR HAIDER ILIC KOVAL SOUSA ARTHUR RICHARD").split():
+        for form in (name, name.capitalize()):
+            assert show(form, card) == "" and show(form) == "", form
+            assert show(f"PVT {form}", card) == f"{pvt} {form}"
+    assert show("SCHMIDT. DOES IT MATTER?", card).startswith("SCHMIDT。")
+    assert show("RECRUIT KARIM", card) == f"{recruit} KARIM" and show("Recruit Karim", aar) == f"{recruit} Karim"
+    assert show("LT PETROV", card) == f"{lt} PETROV" and show("LT COL", card) == "中校"
+    # 真的當單字用的地方照翻
+    assert show("PRICE", "scripts/ui/workshop_page.gdc") == ("價格" if tw else "价格")
+
+    sides = {"BLUE": "藍方", "RED": "紅方", "REBELS": "叛軍", "BLUE II": "藍方 II", "RED II": "紅方 II", "MILITIA": "民兵"} if tw else {
+        "BLUE": "蓝方", "RED": "红方", "REBELS": "叛军", "BLUE II": "蓝方 II", "RED II": "红方 II", "MILITIA": "民兵"}
+    for side, word in sides.items():
+        for file in ("scripts/ui/sandbox_mind.gdc", card):
+            assert show(f"COMMAND {side}", file) == ("指揮" if tw else "指挥") + word
+
+    # 標題：人和小隊是陣亡，據點與基地才是失守
+    assert show("Taken", aar) == "被俘"
+    assert show("B lost", aar) == "B 失守" and show("Base lost", aar) == "基地失守"
+    assert show("Squad 2 lost", aar) == ("第 2 小隊全軍覆沒" if tw else "第 2 小队全军覆没")
+    for src, zh_tw, zh_cn in (
+        ("Put down 1, the longest at 126 m", "擊倒 1 人，最遠達 126 公尺", "击倒 1 人，最远达 126 米"),
+        ("Took 1 prisoner", "俘虜 1 人", "俘虏 1 人"),
+        ("Squad 2   01:09", "第 2 小隊   01:09", "第 2 小队   01:09"),
+        # 地點為空、字母結尾、「附近」三種，前後空格都要對
+        ("We lost our base at our base.", "我方的基地失守。", "我方的基地失守。"),
+        ("They took PVT Price prisoner at B.", "敵軍在據點 B 俘虜了 二兵 Price。", "敌军在据点 B 俘虏了 列兵 Price。"),
+        ("They took one of ours prisoner near B.", "敵軍在據點 B 附近俘虜了 我方一名士兵。", "敌军在据点 B 附近俘虏了 我方一名士兵。"),
+        # 陣亡句套戰績、連續擊倒套晉升：最深的巢狀
+        ("PVT Price, a rifleman of Squad 2, was killed north-east of B at 1:01:09. He had put down 3, destroyed an M1A2 and taken 1 prisoner.",
+         "第 2 小隊的步槍兵 二兵 Price 於 1:01:09 在據點 B 的東北方陣亡。此前他已擊倒 3 人、摧毀一輛 M1A2，並俘虜 1 人。",
+         "第 2 小队的步枪兵 列兵 Price 于 1:01:09 在据点 B 的东北方阵亡。此前他已击倒 3 人、摧毁一辆 M1A2，并俘虏 1 人。"),
+        ("Recruit Karim put down 4 men in 12 seconds at B. Karim rose to Fighter for it.",
+         "12 秒內，新兵 Karim 在據點 B 連續擊倒了 4 人。Karim 因此晉升為戰士。",
+         "12 秒内，新兵 Karim 在据点 B 接连击倒了 4 人。Karim 因此晋升为战士。"),
+        ("Made Corporal at 01:09 at B, for a share in a tank destroyed", "於 01:09在據點 B，因參與摧毀 一輛戰車，獲任命為下士",
+         "于 01:09在据点 B，因参与摧毁 一辆坦克，被任命为下士"),
+    ):
+        assert show(src, aar) == (zh_tw if tw else zh_cn)
 
 
 def test_auto_patterns_cover_plural_slots_numbers_and_skip_loose_templates() -> None:

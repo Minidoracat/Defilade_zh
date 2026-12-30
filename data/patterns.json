@@ -2258,7 +2258,7 @@
   {
     "id": "aar_at_base",
     "key": "base",
-    "regex": "^ (at (?:our|their) base)$",
+    "regex": "^ (at (?:our|their) base)[ .,]?$",
     "replace_zh_TW": "$T1",
     "replace_zh_CN": "$T1",
     "tests": {
@@ -2277,7 +2277,7 @@
   {
     "id": "aar_near_point_sp",
     "prefix": " near ",
-    "regex": "^ near ([A-Z])$",
+    "regex": "^ near ([A-Z])[ .,]?$",
     "replace_zh_TW": "在據點 $1 附近",
     "replace_zh_CN": "在据点 $1 附近",
     "tests": {
@@ -2295,7 +2295,7 @@
   },
   {
     "id": "aar_dir_point_sp",
-    "regex": "^ (north|north-east|east|south-east|south|south-west|west|north-west) of ([A-Z])$",
+    "regex": "^ (north|north-east|east|south-east|south|south-west|west|north-west) of ([A-Z])[ .,]?$",
     "replace_zh_TW": "在據點 $2 的$T1方",
     "replace_zh_CN": "在据点 $2 的$T1方",
     "tests": {
@@ -3030,7 +3030,7 @@
   {
     "id": "aar_promo_how_destroyed",
     "prefix": ", for ",
-    "regex": "^, for (an? .+) destroyed$",
+    "regex": "^, for (an? (?!share in ).+) destroyed$",
     "replace_zh_TW": "，因摧毀 $T1",
     "replace_zh_CN": "，因摧毁 $T1",
     "tests": {
@@ -3203,8 +3203,8 @@
         },
         {
           "in": "Fighter Ahmad put down 3 men in 12 seconds near A. Ahmad rose to Hardened for it.",
-          "zh_TW": "Fighter Ahmad 擊倒 3 人，只用了 12 秒在據點 A 附近。Ahmad 因此晉升為悍兵。",
-          "zh_CN": "Fighter Ahmad 击倒了 3 人，仅用 12 秒在据点 A 附近。Ahmad 因此晋升为悍兵。"
+          "zh_TW": "12 秒內，戰士 Ahmad 在據點 A 附近連續擊倒了 3 人。Ahmad 因此晉升為悍兵。",
+          "zh_CN": "12 秒内，战士 Ahmad 在据点 A 附近接连击倒了 3 人。Ahmad 因此晋升为悍兵。"
         }
       ],
       "no_match": [
@@ -3248,6 +3248,649 @@
       "no_match": [
         "Smith was made Corporal."
       ]
+    }
+  },
+  {
+    "id": "nth_man_down",
+    "prefix": "for his ",
+    "regex": "^for his (\\d+)(?:st|nd|rd|th) man down$",
+    "replace_zh_TW": "因擊倒第 $1 名敵人",
+    "replace_zh_CN": "因击倒第 $1 名敌人",
+    "tests": {
+      "match": [
+        {"in": "for his 11th man down", "zh_TW": "因擊倒第 11 名敵人", "zh_CN": "因击倒第 11 名敌人"}
+      ],
+      "no_match": ["for his third man down"]
+    }
+  },
+  {
+    "id": "put_down_longest",
+    "contains": ", the longest at ",
+    "regex": "^([Pp]ut down \\d+)(, the longest at \\d+ m)$",
+    "replace_zh_TW": "$T1$T2",
+    "replace_zh_CN": "$T1$T2",
+    "tests": {
+      "match": [
+        {"in": "Put down 1, the longest at 126 m", "zh_TW": "擊倒 1 人，最遠達 126 公尺", "zh_CN": "击倒 1 人，最远达 126 米"}
+      ],
+      "no_match": ["Put down 1"]
+    }
+  },
+  {
+    "id": "command_side",
+    "key": "COMMAND",
+    "regex": "^(COMMAND) (BLUE II|RED II|BLUE|RED|REBELS|MILITIA)$",
+    "replace_zh_TW": "$T1$T2",
+    "replace_zh_CN": "$T1$T2",
+    "tests": {
+      "match": [
+        {"in": "COMMAND RED", "zh_TW": "指揮紅方", "zh_CN": "指挥红方"},
+        {"in": "COMMAND BLUE II", "zh_TW": "指揮藍方 II", "zh_CN": "指挥蓝方 II"},
+        {"in": "COMMAND REBELS", "zh_TW": "指揮叛軍", "zh_CN": "指挥叛军"}
+      ],
+      "no_match": ["COMMAND GROUND", "COMMAND"]
+    }
+  },
+  {
+    "id": "crew_pair",
+    "contains": ", ",
+    "regex": "^((?:PVT|PFC|EFR|CPL|SGT|SSG|JR SGT|SR SGT|2LT|1LT|LT|SR LT|CPT|KPT|MAJ|LTC|RECRUIT|FIGHTER|HARDENED|VETERAN|CHIEF) [A-Z]{3,}), ((?:PVT|PFC|EFR|CPL|SGT|SSG|JR SGT|SR SGT|2LT|1LT|LT|SR LT|CPT|KPT|MAJ|LTC|RECRUIT|FIGHTER|HARDENED|VETERAN|CHIEF) [A-Z]{3,})$",
+    "replace_zh_TW": "$T1, $T2",
+    "replace_zh_CN": "$T1, $T2",
+    "tests": {
+      "match": [
+        {"in": "PVT FLYNN, PVT KERR", "zh_TW": "二兵 FLYNN, 二兵 KERR", "zh_CN": "列兵 FLYNN, 列兵 KERR"}
+      ],
+      "no_match": ["BLUE, RED"]
+    }
+  },
+  {
+    "id": "rank_name_role",
+    "contains": "   ",
+    "regex": "^((?:RECRUIT|FIGHTER|HARDENED|VETERAN|CHIEF|LT) [A-Z]{4,})   ([A-Z][A-Z0-9. ]+)$",
+    "replace_zh_TW": "$T1   $T2",
+    "replace_zh_CN": "$T1   $T2",
+    "tests": {
+      "match": [
+        {"in": "RECRUIT KARIM   RIFLEMAN", "zh_TW": "新兵 KARIM   步槍兵", "zh_CN": "新兵 KARIM   步枪兵"}
+      ],
+      "no_match": ["RECRUIT KARIM"]
+    }
+  },
+  {
+    "id": "aar_head_squad_lost",
+    "key": "Squad",
+    "regex": "^Squad (\\d+) lost$",
+    "replace_zh_TW": "第 $1 小隊全軍覆沒",
+    "replace_zh_CN": "第 $1 小队全军覆没",
+    "tests": {
+      "match": [
+        {"in": "Squad 2 lost", "zh_TW": "第 2 小隊全軍覆沒", "zh_CN": "第 2 小队全军覆没"}
+      ],
+      "no_match": ["B lost"]
+    }
+  },
+  {
+    "id": "aar_head_section_lost",
+    "key": "section",
+    "regex": "^A section lost$",
+    "replace_zh_TW": "一個步兵班全軍覆沒",
+    "replace_zh_CN": "一个步兵班全军覆没",
+    "tests": {
+      "match": [
+        {"in": "A section lost", "zh_TW": "一個步兵班全軍覆沒", "zh_CN": "一个步兵班全军覆没"}
+      ],
+      "no_match": ["Base lost"]
+    }
+  },
+  {
+    "id": "aar_head_hull_lost",
+    "key": "lost",
+    "regex": "^(Tank|Utility vehicle|Lorry|Grad|Technical|Ammo truck|Radar truck|Air defence vehicle|Bridge tank|Digger|Land drone|Scud|Katyusha|Hind|Vehicle|M119 Howitzer|MRAP|(?=[A-Za-z-]*\\d)[A-Za-z0-9-]+) lost$",
+    "replace_zh_TW": "我方損失 $t1",
+    "replace_zh_CN": "我方损失 $t1",
+    "tests": {
+      "match": [
+        {"in": "Tank lost", "zh_TW": "我方損失 戰車", "zh_CN": "我方损失 坦克"},
+        {"in": "2A7V lost", "zh_TW": "我方損失 2A7V", "zh_CN": "我方损失 2A7V"}
+      ],
+      "no_match": ["B lost", "Base lost", "Squad 2 lost"]
+    }
+  },
+  {
+    "id": "aar_head_man_fell",
+    "key": "fell",
+    "regex": "^((?:PVT|PFC|EFR|CPL|SGT|SSG|JR SGT|SR SGT|2LT|1LT|LT|SR LT|CPT|KPT|MAJ|LTC|Recruit|Fighter|Hardened|Veteran|Chief) [A-Z][a-z]+|A man) fell$",
+    "replace_zh_TW": "$T1 陣亡",
+    "replace_zh_CN": "$T1 阵亡",
+    "tests": {
+      "match": [
+        {"in": "PFC Kerr fell", "zh_TW": "一等兵 Kerr 陣亡", "zh_CN": "一等兵 Kerr 阵亡"},
+        {"in": "Fighter Karim fell", "zh_TW": "戰士 Karim 陣亡", "zh_CN": "战士 Karim 阵亡"}
+      ],
+      "no_match": ["Kharkiv fell", "B fell"]
+    }
+  },
+  {
+    "id": "aar_killed_had4",
+    "contains": " He had ",
+    "regex": "^(.+, was killed.* at \\d+:\\d\\d(?::\\d\\d)?\\.) He had ((?:put down|destroyed|brought|taken) [^,]+?), ((?:put down|destroyed|brought|taken) [^,]+?), ((?:put down|destroyed|brought|taken) [^,]+?) and ((?:put down|destroyed|brought|taken) [^,]+?)\\.$",
+    "replace_zh_TW": "$T1此前他已$T2、$T3、$T4，並$T5。",
+    "replace_zh_CN": "$T1此前他已$T2、$T3、$T4，并$T5。",
+    "tests": {
+      "match": [
+        {"in": "PFC Kerr, a medic, was killed at 01:09. He had put down 3, destroyed a tank, brought 1 man back and taken 2 prisoners.", "zh_TW": "醫護兵 一等兵 Kerr 於 01:09 陣亡。此前他已擊倒 3 人、摧毀一輛戰車、救回 1 人，並俘虜 2 人。", "zh_CN": "医疗兵 一等兵 Kerr 于 01:09 阵亡。此前他已击倒 3 人、摧毁一辆坦克、救回 1 人，并俘虏 2 人。"}
+      ],
+      "no_match": ["He had put down 3."]
+    }
+  },
+  {
+    "id": "aar_killed_had3",
+    "contains": " He had ",
+    "regex": "^(.+, was killed.* at \\d+:\\d\\d(?::\\d\\d)?\\.) He had ((?:put down|destroyed|brought|taken) [^,]+?), ((?:put down|destroyed|brought|taken) [^,]+?) and ((?:put down|destroyed|brought|taken) [^,]+?)\\.$",
+    "replace_zh_TW": "$T1此前他已$T2、$T3，並$T4。",
+    "replace_zh_CN": "$T1此前他已$T2、$T3，并$T4。",
+    "tests": {
+      "match": [
+        {"in": "PFC Kerr, a medic, was killed at 01:09. He had put down 3, destroyed a tank and brought 1 man back.", "zh_TW": "醫護兵 一等兵 Kerr 於 01:09 陣亡。此前他已擊倒 3 人、摧毀一輛戰車，並救回 1 人。", "zh_CN": "医疗兵 一等兵 Kerr 于 01:09 阵亡。此前他已击倒 3 人、摧毁一辆坦克，并救回 1 人。"}
+      ],
+      "no_match": ["He had put down 3."]
+    }
+  },
+  {
+    "id": "aar_killed_had2",
+    "contains": " He had ",
+    "regex": "^(.+, was killed.* at \\d+:\\d\\d(?::\\d\\d)?\\.) He had ((?:put down|destroyed|brought|taken) [^,]+?) and ((?:put down|destroyed|brought|taken) [^,]+?)\\.$",
+    "replace_zh_TW": "$T1此前他已$T2，並$T3。",
+    "replace_zh_CN": "$T1此前他已$T2，并$T3。",
+    "tests": {
+      "match": [
+        {"in": "PFC Kerr, a medic, was killed at 01:09. He had put down 3 and destroyed a tank.", "zh_TW": "醫護兵 一等兵 Kerr 於 01:09 陣亡。此前他已擊倒 3 人，並摧毀一輛戰車。", "zh_CN": "医疗兵 一等兵 Kerr 于 01:09 阵亡。此前他已击倒 3 人，并摧毁一辆坦克。"}
+      ],
+      "no_match": ["He had put down 3."]
+    }
+  },
+  {
+    "id": "aar_killed_had1",
+    "contains": " He had ",
+    "regex": "^(.+, was killed.* at \\d+:\\d\\d(?::\\d\\d)?\\.) He had ((?:put down|destroyed|brought|taken) [^,]+?)\\.$",
+    "replace_zh_TW": "$T1此前他已$T2。",
+    "replace_zh_CN": "$T1此前他已$T2。",
+    "tests": {
+      "match": [
+        {"in": "PFC Kerr, a medic, was killed at 01:09. He had put down 3.", "zh_TW": "醫護兵 一等兵 Kerr 於 01:09 陣亡。此前他已擊倒 3 人。", "zh_CN": "医疗兵 一等兵 Kerr 于 01:09 阵亡。此前他已击倒 3 人。"}
+      ],
+      "no_match": ["He had put down 3."]
+    }
+  },
+  {
+    "id": "aar_killed_squad",
+    "contains": ", was killed",
+    "regex": "^(.+?), an? ([^,]+?) of Squad (\\d+), was killed((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base) )?) ?at (\\d+:\\d\\d(?::\\d\\d)?)\\.$",
+    "replace_zh_TW": "第 $3 小隊的$T2 $t1 於 $5 $t4陣亡。",
+    "replace_zh_CN": "第 $3 小队的$T2 $t1 于 $5 $t4阵亡。",
+    "tests": {
+      "match": [
+        {"in": "PFC Kerr, a rifleman of Squad 2, was killed at B at 01:09.", "zh_TW": "第 2 小隊的步槍兵 一等兵 Kerr 於 01:09 在據點 B 陣亡。", "zh_CN": "第 2 小队的步枪兵 一等兵 Kerr 于 01:09 在据点 B 阵亡。"},
+        {"in": "PFC Kerr, a rifleman of Squad 2, was killed near B at 01:09.", "zh_TW": "第 2 小隊的步槍兵 一等兵 Kerr 於 01:09 在據點 B 附近陣亡。", "zh_CN": "第 2 小队的步枪兵 一等兵 Kerr 于 01:09 在据点 B 附近阵亡。"},
+        {"in": "PFC Kerr, a rifleman of Squad 2, was killed at 1:01:09.", "zh_TW": "第 2 小隊的步槍兵 一等兵 Kerr 於 1:01:09 陣亡。", "zh_CN": "第 2 小队的步枪兵 一等兵 Kerr 于 1:01:09 阵亡。"}
+      ],
+      "no_match": ["PFC Kerr was killed at 01:09."]
+    }
+  },
+  {
+    "id": "aar_killed_theirs",
+    "contains": " of theirs, was killed",
+    "regex": "^(.+?), an? ([^,]+?) of theirs, was killed((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base) )?) ?at (\\d+:\\d\\d(?::\\d\\d)?)\\.$",
+    "replace_zh_TW": "敵方$T2 $t1 於 $4 $t3陣亡。",
+    "replace_zh_CN": "敌方$T2 $t1 于 $4 $t3阵亡。",
+    "tests": {
+      "match": [
+        {"in": "EFR Petrov, a machine gunner of theirs, was killed at their base at 01:09.", "zh_TW": "敵方機槍手 上等兵 Petrov 於 01:09 在敵方基地陣亡。", "zh_CN": "敌方机枪手 上等兵 Petrov 于 01:09 在敌方基地阵亡。"}
+      ],
+      "no_match": ["EFR Petrov, one of theirs, was killed."]
+    }
+  },
+  {
+    "id": "aar_killed",
+    "contains": ", was killed",
+    "regex": "^(.+?), an? ([^,]+?), was killed((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base) )?) ?at (\\d+:\\d\\d(?::\\d\\d)?)\\.$",
+    "replace_zh_TW": "$T2 $t1 於 $4 $t3陣亡。",
+    "replace_zh_CN": "$T2 $t1 于 $4 $t3阵亡。",
+    "tests": {
+      "match": [
+        {"in": "1LT Kerr, a pilot, was killed north of B at 01:09.", "zh_TW": "飛行員 中尉 Kerr 於 01:09 在據點 B 的北方陣亡。", "zh_CN": "飞行员 中尉 Kerr 于 01:09 在据点 B 的北方阵亡。"},
+        {"in": "SGT Kerr, a crewman, was killed at 01:09.", "zh_TW": "乘員 中士 Kerr 於 01:09 陣亡。", "zh_CN": "乘员 中士 Kerr 于 01:09 阵亡。"}
+      ],
+      "no_match": ["SGT Kerr was killed at 01:09."]
+    }
+  },
+  {
+    "id": "aar_destroyed_one",
+    "key": "destroyed",
+    "regex": "^destroyed (an? [A-Za-z0-9 -]+)$",
+    "replace_zh_TW": "摧毀$T1",
+    "replace_zh_CN": "摧毁$T1",
+    "tests": {
+      "match": [
+        {"in": "destroyed a tank", "zh_TW": "摧毀一輛戰車", "zh_CN": "摧毁一辆坦克"}
+      ],
+      "no_match": ["destroyed 2 vehicles"]
+    }
+  },
+  {
+    "id": "aar_brought_back",
+    "contains": "rought ",
+    "regex": "^[Bb]rought (\\d+) m[ae]n back$",
+    "replace_zh_TW": "救回 $1 人",
+    "replace_zh_CN": "救回 $1 人",
+    "tests": {
+      "match": [
+        {"in": "Brought 1 man back", "zh_TW": "救回 1 人", "zh_CN": "救回 1 人"},
+        {"in": "brought 3 men back", "zh_TW": "救回 3 人", "zh_CN": "救回 3 人"}
+      ],
+      "no_match": ["Brought back"]
+    }
+  },
+  {
+    "id": "aar_prisoners_taken",
+    "contains": " prisoner",
+    "regex": "^(?:[Tt]ook|taken) (\\d+) prisoners?$",
+    "replace_zh_TW": "俘虜 $1 人",
+    "replace_zh_CN": "俘虏 $1 人",
+    "tests": {
+      "match": [
+        {"in": "Took 1 prisoner", "zh_TW": "俘虜 1 人", "zh_CN": "俘虏 1 人"},
+        {"in": "taken 2 prisoners", "zh_TW": "俘虜 2 人", "zh_CN": "俘虏 2 人"}
+      ],
+      "no_match": ["Took a prisoner"]
+    }
+  },
+  {
+    "id": "aar_ko_hit",
+    "contains": " was knocked out",
+    "regex": "^(Our|Their) (.+?) was knocked out((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base),)?),? hit from (\\d+) m\\.$",
+    "replace_zh_TW": "$T1 $t2 $t3遭擊毀，射擊距離 $4 公尺。",
+    "replace_zh_CN": "$T1 $t2 $t3被击毁，射击距离 $4 米。",
+    "tests": {
+      "match": [
+        {"in": "Our tank was knocked out at B, hit from 126 m.", "zh_TW": "我方 戰車 在據點 B 遭擊毀，射擊距離 126 公尺。", "zh_CN": "我方 坦克 在据点 B 被击毁，射击距离 126 米。"},
+        {"in": "Our 2A7V was knocked out, hit from 126 m.", "zh_TW": "我方 2A7V 遭擊毀，射擊距離 126 公尺。", "zh_CN": "我方 2A7V 被击毁，射击距离 126 米。"}
+      ],
+      "no_match": ["Our tank was knocked out."]
+    }
+  },
+  {
+    "id": "aar_ko_crew",
+    "contains": " was knocked out",
+    "regex": "^(Our|Their) (.+?) was knocked out((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base) )?) ?by (.+?)'s crew\\.$",
+    "replace_zh_TW": "$T1 $t2 $t3遭 $t4 的車組擊毀。",
+    "replace_zh_CN": "$T1 $t2 $t3被 $t4 的车组击毁。",
+    "tests": {
+      "match": [
+        {"in": "Their tank was knocked out near B by EFR Petrov's crew.", "zh_TW": "敵方 戰車 在據點 B 附近遭 上等兵 Petrov 的車組擊毀。", "zh_CN": "敌方 坦克 在据点 B 附近被 上等兵 Petrov 的车组击毁。"}
+      ],
+      "no_match": ["Their tank was knocked out near B."]
+    }
+  },
+  {
+    "id": "aar_ko_by",
+    "contains": " was knocked out",
+    "regex": "^(Our|Their) (.+?) was knocked out((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base) )?) ?by (.+?)\\.$",
+    "replace_zh_TW": "$T1 $t2 $t3遭 $t4 擊毀。",
+    "replace_zh_CN": "$T1 $t2 $t3被 $t4 击毁。",
+    "tests": {
+      "match": [
+        {"in": "Their Hind was knocked out by EFR Petrov.", "zh_TW": "敵方 雌鹿 遭 上等兵 Petrov 擊毀。", "zh_CN": "敌方 雌鹿 被 上等兵 Petrov 击毁。"}
+      ],
+      "no_match": ["Their tank was knocked out near B."]
+    }
+  },
+  {
+    "id": "aar_ko",
+    "contains": " was knocked out",
+    "regex": "^(Our|Their) (.+?) was knocked out((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base)\\.)?)\\.?$",
+    "replace_zh_TW": "$T1 $t2 $t3遭擊毀。",
+    "replace_zh_CN": "$T1 $t2 $t3被击毁。",
+    "tests": {
+      "match": [
+        {"in": "Our lorry was knocked out at B.", "zh_TW": "我方 卡車 在據點 B 遭擊毀。", "zh_CN": "我方 卡车 在据点 B 被击毁。"},
+        {"in": "Their BMP-3 was knocked out.", "zh_TW": "敵方 BMP-3 遭擊毀。", "zh_CN": "敌方 BMP-3 被击毁。"}
+      ],
+      "no_match": ["Our tank was lost."]
+    }
+  },
+  {
+    "id": "aar_medic_theirs",
+    "contains": " back on his feet",
+    "regex": "^(.+?), one of theirs, brought (.+?) back on his feet((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base)\\.)?)\\.?$",
+    "replace_zh_TW": "敵方的 $t1 $t3救起了 $t2。",
+    "replace_zh_CN": "敌方的 $t1 $t3救起了 $t2。",
+    "tests": {
+      "match": [
+        {"in": "EFR Petrov, one of theirs, brought a man back on his feet at B.", "zh_TW": "敵方的 上等兵 Petrov 在據點 B 救起了 一名士兵。", "zh_CN": "敌方的 上等兵 Petrov 在据点 B 救起了 一名士兵。"}
+      ],
+      "no_match": ["EFR Petrov brought a man back."]
+    }
+  },
+  {
+    "id": "aar_medic",
+    "contains": " back on his feet",
+    "regex": "^(.+?) brought (.+?) back on his feet((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base)\\.)?)\\.?$",
+    "replace_zh_TW": "$t1 $t3救起了 $t2。",
+    "replace_zh_CN": "$t1 $t3救起了 $t2。",
+    "tests": {
+      "match": [
+        {"in": "PFC Kerr brought PVT Price back on his feet at B.", "zh_TW": "一等兵 Kerr 在據點 B 救起了 二兵 Price。", "zh_CN": "一等兵 Kerr 在据点 B 救起了 列兵 Price。"},
+        {"in": "A medic brought a man back on his feet.", "zh_TW": "一名醫護兵 救起了 一名士兵。", "zh_CN": "一名医疗兵 救起了 一名士兵。"}
+      ],
+      "no_match": ["PFC Kerr brought 2 men back on their feet."]
+    }
+  },
+  {
+    "id": "aar_medic_many_theirs_time",
+    "contains": " back on their feet",
+    "regex": "^(.+?), one of theirs, brought (\\d+) men back on their feet, the first at (\\d+:\\d\\d(?::\\d\\d)?)\\.$",
+    "replace_zh_TW": "敵方的 $t1 救起了 $2 人，第一人於 $3 獲救。",
+    "replace_zh_CN": "敌方的 $t1 救起了 $2 人，第一人于 $3 获救。",
+    "tests": {
+      "match": [
+        {"in": "EFR Petrov, one of theirs, brought 3 men back on their feet, the first at 01:09.", "zh_TW": "敵方的 上等兵 Petrov 救起了 3 人，第一人於 01:09 獲救。", "zh_CN": "敌方的 上等兵 Petrov 救起了 3 人，第一人于 01:09 获救。"}
+      ],
+      "no_match": ["EFR Petrov, one of theirs, brought 3 men back on their feet, the first at B."]
+    }
+  },
+  {
+    "id": "aar_medic_many_theirs",
+    "contains": " back on their feet",
+    "regex": "^(.+?), one of theirs, brought (\\d+) men back on their feet, the first((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base)\\.)?)\\.?$",
+    "replace_zh_TW": "敵方的 $t1 救起了 $2 人，第一人$t3獲救。",
+    "replace_zh_CN": "敌方的 $t1 救起了 $2 人，第一人$t3获救。",
+    "tests": {
+      "match": [
+        {"in": "EFR Petrov, one of theirs, brought 3 men back on their feet, the first at B.", "zh_TW": "敵方的 上等兵 Petrov 救起了 3 人，第一人在據點 B 獲救。", "zh_CN": "敌方的 上等兵 Petrov 救起了 3 人，第一人在据点 B 获救。"}
+      ],
+      "no_match": ["EFR Petrov, one of theirs, brought 3 men back on their feet, the first at 01:09."]
+    }
+  },
+  {
+    "id": "aar_medic_many_time",
+    "contains": " back on their feet",
+    "regex": "^(.+?) brought (\\d+) men back on their feet, the first at (\\d+:\\d\\d(?::\\d\\d)?)\\.$",
+    "replace_zh_TW": "$t1 救起了 $2 人，第一人於 $3 獲救。",
+    "replace_zh_CN": "$t1 救起了 $2 人，第一人于 $3 获救。",
+    "tests": {
+      "match": [
+        {"in": "EFR Petrov brought 3 men back on their feet, the first at 01:09.", "zh_TW": "上等兵 Petrov 救起了 3 人，第一人於 01:09 獲救。", "zh_CN": "上等兵 Petrov 救起了 3 人，第一人于 01:09 获救。"}
+      ],
+      "no_match": ["EFR Petrov brought 3 men back on their feet, the first at B."]
+    }
+  },
+  {
+    "id": "aar_medic_many",
+    "contains": " back on their feet",
+    "regex": "^(.+?) brought (\\d+) men back on their feet, the first((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base)\\.)?)\\.?$",
+    "replace_zh_TW": "$t1 救起了 $2 人，第一人$t3獲救。",
+    "replace_zh_CN": "$t1 救起了 $2 人，第一人$t3获救。",
+    "tests": {
+      "match": [
+        {"in": "EFR Petrov brought 3 men back on their feet, the first at B.", "zh_TW": "上等兵 Petrov 救起了 3 人，第一人在據點 B 獲救。", "zh_CN": "上等兵 Petrov 救起了 3 人，第一人在据点 B 获救。"}
+      ],
+      "no_match": ["EFR Petrov brought 3 men back on their feet, the first at 01:09."]
+    }
+  },
+  {
+    "id": "aar_retake_theirs",
+    "prefix": "They took ",
+    "regex": "^They took ([A-Z]) back\\.$",
+    "replace_zh_TW": "敵軍奪回了 $1。",
+    "replace_zh_CN": "敌军夺回了 $1。",
+    "tests": {
+      "match": [
+        {"in": "They took B back.", "zh_TW": "敵軍奪回了 B。", "zh_CN": "敌军夺回了 B。"}
+      ],
+      "no_match": ["They took B."]
+    }
+  },
+  {
+    "id": "aar_retake",
+    "contains": " back.",
+    "regex": "^(We|Squad \\d+) took ([A-Z]) back\\.$",
+    "replace_zh_TW": "$T1 奪回了 $2。",
+    "replace_zh_CN": "$T1 夺回了 $2。",
+    "tests": {
+      "match": [
+        {"in": "Squad 2 took B back.", "zh_TW": "第 2 小隊 奪回了 B。", "zh_CN": "第 2 小队 夺回了 B。"},
+        {"in": "We took B back.", "zh_TW": "我們 奪回了 B。", "zh_CN": "我们 夺回了 B。"}
+      ],
+      "no_match": ["Squad 2 took B."]
+    }
+  },
+  {
+    "id": "aar_streak_theirs",
+    "contains": " of ours in ",
+    "regex": "^(.+?) of theirs put down (\\d+) of ours in (\\d+) seconds((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base)\\.)?)\\.?$",
+    "replace_zh_TW": "$3 秒內，敵方的 $t1 $t4連續擊倒了我方 $2 人。",
+    "replace_zh_CN": "$3 秒内，敌方的 $t1 $t4接连击倒了我方 $2 人。",
+    "tests": {
+      "match": [
+        {"in": "EFR Petrov of theirs put down 4 of ours in 12 seconds near B.", "zh_TW": "12 秒內，敵方的 上等兵 Petrov 在據點 B 附近連續擊倒了我方 4 人。", "zh_CN": "12 秒内，敌方的 上等兵 Petrov 在据点 B 附近接连击倒了我方 4 人。"}
+      ],
+      "no_match": ["EFR Petrov put down 4 of ours."]
+    }
+  },
+  {
+    "id": "aar_streak",
+    "contains": " men in ",
+    "regex": "^(.+?) put down (\\d+) men in (\\d+) seconds((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base)\\.)?)\\.?$",
+    "replace_zh_TW": "$3 秒內，$t1 $t4連續擊倒了 $2 人。",
+    "replace_zh_CN": "$3 秒内，$t1 $t4接连击倒了 $2 人。",
+    "tests": {
+      "match": [
+        {"in": "PFC Kerr put down 4 men in 12 seconds at B.", "zh_TW": "12 秒內，一等兵 Kerr 在據點 B 連續擊倒了 4 人。", "zh_CN": "12 秒内，一等兵 Kerr 在据点 B 接连击倒了 4 人。"},
+        {"in": "PFC Kerr put down 4 men in 12 seconds.", "zh_TW": "12 秒內，一等兵 Kerr 連續擊倒了 4 人。", "zh_CN": "12 秒内，一等兵 Kerr 接连击倒了 4 人。"}
+      ],
+      "no_match": ["PFC Kerr put down 4 men."]
+    }
+  },
+  {
+    "id": "aar_pow_theirs",
+    "contains": " prisoner",
+    "regex": "^They took (.+?) prisoner((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base)\\.)?)\\.?$",
+    "replace_zh_TW": "敵軍$t2俘虜了 $t1。",
+    "replace_zh_CN": "敌军$t2俘虏了 $t1。",
+    "tests": {
+      "match": [
+        {"in": "They took PFC Kerr prisoner at B.", "zh_TW": "敵軍在據點 B 俘虜了 一等兵 Kerr。", "zh_CN": "敌军在据点 B 俘虏了 一等兵 Kerr。"},
+        {"in": "They took one of ours prisoner.", "zh_TW": "敵軍俘虜了 我方一名士兵。", "zh_CN": "敌军俘虏了 我方一名士兵。"}
+      ],
+      "no_match": ["They took B."]
+    }
+  },
+  {
+    "id": "aar_pow_many",
+    "contains": " prisoners, the first",
+    "regex": "^(.+?) took (\\d+) prisoners, the first((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base)\\.)?)\\.?$",
+    "replace_zh_TW": "$t1 $t3俘虜了第一名敵軍，前後共俘虜了 $2 人。",
+    "replace_zh_CN": "$t1 $t3俘虏了第一名敌军，先后共俘虏 $2 人。",
+    "tests": {
+      "match": [
+        {"in": "PFC Kerr took 3 prisoners, the first at B.", "zh_TW": "一等兵 Kerr 在據點 B 俘虜了第一名敵軍，前後共俘虜了 3 人。", "zh_CN": "一等兵 Kerr 在据点 B 俘虏了第一名敌军，先后共俘虏 3 人。"}
+      ],
+      "no_match": ["PFC Kerr took 3 prisoners."]
+    }
+  },
+  {
+    "id": "aar_pow",
+    "contains": " prisoner",
+    "regex": "^(.+?) took (.+?) prisoner((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base)\\.)?)\\.?$",
+    "replace_zh_TW": "$t1 $t3俘虜了 $t2。",
+    "replace_zh_CN": "$t1 $t3俘虏了 $t2。",
+    "tests": {
+      "match": [
+        {"in": "PFC Kerr took EFR Petrov prisoner near B.", "zh_TW": "一等兵 Kerr 在據點 B 附近俘虜了 上等兵 Petrov。", "zh_CN": "一等兵 Kerr 在据点 B 附近俘虏了 上等兵 Petrov。"}
+      ],
+      "no_match": ["PFC Kerr took B."]
+    }
+  },
+  {
+    "id": "aar_losses",
+    "contains": " fell inside ",
+    "regex": "^(\\d+) of ours fell inside (\\d+) seconds((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base)\\.)?)\\.?$",
+    "replace_zh_TW": "$2 秒內，我方 $1 人$t3陣亡。",
+    "replace_zh_CN": "$2 秒内，我方 $1 人$t3阵亡。",
+    "tests": {
+      "match": [
+        {"in": "9 of ours fell inside 12 seconds at B.", "zh_TW": "12 秒內，我方 9 人在據點 B 陣亡。", "zh_CN": "12 秒内，我方 9 人在据点 B 阵亡。"}
+      ],
+      "no_match": ["9 of ours"]
+    }
+  },
+  {
+    "id": "aar_losses_theirs",
+    "contains": " fell inside ",
+    "regex": "^(\\d+) of theirs fell inside (\\d+) seconds((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base)\\.)?)\\.?$",
+    "replace_zh_TW": "$2 秒內，敵方 $1 人$t3陣亡。",
+    "replace_zh_CN": "$2 秒内，敌方 $1 人$t3阵亡。",
+    "tests": {
+      "match": [
+        {"in": "9 of theirs fell inside 12 seconds at B.", "zh_TW": "12 秒內，敵方 9 人在據點 B 陣亡。", "zh_CN": "12 秒内，敌方 9 人在据点 B 阵亡。"}
+      ],
+      "no_match": ["9 of theirs"]
+    }
+  },
+  {
+    "id": "aar_wiped_out",
+    "prefix": "One of their ",
+    "regex": "^One of their (.+?) was wiped out((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base)\\.)?)\\.?$",
+    "replace_zh_TW": "敵方一個$T1$t2全軍覆沒。",
+    "replace_zh_CN": "敌方一个$T1$t2全军覆没。",
+    "tests": {
+      "match": [
+        {"in": "One of their machine-gun teams was wiped out at B.", "zh_TW": "敵方一個機槍小組在據點 B 全軍覆沒。", "zh_CN": "敌方一个机枪组在据点 B 全军覆没。"}
+      ],
+      "no_match": ["A section wiped out"]
+    }
+  },
+  {
+    "id": "aar_first_down_we",
+    "prefix": "We put down ",
+    "regex": "^We put down an? (.+?)((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base)\\.)?)\\.? The first man down\\.$",
+    "replace_zh_TW": "我方$t2擊倒了一名$T1。這是本場首位倒下的士兵。",
+    "replace_zh_CN": "我方$t2击倒了一名$T1。这是本场首位倒下的士兵。",
+    "tests": {
+      "match": [
+        {"in": "We put down a rifleman at B. The first man down.", "zh_TW": "我方在據點 B 擊倒了一名步槍兵。這是本場首位倒下的士兵。", "zh_CN": "我方在据点 B 击倒了一名步枪兵。这是本场首位倒下的士兵。"}
+      ],
+      "no_match": ["We put down a rifleman at B."]
+    }
+  },
+  {
+    "id": "aar_first_down_theirs",
+    "prefix": "The first man down was one of theirs, ",
+    "regex": "^The first man down was one of theirs, (\\S+ .+?)[,.]((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base)\\.)?)$",
+    "replace_zh_TW": "敵方的 $t1 $t2成為本場首位倒下的士兵。",
+    "replace_zh_CN": "敌方的 $t1 $t2成为本场首位倒下的士兵。",
+    "tests": {
+      "match": [
+        {"in": "The first man down was one of theirs, EFR Petrov, at B.", "zh_TW": "敵方的 上等兵 Petrov 在據點 B 成為本場首位倒下的士兵。", "zh_CN": "敌方的 上等兵 Petrov 在据点 B 成为本场首位倒下的士兵。"},
+        {"in": "The first man down was one of theirs, a rifleman.", "zh_TW": "敵方的 一名步槍兵 成為本場首位倒下的士兵。", "zh_CN": "敌方的 一名步枪兵 成为本场首位倒下的士兵。"}
+      ],
+      "no_match": ["The first man down was ours."]
+    }
+  },
+  {
+    "id": "aar_base_lost",
+    "prefix": "We lost our base",
+    "regex": "^We lost our base(?: at our base)?((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base)\\.)?)\\.?$",
+    "replace_zh_TW": "我方$t1的基地失守。",
+    "replace_zh_CN": "我方$t1的基地失守。",
+    "tests": {
+      "match": [
+        {"in": "We lost our base at our base.", "zh_TW": "我方的基地失守。", "zh_CN": "我方的基地失守。"},
+        {"in": "We lost our base near B.", "zh_TW": "我方在據點 B 附近的基地失守。", "zh_CN": "我方在据点 B 附近的基地失守。"}
+      ],
+      "no_match": ["Base lost"]
+    }
+  },
+  {
+    "id": "aar_base_theirs",
+    "prefix": "Their base",
+    "regex": "^Their base(?: at their base)?((?: (?:at|near|[a-z-]+ of) (?:[A-Z]|(?:our|their) base) )?) ?fell\\.$",
+    "replace_zh_TW": "敵方$t1的基地被攻陷。",
+    "replace_zh_CN": "敌方$t1的基地被攻陷。",
+    "tests": {
+      "match": [
+        {"in": "Their base at their base fell.", "zh_TW": "敵方的基地被攻陷。", "zh_CN": "敌方的基地被攻陷。"},
+        {"in": "Their base at B fell.", "zh_TW": "敵方在據點 B 的基地被攻陷。", "zh_CN": "敌方在据点 B 的基地被攻陷。"}
+      ],
+      "no_match": ["Their base"]
+    }
+  },
+  {
+    "id": "aar_squad_since",
+    "contains": "   ",
+    "regex": "^(Squad \\d+)   (\\d+:\\d\\d(?::\\d\\d)?)$",
+    "replace_zh_TW": "$T1   $2",
+    "replace_zh_CN": "$T1   $2",
+    "tests": {
+      "match": [
+        {"in": "Squad 2   01:09", "zh_TW": "第 2 小隊   01:09", "zh_CN": "第 2 小队   01:09"}
+      ],
+      "no_match": ["Squad 2"]
+    }
+  },
+  {
+    "id": "aar_squad_role",
+    "contains": "   ·   ",
+    "regex": "^(SQUAD \\d+)   ·   (.+)$",
+    "replace_zh_TW": "$T1   ·   $T2",
+    "replace_zh_CN": "$T1   ·   $T2",
+    "tests": {
+      "match": [
+        {"in": "SQUAD 2   ·   RIFLEMAN", "zh_TW": "第 2 小隊   ·   步槍兵", "zh_CN": "第 2 小队   ·   步枪兵"}
+      ],
+      "no_match": ["SQUAD 2"]
+    }
+  },
+  {
+    "id": "aar_kind_one",
+    "prefix": "a",
+    "regex": "^an? (rifleman|machine gunner|marksman|medic|support gunner|rocket man|drone operator|mortarman|medevac crewman|engineer|tank crewman|porter|MANPADS gunner|ATGM gunner|ATGM loader|sniper|spotter)$",
+    "replace_zh_TW": "一名$T1",
+    "replace_zh_CN": "一名$T1",
+    "tests": {
+      "match": [
+        {"in": "a rifleman", "zh_TW": "一名步槍兵", "zh_CN": "一名步枪兵"},
+        {"in": "an ATGM gunner", "zh_TW": "一名反戰車飛彈射手", "zh_CN": "一名反坦克导弹射手"}
+      ],
+      "no_match": ["a tank"]
+    }
+  },
+  {
+    "id": "aar_crewman",
+    "key": "crewman",
+    "regex": "^crewman$",
+    "replace_zh_TW": "乘員",
+    "replace_zh_CN": "乘员",
+    "tests": {
+      "match": [
+        {"in": "crewman", "zh_TW": "乘員", "zh_CN": "乘员"}
+      ],
+      "no_match": ["CREWMAN"]
+    }
+  },
+  {
+    "id": "aar_at_point_mid",
+    "prefix": " at ",
+    "regex": "^ at ([A-Z])[ .,]$",
+    "replace_zh_TW": "在據點 $1 ",
+    "replace_zh_CN": "在据点 $1 ",
+    "tests": {
+      "match": [
+        {"in": " at B ", "zh_TW": "在據點 B ", "zh_CN": "在据点 B "}
+      ],
+      "no_match": [" at B"]
     }
   },
   {
@@ -3593,6 +4236,22 @@
       "no_match": [
         "TRAIN IN"
       ]
+    }
+  },
+  {
+    "id": "rank_name",
+    "last": true,
+    "regex": "^(RECRUIT|FIGHTER|HARDENED|VETERAN|CHIEF|Recruit|Fighter|Hardened|Veteran|Chief|LT) ([A-Z]{4,}|[A-Z][a-z]{3,})$",
+    "replace_zh_TW": "$T1 $2",
+    "replace_zh_CN": "$T1 $2",
+    "contains": " ",
+    "tests": {
+      "match": [
+        {"in": "RECRUIT KARIM", "zh_TW": "新兵 KARIM", "zh_CN": "新兵 KARIM"},
+        {"in": "Fighter Karim", "zh_TW": "戰士 Karim", "zh_CN": "战士 Karim"},
+        {"in": "LT PETROV", "zh_TW": "中尉 PETROV", "zh_CN": "中尉 PETROV"}
+      ],
+      "no_match": ["LT COL", "VETERAN CREW  ·  2"]
     }
   }
 ]

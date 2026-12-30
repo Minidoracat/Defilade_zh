@@ -179,11 +179,19 @@ CONTROL_UI_FILES: set[str] = {
     "scripts/ui/wiki/wiki_page.gd",
 }
 
-# 特定檔案中應整塊跳過的常數名稱（隨機西式人名庫、內部狀態名、音效設定表、demo_front 的比對鍵）
-SKIP_CONST_BLOCKS: dict[str, set[str]] = {
+# 士兵與將領的姓名表：一律不抽取、不翻譯。查表不看出處，任何一處抽了同一個字，全遊戲叫這名字的人都會被翻，
+# 所以每張表都要列在這裡；和別處詞條同字的由 name_clashes 印警告，再用逐檔條目分開（例：工作坊的 PRICE）
+NAME_CONSTS: dict[str, set[str]] = {
     "scripts/units/veterancy.gd": {"FIRST", "LAST", "PATRONYMIC"},
+    "scripts/ai/squad_talk.gd": {"NAMES"},
+    "scripts/ai/interrogation.gd": {"NAMES"},
+    "scripts/ui/campaign_staff.gd": {"GIVEN"},
+}
+
+# 特定檔案中應整塊跳過的常數名稱（內部狀態名、音效設定表、demo_front 的比對鍵）
+SKIP_CONST_BLOCKS: dict[str, set[str]] = {
     "scripts/ui/wiki/wiki_words.gd": {"LIVE", "PICTURES", "POINTERS"},
-    "scripts/ai/squad_talk.gd": {"NAMES", "REST", "ROPE_PRIO"},
+    "scripts/ai/squad_talk.gd": {"REST", "ROPE_PRIO"},
     "scripts/ai/interrogation.gd": {"STAGE_NAME"},
     "scripts/core/demo_front.gd": {"LOOK_NAME", "OPEN_MODES", "FIRST_OPEN", "REPLAY_MARK", "GENERAL"},
     "scripts/fx/hq_voice.gd": {"FX", "STYLE", "ALARM", "RANK", "AGAIN", "LEVEL", "CRACKLES"},
@@ -616,6 +624,10 @@ DERIVED_TEXTS: dict[str, list[tuple[str, tuple[str, ...], str]]] = {
     "scripts/world/mall_arcade.gd": [('word + " COURT"', ("NORTH COURT", "SOUTH COURT", "WEST COURT", "EAST COURT"), "script")],
     # AarStory._a(HULL_WORD) 拼出的車種：沒有原大小寫的條目會轉大寫查到 A LORRY（base_worth 的「每輛卡車」）
     "scripts/ui/aar_story.gd": [('"TRUCK": "lorry"', ("a lorry",), "script")],
+    # AarStory 的標題 Taken 是士兵被俘；同字的全域譯文是「已奪取」
+    "scripts/ui/after_action.gd": [('var hd: Array = b.get("hd"', ("Taken",), "script:scripts/ui/after_action.gd")],
+    # 只給這頁用：PRICE 也是士兵的姓，全域有譯文的話名單會出現「二兵 價格」
+    "scripts/ui/workshop_page.gd": [('"PRICE"', ("PRICE",), "script:scripts/ui/workshop_page.gd")],
     # MountainShield.why 的理由直接接在指令名後面，中間兩個空格不是切句點
     "scripts/ui/strike_clicks.gd": [('"AIR STRIKE  " + MountainShield.why(',
         ("AIR STRIKE  ONLY WHERE YOU CAN SEE", "AIR STRIKE  THE ROCK STOPS IT"), "script")],
@@ -1000,7 +1012,7 @@ def classify_gd_file(
         # 卡片只顯示陣營、名稱與生產地；keys 是查表用的單位代號。
         content = re.sub(r'"keys"\s*:\s*\[[^\]\n]*\]', "", content)
     default_layer = _file_default_layer(rel_path, content) if player_facing else None
-    skip_consts = SKIP_CONST_BLOCKS.get(rel_path, set())
+    skip_consts = SKIP_CONST_BLOCKS.get(rel_path, set()) | NAME_CONSTS.get(rel_path, set())
     # 不在玩家檔清單、只為了 DISPLAY_FUNCS 進來的檔：只收強制顯示的行
     only_consts = ONLY_CONST_BLOCKS.get(rel_path) if player_facing else set()
     keep_lower = rel_path in KEEP_LOWER_WORD_FILES
@@ -1443,6 +1455,24 @@ def decompile_dump(
     return done
 
 
+def name_clashes(decompiled_dirs: list[Path], pot: polib.POFile) -> list[str]:
+    """姓名表裡和全域詞條同字（不分大小寫）的字：這些姓名在遊戲裡會被翻成詞條。"""
+    names: set[str] = set()
+    for root in decompiled_dirs:
+        for rel, consts in NAME_CONSTS.items():
+            path = root / rel
+            if not path.exists():
+                continue
+            content = path.read_text(encoding="utf-8", errors="replace")
+            for const in consts:
+                m = re.search(rf"^const {const}\b.*?(?=^\S|\Z)", content, re.M | re.S)
+                found = re.findall(r'"([^"\n]+)"', m[0]) if m else []
+                if not found:
+                    print(f"[WARN] {rel} 找不到姓名表 {const}", file=sys.stderr)
+                names |= {n.upper() for n in found}
+    return [f"{e.msgid}（{e.occurrences[0][0]}）" for e in pot if e.msgctxt in ("ui", "script") and e.msgid.upper() in names]
+
+
 def build_pot(items: list[ExtractedItem], pot_path: Path) -> polib.POFile:
     merged: dict[tuple[str, str], ExtractedItem] = {}
     for it in items:
@@ -1637,6 +1667,8 @@ def main() -> int:
             print(f"[✓] 更新 {out_path}：{len(files)} 個要修補的 .gdc")
 
     pot = build_pot(all_items, args.pot)
+    if clashes := name_clashes(decomps, pot):
+        print(f"[WARN] {len(clashes)} 個姓名和詞條同字、會被翻譯，改成逐檔條目（DERIVED_TEXTS）：{'、'.join(clashes)}", file=sys.stderr)
     ui_cnt = sum(1 for e in pot if e.msgctxt == "ui")
     sc_cnt = sum(1 for e in pot if e.msgctxt == "script")
     logic_cnt = sum(1 for _, k, _, _ in all_audit if k == "logic")

@@ -7946,11 +7946,6 @@ msgstr ""
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
-msgid "Taken"
-msgstr ""
-
-#: Assets/lang/zh_CN.json
-msgctxt "script"
 msgid "Takes a defeat to heart"
 msgstr ""
 
@@ -13421,126 +13416,6 @@ msgstr ""
 #: scripts/ai/interrogation.gd:306
 msgctxt "script"
 msgid "YOU'RE ALL RIGHT. STAY CLOSE."
-msgstr ""
-
-#: scripts/ai/interrogation.gd:312
-msgctxt "script"
-msgid "DUBOIS"
-msgstr ""
-
-#: scripts/ai/interrogation.gd:312
-msgctxt "script"
-msgid "HANSEN"
-msgstr ""
-
-#: scripts/ai/interrogation.gd:312
-msgctxt "script"
-msgid "KOVAL"
-msgstr ""
-
-#: scripts/ai/interrogation.gd:312
-msgctxt "script"
-msgid "MARTIN"
-msgstr ""
-
-#: scripts/ai/interrogation.gd:312
-msgctxt "script"
-msgid "NOVAK"
-msgstr ""
-
-#: scripts/ai/interrogation.gd:312
-msgctxt "script"
-msgid "OKAFOR"
-msgstr ""
-
-#: scripts/ai/interrogation.gd:312
-msgctxt "script"
-msgid "REYES"
-msgstr ""
-
-#: scripts/ai/interrogation.gd:312
-msgctxt "script"
-msgid "SANTOS"
-msgstr ""
-
-#: scripts/ai/interrogation.gd:313
-msgctxt "script"
-msgid "ADEBAYO"
-msgstr ""
-
-#: scripts/ai/interrogation.gd:313
-msgctxt "script"
-msgid "AKHTAR"
-msgstr ""
-
-#: scripts/ai/interrogation.gd:313
-msgctxt "script"
-msgid "BRENNAN"
-msgstr ""
-
-#: scripts/ai/interrogation.gd:313
-msgctxt "script"
-msgid "ILIC"
-msgstr ""
-
-#: scripts/ai/interrogation.gd:313
-msgctxt "script"
-msgid "PETROV"
-msgstr ""
-
-#: scripts/ai/interrogation.gd:313
-msgctxt "script"
-msgid "SCHMIDT"
-msgstr ""
-
-#: scripts/ai/interrogation.gd:313
-msgctxt "script"
-msgid "SOUSA"
-msgstr ""
-
-#: scripts/ai/interrogation.gd:313
-msgctxt "script"
-msgid "TANAKA"
-msgstr ""
-
-#: scripts/ai/interrogation.gd:314
-msgctxt "script"
-msgid "BAKER"
-msgstr ""
-
-#: scripts/ai/interrogation.gd:314
-msgctxt "script"
-msgid "HAIDER"
-msgstr ""
-
-#: scripts/ai/interrogation.gd:314
-msgctxt "script"
-msgid "KIM"
-msgstr ""
-
-#: scripts/ai/interrogation.gd:314
-msgctxt "script"
-msgid "KOWALSKI"
-msgstr ""
-
-#: scripts/ai/interrogation.gd:314
-msgctxt "script"
-msgid "LINDQVIST"
-msgstr ""
-
-#: scripts/ai/interrogation.gd:314
-msgctxt "script"
-msgid "MORENO"
-msgstr ""
-
-#: scripts/ai/interrogation.gd:314
-msgctxt "script"
-msgid "OSEI"
-msgstr ""
-
-#: scripts/ai/interrogation.gd:314
-msgctxt "script"
-msgid "ROSSI"
 msgstr ""
 
 #: scripts/ai/interrogation.gd:317
@@ -34114,130 +33989,10 @@ msgctxt "script"
 msgid "AS IT COMES"
 msgstr ""
 
-#: scripts/ui/campaign_staff.gd:45
-msgctxt "script"
-msgid "Arthur"
-msgstr ""
-
-#: scripts/ui/campaign_staff.gd:45
-msgctxt "script"
-msgid "Edward"
-msgstr ""
-
-#: scripts/ui/campaign_staff.gd:45
-msgctxt "script"
-msgid "George"
-msgstr ""
-
-#: scripts/ui/campaign_staff.gd:45
-msgctxt "script"
-msgid "Henry"
-msgstr ""
-
-#: scripts/ui/campaign_staff.gd:45
-msgctxt "script"
-msgid "James"
-msgstr ""
-
-#: scripts/ui/campaign_staff.gd:45
-msgctxt "script"
-msgid "Richard"
-msgstr ""
-
-#: scripts/ui/campaign_staff.gd:45
-msgctxt "script"
-msgid "Robert"
-msgstr ""
-
-#: scripts/ui/campaign_staff.gd:45
-msgctxt "script"
-msgid "Thomas"
-msgstr ""
-
-#: scripts/ui/campaign_staff.gd:45
-msgctxt "script"
-msgid "Walter"
-msgstr ""
-
 #: scripts/ui/campaign_staff.gd:450 scripts/ui/campaign_staff.gd:471
 #: scripts/ui/ui_guide_words.gd:299
 msgctxt "script"
 msgid "STAFF"
-msgstr ""
-
-#: scripts/ui/campaign_staff.gd:46
-msgctxt "script"
-msgid "Andrei"
-msgstr ""
-
-#: scripts/ui/campaign_staff.gd:46
-msgctxt "script"
-msgid "Charles"
-msgstr ""
-
-#: scripts/ui/campaign_staff.gd:46
-msgctxt "script"
-msgid "Francis"
-msgstr ""
-
-#: scripts/ui/campaign_staff.gd:46
-msgctxt "script"
-msgid "Hugh"
-msgstr ""
-
-#: scripts/ui/campaign_staff.gd:46
-msgctxt "script"
-msgid "Ivan"
-msgstr ""
-
-#: scripts/ui/campaign_staff.gd:46
-msgctxt "script"
-msgid "Mikhail"
-msgstr ""
-
-#: scripts/ui/campaign_staff.gd:46
-msgctxt "script"
-msgid "Oleg"
-msgstr ""
-
-#: scripts/ui/campaign_staff.gd:46
-msgctxt "script"
-msgid "Pavel"
-msgstr ""
-
-#: scripts/ui/campaign_staff.gd:46
-msgctxt "script"
-msgid "Sergei"
-msgstr ""
-
-#: scripts/ui/campaign_staff.gd:46
-msgctxt "script"
-msgid "Viktor"
-msgstr ""
-
-#: scripts/ui/campaign_staff.gd:46
-msgctxt "script"
-msgid "Yuri"
-msgstr ""
-
-#: scripts/ui/campaign_staff.gd:47
-msgctxt "script"
-msgid "Dmitri"
-msgstr ""
-
-#: scripts/ui/campaign_staff.gd:47
-msgctxt "script"
-msgid "Fyodor"
-msgstr ""
-
-#: scripts/ui/campaign_staff.gd:47
-msgctxt "script"
-msgid "Lev"
-msgstr ""
-
-#: scripts/ui/campaign_staff.gd:47
-msgctxt "script"
-msgid "Nikolai"
 msgstr ""
 
 #: scripts/ui/campaign_staff.gd:567 scripts/ui/ui_guide_words.gd:301
@@ -48580,11 +48335,6 @@ msgctxt "script"
 msgid "THIS ONE"
 msgstr ""
 
-#: scripts/ui/workshop_page.gd:465
-msgctxt "script"
-msgid "PRICE"
-msgstr ""
-
 #: scripts/ui/workshop_page.gd:473
 msgctxt "script"
 msgid "%d the tank, %d the parts"
@@ -50569,6 +50319,11 @@ msgctxt "script"
 msgid "NOT YOUR TUNNEL"
 msgstr ""
 
+#: scripts/ui/after_action.gd:561
+msgctxt "script:scripts/ui/after_action.gd"
+msgid "Taken"
+msgstr ""
+
 #: scripts/ui/campaign_base_panel.gd:684 scripts/ui/campaign_base_panel.gd:686
 #: scripts/ui/campaign_base_panel.gd:897 scripts/ui/campaign_base_panel.gd:898
 msgctxt "script:scripts/ui/campaign_base_panel.gd"
@@ -50768,6 +50523,11 @@ msgstr ""
 #: scripts/ui/trench_bar.gd:42
 msgctxt "script:scripts/ui/trench_bar.gd"
 msgid "FIRE"
+msgstr ""
+
+#: scripts/ui/workshop_page.gd:465
+msgctxt "script:scripts/ui/workshop_page.gd"
+msgid "PRICE"
 msgstr ""
 
 #: scripts/weapons/scope_view.gd:1088
