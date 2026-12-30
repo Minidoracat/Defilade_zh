@@ -8,6 +8,14 @@ from pathlib import Path
 import pytest
 
 
+@pytest.fixture(autouse=True)
+def no_launch_rule(tmp_path_factory, monkeypatch):
+    """跑測試的電腦可能放了「不開遊戲」的設定，不讓它影響測試。"""
+    import game_paths
+
+    monkeypatch.setattr(game_paths, "LAUNCH_RULE", tmp_path_factory.getbasetemp() / "no-launch-rule.json")
+
+
 @pytest.fixture
 def installer_site():
     root = Path(__file__).resolve().parents[1]

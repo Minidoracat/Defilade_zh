@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 from dump import clean_sentry_runs
-from game_paths import find_game_installs, is_our_hid_dll
+from game_paths import find_game_installs, is_our_hid_dll, launch_blocked
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -54,6 +54,9 @@ def main() -> int:
         return 0
 
     if args.action == "probe":
+        if why := launch_blocked():
+            print(f"[ERROR] 沒有開遊戲：{why}", file=sys.stderr)
+            return 1
         if not (is_our_hid_dll(dst_dll) and dst_mod.exists()):
             print("[ERROR] 遊戲目錄尚未部署 Defilade_zh，請先執行 up", file=sys.stderr)
             return 1

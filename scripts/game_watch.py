@@ -28,7 +28,7 @@ import build
 import dump
 import extract
 import gdc_const
-from game_paths import GameInstall, find_game_installs
+from game_paths import GameInstall, find_game_installs, launch_blocked, require_launch
 from steam_watch import MAX_BODY, is_newer, load_builds
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -107,6 +107,7 @@ def parse_selfcheck(log_text: str) -> tuple[int, int, list[str]] | None:
 
 def run_selfcheck(game_dir: Path, work: Path) -> dict:
     """掛上中文化 headless 開機一次，讀自檢結果。user:// 改到 work/appdata，不碰玩家自己的快取與設定。"""
+    require_launch()
     appdata = work / "appdata"
     shutil.rmtree(appdata, ignore_errors=True)
     appdata.mkdir(parents=True)
@@ -513,6 +514,13 @@ def process(inst: GameInstall, builds: dict, force: bool = False, post: bool = T
         errs = json.loads(err_path.read_text(encoding="utf-8")) if err_path.exists() else {"count": 0}
         if errs["count"] >= MAX_TRIES:
             return None
+        if why := launch_blocked():  # 不算失敗、不寫 result.json：這一版一直留著待分析，能開遊戲的那一輪會補做
+            wait_path = work / "waiting.json"
+            if not wait_path.exists():
+                work.mkdir(parents=True, exist_ok=True)
+                _write_json(wait_path, {"why": why})
+                log(f"{appid} build {buildid} 還沒分析：{why}")
+            return None
         log(f"分析 {appid} build {buildid}")
         work.mkdir(parents=True, exist_ok=True)
         try:
@@ -600,6 +608,9 @@ def main() -> int:
         except Exception as e:  # noqa: BLE001 — 同上，排程沒有主控台
             log(f"排程失敗：{type(e).__name__}: {e}")
             return 1
+    if why := launch_blocked():
+        print(f"[ERROR] 沒有分析：{why}", file=sys.stderr)
+        return 1
     if game_running():
         print("[ERROR] 遊戲正在執行，關掉再跑。", file=sys.stderr)
         return 1

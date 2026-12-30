@@ -8,7 +8,7 @@
 5. translate_batch.py 三模型歧異比對
 6. dist/hid.dll PE 依賴（僅 KERNEL32.dll）與版本標記匯出
 7. install.ps1 照 irm | iex 的方式載入後：安裝、更新保留語言、改語言、拒絕覆蓋他人 hid.dll、移除
-8. 遊戲更新監測：傾印不動玩家安裝、buildid 判斷、文本／程式檢查、issue 去重與開關、失敗重試與重送
+8. 遊戲更新監測：傾印不動玩家安裝、buildid 判斷、文本／程式檢查、issue 去重與開關、失敗重試與重送、不准開遊戲的電腦全部擋下
 """
 from __future__ import annotations
 
@@ -19,6 +19,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import polib
@@ -28,8 +29,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build as build_mod  # noqa: E402
+import dev_game  # noqa: E402
 import dump as dump_mod  # noqa: E402
 import extract as extract_mod  # noqa: E402
+import game_paths  # noqa: E402
 import game_watch  # noqa: E402
 import gdc_const  # noqa: E402
 import mirror_watch  # noqa: E402
@@ -1994,6 +1997,62 @@ def test_game_watch_process_retries_and_resends(tmp_path: Path, monkeypatch: pyt
     steam("100")  # 已支援的 build：分析但不送
     monkeypatch.setattr(game_watch, "analyze", ok)
     assert game_watch.process(inst, builds)["post"] is False and len(sent) == 2
+
+
+def test_launch_rule_stops_every_tool_that_opens_the_game(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    game = tmp_path / "game"
+    game.mkdir()
+    (game / "Defilade.exe").touch()
+    (game / "hid.dll").write_bytes(b"defilade_zh_loader_version")
+    (game / "defilade_zh").mkdir()
+    opened: list[object] = []
+    monkeypatch.setattr(dump_mod.subprocess, "run", lambda cmd, **_: opened.append(cmd))  # 三支共用同一個 subprocess 模組
+    old = tmp_path / "dump" / "old.gdc"
+    old.parent.mkdir()
+    old.touch()
+    man = tmp_path / "appmanifest_5246700.acf"
+    man.write_text('"buildid" "200"\n"StateFlags" "4"', encoding="utf-8")
+    monkeypatch.setattr(game_watch, "WATCH", tmp_path / "watch")
+    monkeypatch.setattr(game_watch, "manifest_of", lambda inst: man)
+    inst, builds = game_watch.GameInstall(5246700, "正式版", game), {"5246700": {"name": "正式版", "buildid": "100"}}
+    out = tmp_path / "probe.json"
+    out.touch()
+    monkeypatch.setattr(sys, "argv", ["dev_game.py", "probe", "--game-dir", str(game), "--probe", "p.gd", "--out", str(out)])
+
+    rule, lease = tmp_path / "launch.json", tmp_path / "lease.json"
+    monkeypatch.setattr(game_paths, "LAUNCH_RULE", rule)
+
+    def granted(**grant: object) -> None:
+        rule.write_text(json.dumps({"lease": str(lease)}), encoding="utf-8")
+        lease.write_text(json.dumps({"granted": [grant] if grant else []}), encoding="utf-8")
+
+    now, mine = time.time(), {"occupy": True, "run": "非 PZ 遊戲：Defilade：傾印"}
+    blocked = {
+        "這台不開": lambda: rule.write_text('{"deny": "另一台會被登出"}', encoding="utf-8"),
+        "設定檔壞掉": lambda: rule.write_text("{", encoding="utf-8"),
+        "沒人排到": granted,
+        "還沒輪到": lambda: granted(**mine),
+        "過期": lambda: granted(**mine, until=now - 1),
+        "別的遊戲": lambda: granted(occupy=True, run="非 PZ 遊戲：矮人要塞", until=now + 60),
+    }
+    for name, setup in blocked.items():
+        setup()
+        with pytest.raises(RuntimeError, match="沒有開遊戲"):
+            dump_mod.run_dump(game, tmp_path / "dump", log_dir=tmp_path)
+        with pytest.raises(RuntimeError, match="沒有開遊戲"):
+            game_watch.run_selfcheck(game, tmp_path / "work")
+        assert dev_game.main() == 1, name
+        assert game_watch.process(inst, builds) is None, name
+        assert not opened and old.exists() and out.exists(), name  # 沒開遊戲，舊的傾印與結果也沒先刪掉
+    work = game_watch.work_dir("5246700", "200")
+    assert [p.name for p in work.iterdir()] == ["waiting.json"]  # 記成待分析，不算失敗
+    assert (tmp_path / "watch" / "watch.log").read_text(encoding="utf-8").count("還沒分析") == 1  # 每 15 分鐘一輪，只記一次
+
+    granted(**mine, until=now + 60)
+    assert game_paths.launch_blocked() is None
+    monkeypatch.setattr(game_watch, "analyze", lambda appid, *_: {"appid": appid, "text": None, "code": None})
+    monkeypatch.setattr(game_watch, "dispatch", lambda *_: None)
+    assert game_watch.process(inst, builds)["posted"]  # 能開之後同一版照常補做
 
 
 def test_mirror_watch_flags_broken_mirror() -> None:
