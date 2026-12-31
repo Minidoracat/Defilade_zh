@@ -16,7 +16,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
-from game_paths import find_game_installs, is_our_hid_dll
+from game_paths import find_game_installs, is_our_hid_dll, require_launch
 
 ROOT = Path(__file__).resolve().parent.parent
 MOD_SRC = ROOT / "mod" / "defilade_zh"
@@ -80,6 +80,7 @@ def mod_in_game(game_dir: Path, mod_src: Path = MOD_SRC, dll_src: Path = DLL_SRC
 
 def run_dump(game_dir: Path, out: Path, timeout: int = DUMP_TIMEOUT, log_dir: Path = ROOT / "temp") -> dict:
     """傾印到 out，回傳 _meta.json。log 寫在 log_dir 的 dump_run.log 與 dump_loader.log；失敗丟 RuntimeError。"""
+    require_launch()
     exe = game_dir / "Defilade.exe"
     if not exe.exists():
         raise RuntimeError(f"找不到 {exe}")

@@ -28,7 +28,7 @@ import build
 import dump
 import extract
 import gdc_const
-from game_paths import GameInstall, find_game_installs
+from game_paths import GameInstall, LaunchBlocked, find_game_installs, launch_blocked, require_launch
 from steam_watch import MAX_BODY, is_newer, load_builds
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -107,6 +107,7 @@ def parse_selfcheck(log_text: str) -> tuple[int, int, list[str]] | None:
 
 def run_selfcheck(game_dir: Path, work: Path) -> dict:
     """掛上中文化 headless 開機一次，讀自檢結果。user:// 改到 work/appdata，不碰玩家自己的快取與設定。"""
+    require_launch()
     appdata = work / "appdata"
     shutil.rmtree(appdata, ignore_errors=True)
     appdata.mkdir(parents=True)
@@ -420,7 +421,7 @@ def pick_base(appid: str, builds: dict) -> tuple[Path, str] | None:
 def _step(stage: str, fn, *args, **kw):
     try:
         return fn(*args, **kw)
-    except AnalysisError:
+    except (AnalysisError, LaunchBlocked):
         raise
     except Exception as e:  # noqa: BLE001 — 任何失敗都記成這個階段，下一輪重試
         raise AnalysisError(stage, f"{type(e).__name__}: {e}") from e
@@ -474,16 +475,25 @@ def analyze(appid: str, game_dir: Path, buildid: str, builds: dict) -> dict:
     return report
 
 
-def dispatch(report: dict, game_dir: Path) -> None:
-    """交給 game-watch workflow 開 issue（由 github-actions[bot] 寫，維護者才收得到通知）。"""
-    clean = {k: sanitize(v, game_dir) if isinstance(v, str) else v for k, v in report.items()}
+def _run_workflow(inputs: dict) -> None:
     r = subprocess.run(
-        ["gh", "workflow", "run", "game-watch.yml", "--json"],
-        input=json.dumps({"report": json.dumps(clean, ensure_ascii=False)}, ensure_ascii=False),
+        ["gh", "workflow", "run", "game-watch.yml", "--json"], input=json.dumps(inputs, ensure_ascii=False),
         cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", creationflags=NO_WINDOW,
     )
     if r.returncode:
         raise RuntimeError(f"gh workflow run 失敗：{r.stderr.strip()}")
+
+
+def dispatch(report: dict, game_dir: Path) -> None:
+    """交給 game-watch workflow 開 issue（由 github-actions[bot] 寫，維護者才收得到通知）。"""
+    clean = {k: sanitize(v, game_dir) if isinstance(v, str) else v for k, v in report.items()}
+    _run_workflow({"report": json.dumps(clean, ensure_ascii=False)})
+
+
+def request_detect() -> None:
+    """請 workflow 現在就查 Steam、開「遊戲更新」issue：它自己的排程實際隔好幾小時才跑一次。
+    直接問 Steam（steamcmd）；api.steamcmd.net 剛更新時可能還是舊資料。"""
+    _run_workflow({"source": "steamcmd"})
 
 
 def _write_json(path: Path, data: dict) -> None:
@@ -505,18 +515,38 @@ def process(inst: GameInstall, builds: dict, force: bool = False, post: bool = T
         return None
     work = work_dir(appid, buildid)
     if force:
+        if why := launch_blocked():
+            log(f"{appid} build {buildid} 沒有重新分析，舊結果留著：{why}")
+            return None
         shutil.rmtree(work, ignore_errors=True)
-    res_path, err_path = work / "result.json", work / "error.json"
+    res_path, err_path, wait_path = work / "result.json", work / "error.json", work / "waiting.json"
     if res_path.exists():
         res = json.loads(res_path.read_text(encoding="utf-8"))
     else:
         errs = json.loads(err_path.read_text(encoding="utf-8")) if err_path.exists() else {"count": 0}
         if errs["count"] >= MAX_TRIES:
             return None
-        log(f"分析 {appid} build {buildid}")
         work.mkdir(parents=True, exist_ok=True)
         try:
+            require_launch()
+            log(f"分析 {appid} build {buildid}")
             report = analyze(appid, inst.path, buildid, builds)
+        except LaunchBlocked as e:  # 不算失敗、不寫 result.json：這一版留著待分析，能開遊戲的那一輪會補做
+            if wait_path.exists():
+                wait = json.loads(wait_path.read_text(encoding="utf-8"))
+            else:
+                wait = {"why": str(e), "notified": False}
+                _write_json(wait_path, wait)
+                log(f"{appid} build {buildid} 還沒分析：{e}")
+            if post and not wait.get("notified") and is_newer(buildid, builds[appid]["buildid"]):
+                try:
+                    request_detect()
+                except Exception as err:  # noqa: BLE001 — 下一輪再試
+                    log(f"{appid} build {buildid} 觸發更新偵測失敗：{err}")
+                    return None
+                _write_json(wait_path, wait | {"notified": True})
+                log(f"{appid} build {buildid} 已觸發更新偵測")
+            return None
         except Exception as e:  # noqa: BLE001 — 排程沒有主控台，失敗要記下來
             stage, msg = (e.stage, e.msg) if isinstance(e, AnalysisError) else ("分析", f"{type(e).__name__}: {e}")
             errs = {"count": errs["count"] + 1, "stage": stage, "message": msg}
@@ -531,6 +561,7 @@ def process(inst: GameInstall, builds: dict, force: bool = False, post: bool = T
             return None
         res = {"report": report, "post": is_newer(buildid, builds[appid]["buildid"]), "posted": False}
         _write_json(res_path, res)
+        wait_path.unlink(missing_ok=True)
         log(f"{appid} build {buildid} 分析完成：文本{'需要' if report['text'] else '不需要'}補譯，"
             f"程式{'需要' if report['code'] else '不需要'}修改")
     if post and res["post"] and not res["posted"]:
@@ -546,7 +577,8 @@ def process(inst: GameInstall, builds: dict, force: bool = False, post: bool = T
 
 
 def cleanup(builds: dict) -> None:
-    """每個 appid 保留 data/game_builds.json 指到的基準與最新 2 版，其他刪掉（一版約 200 MB）。"""
+    """每個 appid 保留 data/game_builds.json 指到的基準、最新 2 版與還沒分析的（只有一個小檔），其他刪掉（一版約 200 MB）。
+    還沒分析的刪掉就忘了已經通知過：遊戲退回舊版時會每輪都再觸發一次偵測。"""
     for appid, info in builds.items():
         app_dir = WATCH / appid
         if not app_dir.exists():
@@ -554,7 +586,7 @@ def cleanup(builds: dict) -> None:
         dirs = sorted((d for d in app_dir.iterdir() if d.is_dir() and d.name.isdigit()), key=lambda d: int(d.name))
         keep = {info["buildid"]} | {d.name for d in dirs[-KEEP_LATEST:]}
         for d in dirs:
-            if d.name not in keep:
+            if d.name not in keep and not (d / "waiting.json").exists():
                 shutil.rmtree(d, ignore_errors=True)
 
 
@@ -613,7 +645,8 @@ def main() -> int:
         return 1
     res = process(installs[0], load_builds(), force=args.force, post=not args.no_post)
     if res is None:
-        print("[ERROR] 沒有分析：Steam 還沒更新完、找不到 appmanifest，或已連續失敗（見 temp/watch/watch.log）", file=sys.stderr)
+        why = launch_blocked() or "Steam 還沒更新完、找不到 appmanifest，或已連續失敗（見 temp/watch/watch.log）"
+        print(f"[ERROR] 沒有分析：{why}", file=sys.stderr)
         return 1
     rep = res["report"]
     print(rep["summary"])

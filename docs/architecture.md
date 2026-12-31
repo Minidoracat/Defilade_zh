@@ -79,6 +79,51 @@ v0.3.1 起兩個平台共用同一個 Release。`scripts/install.sh` 讀取套�
 | 補譯 | 新增原文（相對 repo 的 pot）、extract 分不出的新字串、抽取規則沒涵蓋的新腳本 |
 | 程式 | 遊戲引擎版本（ICU 斷行資料要同版）、`.gdc` 格式、切字函式掛鉤、要修補的檔案清單、抽不到原文的來源檔（資料檔格式變了時 extract 會靜默回空）、新的 `split(" ")` 自繪換行函式、修補器沒處理的文字繪製 API、掛上中文化後的腳本自檢 |
 
+**不能隨便開遊戲的電腦**：同一個 Steam 帳號在兩台電腦同時開遊戲，另一台會被登出。家目錄放 `.config/defilade-zh/launch.json`，`dump.py`、`dev_game.py probe`、`game_watch.py` 就會先看它：`{"deny": "原因"}` 一律不開；`{"lease": "<排隊狀態檔>"}` 要排到名額才開，登記的名稱要帶 Defilade。沒有這個檔就不限制。被擋下時監測不算失敗，在 `temp/watch/<appid>/<buildid>/waiting.json` 和 `watch.log` 記成「還沒分析」，等能開的那一輪補做；比已支援版本新的 build 會同時觸發一次 workflow 的偵測（`source=steamcmd`），請它馬上查 Steam 並開「遊戲更新」issue；觸發失敗就下一輪再試，觸發成功之後那次偵測有沒有跑完要看 GitHub Actions。不靠 workflow 自己的排程，因為它寫每 30 分鐘、實際間隔中位 6.1 小時、最長 11.1 小時（最近 60 次，2026-12-31 查）。
+
+**補跑「還沒分析」的 build**：在排得到名額的電腦（下面叫測試機）跑完整個分析，把結果傳回原本的電腦，排程會接著送出報告。指令都在 Git Bash 執行。不開遊戲的部分 2026-12-31 都試過：打包、解開、沒名額時擋下、反編譯到比對、收回結果、排程讀到後送出（用現成的傾印代替，送出沒有真的寄）。**第 3 步裡開遊戲的傾印和自檢還沒在測試機實跑過。**
+
+1. 原本的電腦，在 repo 根目錄打包。舊版只需要兩個小檔就能比對：
+
+   ```bash
+   TEST=<測試機的 Tailscale 名稱>; W=temp/watch/5246700
+   ls $W/*/waiting.json                                  # 還沒分析的 build
+   BASE=$(jq -r '."5246700".buildid' data/game_builds.json | tr -d '\r')
+   { git ls-files; printf '%s\n' tools/gdre dist/hid.dll $W/$BASE/facts.json $W/$BASE/audit.tsv; } | tar czf temp/dzh-watch.tgz -T -
+   "/c/Program Files/Tailscale/tailscale.exe" file cp temp/dzh-watch.tgz $TEST:
+   ```
+
+2. 測試機，解開後先不排隊跑一次，確認環境沒問題。要看到「還沒排到名額」，遊戲不會開：
+
+   ```bash
+   mkdir -p ~/dzh-watch && tar xzf ~/Downloads/dzh-watch.tgz -C ~/dzh-watch && cd ~/dzh-watch
+   uv run scripts/game_watch.py run --no-post
+   ls temp/watch/5246700/*/waiting.json                  # 要和第 1 步是同一個 build，不同就等 Steam 更新完
+   ```
+
+3. 測試機，登記排隊，輪到就自動跑。`--minutes 25`：傾印最多 10 分鐘、自檢最多 3 分鐘，其餘是反編譯、抽取和比對（平常整個約 5 分鐘）。`--why` 一定要有 Defilade，不然會被擋下：
+
+   ```bash
+   cd ~/dzh-watch; T=<排隊工具的路徑>
+   python3.13 $T detach --log occupy.log -- python3.13 $T occupy --why "Defilade：遊戲更新補分析" --minutes 25 -- uv run scripts/game_watch.py run --no-post
+   tail -5 occupy.log                                    # 看排到第幾、跑完沒
+   ```
+
+   結果在 `~/dzh-watch/temp/watch/5246700/<buildid>/`。有 `result.json` 才算成功；只有 `error.json` 就是失敗，原因寫在裡面，處理後重做這一步。
+
+4. 測試機把結果傳回去，原本的電腦收下來：
+
+   ```bash
+   # 測試機
+   cd ~/dzh-watch; B=<buildid>; BACK=<原本電腦的 Tailscale 名稱>
+   ls temp/watch/5246700/$B/result.json && tar czf dzh-watch-$B.tgz -C temp/watch/5246700 $B
+   "/c/Program Files/Tailscale/tailscale.exe" file cp dzh-watch-$B.tgz $BACK:
+   # 原本的電腦，在 repo 根目錄
+   B=<buildid>; tar xzf ~/Downloads/dzh-watch-$B.tgz -C temp/watch/5246700 && rm -f temp/watch/5246700/$B/waiting.json
+   ```
+
+5. 確認補完：15 分鐘內排程會讀到結果並送出報告，`temp/watch/watch.log` 出現「已送出報告」，`result.json` 的 `posted` 變成 `true`。急著要就在原本的電腦跑 `uv run scripts/game_watch.py run`，有現成的結果就不會開遊戲。最後刪掉測試機的 `~/dzh-watch` 和兩邊 `Downloads` 裡的 `dzh-watch*.tgz`。
+
 公開的 issue 只列檔名、函式名與數量，不放原文全文與反編譯內容；完整報告留在維護者本機。發版時把 `data/game_builds.json` 的 buildid 更新成這次支援的版本。
 
 ## 4. 安裝指令與鏡像
