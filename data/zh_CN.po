@@ -18423,7 +18423,7 @@ msgid ""
 "train gunners, an observer, a mortar crew and a drone pilot right there at "
 "the post."
 msgstr ""
-"在前线作战基地前方建造观察所，系统就会自动挖出一条通往基地的战壕。运弹兵每趟送来两箱弹药。你还可以直接在观察所训练射手、观察员、迫击炮组和无人机操作员。"
+"在前线作战基地前方建造前哨站，系统就会自动挖出一条通往基地的战壕。运弹兵每趟送来两箱弹药。你还可以直接在前哨站训练射手、观察员、迫击炮组和无人机操作员。"
 
 #: scripts/ui/loading_tips.gd:105
 msgctxt "ui"
@@ -22597,7 +22597,7 @@ msgstr "夺旗优先：从第一分钟起就争夺所有旗点，每处派一个
 #: scripts/logistics/general_roster.gd:148
 msgctxt "script"
 msgid "how much he wants observation posts"
-msgstr "他设立观察所的意愿有多强"
+msgstr "他设立前哨站的意愿有多强"
 
 #: scripts/logistics/general_roster.gd:149
 msgctxt "script"
@@ -22802,7 +22802,7 @@ msgid ""
 "base, flanks, rushes a trench in his carriers, presses on past what holds "
 "his men, and changes his plan to what you do"
 msgstr ""
-"开局几分钟就拿下所有旗点并派兵守住，攒钱招募步枪兵，不花钱建观察所。他集中兵力发动一轮大规模进攻，先夺你的旗点，再攻基地。会迂回侧翼、用运兵车直冲战壕；部队受阻也会突破前进，还会根据你的行动调整计划"
+"开局几分钟就拿下所有旗点并派兵守住，攒钱招募步枪兵，不花钱建前哨站。他集中兵力发动一轮大规模进攻，先夺你的旗点，再攻基地。会迂回侧翼、用运兵车直冲战壕；部队受阻也会突破前进，还会根据你的行动调整计划"
 
 #: scripts/logistics/general_roster.gd:50
 msgctxt "script"
@@ -23976,7 +23976,7 @@ msgid ""
 "FLANK goes round the side, ASSAULT goes in, RESERVE waits behind, SUPPORT is"
 " the mortars and drones kept back."
 msgstr ""
-"将军指派给小队的任务。“交替跃进”在其他小队掩护下前进；“观察”负责掩护友队；“火力压制”用火力牵制敌军；“侧翼迂回”绕向敌侧；“突击”直接攻入；“预备队”在后方待命；“支援”指留在后方的迫击炮和无人机。"
+"将军指派给小队的任务。“交替跃进”在其他小队掩护下前进；“观察”负责掩护友队；“火力压制”用火力牵制敌军；“包抄”从侧面绕向敌军；“突击”直接攻入；“预备队”在后方待命；“支援”指留在后方的迫击炮和无人机。"
 
 #: scripts/ui/ui_guide_sandbox.gd:154
 msgctxt "script"
@@ -35125,7 +35125,7 @@ msgstr "牵制"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "FLANK"
-msgstr "侧翼"
+msgstr "包抄"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
