@@ -420,7 +420,7 @@ msgstr "  +%d"
 #: scripts/ui/hover_plate.gd:688 scripts/ui/outpost_panel.gd:85
 msgctxt "script"
 msgid "RUNNERS"
-msgstr "运补兵"
+msgstr "运弹兵"
 
 #: scripts/ui/hover_plate.gd:691
 msgctxt "script"
@@ -8996,7 +8996,7 @@ msgid ""
 "wire and an ammunition store. Its trench to the base is laid out with it and"
 " runners keep it stocked. Click a base to choose which one feeds it."
 msgstr ""
-"在前线作战基地前方挖设的前哨站，配有两挺机枪、沙袋、铁丝网和弹药库。布置前哨站时会一并划出通往基地的战壕，由运输兵往返补足弹药。点击基地即可指定补给来源。"
+"在前线作战基地前方挖设的前哨站，配有两挺机枪、沙袋、铁丝网和弹药库。布置前哨站时会一并划出通往基地的战壕，由运弹兵往返补足弹药。点击基地即可指定补给来源。"
 
 #: scripts/ui/command.gd:9360
 msgctxt "script"
@@ -18423,7 +18423,7 @@ msgid ""
 "train gunners, an observer, a mortar crew and a drone pilot right there at "
 "the post."
 msgstr ""
-"在前线作战基地前方建造观察所，系统就会自动挖出一条通往基地的战壕。运输兵每趟送来两箱弹药。你还可以直接在观察所训练射手、观察员、迫击炮组和无人机操作员。"
+"在前线作战基地前方建造观察所，系统就会自动挖出一条通往基地的战壕。运弹兵每趟送来两箱弹药。你还可以直接在观察所训练射手、观察员、迫击炮组和无人机操作员。"
 
 #: scripts/ui/loading_tips.gd:105
 msgctxt "ui"
@@ -21026,7 +21026,7 @@ msgstr "医疗后送"
 #: scripts/ui/outpost_panel.gd:93
 msgctxt "ui"
 msgid "RUNNER"
-msgstr "补给运输兵"
+msgstr "运弹兵"
 
 #: scripts/ui/outpost_panel.gd:95
 msgctxt "ui"
@@ -22269,7 +22269,7 @@ msgstr "前线作战基地没有多余的弹药了。"
 #: scripts/fx/hq_voice.gd:225
 msgctxt "script"
 msgid "We've lost a runner."
-msgstr "我们损失了一名传令兵。"
+msgstr "我们损失了一名运弹兵。"
 
 #: scripts/fx/hq_voice.gd:226
 msgctxt "script"
@@ -22279,12 +22279,12 @@ msgstr "医疗后送就绪。"
 #: scripts/fx/hq_voice.gd:226
 msgctxt "script"
 msgid "Runner ready."
-msgstr "传令兵就绪。"
+msgstr "运弹兵就绪。"
 
 #: scripts/fx/hq_voice.gd:226
 msgctxt "script"
 msgid "The outpost has no runners left."
-msgstr "前哨站没有传令兵了。"
+msgstr "前哨站没有运弹兵了。"
 
 #: scripts/fx/hq_voice.gd:227
 msgctxt "script"
@@ -23976,7 +23976,7 @@ msgid ""
 "FLANK goes round the side, ASSAULT goes in, RESERVE waits behind, SUPPORT is"
 " the mortars and drones kept back."
 msgstr ""
-"将军指派给小队的任务。“交替跃进”在其他小队掩护下前进；“观察”负责掩护友队；“火力支援”以火力压制敌军；“侧翼迂回”绕向敌侧；“突击”直接攻入；“预备队”在后方待命；“支援”指留在后方的迫击炮和无人机。"
+"将军指派给小队的任务。“交替跃进”在其他小队掩护下前进；“观察”负责掩护友队；“火力压制”用火力牵制敌军；“侧翼迂回”绕向敌侧；“突击”直接攻入；“预备队”在后方待命；“支援”指留在后方的迫击炮和无人机。"
 
 #: scripts/ui/ui_guide_sandbox.gd:154
 msgctxt "script"
@@ -32075,7 +32075,7 @@ msgstr "村庄广场"
 #: scripts/modes/first_battle.gd:1624
 msgctxt "script"
 msgid "RUNNER"
-msgstr "补给运输兵"
+msgstr "运弹兵"
 
 #: scripts/modes/first_battle_acts.gd:2248 scripts/ui/aar_general.gd:458
 msgctxt "script"
@@ -35110,7 +35110,7 @@ msgstr "射击阵地"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "FIREBASE"
-msgstr "火力支援基地"
+msgstr "火力压制"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -42773,7 +42773,7 @@ msgid ""
 "Your supply now runs from your HQ to the forward base and on to the outpost."
 " A trench between the last two gets dug by itself, and runners carry "
 "ammunition along it."
-msgstr "现在补给会从指挥部运到前线作战基地，再送往前哨站。前线作战基地和前哨站之间会自动挖出一条战壕，传令兵会沿战壕运送弹药。"
+msgstr "现在补给会从指挥部运到前线作战基地，再送往前哨站。前线作战基地和前哨站之间会自动挖出一条战壕，运弹兵会沿战壕运送弹药。"
 
 #: scripts/modes/first_battle_lines.gd:98
 msgctxt "script"
@@ -55305,7 +55305,7 @@ msgstr "正在赶来"
 #: scripts/logistics/outpost_runners.gd:361
 msgctxt "script"
 msgid "RUNNERS ARE OFF"
-msgstr "补给员已关闭"
+msgstr "运弹兵已关闭"
 
 #: scripts/core/net_post_runners.gd:35
 #: scripts/logistics/outpost_runners.gd:363
@@ -55316,7 +55316,7 @@ msgstr "前哨站已失守"
 #: scripts/logistics/outpost_runners.gd:365
 msgctxt "script"
 msgid "%d RUNNERS AT MOST"
-msgstr "最多 %d 名补给员"
+msgstr "最多 %d 名运弹兵"
 
 #: scripts/logistics/para_drop.gd:279
 msgctxt "script"
@@ -58266,7 +58266,7 @@ msgstr "两个位置都已被占用"
 #: scripts/core/net_post_runners.gd:35
 msgctxt "script"
 msgid "3 RUNNERS AT MOST"
-msgstr "最多 3 名传令兵"
+msgstr "最多 3 名运弹兵"
 
 #: scripts/core/perf_lab.gd:1061 scripts/core/perf_lab.gd:1486
 #: scripts/core/perf_lab.gd:1533
@@ -63870,7 +63870,7 @@ msgctxt "ui"
 msgid ""
 "its trench to a forward base, 40 to 120 m long, is laid out with it and "
 "costs nothing. runners keep it stocked"
-msgstr "布置前哨站时，会一并划出通往前线作战基地的战壕，长 40 至 120 米，不另收费。补给兵会往返运送物资，补足库存。"
+msgstr "布置前哨站时，会一并划出通往前线作战基地的战壕，长 40 至 120 米，不另收费。运弹兵会往返运送物资，补足库存。"
 
 #: scripts/ui/wiki/wiki_words.gd:68
 msgctxt "ui"
@@ -69101,7 +69101,7 @@ msgid ""
 "An outpost that lost its base, blown up or taken, now connects to the next "
 "base you have or build near it and sends a new runner to dig. If no trench "
 "can get there, the outpost says so."
-msgstr "所属基地被炸毁或攻占后，前哨站现在会改与附近另一座你已有或新建的基地相连，并派出新的运补兵挖掘战壕。如果战壕无法挖通，前哨站会给出提示"
+msgstr "所属基地被炸毁或攻占后，前哨站现在会改与附近另一座你已有或新建的基地相连，并派出新的运弹兵挖掘战壕。如果战壕无法挖通，前哨站会给出提示"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -71060,7 +71060,7 @@ msgctxt "ui"
 msgid ""
 "When the enemy shoots at the supply runners of an outpost, the runners now "
 "carry their crates bent down below the edge of the trench."
-msgstr "前哨站的运补兵遭到敌军射击时，现在会弯腰搬运补给箱，让身体保持在战壕边缘以下"
+msgstr "前哨站的运弹兵遭到敌军射击时，现在会弯腰搬运补给箱，让身体保持在战壕边缘以下"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"

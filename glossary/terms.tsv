@@ -74,7 +74,7 @@ Tank trench	戰車掩體	坦克掩体	draft	供一輛載具開火的挖掘坑位
 Railhead	鐵路轉運點	铁路转运点	draft	鐵路卸車轉公路的地點；zh_TW 不用終點站、補給站、卸載站
 Tunnel	地道	地道	draft	地道系統；zh_TW 不用坑道、隧道
 Repair kit	維修包	维修工具包	draft	可拾取的維修道具
-Runner	運補兵	运补兵/补给运输兵	draft	沿壕溝運彈藥的兵；zh_TW 不用傳令兵、補給員
+Runner	運補兵	运弹兵	draft	沿壕溝運彈藥的兵；zh_TW 不用傳令兵、補給員；zh_CN 跟官方簡中
 Capture point	據點	控制点	draft	占領點
 Fire team	戰鬥小組	火力组	draft	班底下的小組
 Search and Destroy	搜索殲滅	搜索并歼灭	draft	遊戲模式名
