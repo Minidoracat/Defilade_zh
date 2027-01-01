@@ -10,7 +10,7 @@ Tank	戰車	坦克	approved	台灣用戰車、中國用坦克
 ATGM	反戰車飛彈	反坦克导弹	approved	兩岸軍事核心差異詞
 IFV	步兵戰車	步兵战车	approved	裝甲兵種
 APC	裝甲運兵車	装甲运兵车	approved	裝甲兵種
-FOB	前進作戰基地/FOB	前进作战基地/FOB	approved	亦可在極短欄寫 FOB
+FOB	前進作戰基地/FOB	前线作战基地/FOB	approved	亦可在極短欄寫 FOB
 Trench	壕溝/壕	战壕/堑壕/壕	approved	戰場工事；射擊壕、反戰車壕等複合詞亦可
 Mortar	迫擊砲	迫击炮	approved	間接火力武器
 Missile	飛彈	导弹	approved	含防空與反裝甲飛彈
@@ -53,7 +53,7 @@ Leopard 2A4	Leopard 2A4	Leopard 2A4	approved	型號保留原文
 Anti-aliasing	反鋸齒	抗锯齿	approved	兩岸畫面設定差異詞
 Frame rate	影格率	帧率	approved	兩岸畫面設定差異詞
 Vertical sync	垂直同步	垂直同步	approved	畫面設定
-Forward base	前進基地	前进基地	approved	前線基地建築
+Forward base	前進基地	前线作战基地	approved	前線基地建築
 Outpost	前哨站	前哨站	approved	前線防禦據點
 Barracks	兵營	兵营	approved	步兵生產建築
 Ammo truck	彈藥車	弹药车	approved	彈藥補給車輛

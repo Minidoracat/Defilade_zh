@@ -769,7 +769,7 @@ msgid ""
 "will automatically bring you ammo from the forward operating base closest to"
 " it."
 msgstr ""
-"弹药不是钱，你永远不用花它。士兵会从基地的补给箱补满弹匣，而补给卡车会让那些补给箱保持充足。你还有一辆弹药车，可以把它开到前线，它会自动从离它最近的前进作战基地为你运来弹药。"
+"弹药不是钱，你永远不用花它。士兵会从基地的补给箱补满弹匣，而补给卡车会让那些补给箱保持充足。你还有一辆弹药车，可以把它开到前线，它会自动从离它最近的前线作战基地为你运来弹药。"
 
 #. tutorial_clip:tut_04.ogg
 #: Assets/Audio/tutorial/tutorial.json
@@ -791,7 +791,7 @@ msgid ""
 " and your men have to walk over and dig by hand. One man with a shovel? "
 "Takes forever. A whole section? Much quicker. Send the lads!"
 msgstr ""
-"先建一座前进基地。按 "
+"先建一座前线作战基地。按 "
 "B，或打开“基地”选项卡，然后选个位置。可别指望基地能从地里长出来。你只是打桩拉带，标出工地，士兵还得走过去，亲手动土。一个人一把锹？那可有得等。派一个班呢？快多了。让弟兄们上！"
 
 #. tutorial_clip:tut_10.ogg
@@ -904,12 +904,12 @@ msgstr "临时跑道"
 #: Assets/Campaign/book/structures.json:fob_front
 msgctxt "script"
 msgid "Front FOB"
-msgstr "前线前进作战基地"
+msgstr "前线 FOB"
 
 #: Assets/Campaign/book/structures.json:fob_support
 msgctxt "script"
 msgid "Supporting FOB"
-msgstr "支援前进作战基地"
+msgstr "支援 FOB"
 
 #: Assets/Campaign/book/structures.json:main_base
 msgctxt "script"
@@ -6923,22 +6923,22 @@ msgstr "让士兵站到村庄广场上"
 #: scripts/modes/first_battle_steps.gd:270
 msgctxt "script"
 msgid "Build a forward base"
-msgstr "建造前进基地"
+msgstr "建造前线作战基地"
 
 #: scripts/modes/first_battle_steps.gd:276
 msgctxt "script"
 msgid "BASE tab, FORWARD BASE, where your men stand"
-msgstr "“基地”标签页，选“前进基地”，放到士兵所在位置"
+msgstr "“基地”标签页，选“前线作战基地”，放到士兵所在位置"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "Select your men, then right-click the forward base"
-msgstr "选中士兵，再右键点击前进基地"
+msgstr "选中士兵，再右键点击前线作战基地"
 
 #: scripts/modes/first_battle_steps.gd:286
 msgctxt "script"
 msgid "Your men are digging it in"
-msgstr "你的士兵正在构筑前进基地"
+msgstr "你的士兵正在构筑前线作战基地"
 
 #: scripts/modes/first_battle_steps.gd:289
 msgctxt "script"
@@ -6978,7 +6978,7 @@ msgstr "购买一辆弹药车"
 #: scripts/modes/first_battle_steps.gd:313
 msgctxt "script"
 msgid "Click your forward base, then AMMO TRUCK"
-msgstr "点击前进基地，再选“弹药车”"
+msgstr "点击前线作战基地，再选“弹药车”"
 
 #: scripts/modes/first_battle_steps.gd:316
 msgctxt "script"
@@ -7444,7 +7444,7 @@ msgstr "列车抵达"
 #: scripts/ui/campaign_page.gd:127 scripts/ui/campaign_page.gd:1337
 msgctxt "script"
 msgid "FROM YOUR FOB"
-msgstr "从前进作战基地出发"
+msgstr "从前线作战基地出发"
 
 #: scripts/ui/campaign_page.gd:127 scripts/ui/campaign_page.gd:1335
 #: scripts/ui/campaign_page.gd:506
@@ -7834,7 +7834,7 @@ msgstr "放在战壕边缘，不要跨在上面"
 #: scripts/ui/high_command_alerts.gd:520 scripts/ui/hover_plate.gd:702
 msgctxt "script"
 msgid "FORWARD BASE"
-msgstr "前进基地"
+msgstr "前线作战基地"
 
 #: scripts/ui/command.gd:198 scripts/units/soldier_class.gd:56
 msgctxt "script"
@@ -8996,7 +8996,7 @@ msgid ""
 "wire and an ammunition store. Its trench to the base is laid out with it and"
 " runners keep it stocked. Click a base to choose which one feeds it."
 msgstr ""
-"在前进基地前方挖设的前哨站，配有两挺机枪、沙袋、铁丝网和弹药库。布置前哨站时会一并划出通往基地的战壕，由运输兵往返补足弹药。点击基地即可指定补给来源。"
+"在前线作战基地前方挖设的前哨站，配有两挺机枪、沙袋、铁丝网和弹药库。布置前哨站时会一并划出通往基地的战壕，由运输兵往返补足弹药。点击基地即可指定补给来源。"
 
 #: scripts/ui/command.gd:9360
 msgctxt "script"
@@ -16233,7 +16233,7 @@ msgstr "他会就近找掩体坐下，操控一架无人机飞入目标区。指
 #: scripts/ui/wiki/wiki_words.gd:160 scripts/ui/wiki/wiki_words.gd:68
 msgctxt "ui"
 msgid "FORWARD BASE"
-msgstr "前进基地"
+msgstr "前线作战基地"
 
 #: scripts/ui/fob_menu.gd:120 scripts/ui/fob_menu.gd:413
 #: scripts/ui/help_panel.gd:159 scripts/ui/wiki/wiki_words.gd:61
@@ -17386,8 +17386,8 @@ msgid ""
 "base near an objective flag earns up to %.1fx a load; far from the flags, "
 "%.2fx."
 msgstr ""
-"每座前进基地建成后都会免费配发一辆补给卡车。卡车从己方地图边缘沿公路驶向基地，卸下 %d 补给，再返回装货。基地越靠近目标旗帜，每趟收益越高，最高可达 "
-"%.1f 倍；基地远离旗帜时，每趟收益为 %.2f 倍。"
+"每座前线作战基地建成后都会免费配发一辆补给卡车。卡车从己方地图边缘沿公路驶向基地，卸下 %d "
+"补给，再返回装货。基地越靠近目标旗帜，每趟收益越高，最高可达 %.1f 倍；基地远离旗帜时，每趟收益为 %.2f 倍。"
 
 #: scripts/ui/help_panel.gd:163
 msgctxt "ui"
@@ -17474,7 +17474,7 @@ msgstr "每座完工的基地都会带来自己的卡车，%s并储备弹药。�
 #: scripts/ui/help_panel.gd:196
 msgctxt "ui"
 msgid "FORWARD BASES"
-msgstr "前进基地"
+msgstr "前线作战基地"
 
 #: scripts/ui/help_panel.gd:201
 msgctxt "ui"
@@ -17618,7 +17618,7 @@ msgstr "小队的载具会随队行驶，并在长途移动时搭载士兵。"
 msgctxt "ui"
 msgid ""
 "You start with a FORWARD BASE. Build a BARRACKS next, from the BASE tab.   "
-msgstr "你一开始拥有一座前进基地。接着从“基地”标签页建造兵营。   "
+msgstr "你一开始拥有一座前线作战基地。接着从“基地”标签页建造兵营。   "
 
 #: scripts/ui/help_panel.gd:280
 msgctxt "ui"
@@ -17628,7 +17628,7 @@ msgstr "B 或“基地”标签页"
 #: scripts/ui/help_panel.gd:280
 msgctxt "ui"
 msgid "Start with a FORWARD BASE (%s), then a BARRACKS.   "
-msgstr "先建前进基地（%s），再建兵营。   "
+msgstr "先建前线作战基地（%s），再建兵营。   "
 
 #: scripts/ui/help_panel.gd:283
 msgctxt "ui"
@@ -18423,7 +18423,7 @@ msgid ""
 "train gunners, an observer, a mortar crew and a drone pilot right there at "
 "the post."
 msgstr ""
-"在前进作战基地前方建造观察所，系统就会自动挖出一条通往基地的战壕。运输兵每趟送来两箱弹药。你还可以直接在观察所训练射手、观察员、迫击炮组和无人机操作员。"
+"在前线作战基地前方建造观察所，系统就会自动挖出一条通往基地的战壕。运输兵每趟送来两箱弹药。你还可以直接在观察所训练射手、观察员、迫击炮组和无人机操作员。"
 
 #: scripts/ui/loading_tips.gd:105
 msgctxt "ui"
@@ -18460,7 +18460,7 @@ msgctxt "ui"
 msgid ""
 "Every FOB gets its own supply lorry and road, ambush the enemy lorries or "
 "cut their road and their bases further up run dry."
-msgstr "每座前进作战基地都有自己的补给卡车和道路。伏击敌方补给卡车或切断道路，更靠前的敌军基地就会耗尽补给。"
+msgstr "每座前线作战基地都有自己的补给卡车和道路。伏击敌方补给卡车或切断道路，更靠前的敌军基地就会耗尽补给。"
 
 #: scripts/ui/loading_tips.gd:111
 msgctxt "ui"
@@ -18756,7 +18756,8 @@ msgid ""
 "Put the forward base card over a house, a church, a shop or a city building "
 "and it becomes a FOB, your men dig trenches into a basement under it and "
 "climb up through a hatch, the enemy still has to use the doors."
-msgstr "把“前进基地”卡放到民宅、教堂、商店或城区建筑上，就能将其改为前进作战基地。士兵会挖战壕通往地下室，再从舱口爬进楼内，敌军仍然只能从门进。"
+msgstr ""
+"把“前线作战基地”卡放到民宅、教堂、商店或城区建筑上，就能将其改为前线作战基地。士兵会挖战壕通往地下室，再从舱口爬进楼内，敌军仍然只能从门进。"
 
 #: scripts/ui/loading_tips.gd:62
 msgctxt "ui"
@@ -18917,7 +18918,7 @@ msgid ""
 "A FOB or an ammo truck destroyed with ammo inside goes up with everything in"
 " it, rockets light off and hot rounds skip in every direction, so think "
 "twice about where you park your men."
-msgstr "前进作战基地或弹药车被摧毁时，如果里面还有弹药，就会整批殉爆。火箭弹会被引燃，受热的子弹四处乱飞。让士兵停留前，先看清周围有什么。"
+msgstr "前线作战基地或弹药车被摧毁时，如果里面还有弹药，就会整批殉爆。火箭弹会被引燃，受热的子弹四处乱飞。让士兵停留前，先看清周围有什么。"
 
 #: scripts/ui/loading_tips.gd:87
 msgctxt "ui"
@@ -20351,7 +20352,7 @@ msgid ""
 "starts with a real decision in it; turn it below 220 and the first thing you"
 " have to do is survive."
 msgstr ""
-"决定双方的初始资金。前进基地要 220，兵营要 "
+"决定双方的初始资金。前线作战基地要 220，兵营要 "
 "170，默认资金只够建一座基地，所以开局要选的是建在哪里，而不是建几座。调高后节奏更快，开局就能选择怎么花钱；调到 220 以下，头一件事就是活下来。"
 
 #: scripts/ui/menu.gd:609
@@ -20487,7 +20488,7 @@ msgid ""
 "is. Every base is a link in a chain -- cut one and everything past it "
 "starves."
 msgstr ""
-"在最大的地图上从头建设。开局只有一个步兵班和一条路。放下前进基地，士兵就会就地动手开挖，随后卡车沿路向基地运送补给。补给是唯一的货币。每座基地都是补给链上的一环，断掉一环，后面的基地就全断了粮。"
+"在最大的地图上从头建设。开局只有一个步兵班和一条路。放下前线作战基地，士兵就会就地动手开挖，随后卡车沿路向基地运送补给。补给是唯一的货币。每座基地都是补给链上的一环，断掉一环，后面的基地就全断了粮。"
 
 #: scripts/ui/menu.gd:67 scripts/ui/pause_menu.gd:402
 #: scripts/ui/tester_menu.gd:1289
@@ -20974,7 +20975,7 @@ msgstr "补给中断"
 #: scripts/ui/outpost_panel.gd:288
 msgctxt "ui"
 msgid "CUT OFF  ·  TAKE ITS FOB"
-msgstr "补给切断  ·  夺取其前进作战基地"
+msgstr "补给切断  ·  夺取其前线作战基地"
 
 #: scripts/ui/outpost_panel.gd:289
 msgctxt "ui"
@@ -22014,27 +22015,27 @@ msgstr "提示"
 #: scripts/ui/zone_ring.gd:152
 msgctxt "ui"
 msgid "%s  ·  CONTESTED: TAKE THE ENEMY FOB"
-msgstr "%s  ·  争夺中：夺取敌方前进作战基地"
+msgstr "%s  ·  争夺中：夺取敌方前线作战基地"
 
 #: scripts/ui/zone_ring.gd:154
 msgctxt "ui"
 msgid "%s  ·  HELD BY THE ENEMY FOB: TAKE IT"
-msgstr "%s  ·  由敌方前进作战基地控制：夺下它"
+msgstr "%s  ·  由敌方前线作战基地控制：夺下它"
 
 #: scripts/ui/zone_ring.gd:165
 msgctxt "ui"
 msgid "%s  ·  YOURS WHEN YOUR FOB IS BUILT"
-msgstr "%s  ·  你的前进作战基地建成后归你"
+msgstr "%s  ·  你的前线作战基地建成后归你"
 
 #: scripts/ui/zone_ring.gd:174
 msgctxt "ui"
 msgid "%s  ·  NO FOBS LEFT (%d OF %d)"
-msgstr "%s  ·  前进作战基地已达上限（%d / %d）"
+msgstr "%s  ·  前线作战基地已达上限（%d / %d）"
 
 #: scripts/ui/zone_ring.gd:170 scripts/ui/zone_ring.gd:175
 msgctxt "ui"
 msgid "%s  ·  BUILD A FOB HERE TO HOLD IT"
-msgstr "%s  ·  在此建造前进作战基地即可控制该区"
+msgstr "%s  ·  在此建造前线作战基地即可控制该区"
 
 #: scripts/vehicles/rearm_ring.gd:85
 msgctxt "ui"
@@ -22108,17 +22109,17 @@ msgstr "林带"
 #: scripts/fx/hq_voice.gd:214
 msgctxt "script"
 msgid "Forward base established."
-msgstr "前进基地已建成。"
+msgstr "前线作战基地已建成。"
 
 #: scripts/fx/hq_voice.gd:214
 msgctxt "script"
 msgid "Forward base going up."
-msgstr "正在建造前进基地。"
+msgstr "正在建造前线作战基地。"
 
 #: scripts/fx/hq_voice.gd:214
 msgctxt "script"
 msgid "Our forward base is under attack."
-msgstr "我方前进基地遭到攻击。"
+msgstr "我方前线作战基地遭到攻击。"
 
 #: scripts/fx/hq_voice.gd:215
 msgctxt "script"
@@ -22133,7 +22134,7 @@ msgstr "我方主基地失守。"
 #: scripts/fx/hq_voice.gd:215
 msgctxt "script"
 msgid "We've lost a forward base."
-msgstr "我们丢了一座前进基地。"
+msgstr "我们丢了一座前线作战基地。"
 
 #: scripts/fx/hq_voice.gd:216
 msgctxt "script"
@@ -22143,7 +22144,7 @@ msgstr "敌方基地已摧毁。"
 #: scripts/fx/hq_voice.gd:216
 msgctxt "script"
 msgid "Enemy forward base spotted."
-msgstr "发现敌方前进基地。"
+msgstr "发现敌方前线作战基地。"
 
 #: scripts/fx/hq_voice.gd:216
 msgctxt "script"
@@ -22223,7 +22224,7 @@ msgstr "已夺下敌方前哨站。他们的弹药归我们了。"
 #: scripts/fx/hq_voice.gd:222
 msgctxt "script"
 msgid "The captured outpost is cut off. Take its forward base."
-msgstr "夺下的前哨站被切断了。去拿下它的前进基地。"
+msgstr "夺下的前哨站被切断了。去拿下它的前线作战基地。"
 
 #: scripts/fx/hq_voice.gd:223
 msgctxt "script"
@@ -22263,7 +22264,7 @@ msgstr "我方前哨站弹药耗尽。"
 #: scripts/fx/hq_voice.gd:225
 msgctxt "script"
 msgid "The forward base has no ammo to spare."
-msgstr "前进基地没有多余的弹药了。"
+msgstr "前线作战基地没有多余的弹药了。"
 
 #: scripts/fx/hq_voice.gd:225
 msgctxt "script"
@@ -22946,7 +22947,7 @@ msgstr "他至少会留存多少资金"
 #: scripts/logistics/general_roster.gd:81
 msgctxt "script"
 msgid "his wait between one forward base and the next"
-msgstr "他每隔多久建一座前进基地"
+msgstr "他每隔多久建一座前线作战基地"
 
 #: scripts/logistics/general_roster.gd:82
 msgctxt "script"
@@ -23128,7 +23129,7 @@ msgstr "你的兵进屋了，屋顶就会隐藏，方便你看清里面。用这
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "Select your men and right-click the forward base to build it."
-msgstr "选中士兵，右键点击前进基地，让他们开工。"
+msgstr "选中士兵，右键点击前线作战基地，让他们开工。"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -25933,7 +25934,7 @@ msgctxt "script"
 msgid ""
 "Before the war starts: put your supporting bases down with the FOB tool, "
 "then begin."
-msgstr "开战前，先用“前进作战基地”工具部署支援基地，再开始作战。"
+msgstr "开战前，先用“前线作战基地”工具部署支援基地，再开始作战。"
 
 #: scripts/ui/campaign_note.gd:455 scripts/ui/ui_guide_words.gd:296
 msgctxt "script"
@@ -26058,7 +26059,7 @@ msgctxt "script"
 msgid ""
 "Your forward base. It gets its own supply lorry and road, stocks ammunition,"
 " and your other buildings go up on the green ground round it."
-msgstr "你的前进基地。它有专属的补给卡车与道路，储存弹药，你的其他建筑就盖在它周围的绿色区域。"
+msgstr "你的前线作战基地。它有专属的补给卡车与道路，储存弹药，你的其他建筑就盖在它周围的绿色区域。"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -26552,7 +26553,7 @@ msgstr "显示该类卡片"
 #: scripts/ui/ui_guide_words.gd:57
 msgctxt "script"
 msgid "Your forward base, and the buildings that go up round it."
-msgstr "你的前进基地，以及盖在周围的建筑。"
+msgstr "你的前线作战基地，以及盖在周围的建筑。"
 
 #: scripts/ui/ui_guide_words.gd:58
 msgctxt "script"
@@ -27424,7 +27425,7 @@ msgstr "前哨站"
 #: scripts/ui/outpost_panel.gd:291
 msgctxt "ui"
 msgid "FOB"
-msgstr "前进作战基地"
+msgstr "前线作战基地"
 
 #: scripts/ui/replays_page.gd:116 scripts/ui/replays_page.gd:118
 #: scripts/ui/skirmish_lab_page.gd:177
@@ -28486,7 +28487,7 @@ msgstr "已设置"
 #: scripts/ui/hover_plate.gd:680
 msgctxt "script"
 msgid "THE FORWARD BASE"
-msgstr "前进基地"
+msgstr "前线作战基地"
 
 #: scripts/ui/hover_plate.gd:680
 msgctxt "script"
@@ -34493,7 +34494,7 @@ msgstr "上铐"
 #: scripts/logistics/outpost_runners.gd:368
 msgctxt "script"
 msgid "CUT OFF FROM ITS FOB"
-msgstr "与所属前进作战基地的联系中断"
+msgstr "与所属前线作战基地的联系中断"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -34863,7 +34864,7 @@ msgstr "已结束"
 #: scripts/ui/rts_radar.gd:2324
 msgctxt "script"
 msgid "ENEMY FOB   %s"
-msgstr "敌军前进作战基地   %s"
+msgstr "敌军前线作战基地   %s"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -39502,7 +39503,7 @@ msgctxt "script"
 msgid ""
 "after it play a SKIRMISH RTS. you start with a FORWARD BASE and the first "
 "thing to build is a BARRACKS from the BASE tab"
-msgstr "接下来打一场 RTS 遭遇战。开局时你有一座前进基地，第一步是在“基地”选项卡中建造兵营"
+msgstr "接下来打一场 RTS 遭遇战。开局时你有一座前线作战基地，第一步是在“基地”选项卡中建造兵营"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -39866,12 +39867,12 @@ msgstr "失守即失败"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "forward base"
-msgstr "前进基地"
+msgstr "前线作战基地"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "forward base  health"
-msgstr "前进基地  耐久度"
+msgstr "前线作战基地  耐久度"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -39913,7 +39914,7 @@ msgctxt "script"
 msgid ""
 "ground is held by what is built on it, an HQ, a forward base, an outpost, or"
 " a trench or building with men in it. men on their own hold nothing"
-msgstr "控制地盘靠的是地面上的设施：指挥部、前进基地、前哨站，或有人员驻守的战壕或建筑。单靠士兵无法控制地盘"
+msgstr "控制地盘靠的是地面上的设施：指挥部、前线作战基地、前哨站，或有人员驻守的战壕或建筑。单靠士兵无法控制地盘"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -40596,7 +40597,7 @@ msgctxt "script"
 msgid ""
 "the front is cut into zones. a zone is held by the forward base standing in "
 "it"
-msgstr "前线划分为多个区域。哪一方在区域内设有前进基地，就控制该区域"
+msgstr "前线划分为多个区域。哪一方在区域内设有前线作战基地，就控制该区域"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -40973,8 +40974,8 @@ msgstr ""
 "- 每名玩家开局都有两辆挖掘机和自己的补给。将军的初始条件相同，也要像你一样购买部队\n"
 "\n"
 "玩法说明\n"
-"- 战线划分为多个区域。区域内的前进基地决定该区域的控制权\n"
-"- 地面控制权取决于地面上的设施，包括指挥部、前进基地、前哨站，或有部队驻守的战壕和建筑。士兵单独行动无法控制地面\n"
+"- 战线划分为多个区域。区域内的前线作战基地决定该区域的控制权\n"
+"- 地面控制权取决于地面上的设施，包括指挥部、前线作战基地、前哨站，或有部队驻守的战壕和建筑。士兵单独行动无法控制地面\n"
 "- “战线”显示双方的士气值，从 100 降至 0。前 15 分钟士气不会下降，此后控制区域较少的一方会持续损失士气\n"
 "- 补给由卡车运送，每座基地各有一辆。详见“前线补给”\n"
 "- 你购买的步兵会在指挥部待命。右键点击目的地，卡车就会把 12 名士兵送到那里。车辆则从地图边缘驶入\n"
@@ -41042,7 +41043,7 @@ msgstr ""
 "\n"
 "玩法说明\n"
 "- 共五章：“你的部队”、“接敌”、“突击”、“装甲部队”和“你的补给”\n"
-"- 完成后，试试“遭遇战 RTS”。开局时你有一座“前进基地”，首先要在“基地”选项卡中建造“兵营”"
+"- 完成后，试试“遭遇战 RTS”。开局时你有一座“前线作战基地”，首先要在“基地”选项卡中建造“兵营”"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -41246,7 +41247,7 @@ msgstr ""
 "\n"
 "双方部署\n"
 "- 和“前线战役”一样，你的指挥部位于地图上己方这一端，购买的单位也从这里进场\n"
-"- 开局时，你在靠近敌方的前沿有一座前进作战基地，基地后方为每名玩家配备了一台挖掘机和一些步兵\n"
+"- 开局时，你在靠近敌方的位置有一座前线作战基地，基地后方为每名玩家配备了一台挖掘机和一些步兵\n"
 "- 敌方区域沿地图的敌方边缘分布。你的单位无法进入，敌军也不会在那里建造任何设施\n"
 "\n"
 "准备阶段\n"
@@ -41294,7 +41295,7 @@ msgstr ""
 "- “己方阵营”可选西方或东方，分波来袭的敌军则属于另一方\n"
 "- “补给”和“人力”决定你的初始资源和后续收入，范围为“前线战役”模式的 50% 至 300%。两项均默认为 100%\n"
 "- “波次奖励”可选“关闭”、“低”、“普通”或“高”\n"
-"- “前进作战基地”决定第一座前进作战基地与敌方区域的距离，可选“近”、“中”或“远”。默认为“中”\n"
+"- “前线作战基地”决定第一座前线作战基地与敌方区域的距离，可选“近”、“中”或“远”。默认为“中”\n"
 "- “战争迷雾”可选“开启”或“关闭”\n"
 "\n"
 "设置页面：地图\n"
@@ -41504,7 +41505,7 @@ msgctxt "script"
 msgid ""
 "you start with a FOB out towards them, with a digger and some infantry "
 "behind it for each player"
-msgstr "开局时，你在靠近敌方的位置有一座前进作战基地，基地后方每名玩家各有一辆挖掘机和若干步兵"
+msgstr "开局时，你在靠近敌方的位置有一座前线作战基地，基地后方每名玩家各有一辆挖掘机和若干步兵"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -42149,7 +42150,7 @@ msgstr "有一方已丧失战斗力。"
 #: scripts/fx/hq_voice.gd:251
 msgctxt "script"
 msgid "The enemy is taking our forward base."
-msgstr "敌军正在夺取我方前进基地。"
+msgstr "敌军正在夺取我方前线作战基地。"
 
 #: scripts/fx/hq_voice.gd:251
 msgctxt "script"
@@ -42742,7 +42743,7 @@ msgctxt "script"
 msgid ""
 "Your HQ is a long way back now, so build a forward base. Open the BASE tab, "
 "pick FORWARD BASE and place it here where your men are."
-msgstr "现在指挥部离前线已经很远了，建一座前进基地吧。打开“基地”选项卡，选择“前进基地”，放在这里，也就是你的士兵所在的位置。"
+msgstr "现在指挥部离这里已经很远了，建一座前线作战基地吧。打开“基地”选项卡，选择“前线作战基地”，放在这里，也就是你的士兵所在的位置。"
 
 #: scripts/modes/first_battle_lines.gd:94
 msgctxt "script"
@@ -42764,7 +42765,7 @@ msgid ""
 "Next is an outpost, out in front of your forward base. Pick OUTPOST on the "
 "BASE tab, click where you want it, then hold and drag to point its guns at "
 "the enemy."
-msgstr "接下来，在前进基地前方建一座前哨站。在“基地”选项卡中选择“前哨站”，点击要放置的位置，再按住鼠标拖动，让枪口对准敌军。"
+msgstr "接下来，在前线作战基地前方建一座前哨站。在“基地”选项卡中选择“前哨站”，点击要放置的位置，再按住鼠标拖动，让枪口对准敌军。"
 
 #: scripts/modes/first_battle_lines.gd:97
 msgctxt "script"
@@ -42772,7 +42773,7 @@ msgid ""
 "Your supply now runs from your HQ to the forward base and on to the outpost."
 " A trench between the last two gets dug by itself, and runners carry "
 "ammunition along it."
-msgstr "现在补给会从指挥部运到前进基地，再送往前哨站。前进基地和前哨站之间会自动挖出一条战壕，传令兵会沿战壕运送弹药。"
+msgstr "现在补给会从指挥部运到前线作战基地，再送往前哨站。前线作战基地和前哨站之间会自动挖出一条战壕，传令兵会沿战壕运送弹药。"
 
 #: scripts/modes/first_battle_lines.gd:98
 msgctxt "script"
@@ -42800,7 +42801,7 @@ msgctxt "script"
 msgid ""
 "Last, click your forward base and buy an AMMO TRUCK. It drives ammunition "
 "out to your men and your guns so they do not have to walk back for it."
-msgstr "最后，点击前进基地，购买一辆“弹药车”。弹药车会把弹药送到士兵和火炮所在的位置，士兵就不用走回去补充了。"
+msgstr "最后，点击前线作战基地，购买一辆“弹药车”。弹药车会把弹药送到士兵和火炮所在的位置，士兵就不用走回去补充了。"
 
 #: scripts/modes/sandbox.gd:2183
 msgctxt "script"
@@ -45137,7 +45138,7 @@ msgstr "已购买"
 #: scripts/ui/campaign_staff.gd:338
 msgctxt "script"
 msgid "FOBS"
-msgstr "前进基地"
+msgstr "前线作战基地"
 
 #: scripts/ui/campaign_staff.gd:347
 msgctxt "script"
@@ -49750,7 +49751,7 @@ msgstr "补给线"
 #: scripts/ui/tester_menu.gd:3304
 msgctxt "ui"
 msgid "Conquest. Forward bases pay more. Flags pay no men."
-msgstr "征服模式。前进基地收益更高，旗点不提供兵员。"
+msgstr "征服模式。前线作战基地收益更高，旗点不提供兵员。"
 
 #: scripts/ui/tester_menu.gd:560
 msgctxt "ui"
@@ -50105,7 +50106,7 @@ msgctxt "ui"
 msgid ""
 "FRONTAL now looks at income, spare supply and the bases it has seen when "
 "deciding when to build another FOB"
-msgstr "FRONTAL 现在会根据收入、剩余补给和已发现的基地，决定何时增建前进作战基地"
+msgstr "FRONTAL 现在会根据收入、剩余补给和已发现的基地，决定何时增建前线作战基地"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -50665,7 +50666,7 @@ msgid ""
 "the HQ and every forward base the east puts down get sandbag banks and "
 "netting on their walls, a command tent by the HQ flag and a net over the "
 "stock at a forward base"
-msgstr "东方阵营建造的指挥部及每座前进基地，围墙上均新增沙袋护堤与伪装网；指挥部旗帜旁增设指挥帐篷，前进基地的物资堆上方也罩上了伪装网"
+msgstr "东方阵营建造的指挥部及每座前线作战基地，围墙上均新增沙袋护堤与伪装网；指挥部旗帜旁增设指挥帐篷，前线作战基地的物资堆上方也罩上了伪装网"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -52346,7 +52347,7 @@ msgstr "%s：弹药耗尽，也没有补给送上来。"
 #: scripts/ai/campaign_commander.gd:590
 msgctxt "script"
 msgid "%s: the front has moved on, a FOB is going up at %s."
-msgstr "%s：战线已向前推进，正在 %s 建立前进作战基地。"
+msgstr "%s：战线已向前推进，正在 %s 建立前线作战基地。"
 
 #: scripts/ai/campaign_commander.gd:751
 msgctxt "script"
@@ -52417,7 +52418,7 @@ msgstr "%s：派 %s 前去夺取 %s。"
 #: scripts/ai/campaign_expand.gd:855
 msgctxt "script"
 msgid "%s: a FOB is going up behind our ground at %s."
-msgstr "%s：正在我方 %s 阵地后方建立前进作战基地。"
+msgstr "%s：正在我方 %s 阵地后方建立前线作战基地。"
 
 #: scripts/ai/campaign_hq.gd:1260
 msgctxt "script"
@@ -52762,7 +52763,7 @@ msgstr "%s：已派 %s 前往 %s 旗点。"
 #: scripts/ai/city_assault_ai.gd:327
 msgctxt "script"
 msgid "%s: a FOB is going up behind the city."
-msgstr "%s：正在城市后方建立前进作战基地。"
+msgstr "%s：正在城市后方建立前线作战基地。"
 
 #: scripts/ai/close_assault.gd:166
 msgctxt "script"
@@ -52799,7 +52800,7 @@ msgstr "向%s发起突击：%d 个单位，%s。"
 #: scripts/ai/front_assault.gd:365
 msgctxt "script"
 msgid "their forward base"
-msgstr "敌军前进基地"
+msgstr "敌军前线作战基地"
 
 #: scripts/ai/front_assault.gd:365
 msgctxt "script"
@@ -52824,12 +52825,12 @@ msgstr "集中兵力突击"
 #: scripts/ai/front_botfor.gd:279
 msgctxt "script"
 msgid "A FOB is going up on the ground we took."
-msgstr "正在新占领的阵地上建立前进作战基地。"
+msgstr "正在新占领的阵地上建立前线作战基地。"
 
 #: scripts/ai/front_general.gd:1112
 msgctxt "script"
 msgid "%d units are going for their forward base together. %s leads."
-msgstr "%d 个单位正在合力进攻敌军前进基地，由 %s 率先突击。"
+msgstr "%d 个单位正在合力进攻敌军前线作战基地，由 %s 率先突击。"
 
 #: scripts/ai/front_general.gd:643
 msgctxt "script"
@@ -52844,17 +52845,17 @@ msgstr "敌军铁路转运点兵力空虚，%s 正前去夺取。"
 #: scripts/ai/front_middle.gd:536
 msgctxt "script"
 msgid "A FOB is going up on our line in %s."
-msgstr "正在我方 %s 防线上建立前进作战基地。"
+msgstr "正在我方 %s 防线上建立前线作战基地。"
 
 #: scripts/ai/front_ops.gd:537
 msgctxt "script"
 msgid "Their forward base is thinly held. %s is rushing it."
-msgstr "敌军前进基地防守薄弱，%s 正向其发起突击。"
+msgstr "敌军前线作战基地防守薄弱，%s 正向其发起突击。"
 
 #: scripts/ai/front_ops.gd:661
 msgctxt "script"
 msgid "They took our forward base. %s leads the counter-attack."
-msgstr "敌军占领了我方前进基地，%s 正率部反击。"
+msgstr "敌军占领了我方前线作战基地，%s 正率部反击。"
 
 #: scripts/ai/mech_squad.gd:214
 msgctxt "script"
@@ -53758,7 +53759,7 @@ msgstr "%s：燃油耗尽，原地等待加油车。"
 msgctxt "script"
 msgid ""
 "Supreme command: %d FOBs down for the opening, one behind every stretch."
-msgstr "最高统帅部：开局已部署 %d 座前进基地，每段战线后方各一座。"
+msgstr "最高统帅部：开局已部署 %d 座前线作战基地，每段战线后方各一座。"
 
 #: scripts/logistics/campaign_generals.gd:1128
 msgctxt "script"
@@ -53957,7 +53958,7 @@ msgstr "无人机已全部升空"
 #: scripts/logistics/campaign_intel.gd:78
 msgctxt "script"
 msgid "too far from a FOB"
-msgstr "距前进作战基地过远"
+msgstr "距前线作战基地过远"
 
 #: scripts/logistics/campaign_intel.gd:81
 msgctxt "script"
@@ -54021,7 +54022,7 @@ msgstr "距敌军过近"
 #: scripts/logistics/campaign_logistics.gd:1474
 msgctxt "script"
 msgid "no FOB has room to feed it (%d supporting, %d off each)"
-msgstr "前进作战基地已无余力提供补给（现有 %d 座提供支援，每座最多支援 %d 处）"
+msgstr "前线作战基地已无余力提供补给（现有 %d 座提供支援，每座最多支援 %d 处）"
 
 #: scripts/logistics/campaign_logistics.gd:1515
 msgctxt "script"
@@ -54316,7 +54317,7 @@ msgstr "%s正赶去解救押送途中的我方人员。"
 #: scripts/logistics/campaign_war.gd:610
 msgctxt "script"
 msgid "no such FOB"
-msgstr "无此前进作战基地"
+msgstr "无此前线作战基地"
 
 #: scripts/logistics/campaign_rally.gd:69
 msgctxt "script"
@@ -54327,7 +54328,7 @@ msgstr "新训练的单位将前往%s附近的基地集结。"
 #: scripts/logistics/campaign_rally.gd:77
 msgctxt "script"
 msgid "the FOB"
-msgstr "前进作战基地"
+msgstr "前线作战基地"
 
 #: scripts/logistics/campaign_rally.gd:77
 msgctxt "script"
@@ -54432,7 +54433,7 @@ msgstr "无上级补给点：等待空位"
 #: scripts/logistics/campaign_supply_watch.gd:85
 msgctxt "script"
 msgid "A LORRY FROM THE MAIN FOB"
-msgstr "主要前进作战基地派来的卡车"
+msgstr "主 FOB 派来的卡车"
 
 #: scripts/logistics/campaign_takes.gd:192
 msgctxt "script"
@@ -54626,7 +54627,7 @@ msgstr "请重新绘制"
 #: scripts/logistics/campaign_war.gd:596
 msgctxt "script"
 msgid "build it in the battle: FORWARD BASE"
-msgstr "请在战斗中建造：前进基地"
+msgstr "请在战斗中建造：前线作战基地"
 
 #: scripts/logistics/campaign_war.gd:612
 msgctxt "script"
@@ -54708,7 +54709,7 @@ msgstr " 失守"
 #: scripts/logistics/campaign_will.gd:92
 msgctxt "script"
 msgid "a FOB lost"
-msgstr "一座前进作战基地失守"
+msgstr "一座前线作战基地失守"
 
 #: scripts/logistics/capture_points.gd:1059
 #: scripts/logistics/capture_points.gd:1066
@@ -54870,7 +54871,7 @@ msgstr "UH-60：正把%s空运到%s的前线。"
 #: scripts/logistics/front_apart.gd:133
 msgctxt "script"
 msgid "NOT YOUR FOB"
-msgstr "不是你的前进作战基地"
+msgstr "不是你的前线作战基地"
 
 #: scripts/logistics/front_drive_in.gd:177
 msgctxt "script"
@@ -54907,7 +54908,7 @@ msgstr "不在任何区域内"
 #: scripts/logistics/front_zones.gd:367 scripts/logistics/front_zones.gd:944
 msgctxt "script"
 msgid "this zone has a FOB of yours"
-msgstr "你在该区域已有前进作战基地"
+msgstr "你在该区域已有前线作战基地"
 
 #: scripts/logistics/front_lorry_supply.gd:315
 msgctxt "script"
@@ -55035,7 +55036,7 @@ msgstr "失去 %s"
 #: scripts/logistics/front_zones.gd:369 scripts/logistics/front_zones.gd:947
 msgctxt "script"
 msgid "no FOBs left (%d of %d)"
-msgstr "前进基地名额已用完（%d/%d）"
+msgstr "前线作战基地名额已用完（%d/%d）"
 
 #: scripts/logistics/front_zones.gd:571
 msgctxt "script"
@@ -55060,27 +55061,27 @@ msgstr "%s 区"
 #: scripts/logistics/front_zones.gd:613
 msgctxt "script"
 msgid "%s is contested: both sides have a FOB in it. It pays nobody."
-msgstr "%s 处于争夺中：双方在区内均有前进作战基地，均无法获得该区补给。"
+msgstr "%s 处于争夺中：双方在区内均有前线作战基地，均无法获得该区补给。"
 
 #: scripts/logistics/front_zones.gd:615
 msgctxt "script"
 msgid "%s is ours: our FOB stands in it."
-msgstr "我军控制了 %s：区内建有我方前进作战基地。"
+msgstr "我军控制了 %s：区内建有我方前线作战基地。"
 
 #: scripts/logistics/front_zones.gd:616
 msgctxt "script"
 msgid "The enemy holds %s: his FOB stands in it."
-msgstr "敌军控制了 %s：区内建有敌方前进作战基地。"
+msgstr "敌军控制了 %s：区内建有敌方前线作战基地。"
 
 #: scripts/logistics/front_zones.gd:618
 msgctxt "script"
 msgid "%s is ours no longer: no FOB of ours stands in it."
-msgstr "我军已失去对 %s 的控制：区内已无我方前进作战基地。"
+msgstr "我军已失去对 %s 的控制：区内已无我方前线作战基地。"
 
 #: scripts/logistics/front_zones.gd:702
 msgctxt "script"
 msgid "A FOB is going up in %s."
-msgstr "正在 %s 修建前进作战基地。"
+msgstr "正在 %s 修建前线作战基地。"
 
 #: scripts/logistics/front_zones.gd:702
 msgctxt "script"
@@ -55090,7 +55091,7 @@ msgstr "%s 区"
 #: scripts/logistics/front_zones.gd:943
 msgctxt "script"
 msgid "this zone has a FOB of yours going up"
-msgstr "我方正在该区修建前进作战基地"
+msgstr "我方正在该区修建前线作战基地"
 
 #: scripts/logistics/front_zones.gd:956
 msgctxt "script"
@@ -55100,7 +55101,7 @@ msgstr "本任务不可用"
 #: scripts/logistics/front_zones.gd:973 scripts/logistics/front_zones.gd:980
 msgctxt "script"
 msgid "ZONE HAS OUR FOB"
-msgstr "区内已有我方前进作战基地"
+msgstr "区内已有我方前线作战基地"
 
 #: scripts/logistics/front_zones.gd:976
 msgctxt "script"
@@ -55110,12 +55111,12 @@ msgstr "不在任何区域内"
 #: scripts/logistics/front_zones.gd:978
 msgctxt "script"
 msgid "OUR FOB IS GOING UP HERE"
-msgstr "我方正在此处修建前进作战基地"
+msgstr "我方正在此处修建前线作战基地"
 
 #: scripts/logistics/front_zones.gd:997
 msgctxt "script"
 msgid "%s  ·  ZONE HAS OUR FOB"
-msgstr "%s  ·  区内已有我方前进作战基地"
+msgstr "%s  ·  区内已有我方前线作战基地"
 
 #: scripts/logistics/front_zones.gd:998
 msgctxt "script"
@@ -55248,7 +55249,7 @@ msgstr "从掩体后角起飞，起飞点低于掩体边缘"
 #: scripts/logistics/outpost_link.gd:228
 msgctxt "script"
 msgid "NO FOB THERE"
-msgstr "该处没有前进作战基地"
+msgstr "该处没有前线作战基地"
 
 #: scripts/logistics/outpost_link.gd:224
 msgctxt "script"
@@ -55258,7 +55259,7 @@ msgstr "该前哨站由本站补给"
 #: scripts/logistics/outpost_link.gd:228
 msgctxt "script"
 msgid "LINKS TO A FOB, NOT THE HQ"
-msgstr "只能连接前进作战基地，不能直接连接指挥部"
+msgstr "只能连接前线作战基地，不能直接连接指挥部"
 
 #: scripts/logistics/outpost_link.gd:231
 msgctxt "script"
@@ -55273,7 +55274,7 @@ msgstr "距离 %s 过近  %d 米，下限 %d 米"
 #: scripts/logistics/outpost_link.gd:235
 msgctxt "script"
 msgid "THAT FOB FEEDS %d OUTPOSTS"
-msgstr "该前进作战基地已为 %d 座前哨站提供补给"
+msgstr "该前线作战基地已为 %d 座前哨站提供补给"
 
 #: scripts/logistics/outpost_link.gd:235
 msgctxt "script"
@@ -55283,7 +55284,7 @@ msgstr "该前哨站已在为另一座前哨站提供补给"
 #: scripts/logistics/outpost_link.gd:288
 msgctxt "script"
 msgid "NEEDS A FORWARD BASE"
-msgstr "需要前进基地"
+msgstr "需要前线作战基地"
 
 #: scripts/core/net_post_runners.gd:36 scripts/logistics/outpost_medics.gd:90
 msgctxt "script"
@@ -56233,7 +56234,7 @@ msgstr "将军和玩家购买单个%s的费用。"
 msgctxt "script"
 msgid ""
 "What a forward base costs, before what each base already owned adds to it."
-msgstr "前进基地的基础造价，不含每座已有基地带来的额外费用。"
+msgstr "前线作战基地的基础造价，不含每座已有基地带来的额外费用。"
 
 #: scripts/modes/skirmish_sheet.gd:31
 msgctxt "script"
@@ -60253,14 +60254,14 @@ msgctxt "script"
 msgid ""
 "Your forward base, with its own supply lorry and road and a stock of "
 "ammunition. Your other buildings go up on the green ground round it."
-msgstr "前进基地自带补给卡车、道路和储备弹药。其他建筑可建在基地周围的绿色区域内。"
+msgstr "前线作战基地自带补给卡车、道路和储备弹药。其他建筑可建在基地周围的绿色区域内。"
 
 #: scripts/ui/ui_guide_words.gd:328
 msgctxt "script"
 msgid ""
 "A dug-in post in front of a forward base, with two machine guns, sandbags, "
 "wire and an ammunition store. Click a base to choose which one supplies it."
-msgstr "设在前进基地前方的前哨站，设有掩体、2 挺机枪、沙袋、铁丝网和弹药库。点击基地即可指定由哪座基地为前哨站提供补给。"
+msgstr "设在前线作战基地前方的前哨站，设有掩体、2 挺机枪、沙袋、铁丝网和弹药库。点击基地即可指定由哪座基地为前哨站提供补给。"
 
 #: scripts/ui/ui_guide_words.gd:329
 msgctxt "script"
@@ -60737,14 +60738,14 @@ msgid ""
 "the build menu of the East now shows its own barracks, factory, research "
 "centre, medic tent and forward base. before it showed the buildings of the "
 "West"
-msgstr "东方阵营的建造菜单现在会显示自己的兵营、工厂、研究所、医疗帐篷和前进基地。之前显示的是西方阵营的建筑"
+msgstr "东方阵营的建造菜单现在会显示自己的兵营、工厂、研究所、医疗帐篷和前线作战基地。之前显示的是西方阵营的建筑"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
 msgid ""
 "the forward base in the build menu now shows the walled base you get when "
 "you build it, for every side"
-msgstr "现在各阵营建造菜单中的前进基地都会显示建成后的实际外观，包括围墙。"
+msgstr "现在各阵营建造菜单中的前线作战基地都会显示建成后的实际外观，包括围墙。"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -62492,7 +62493,7 @@ msgctxt "ui"
 msgid ""
 "SKIRMISH RTS is the next step. you start with a FORWARD BASE, and the first "
 "building to put down is a BARRACKS from the BASE tab"
-msgstr "下一步可以尝试“遭遇战 RTS”。开局时你有一座“前进基地”，先在“基地”选项卡中建造一座“兵营”。"
+msgstr "下一步可以尝试“遭遇战 RTS”。开局时你有一座“前线作战基地”，先在“基地”选项卡中建造一座“兵营”。"
 
 #: scripts/ui/wiki/wiki_words.gd:52
 msgctxt "ui"
@@ -62812,7 +62813,7 @@ msgid ""
 "ground is held by what is built on it, an HQ, a forward base, an outpost, or"
 " a trench or building with soldiers in it. soldiers on their own hold "
 "nothing"
-msgstr "控制地盘要靠地面上的据点：指挥部、前进基地、前哨站，或有士兵驻守的战壕和建筑。仅有士兵在场不能占地。"
+msgstr "控制地盘要靠地面上的据点：指挥部、前线作战基地、前哨站，或有士兵驻守的战壕和建筑。仅有士兵在场不能占地。"
 
 #: scripts/ui/wiki/wiki_words.gd:55
 msgctxt "ui"
@@ -62879,7 +62880,7 @@ msgctxt "ui"
 msgid ""
 "the front is divided into zones. a zone is held by the forward base standing"
 " in it"
-msgstr "前线划分为若干区域。哪一方拥有区域内的前进基地，就控制该区域。"
+msgstr "前线划分为若干区域。哪一方拥有区域内的前线作战基地，就控制该区域。"
 
 #: scripts/ui/wiki/wiki_words.gd:55
 msgctxt "ui"
@@ -62944,7 +62945,7 @@ msgctxt "ui"
 msgid ""
 "FOB is how close to their ground your first FOB stands, NEAR, MID or FAR. it"
 " starts at MID"
-msgstr "“前进作战基地”决定己方首座前进作战基地与敌方阵地的距离。可选“近”“中”或“远”，默认为“中”。"
+msgstr "“前线作战基地”决定己方首座前线作战基地与敌方阵地的距离。可选“近”“中”或“远”，默认为“中”。"
 
 #: scripts/ui/wiki/wiki_words.gd:56
 msgctxt "ui"
@@ -63133,7 +63134,7 @@ msgctxt "ui"
 msgid ""
 "each player starts with a FOB out towards the enemy, with a digger and some "
 "infantry behind it"
-msgstr "每名玩家开局时都有一座靠近敌方的前进作战基地，基地后方有一台挖掘机和一些步兵。"
+msgstr "每名玩家开局时都有一座靠近敌方的前线作战基地，基地后方有一台挖掘机和一些步兵。"
 
 #: scripts/ui/wiki/wiki_words.gd:56
 msgctxt "ui"
@@ -63763,7 +63764,7 @@ msgctxt "ui"
 msgid ""
 "every side can build the FORWARD BASE, the OUTPOST, the BARRACKS, the "
 "FACTORY and the MEDIC TENT"
-msgstr "所有阵营均可建造“前进基地”、“前哨站”、“兵营”、“工厂”和“医疗帐篷”。"
+msgstr "所有阵营均可建造“前线作战基地”、“前哨站”、“兵营”、“工厂”和“医疗帐篷”。"
 
 #: scripts/ui/wiki/wiki_words.gd:67
 msgctxt "ui"
@@ -63771,7 +63772,7 @@ msgid ""
 "in FRONTLINES you can build the FORWARD BASE, the OUTPOST, the MEDIC TENT, "
 "the HELIPAD and the defences. there is no BARRACKS, FACTORY or RESEARCH "
 "there"
-msgstr "在“前线战役”中，你可建造“前进基地”、“前哨站”、“医疗帐篷”、“直升机坪”及防御工事，不含“兵营”、“工厂”或“研究所”。"
+msgstr "在“前线战役”中，你可建造“前线作战基地”、“前哨站”、“医疗帐篷”、“直升机坪”及防御工事，不含“兵营”、“工厂”或“研究所”。"
 
 #: scripts/ui/wiki/wiki_words.gd:67
 msgctxt "ui"
@@ -63814,21 +63815,21 @@ msgctxt "ui"
 msgid ""
 "a FORWARD BASE has its own lorry, road and ammunition, and your other "
 "buildings go up round it"
-msgstr "“前进基地”拥有自己的卡车、道路和弹药，你的其他建筑都建在它周围。"
+msgstr "“前线作战基地”拥有自己的卡车、道路和弹药，你的其他建筑都建在它周围。"
 
 #: scripts/ui/wiki/wiki_words.gd:68
 msgctxt "ui"
 msgid ""
 "a forward base can feed two outposts. click a base to choose which one feeds"
 " it"
-msgstr "每座前进基地可为 2 座前哨站提供补给。点击基地即可指定由哪座基地为该站提供补给。"
+msgstr "每座前线作战基地可为 2 座前哨站提供补给。点击基地即可指定由哪座基地为该站提供补给。"
 
 #: scripts/ui/wiki/wiki_words.gd:68
 msgctxt "ui"
 msgid ""
 "an OUTPOST stands in front of a forward base. it has two machine guns, "
 "sandbags, wire and an ammunition store where soldiers draw ammunition"
-msgstr "“前哨站”设在前进基地前沿，配备两挺机枪、沙袋掩体、铁丝网及一座可供士兵领取弹药的弹药库。"
+msgstr "“前哨站”设在前线作战基地前方，配备两挺机枪、沙袋掩体、铁丝网及一座可供士兵领取弹药的弹药库。"
 
 #: scripts/ui/wiki/wiki_words.gd:68
 msgctxt "ui"
@@ -63869,7 +63870,7 @@ msgctxt "ui"
 msgid ""
 "its trench to a forward base, 40 to 120 m long, is laid out with it and "
 "costs nothing. runners keep it stocked"
-msgstr "布置前哨站时，会一并划出通往前进基地的战壕，长 40 至 120 米，不另收费。补给兵会往返运送物资，补足库存。"
+msgstr "布置前哨站时，会一并划出通往前线作战基地的战壕，长 40 至 120 米，不另收费。补给兵会往返运送物资，补足库存。"
 
 #: scripts/ui/wiki/wiki_words.gd:68
 msgctxt "ui"
@@ -67806,7 +67807,7 @@ msgstr "在 120 米内建造 FOB"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "BUILD A FORWARD BASE FIRST"
-msgstr "先建造前进基地"
+msgstr "先建造前线作战基地"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -67866,12 +67867,12 @@ msgstr "完成基地建设"
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "FINISH YOUR FORWARD BASE FIRST"
-msgstr "先建好前进基地"
+msgstr "先建好前线作战基地"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
 msgid "FORWARD BASE FIRST"
-msgstr "先建前进基地"
+msgstr "先建前线作战基地"
 
 #: Assets/lang/zh_CN.json
 msgctxt "script"
@@ -68421,7 +68422,7 @@ msgstr "一辆敌方坦克正朝这里开来，会把那栋房子轰塌。快把
 #: scripts/modes/first_battle_lines.gd:93
 msgctxt "script"
 msgid "Select your squad and right-click the forward base to build it."
-msgstr "选中你的小队，右键点击前进基地，让他们开始建造。"
+msgstr "选中你的小队，右键点击前线作战基地，让他们开始建造。"
 
 #: scripts/modes/first_battle_steps.gd:135
 msgctxt "script"
@@ -68441,7 +68442,7 @@ msgstr "选中左上角的反坦克组，点击“火箭弹”，再点击坦克
 #: scripts/modes/first_battle_steps.gd:283
 msgctxt "script"
 msgid "Select your squad, then right-click the forward base"
-msgstr "选中你的小队，再右键点击前进基地"
+msgstr "选中你的小队，再右键点击前线作战基地"
 
 #: scripts/modes/first_battle_steps.gd:65
 msgctxt "script"
@@ -69383,7 +69384,7 @@ msgctxt "ui"
 msgid ""
 "Soldiers no longer turn back at the way out of a forward base inside a house"
 " or walk around in there in circles."
-msgstr "前进基地设在房屋内时，士兵不再走到出口又折返，也不会在屋里兜圈子"
+msgstr "前线作战基地设在房屋内时，士兵不再走到出口又折返，也不会在屋里兜圈子"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -69690,7 +69691,7 @@ msgctxt "ui"
 msgid ""
 "You can build a new HQ again after losing yours, even when all your forward "
 "bases are standing."
-msgstr "失去指挥部后，即使所有前进基地都还在，你也能重新建造指挥部了"
+msgstr "失去指挥部后，即使所有前线作战基地都还在，你也能重新建造指挥部了"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -70261,7 +70262,7 @@ msgctxt "script"
 msgid ""
 "Where your forward base stands. NEAR and MID are close to the enemy's edge "
 "of the map. FAR is in front of your HQ."
-msgstr "前进基地的位置。“近”和“中”靠近敌方一侧的地图边缘；“远”位于你的指挥部前方。"
+msgstr "前线作战基地的位置。“近”和“中”靠近敌方一侧的地图边缘；“远”位于你的指挥部前方。"
 
 #: scripts/core/save_watch.gd:35
 msgctxt "script"
@@ -70722,7 +70723,7 @@ msgctxt "ui"
 msgid ""
 "In DEFEND, the FOB setting FAR now puts your forward base in front of your "
 "own HQ."
-msgstr "在“防守”模式中，将“前进作战基地”设为“远”时，前进基地现在会设在你自己的指挥部前方"
+msgstr "在“防守”模式中，将“前线作战基地”选项设为“远”时，基地现在会设在你自己的指挥部前方"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -70827,7 +70828,7 @@ msgctxt "ui"
 msgid ""
 "Right click your own damaged forward base to put soldiers into it. Hold "
 "right click to repair it."
-msgstr "右键点击自己受损的前进基地，可让士兵进驻。按住鼠标右键则可维修基地"
+msgstr "右键点击自己受损的前线作战基地，可让士兵进驻。按住鼠标右键则可维修基地"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
@@ -71028,7 +71029,7 @@ msgstr "连接前哨站和所属基地的战壕不会再被误删"
 msgctxt "ui"
 msgid ""
 "There is now room for buildings around a forward base inside a long house."
-msgstr "建在长形房屋内的前进基地周围，现在有空间建造其他建筑了"
+msgstr "建在长形房屋内的前线作战基地周围，现在有空间建造其他建筑了"
 
 #: scripts/core/patch_notes.gd:43
 msgctxt "ui"
